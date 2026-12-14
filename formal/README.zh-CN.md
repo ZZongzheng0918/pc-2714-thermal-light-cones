@@ -1,45 +1,51 @@
-# PC-2714 · 一般长程模型的传播界与热态探针
+# PC-2714 · 有限温度下的 Gibbs 输运与单站点传播
 
-2026 年 12 月 14 日　[已提交的部分解 #935](https://github.com/OpenRSI-Foundation/physics-commons/issues/935)　[数学说明](ProofNotes.md)　[Lean 核验记录](records/lean.txt)
+2026 年 12 月 14 日　[原提交 #935](https://github.com/OpenRSI-Foundation/physics-commons/issues/935)　[上一版 192 条定理](https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/tree/86c6eaf0c7026fb0b563f2df49ac67cc31b68a1c/formal)　[英文证明说明](ProofNotes.md)　[Lean 核验记录](records/lean.txt)
 
-Zongzheng Zhang（Tsinghua University）撰写，OpenAI Codex 辅助研究及形式化。新增 96 条定理，连同上版 96 条共 192 条。**一般模型的线性光锥仍然开放。** 本补充证明未送交完整解检查器。
+Zongzheng Zhang，Tsinghua University。由 OpenAI Codex 协助推导、形式化和检验。
 
-## 目前可以证明什么
+**本次公开的补充材料共 257 条定理，较上一版新增 65 条。** 已消除原先一般长程模型中关于 Gibbs 输运存在性的假设。一般非对易模型的线性时间窗仍有待证明。本版作为部分解的补充材料公开，原题的完整解检查器尚未通过。
 
-令 $r$ 为不同探针的间距，$C_β(t)$ 为题目定义的热态 Frobenius 对易子范数。原题要求对任意允许的系统，在 $|t|≤cr$ 时保证 $C_β(t)≤ε$，其中 $c>0$ 与链长无关。
+## 主结果
 
-| 范围 | 得到的时间窗或结论 | Lean 入口 |
+设 $H$ 为自旋链的哈密顿量，删去跨越切面的相互作用后得到 $D$，令 $K=H-D$。沿 $D+uK$ 从 $u=0$ 演化到 $1$。证明给出了同一个可积实值时间核，适用于所有链长、局域维数和切面。对任意 $\beta>0$，有
+
+$$
+\widehat f_\beta(x)=-\frac{\tanh(\beta x/4)}{x},\qquad
+\widehat f_\beta(0)=-\frac{\beta}{4},\qquad
+\|f_\beta\|_1=\frac{\beta}{4}.
+$$
+
+第一式适用 $x\ne0$。在零能隙处单独验证了连续延拓。正、逆向输运满足 $S'=GS$、$T'=-TG$、$S(0)=T(0)=I$。以 $\Omega$ 表示归一化 Gibbs 密度矩阵的正平方根，有 $\Omega_H=zS(1)\Omega_D S(1)^*$，其中 $z\ne0$。在直切面上，正逆算子的范数上界与系统体积无关。
+
+| 结论 | Lean 入口 | 适用范围 |
 |---|---|---|
-| 全部幂律模型，任意 $2<γ<α$ | $\lvert t\rvert≤c r^{(α-γ)/(α-γ+2)}$，无附加模型条件 | [power_window](src/Power.lean.inc) |
-| 同上，可自由选缓冲区数量和宽度 | 显式有限距离、有限时间上界 | [thermal_mesh](src/Mesh.lean.inc) |
-| 任意有限维厄米演化 | 高斯滤波探针穿过 Gibbs 权重的精确恒等式 | [smear_pass](src/Gaussian.lean.inc) |
-| 全部幂律模型，$α>2$ | 跨区键在任意固定可积时间核下的远端对易误差一致趋于零 | [averaged_locality](src/Average.lean.inc) |
-| 一般模型，$α>5/2$ | 若满足下文的两个前提，则有原题的线性窗口 | [upper_of_affine](src/Affine.lean.inc) |
+| 可积性、傅里叶恒等式及精确范数 | [bath_filter](src/Kernel.lean.inc)、[bath_mass](src/Gibbs.lean.inc) | 所有 $\beta>0$ |
+| 非交换矩阵指数的方向导数 | [exp_line](src/Duhamel.lean.inc)、[bridge_response](src/HeatEntries.lean.inc) | 包含简并能级 |
+| 构造正逆输运并恢复 Gibbs 态 | [affine_exists](src/Transport.lean.inc)、[common_flow](src/Gibbs.lean.inc) | 所有允许的切面 |
+| 正逆范数一致有界，切面子空间确定 | [flow_budget、exact_segment](src/Gibbs.lean.inc) | $\alpha>2$ 的直切面 |
+| 任意 $s>1$ 的短时传播估计足以推出线性窗口 | [upper_of_step](src/Step.lean.inc)、[upper_of_average](src/TimeAverage.lean.inc) | 有条件，要求对整个子空间成立 |
+| 只检验真实单站点轨迹的充分条件 | [upper_of_drift](src/Drift.lean.inc)、[upper_of_current](src/Current.lean.inc) | 有条件，不要求子空间中每个向量都满足传播估计 |
 
-第一行可以让时间指数从下方任意接近 $(α-2)/α$，不能直接取极限。例如在 $α=2.75$ 取 $γ=2.25$ 时，证明给出的是 $r^{1/5}$ 的时间窗。将探针距离扩大 32 倍，保证的时间窗扩大 2 倍。线性目标则要求在同样的距离变化下扩大 32 倍。这里说的是证明能够保证的时间范围，实际传播速度可能更慢。
+## 剩余问题
 
-上一版的[对易长程链](src/Commuting.lean.inc)、[最近邻链](src/Nearest.lean.inc)和[单中心长程链](src/Hub.lean.inc)仍保有各自的完整线性窗口证明。
+前一条路线要控制整个切面子空间上的短时传播。把指数写成自由参数后，证明在形式上适用于所有 $\alpha>2$。但当 $2<\alpha\le5/2$ 时，原稿三块 Ising 模型中的极化矩阵单位在自然的键分解下会阻止 $s>1$。即便改为时间平均，该障碍仍存在。这个极化输入作用于许多站点，无法作为原题的反例。
 
-## 一般模型的线性证明还缺什么
+新的路线跟踪真实单站点探针 $A_x$ 在热态上的演化向量。对每个中间切面，测量它在该切面子空间之外的范数。选定阈值 $\delta>0$ 后，低于 $\delta$ 的切面贡献为零，高于 $2\delta$ 的切面贡献固定为 $\delta$，中间用光滑函数连接。若这些贡献之和在每单位时间内的净增长存在与链长无关的上界，就能得到所需线性窗口。瞬时变化率也有精确的内积求和公式。**尚未证明一般非对易长程模型有这个统一上界。** [证明说明第 6 节](ProofNotes.md)给出了对易模型的解析检验，这部分没有单独形式化。
 
-[AffineInput](src/Affine.lean.inc) 将未解决的内容写入定理前提。可直接从该文件回查下面两项。
+一般模型目前无附加条件的 Lean 结论仍是 [power_window](src/Power.lean.inc) 给出的 $|t|\le c r^{(\alpha-\gamma)/(\alpha-\gamma+2)}$，其中 $2<\gamma<\alpha$。此前的解析稿给出了更强的结果。解析稿、辅助定理通过 Lean 和原题通过官方检查器是三种不同的证据。
 
-1. **构造热态变换。** 为断开的两段逐步加回跨区项，找出与系统大小无关的可积核并构造 [AffineFlow](src/FlowBounds.lean.inc) 中的两条矩阵微分方程解。还要证明末端正向解把断开系统的 Gibbs 向量变换为原系统的 Gibbs 向量，允许一个非零的比例因子。
-2. **证明单位时间跨区传播界。** 需要在同一族变换产生的子空间上证明 [UnitStep](src/Reduction.lean.inc)。对于整数切面 $i≤j$ 和 $|t|≤1$，其上界为 $C(1+j-i)^{3/2-α}$，$C$ 必须与体积和探针位置无关。
+## 复现
 
-从上述方程和 Gibbs 恒等式到正逆变换的范数控制、归一化比例界与两端探针误差的推导已经过 Lean 检查。读出算符在指定输出子空间上严格为零。证明仍需控制滤波探针与原始探针的差异。该差异可以用预先指定的容差控制。对于 $2<α≤5/2$，现有长时间递推要求的幂次大于 1，原方案还需新的传播论证。
-
-## 复现与核对
-
-使用 Lean 4.35.0 和匹配的 Mathlib v4.35.0。需要有权访问 PC-2714 的原始 `Challenge.lean`。题包未包含在这个压缩文件中。脚本先比对原始题包的 SHA-256，读取原始定义并去掉待证明的占位声明，然后合并所有源文件。生成的 `tmp/FilterAudit.lean` 含有受限定义，请保留在授权环境内。
+使用 Lean 4.35.0 和 Mathlib v4.35.0，需要具备原题包访问权。授权题包及含题面定义的合并文件均未收入仓库。脚本先核对题包 SHA-256，再取出原始定义、合并源码并逐条打印公理依赖。生成的文件位于本地 tmp/GibbsAudit.lean，请只在授权环境内使用。
 
 ```sh
 python -I -B assemble.py /path/to/Challenge.lean --record
 lake env python -I -B assemble.py /path/to/Challenge.lean --check
 python -I -B examples.py
+python -I -B transport_checks.py
 ```
 
-- `--record` 比对合并文件摘要、定理名和以往记录。它不会启动 Lean。
-- `--check` 实际运行 Lean。请在已配置 Mathlib 的 Lake 工程内调用脚本的绝对路径，或设置好 `LEAN_PATH` 后直接执行 Python 命令。
-- [数值测试](examples.py) 需要 NumPy。[运行记录](records/examples.txt) 包含五站点算例及高斯核反号对照。数值例子只核对恒等式，不构成一致性证明。
-- [SHA256SUMS](SHA256SUMS) 覆盖可分发文件。公理清单限于 `propext`、`Classical.choice` 和 `Quot.sound`。数学前提请以每条定理的声明为准。
+- `--record` 比对源文件摘要、定理名和已有核验记录。只有 `--check` 会重新运行 Lean。若在 Lake 工程之外，请先设置 LEAN_PATH 或从对应工程调用脚本的绝对路径。
+- [数值对照](records/transport.txt)和[原有算例](records/examples.txt)只需 NumPy。非对易双自旋、零能隙、正反号以及极化输入和物理输入均有独立测试。另用九站点非对易链的两个中间切面，核对正负时间下的瞬时变化率。
+- [校验清单](SHA256SUMS)覆盖本目录中的分发文件。公理依赖限定为 propext、Classical.choice、Quot.sound。带前提的定理通过核验仅表示从这些前提到结论的推理成立。

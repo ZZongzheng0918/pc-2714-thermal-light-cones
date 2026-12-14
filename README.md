@@ -10,7 +10,11 @@ Zongzheng Zhang · Tsinghua University · 14 December 2026
 
 For every allowed chain and every fixed $2<\gamma<\alpha$, [power_window](formal/src/Power.lean.inc) proves the requested tolerance bound in the smaller window $|t|\le c r^{(\alpha-\gamma)/(\alpha-\gamma+2)}$. The constant is independent of the chain length and the probes. This formal result is weaker than the analytical time scales in the table below.
 
-For $\alpha>5/2$, [upper_of_affine](formal/src/Affine.lean.inc) reduces the full linear window to a Gibbs transport construction and a unit-time estimate on its dressed subspaces. Those inputs are open in Lean. The supplement includes 192 named theorems checked with Lean 4.35.0 and Mathlib. Their axiom reports do not discharge hypotheses in theorem statements. The three PDFs in `submission/` are unchanged.
+The [Gibbs transport theorem](formal/src/Gibbs.lean.inc) now constructs the same integrable kernel for every chain and cut at a fixed $\beta>0$. It has $\|f_\beta\|_1=\beta/4$. The proof includes zero energy gaps, both transport equations and the normalized Gibbs identity.
+
+For $\alpha>2$ there are two sufficient routes to a linear window. The [short-time estimate](formal/src/Step.lean.inc) tests every input in a dressed cut subspace. The [single-site criterion](formal/src/Drift.lean.inc) instead tracks physical one-site orbits. Its [signed derivative formula](formal/src/Current.lean.inc) is proved. A size-independent bound on the required growth remains open for arbitrary noncommuting interactions. See [Sections 5 and 6](formal/ProofNotes.md) for the hypotheses and a limitation of the all-input test.
+
+The [audit](formal/records/lean.txt) covers 257 named theorems checked with Lean 4.35.0 and Mathlib v4.35.0, including 65 added since the [first formal release](https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/tree/86c6eaf0c7026fb0b563f2df49ac67cc31b68a1c/formal). The three PDFs in `submission/` are unchanged.
 
 ## Results for arbitrary allowed couplings
 

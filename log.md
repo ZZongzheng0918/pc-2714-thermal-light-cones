@@ -12,4 +12,8 @@ In preparing this partial submission the three snapshot manifests were verified 
 
 ## Lean supplement, 14 December 2026
 
-The [new formalization](formal/README.md) proves a polynomial window for general chains and a conditional linear-window reduction. The [technical summary](trace/lean.md) records the method and limitations. The [192-theorem audit](formal/records/lean.txt) covers only the named declarations. The official checker reported valid=false on the original three PDFs. The submission directory is unchanged.
+The [new formalization](formal/README.md) proves a polynomial window for general chains and a conditional linear-window reduction. The [technical summary](trace/lean.md) records the method and limitations. The [192-theorem audit](https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/86c6eaf0c7026fb0b563f2df49ac67cc31b68a1c/formal/records/lean.txt) covers only the named declarations. The official checker reported valid=false on the original three PDFs. The submission directory is unchanged.
+
+## Gibbs transport and the single-site criterion, 14 December 2026
+
+The [second Lean supplement](formal/README.md) adds 65 named theorems. It constructs the Gibbs transport for all positive inverse temperatures and gives a [conditional reduction](formal/src/Drift.lean.inc) using only physical single-site trajectories. The [current formula](formal/src/Current.lean.inc) identifies the signed quantity to estimate. A uniform bound in general noncommuting chains remains unproved. The [257-theorem audit](formal/records/lean.txt) and [finite tests](formal/records/transport.txt) are separate from the official full-solution checker. No change was made to the submission directory.

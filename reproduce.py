@@ -1,4 +1,4 @@
-"""Validate the preview and execute all supplementary finite checks."""
+"""Validate the repository and execute all supplementary finite checks."""
 import hashlib, os, subprocess, sys
 from pathlib import Path
 
@@ -11,5 +11,6 @@ for line in (root/"SHA256SUMS").read_text(encoding="utf-8").splitlines():
 for ver in ("v4","v5","v6"):
     folder=root/"research"/ver
     subprocess.run([sys.executable,"-I","-B",str(folder/"reproduce.py")],cwd=folder,check=True)
-subprocess.run([sys.executable,"-I","-B",str(root/"formal"/"examples.py")],cwd=root/"formal",check=True)
+for script in ("examples.py", "transport_checks.py"):
+    subprocess.run([sys.executable, "-I", "-B", str(root/"formal"/script)], cwd=root/"formal", check=True)
 print("All auxiliary checks passed. The registered theorem is not verified.")

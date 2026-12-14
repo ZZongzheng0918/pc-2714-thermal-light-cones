@@ -1,0 +1,14 @@
+noncommuting direction, degenerate spectrum: derivative error 3.822e-10
+RK4 N= 12  heat 1.794e-08  inverse 3.120e-10  Gibbs 1.660e-09
+RK4 N= 48  heat 7.141e-11  inverse 3.045e-13  Gibbs 6.606e-12
+RK4 N=192  heat 2.824e-13  inverse 1.590e-15  Gibbs 2.554e-14
+reversed generator (negative control) 3.599e+00
+4 finite Laplace sums including zero gap: error < 2e-6
+m  exact sector loss   simulated sector   local loss at t=4m
+1  0.0882733036        0.0882733036       0.3476003904
+2  0.0525257931        0.0525257931       0.2085240503
+3  0.0387622500        0.0387622500       0.1543530555
+4  0.0312430075        0.0312430075       0.1245901780
+large-block check: largest relative error vs leading term 1.068e-05
+signed current t= 0.9  delta=0.080855  rate=0.27981421  error=1.206e-10
+signed current t=-1.7  delta=0.075704  rate=-0.14636322  error=2.476e-11

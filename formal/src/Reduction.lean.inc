@@ -116,17 +116,17 @@ def segments {hj : 0 ≤ J} {f : ℝ → ℂ} {P : Bonds α J H} {x y : Fin n}
     (U : TransportFamily hj f β K P x y) (k : ℕ) : Slice n d :=
   fiber (U.chart k) (rightOf x y k)
 
-/-- Two remaining tasks. Construct bounded Gibbs transports along cuts,
+/-- Intermediate formulation. Construct bounded Gibbs transports along cuts,
     and prove a one-unit step on their ranges. There is no probe
     approximation or endpoint commutator hypothesis. -/
-def BulkInput (d : ℕ) (α β J : ℝ) (hj : 0 ≤ J) : Prop :=
+def BulkInputAt (d : ℕ) (α β J s : ℝ) (hj : 0 ≤ J) : Prop :=
   ∃ (f : ℝ → ℂ) (K C : ℝ), Integrable f ∧ 1 ≤ K ∧ 0 ≤ C ∧
   ∀ (n : ℕ) (H : SpinMatrix n d), IsPowerLawHamiltonian α J H →
   ∃ P : Bonds α J H, ∀ x y : Fin n, x ≠ y →
-    ∃ U : TransportFamily hj f β K P x y, UnitStep H (segments U) (α-3/2) C
+    ∃ U : TransportFamily hj f β K P x y, UnitStep H (segments U) s C
 
-theorem bare_of_bulk (ha : 2 < α) (hj : 0 ≤ J) (bulk : BulkInput d α β J hj) :
-    BarePropagation d α β J := by
+theorem bare_of_bulk_at {s : ℝ} (ha : 2 < α) (hs : 0 ≤ s) (hj : 0 ≤ J) (bulk : BulkInputAt d α β J s hj) :
+    BarePropagationAt d α β J s := by
   obtain ⟨f,K,C,hf,hk,hc,family⟩ := bulk
   refine ⟨K,hk,?_⟩
   intro ζ hz
@@ -147,7 +147,7 @@ theorem bare_of_bulk (ha : 2 < α) (hj : 0 ≤ J) (bulk : BulkInput d α β J hj
     linarith [Nat.floor_le (by positivity : 0 ≤ a/4),Nat.floor_le (by positivity : 0 ≤ a/2)]
   obtain ⟨hx,rx⟩ := first_probe x y k lo
   obtain ⟨hy,ry⟩ := last_probe x y j rp hi
-  refine ⟨extendCuts (segments U) k,extend_step _ k (by linarith) hc step,?_,?_⟩
+  refine ⟨extendCuts (segments U) k,extend_step _ k hs hc step,?_,?_⟩
   · refine ⟨rightOf x y k,_,U.chart k,hx,?_,
       locality n d H A P _ x β _ (U.path k) (right_straight x y k) rx hA⟩
     rw [extendCuts,ite_eq_right (lt_irrefl _),Nat.floor_zero,Nat.add_zero]
@@ -157,6 +157,12 @@ theorem bare_of_bulk (ha : 2 < α) (hj : 0 ≤ J) (bulk : BulkInput d α β J hj
     change extendCuts (segments U) k (a/2) = _
     rw [extendCuts,ite_eq_right (by linarith : ¬ a/2 < 0)]
     rfl
+
+abbrev BulkInput (d : ℕ) (α β J : ℝ) (hj : 0 ≤ J) := BulkInputAt d α β J (α-3/2) hj
+
+theorem bare_of_bulk (ha : 2 < α) (hj : 0 ≤ J) (bulk : BulkInput d α β J hj) :
+    BarePropagation d α β J := by
+  exact bare_of_bulk_at (s:=α-3/2) ha (by linarith) hj bulk
 
 theorem upper_of_bulk (d : ℕ) (α β J ε : ℝ) (hα : 5/2 < α)
     (hj : 0 ≤ J) (he : 0 < ε) (bulk : BulkInput d α β J hj) :

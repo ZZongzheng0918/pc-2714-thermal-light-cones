@@ -2,17 +2,21 @@
 
 Zongzheng Zhang · Tsinghua University · 14 December 2026
 
-[Proof guide](ProofNotes.md) · [中文说明](README.zh-CN.md) · [Axiom audit](records/lean.txt) · [Finite checks](records/examples.txt) · [Issue #935](https://github.com/OpenRSI-Foundation/physics-commons/issues/935)
+[Proof guide](ProofNotes.md) · [中文说明](README.zh-CN.md) · [Axiom audit](records/lean.txt) · [Finite checks](records/examples.txt) · [Transport checks](records/transport.txt) · [Issue #935](https://github.com/OpenRSI-Foundation/physics-commons/issues/935)
 
-This supplement checks 192 named theorems in Lean 4.35.0 with Mathlib v4.35.0. The registered linear-window problem remains open in this formalization. See the [development record](../trace/lean.md) for scope and limitations.
+This supplement checks 257 named theorems in Lean 4.35.0 with Mathlib v4.35.0. The registered linear-window problem remains open in this formalization. See the [development record](../trace/lean.md) for scope and limitations.
 
 | Result | Where to read it |
 |---|---|
 | A polynomial window for arbitrary allowed interactions at fixed tolerance | [power_window](src/Power.lean.inc) and [thermal_mesh](src/Mesh.lean.inc) |
 | Uniform locality for cut generators integrated against a fixed integrable kernel | [averaged_locality](src/Average.lean.inc) |
 | Exact modular filter and output identity | [smear_pass](src/Gaussian.lean.inc) and [chart_kill](src/Probe.lean.inc) |
-| Linear window above 5/2 conditional on the explicit AffineInput | [upper_of_affine](src/Affine.lean.inc), [AffineFlow](src/FlowBounds.lean.inc) and [UnitStep](src/Reduction.lean.inc) |
+| Universal Gibbs filter, exact norm and both transport equations | [bath_filter](src/Kernel.lean.inc), [affine_exists](src/Transport.lean.inc), [common_flow and flow_budget](src/Gibbs.lean.inc) |
+| Linear window conditional on a short-time estimate of exponent $s>1$ | [upper_of_step](src/Step.lean.inc) and [upper_of_average](src/TimeAverage.lean.inc) |
+| Alternative linear-window criterion for one-site trajectories only | [upper_of_drift](src/Drift.lean.inc) and [upper_of_current](src/Current.lean.inc) |
 | Linear windows under additional interaction structure | [Commuting](src/Commuting.lean.inc), [Nearest](src/Nearest.lean.inc), [Hub](src/Hub.lean.inc) |
+
+The Gibbs transport is proved for every positive inverse temperature. Both linear-window routes require additional estimates. The short-time test takes a supremum over the dressed subspace, while the single-site criterion concerns only physical trajectories. See [the proof guide](ProofNotes.md) for precise statements and the polarized-block obstruction.
 
 ## Replay
 
@@ -24,10 +28,11 @@ With Python 3 and a working Lean 4.35.0 environment containing Mathlib v4.35.0, 
 lake env python -I -B /path/to/formal/assemble.py /path/to/Challenge.lean --check
 python -I -B /path/to/formal/assemble.py /path/to/Challenge.lean --record
 python -I -B /path/to/formal/examples.py
+python -I -B /path/to/formal/transport_checks.py
 ```
 
 - `--check` runs Lean and checks the output against the named declarations. The recorded run used only `propext`, `Classical.choice` and `Quot.sound`.
 - `--record` compares the generated input hash and the declaration list with the saved audit. It does not execute Lean.
-- The NumPy examples include a reversed-phase control for the Gaussian identity. Their small sizes cannot establish a volume-uniform theorem.
+- The NumPy examples include a reversed-phase control for the Gaussian identity. The transport checks cover a degenerate spectrum, the polarized-sector example and finite differences of the signed score. Their small sizes cannot establish a volume-uniform theorem.
 
 No restricted task file or assembled input is included. The official full-solution checker is separate. OpenAI Codex assisted with proof development, implementation, checks and writing.

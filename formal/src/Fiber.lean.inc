@@ -99,7 +99,7 @@ variable {n d : ℕ} {H A B : SpinMatrix n d}
 
 /-- The only dynamical input is at unit time. The two endpoint
     commutators are allowed to vanish at any uniform rate. -/
-def BarePropagation (d : ℕ) (α β J : ℝ) : Prop :=
+def BarePropagationAt (d : ℕ) (α β J s : ℝ) : Prop :=
   ∃ K : ℝ, 1 ≤ K ∧ ∀ ζ : ℝ, 0 < ζ →
     ∃ C R₀ : ℝ, 0 ≤ C ∧
     ∀ (n : ℕ) (H : SpinMatrix n d), IsPowerLawHamiltonian α J H →
@@ -107,14 +107,14 @@ def BarePropagation (d : ℕ) (α β J : ℝ) : Prop :=
     IsUnitObservable x A → IsUnitObservable y B →
     ∃ (W : ℝ → Slice n d),
       (∀ a b t : ℝ, a < b → |t| ≤ 1 →
-        ‖(1-project (W b))*action H t*project (W a)‖ ≤ C * (1/(b-a))^(α-3/2)) ∧
+        ‖(1-project (W b))*action H t*project (W a)‖ ≤ C * (1/(b-a))^s) ∧
       (∃ (R : Finset (Fin n)) (D : SpinMatrix n d) (P : GibbsChart β H D K),
         x ∉ R ∧ W 0 = fiber P R ∧ ‖A*P.S-P.S*A‖ ≤ ζ) ∧
       (∃ (R : Finset (Fin n)) (E : Decoupled n d R α J) (P : GibbsChart β H E.D K),
         y ∈ R ∧ W (siteDistance x y/2) = fiber P R ∧ ‖B*P.S-P.S*B‖ ≤ ζ)
 
-theorem upper_of_bare (d : ℕ) (α β J ε : ℝ) (hα : 5/2 < α)
-    (hj : 0 ≤ J) (he : 0 < ε) (bare : BarePropagation d α β J) :
+theorem upper_of_bare_at (d : ℕ) (α β J ε s : ℝ) (hα : 2 < α) (hs : 1 < s)
+    (hj : 0 ≤ J) (he : 0 < ε) (bare : BarePropagationAt d α β J s) :
     ∃ c : ℝ, 0 < c ∧
       ∀ (n : ℕ) (H : SpinMatrix n d), IsPowerLawHamiltonian α J H →
         ∀ (x y : Fin n), x ≠ y → ∀ (A B : SpinMatrix n d),
@@ -130,7 +130,7 @@ theorem upper_of_bare (d : ℕ) (α β J ε : ℝ) (hα : 5/2 < α)
   let ζ := min (η/K) ((ε/8)/(2*K))
   have zp : 0 < ζ := by unfold ζ; positivity
   obtain ⟨C,R₀,hC,localize⟩ := get ζ zp
-  obtain ⟨L,hL,travel⟩ := ThermalCut.ballistic C (α-3/2) η hC (by linarith) pos
+  obtain ⟨L,hL,travel⟩ := ThermalCut.ballistic C s η hC hs pos
   have l0 : 0 < L := by linarith
   let R := max (4*L) R₀
   have r0 : 0 < R := by unfold R; positivity
@@ -161,7 +161,7 @@ theorem upper_of_bare (d : ℕ) (α β J ε : ℝ) (hα : 5/2 < α)
       unfold r
       rw [eq₂,kill,norm_zero]
       exact pos.le
-    let X : ThermalCut.Cuts (HS n d) C (α-3/2) :=
+    let X : ThermalCut.Cuts (HS n d) C s :=
       { P := fun u => project (W u)
         U := action H
         pn := fun u => pn _
@@ -185,6 +185,18 @@ theorem upper_of_bare (d : ℕ) (α β J ε : ℝ) (hα : 5/2 < α)
       linarith [le_abs_self (2*(2*J + 4*J*tailSum α))]
     refine (short_time (by linarith : 1 < α) hj hh hxy ha hb β t).trans ?_
     linarith [mul_le_mul_of_nonneg_right hm (abs_nonneg t), mul_le_mul_of_nonneg_left tm m0.le]
+
+abbrev BarePropagation (d : ℕ) (α β J : ℝ) := BarePropagationAt d α β J (α-3/2)
+
+theorem upper_of_bare (d : ℕ) (α β J ε : ℝ) (hα : 5/2 < α)
+    (hj : 0 ≤ J) (he : 0 < ε) (bare : BarePropagation d α β J) :
+    ∃ c : ℝ, 0 < c ∧
+      ∀ (n : ℕ) (H : SpinMatrix n d), IsPowerLawHamiltonian α J H →
+        ∀ (x y : Fin n), x ≠ y → ∀ (A B : SpinMatrix n d),
+          IsUnitObservable x A → IsUnitObservable y B →
+          ∀ t : ℝ, |t| ≤ c * siteDistance x y →
+            thermalFrobenius β H (heisenberg H A t * B - B * heisenberg H A t) ≤ ε := by
+  exact upper_of_bare_at d α β J ε (α-3/2) (by linarith) (by linarith) hj he bare
 
 end SpinCut
 end
