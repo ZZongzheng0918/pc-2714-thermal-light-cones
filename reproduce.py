@@ -1,0 +1,14 @@
+"""Validate the preview and execute all supplementary finite checks."""
+import hashlib, os, subprocess, sys
+from pathlib import Path
+
+root = Path(__file__).resolve().parent
+os.environ.update(OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", PYTHONIOENCODING="utf-8")
+for line in (root/"SHA256SUMS").read_text(encoding="utf-8").splitlines():
+    expected, filename = line.split("  ", 1)
+    if hashlib.sha256((root/filename).read_bytes()).hexdigest() != expected:
+        raise SystemExit("Hash mismatch " + filename)
+for ver in ("v4","v5","v6"):
+    folder=root/"research"/ver
+    subprocess.run([sys.executable,"-I","-B",str(folder/"reproduce.py")],cwd=folder,check=True)
+print("All auxiliary checks passed. The registered theorem is not verified.")

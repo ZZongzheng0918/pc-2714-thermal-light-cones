@@ -1,0 +1,26 @@
+m=2, paths=2, exact A=4
+m=3, paths=6, exact A=16
+m=4, paths=24, exact A=64
+m=5, paths=120, exact A=256
+m=6, paths=720, exact A=1024
+m=7, paths=5040, exact A=4096
+m=8, paths=40320, exact A=16384
+PASS exact wall integrals and elapsed-time identities
+g= 1.0e-04   polar min/max= 0.99780721, 0.99780722   mixed max abs=2.420035e-01
+g= 1.0e-06   polar min/max= 0.99780722, 0.99780722   mixed max abs=2.494507e-03
+g= 1.0e-08   polar min/max= 0.99780722, 0.99780722   mixed max abs=2.494515e-05
+g= 1.0e-10   polar min/max= 0.99780722, 0.99780722   mixed max abs=2.494515e-07
+PASS suppression of a mixed pair as the auxiliary field decreases
+h            splitting/A error    echo error    projected cost    channel norm
+       0.008    0.0010195228       0.1092041       1.5755659       1.3978641
+       0.004   0.00025488075       0.1075504       1.5711245        1.400552
+       0.002   6.3720159e-05      0.31370465       1.4990606       1.4008563
+       0.001   1.5929963e-05     0.094322237       1.5698632       1.4009934
+      0.0005   3.9991858e-06     0.058949458       1.5746969       1.4010207
+     0.00025   1.2236282e-06     0.046301453       1.5754551       1.4010296
+    0.000125   9.0744084e-07       0.0334841       1.5760218       1.4010312
+    6.25e-05   2.0541509e-05     0.020139042       1.5765073       1.4010224
+   3.125e-05   9.1463115e-05     0.010690025       1.5767913       1.4010262
+       1e-06   1.5930035e-11   0.00034328658       1.5767729       1.4010315
+limiting projected cost and channel norm 1.5767729664828378 1.401031481612315
+PASS direct splitting, tag echo and weighted prefix projection

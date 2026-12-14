@@ -1,0 +1,6 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+73439b56be81e789502cf372ca27bc6f55e870a3daf097b59bbb673b329fabe4  Front.lean
+'ThermalFront.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalFront.tilted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalFront.factor' depends on axioms: [propext]
+'ThermalFront.squareBudget' depends on axioms: [propext, Classical.choice, Quot.sound]

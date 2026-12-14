@@ -1,0 +1,4 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+63e8712d99c2a8cc7e322cdec1c04147fc8034bfef3a78008bd440305582315b  Tail.lean
+'AdaptiveCut.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveCut.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]

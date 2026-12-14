@@ -1,0 +1,14 @@
+alpha=2.15  L   RS-grid   RS-compression   positive   (scale by L^(alpha-1/2))
+   1    1.000000      1.000000      1.000000
+   2    1.002832      0.980124      0.980124
+   4    0.768538      0.747863      1.130010
+   8    0.909072      0.898318      1.439774
+  16    0.782027      0.756270      1.932726
+  32    0.875731      0.866952      2.663183
+  64    0.805530      0.785937      3.717806
+ 128    0.866956     (grid only)
+ 256    0.869116     (grid only)
+ 512    0.883552     (grid only)
+1024    0.891505     (grid only)
+PASS shell compression and coherent comparison
+PASS 16020 distance-envelope tests across both regimes

@@ -1,0 +1,531 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Thermal light cones from dressed cuts},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{12pt}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 14 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Thermal light cones}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\begin{document}\color{ink}
+\noindent{\fontsize{22}{25}\selectfont\bfseries Thermal light cones from dressed cuts\\[3pt]in long-range quantum spin chains}\par
+\smallskip\noindent{\sffamily Zongzheng Zhang\enspace $\cdot$\enspace Tsinghua University\enspace $\cdot$\enspace Research draft}\par
+\medskip
+\noindent\textbf{Abstract.}
+For arbitrary fixed finite inverse temperature we prove a strictly linear light cone in the symmetric thermal Frobenius norm in one dimension for two-body interactions decaying as $r^{-\alpha}$ with $5/2<\alpha<3$. A change of variables at each spatial cut turns a decoupled Gibbs vector into the interacting one. The resulting subspaces need not be nested. A propagation estimate for these subspaces loses half a power of distance on the input side but retains the full thermal fluctuation gain on the output side. A time-doubling argument absorbs the defect of nesting. A commuting model attains the one-step power for unrestricted input vectors. A shell matrix criterion gives the linear result for some oscillating couplings throughout $2<\alpha<3$. For arbitrary couplings in $2<\alpha\le5/2$, we prove power-law decay on the time scale $r/[(\log r)^{5-2\alpha}(\log\log r)^7]$ by combining the transfer estimate with spectral clipping. A strictly linear bound in this last regime remains open.
+
+\sect{1. Statement and strategy}
+Let $\Lambda$ be a finite integer interval, with a $d$-dimensional spin at each site. Write
+\[
+ H=\sum_i h_i+\sum_{i<j}h_{ij},\qquad
+ \norm{h_i}\le J,\qquad \norm{h_{ij}}\le J |i-j|^{-\alpha}.
+\]
+Terms act only on the indicated sites. Since $H$ is self-adjoint, taking Hermitian parts term by term is harmless. Write $\rho=e^{-\beta H}/\tr e^{-\beta H}$, $\tau_t(X)=e^{itH}Xe^{-itH}$ and $\norm{Y}_{2,\rho}=\norm{\rho^{1/4}Y\rho^{1/4}}_2$, with ordinary Hilbert--Schmidt norm on the right. Unmarked operator norms are spectral norms.
+\begin{theorem}\label{main}
+Fix $d,J,\beta$ with $0<\beta<\infty$ and $5/2<\alpha<3$. There exist $v,C,\nu>0$, independent of the interval and of all couplings satisfying the bounds, such that for single-site contractions $A_x,B_y$ at distance $r\ge1$,
+\[
+ \norm{[\tau_t(A_x),B_y]}_{2,\rho}\le C r^{-\nu}
+ \qquad (|t|\le r/v).
+\]
+In particular every fixed tolerance admits the linear window of PC-2714 in this range.
+\end{theorem}
+The question in \cite[Sec.~12]{CLY} concerns thermal averages, even at arbitrarily low fixed positive temperature. The velocity is allowed to deteriorate with $\beta$. The power-law Frobenius bounds of Chen and Lucas \cite{CL}, Theorem 4.1, retain a logarithm for $\alpha>2$. The spectral clipping method of Shou et al.~\cite{Shou} inspired Titov's thermal result \cite{T} for times of order $r/(\log(2+r))^{3-\alpha}$ over the whole interval $2<\alpha<3$. We use his variance observation but avoid a uniform spectral cutoff on all blocks.
+
+Our propagation variable is a subspace of the Hilbert space of matrices. A vector in that subspace has an arbitrary left part and a prescribed right thermal part before a bounded invertible transformation. We prove a one-step transfer estimate of order $r^{-s}$, $s=\alpha-3/2$. A nonlinear composition lemma needs precisely $s>1$. Section 8 explains the obstacle to improving this exponent for the same subspaces.
+
+\sect{2. A composition lemma without nested projections}
+Let $P_a$ be orthogonal projections on a Hilbert space, indexed by real cuts $a$, let $Q_a=1-P_a$, and let $U(t)$ be a unitary group. Define
+\[
+ e_j(d)=\sup_{b-a\ge d,\ |t|\le 2^j}\norm{Q_b U(t)P_a},\qquad j=0,1,\ldots.
+\]
+The time zero term includes the error of inclusion $\norm{Q_bP_a}$.
+\begin{lemma}\label{doubling}
+Suppose $e_0(d)\le C_0d^{-s}$ for $d>0$, with $s>1$. For any $2^{1/s}<w<2$ there are $C_1,V$ such that
+\[
+ \norm{Q_b U(t)P_a}\le C_1(b-a)^{-(s-s\log_2w)}
+ \quad\text{if}\quad b-a\ge1,\quad |t|\le(b-a)/V .
+\]
+\end{lemma}
+\begin{proof}
+For $0<2q<d$, put $P=P_{a+q}$ and $P'=P_{b-q}$. At half time insert
+\[
+ \id=P+(1-P')+P'(1-P)-(1-P')P .
+\]
+The second term travels far during the first half, the first during the second. The third costs a product and the fourth is static. Taking norms gives
+\begin{equation}\label{recur}
+ e_{j+1}(d)\le 2e_j(d-q)+e_j(q)^2+C_0(d-2q)^{-s}.
+\end{equation}
+Choose $0<\theta<1/2$ and $\eta>0$ with $2(1-\theta)^{-s}+2\eta\le w^s$. Take $M\ge C_0$ with $C_0(1-2\theta)^{-s}\le M\eta$, then choose $a_*>0$ so that $M\theta^{-2s}a_*^{-s}\le\eta$. Define
+\[
+ R_0=0,\qquad R_{j+1}=2R_j+a_*w^j,\qquad
+ R_j=a_*\frac{2^j-w^j}{2-w}.
+\]
+We claim $e_j(d)\le Mw^{sj}(d-R_j)^{-s}$ for $d>R_j$. For the step take $d>R_{j+1}$, $D=d-2R_j>a_*w^j$, $q=R_j+\theta D$ and $z=Mw^{sj}D^{-s}$. The right side of \eqref{recur} is at most
+\[
+ 2(1-\theta)^{-s}z+\theta^{-2s}z^2+\eta z\le w^s z .
+\]
+Since $d-R_{j+1}<D$, this proves the claim. Use the least $j\ge0$ with $2^j\ge |t|$. For $|t|>1$ choose $V\ge 4a_* /(2-w)$ and $V\ge 2$, giving $R_j\le d/2$ and $2^j\le d$. For shorter times use the hypothesis directly.
+\end{proof}
+
+\sect{3. Static fluctuations in an interval}
+We need only the following uniform variance bound on each isolated segment. Here and below $C$ may change, with dependence only on the fixed physical parameters. We recall the bootstrap of Titov \cite[Sec.~2]{T} for completeness. The external many-body input is the arbitrary-temperature clustering theorem of Kimura and Kuwahara \cite[Theorem 1, Eq.~(19)]{KK}. For operators on separated ordered intervals at distance $l$ it gives
+\begin{equation}\label{cluster}
+ |\langle FG\rangle-\langle F\rangle\langle G\rangle|
+ \le C(1+l)^{-\xi}\norm F\norm G,\qquad \xi=(\alpha-2)/2 .
+\end{equation}
+Indeed the power envelope satisfies the zeroth and first tail sums by integral comparison. The logarithms in (19) are absorbed in the smaller exponent. Their positive interaction convention can be obtained by scalar shifts of the terms of $-H$. The same estimate holds after any fixed bounded enlargement of the local fields.
+
+\begin{lemma}\label{var}
+For a self-adjoint sum $X=\sum_{i\in I}X_i$ of single-site contractions in an interval of $n$ sites, $\operatorname{Var}_\rho X\le C n$.
+\end{lemma}
+\begin{proof}
+Start with the uniform exponent $p=2$ and assume variance at most $C n^p$ for every fixed field bound. For $|\lambda|\le1$ the second derivative of $F(\lambda)=\log\tr\exp(\log\rho+\lambda X)$ is the Duhamel variance in the tilted state. In its eigenbasis, convex combinations of the two eigenvalues dominate the weighted geometric means in the Duhamel integral, so this is at most the ordinary variance. Hence $F(\lambda)\le\lambda\langle X\rangle+Cn^p\lambda^2$.
+
+For $D=e^{\lambda X/2}$ and $M=\tr\rho D^2$, let $\sigma=D\rho D/M$ and $\omega=\sqrt\rho D^2\sqrt\rho/M$. They have the same spectrum. In an eigenbasis of $X$ with eigenvalues $x_i$, set $p_i=\rho_{ii}$. Preparing the normalized vectors $\sqrt\rho\,|i\rangle/\sqrt{p_i}$ from the distributions $p_i$ and $p_i e^{\lambda x_i}/M$ gives $\rho$ and $\omega$. Data processing for relative entropy gives
+$D_{\rm rel}(\omega\Vert\rho)\le\lambda\tr(\sigma X)-\log M$.
+The Gibbs variational principle applied to $\sigma$ now yields
+\[
+ \log M\le F(\lambda)+\beta\tr H(\sigma-\omega).
+\]
+By cyclicity and $[H,\rho]=0$ the last trace equals
+$\tr\sigma[H-(DHD^{-1}+D^{-1}HD)/2]$.
+On each term of $H$ at most two $X_i$ act. Odd powers cancel and the remaining series is bounded by $C\lambda^2$ times the term norm. The touching norms sum to $O(n)$. Chernoff's bound in both directions gives tails $2\exp(-c u^2/n^p)$ about the mean, choosing the constant to keep $|\lambda|\le1$ for $u\le2n$.
+
+Delete a central strip of $\lceil n^{1/4}\rceil$ sites and split the rest into two nearly equal halves. Clip each centered half-sum at $K n^{p/2}\sqrt{\log(2+n)}$. By the tails and the trivial norm bound this changes the covariance by $O(n^{-4})$ for large fixed $K$. Apply \eqref{cluster} to bound the covariance by $C n^{p-\xi/4}\log(2+n)+O(n^{-4})$. The strip costs $O(n^{p/2+1/4}+n^{1/2})$ by Cauchy--Schwarz. Hence variance is at most the sum on the halves plus $Cn^{p-\delta}$ with $\delta=\min(1/8,\xi/8)$. Summing this recursion gives $O(n^{p-\delta})$ for $p-\delta>1$, $O(n\log(2+n))$ at equality and $O(n)$ below it. A finite number of iterations gives the claim, since the middle case allows a reduction by $\delta/2$. Only finitely many field enlargements are involved.
+\end{proof}
+
+\sect{4. Real-time locality and a change of variables}
+We record the real-time estimate used to integrate the belief-propagation kernel. We supply an argument to specify the time dependence. The separation into finite-range propagation and long bonds follows the idea of Foss-Feig et al.~\cite{FF}.
+
+\begin{lemma}\label{lr}
+For $\alpha>2$ and local terms $X,Y$ on at most two sites each, with supports $S,T$, one has
+\[
+ \norm{[\tau_t(X),Y]}\le C(1+|t|)^k\norm X\norm Y
+ \sum_{i\in S,j\in T}(1+|i-j|)^{-\alpha}
+\]
+for a finite $k$. The same bound, with a different polynomial, holds for a fixed finite number of successive evolutions by different Hamiltonians in the same class.
+\end{lemma}
+\begin{proof}
+Fix a time horizon $T_0\ge1$. Retain bonds of length at most $R=\lceil(1+T_0)^{3/(\alpha-2)}\rceil$ in $F$, putting the rest in $V$. Partition into consecutive blocks of size $B=\lceil cR(1+T_0)\rceil$, truncating the last one. A unit observable $Y$ in block $j$ evolved by $F$ for $|s|\le T_0$ is a sum of observables $Y_m$ on the blocks at index distance at most $m$ from $j$, $m\ge1$, with norms at most $C e^{-m}$.
+
+Here are details of the last assertion. The finite-range commutator bound with a unit probe on the exterior of the enlarged interval is $C B\exp(C'|s|-mB/R)$. Indeed the usual interaction path iteration starts with at most $B$ sites, costs bounded incident strength at each new step, and must span $mB$ in steps of length at most $R$. Weighting each step by $e$ gives this bound after the time-ordered integrals. Equivalently, iterate the differential commutator inequality after conjugating away all terms that touch the current support, with a factor $2\norm h$ for each incident term and the next support its at most two sites. Averaging exterior unitaries gives the same bound on the partial trace projection error. Take $c$ large enough to absorb $\log B$ and $C'T_0$ into $B/R$ uniformly, with room for exponential decay in $m$. Start with the first projection and telescope successive differences.
+
+Let $f_j(t)$ be the supremum of $\norm{[\tau_t(X),Y]}$ for block-$j$ contractions. For a contraction on a union of blocks the corresponding commutator is at most $2\sum_i f_i(t)$ on that union, by successive block twirls. For $t\ge0$ conjugate instead the test observable back by $-t$ and use Duhamel's formula with $F$ acting first for time $s$. The free term costs $C\sum_i K(j-i) f_i(0)$ where $K(u)=(1+|u|)^{-\alpha}$. In the integral, each $[V,Y_m]$ is split by long bonds meeting the enlarged interval. The subsequent commutator is bounded by the block twirl estimate at time $t-s$. The total long strength incident on one block is $O(BR^{1-\alpha})$. Between blocks $i,l$ at index distance at least two it is at most $CB^{2-\alpha} K(i-l)$, hence at most $C B R^{1-\alpha} K(i-l)$ at every distance, including zero and one. Consequently
+\[
+ f_j(t)\le C(K*f(0))_j+
+ CB R^{1-\alpha}\int_0^t(K*f(t-s))_j\dd s .
+\]
+Indeed for the blocks of $Y_m$ one sums $(2m+1)e^{-m}$ times their commutator sum. For the remote endpoint one convolves $K$ with the exponentially summable neighborhood weights. Both kernels are bounded by $CK$. Since $K*K\le C K$ by splitting at half distance, and $T_0 B R^{1-\alpha}\le C$, iteration gives $f_j(t)\le C(K*f(0))_j$. The bounded remainder vanishes factorially. Negative time is identical. Conversion from blocks to sites costs $C B^\alpha$, polynomial in $T_0$. For successive evolutions use the same partition for the total horizon and compose the block estimates. This also proves the two-site test by twirling its blocks.
+\end{proof}
+
+For a cut write $F=H_L+H_R$ for the Hamiltonian with the crossing terms $K$ deleted. The sum of their norms is at most $J\sum_{l\ge1}l^{1-\alpha}$. Regard matrices as Hilbert--Schmidt vectors, so $X\otimes Y$ denotes a tensor product of matrices and $\cU_H(t)X=\tau_t^H(X)$. Put $\Omega_H=e^{-\beta H/2}/\sqrt{Z_H}$, $Z_H=\tr e^{-\beta H}$. We use the standard quantum belief-propagation identity \cite{Hastings,Capel} at parameter $b=\beta/2$. For $H(u)=F+uK$, set
+\[
+ \Phi_D(K)=\int_{\mathbb R} f_b(t)\tau_t^D(K)\dd t,\quad
+ \widehat f_b(\omega)=\frac{\tanh(b\omega/2)}{b\omega/2},\qquad
+ S'(u)=-\tfrac b2\Phi_{H(u)}(K)S(u),\quad S(0)=\id .
+\]
+The kernel $f_b(t)=\tfrac2{b\pi}\log\coth(\pi |t|/(2b))$ has unit mass and every polynomial moment finite. Its transform follows by expanding the logarithm in odd exponentials, or from the formula in \cite{Capel}. The divided difference of $e^{-b x}$ in an eigenbasis gives
+\[
+ \partial_u e^{-bH(u)}=-\tfrac b2\{\Phi_{H(u)}(K),e^{-bH(u)}\}.
+\]
+Thus the invertible map $\cG_{L|R}(X)=S(1)X S(1)^*$ takes $\Omega_L\otimes\Omega_R$ to a scalar multiple of $\Omega_H$. The norms of $\cG$ and $\cG^{-1}$ are at most $e^{b\norm K}$, so all such scalar factors and their reciprocals are uniformly bounded. We use the same notation for maps along other affine paths of bounded total interaction variation.
+
+Define the orthogonal projection $P_a$ by its range, for a real cut $a$ with $L=\{i\le a\}$ and $R=\Lambda\setminus L$,
+\begin{equation}\label{P}
+ \mathop{\rm ran} P_a=\cG_{L|R}\bigl(\cH_L^{\rm HS}\otimes\mathbb C\Omega_R\bigr).
+\end{equation}
+An empty factor is one-dimensional. No assertion that $\cG$ is unitary is needed.
+
+\sect{5. Replacing long bonds on a restricted input}
+Take cuts $a<a'$ with $m$ sites between them, writing the chain as $A,B,C$ in order. For the transfer estimate we may assume all are nonempty. In fact $P_a$ projects onto the invariant Gibbs line if $A$ is empty, and $P_{a'}=1$ if $C$ is empty. Set $H_0=H_A+H_B+H_C$ and define the isometry
+\[
+ \iota X=X\otimes\Omega_B\otimes\Omega_C,\qquad X\in\cH_A^{\rm HS}.
+\]
+\begin{center}\includegraphics[width=.98\linewidth]{cuts.pdf}\end{center}
+Split the crossing terms into the families $AB,BC,AC$. Let $L_0$ be the largest dyadic integer no greater than $m/8$. Terms of length at least $L_0$ are called long in this section, and only crossing terms are split. Replace every long crossing term by its expectation on the $B,C$ factors in $\rho_B\otimes\rho_C$. This leaves operators on $A$ or scalars. Apply the same replacement along every path below, indicated by a star superscript on Hamiltonians and maps. Here the star on a family denotes replacement. All Hamiltonians along both paths remain within the hypotheses of Lemma~\ref{lr} with fixed enlarged constants.
+
+\begin{lemma}\label{replace}
+For the difference $E$ between any bounded-coefficient sum of long crossing families and its replacement, both left and right multiplication on $\iota$ have norm at most $C m^{3/2-\alpha}$. In addition, $E$ is a sum of one- and two-site terms with incident norm at each site at most $C m^{1-\alpha}$, ignoring scalars.
+\end{lemma}
+\begin{proof}
+The incident bound follows by summing the distance tail. Expand the two-site terms in a fixed Hermitian product basis of contractions. The coefficients are bounded by $C l^{-\alpha}$ at length $l$. Group all bonds by dyadic length $L\le l<2L$ starting at a scale comparable to $m$. Fix a crossing family and a pair of basis labels. There are at most $2L$ left endpoints and the right endpoints belong to an interval of at most $2L$ sites, even when the segments are much longer.
+
+For $AB$ or $AC$, hold one left endpoint fixed. By Lemma~\ref{var} the weighted sum of centered right factors times the right Gibbs vector has Hilbert--Schmidt norm at most $C L^{1/2-\alpha}$. The same holds for multiplication on the right by taking adjoints. The left matrix acts with norm at most one. Sum over left endpoints. For $BC$ expand $U_i V_j-\langle U_i\rangle_B\langle V_j\rangle_C$ into $U_i(V_j-\langle V_j\rangle_C)$ and $(U_i-\langle U_i\rangle_B)\langle V_j\rangle_C$. The first term uses the same argument. For the second, sum the coefficients in $j$ first and apply the variance bound in $B$. The geometric series over $L$ gives the result.
+\end{proof}
+
+We need this estimate inside a finite product of changes of variables. For precision, let $D$ range over $H_0$ plus arbitrary bounded multiples of the three crossing families, allowing also the replaced families. Use $\mathcal M_E$ for either multiplication. Write $\delta=m^{1-\alpha}$ and $h=m^{3/2-\alpha}$. For a sum $K$ of local terms of total norm sum $O(1)$, Lemma~\ref{lr} and summability give
+\begin{equation}\label{smallcomm}
+ \norm{[E,\tau_t^D(K)]}\le C(1+|t|)^k\delta .
+\end{equation}
+Indeed, sum first over incident sites of $E$ against the kernel in Lemma~\ref{lr}. The bound survives a fixed number of successive evolutions with polynomial time factors.
+
+\begin{lemma}\label{products}
+In any fixed finite product of the following maps, replacing all long crossing terms changes the product composed with $\iota$ by at most $Ch$ in Hilbert-space operator norm.
+The maps allowed are $\cU_D(t)$ for $|t|\le1$ and belief-propagation transports or their inverses along affine changes of the three crossing families with bounded coefficients.
+\end{lemma}
+\begin{proof}
+For real-time maps factor $\cU_D(t)=W(t)\cU_{H_0}(t)$. The generator multiplying $W(t)$ on its right is $i\ad_{\tau_t^{H_0}(D-H_0)}$. In particular $\norm{[\mathcal M_E,W(t)]}\le C(1+|t|)^{k+1}\delta$ by integrating \eqref{smallcomm} with unitary propagators on both sides. This is valid for arbitrary $t$. A belief transport has generator $-b/2$ times the sum of left and right multiplication by $\Phi_D(K)$. Its commutator with $\mathcal M_E$ is $O(\delta)$ after integration against $f_b$. Both transport directions have bounded partial propagators, so their commutators cost $O(\delta)$ too.
+
+More generally, move every free rotation $\cU_{H_0}$ in a finite product to the right. This conjugates the other generators by a further free rotation and \eqref{smallcomm} still applies. The final free rotation preserves $\mathop{\rm ran}\iota$. Therefore for any such word $W$, including partial transports and allowing a fixed number of arbitrary real times of total absolute length $T$,
+\begin{equation}\label{inside}
+ \norm{\mathcal M_E W\iota}\le C(1+T)^{k'}h .
+\end{equation}
+Here we commuted the multiplication to the right, then used Lemma~\ref{replace}. Only unitary maps have durations growing with $T$.
+
+Telescope the replacements in the product. In a real evolution, Duhamel inserts $i\ad_E$, so \eqref{inside} applies. For transport generators compare the integrands by
+\[
+ \tau_t^D(K)-\tau_t^{D^\star}(K^\star)
+ =\tau_t^D(K-K^\star)+(\tau_t^D-\tau_t^{D^\star})(K^\star).
+\]
+The first multiplication is a conjugate by $\cU_D(t)$ of multiplication by a difference $E$, covered by \eqref{inside}. The second term has ordinary operator norm at most $C(1+|t|)^{k+1}\delta$ by Duhamel and \eqref{smallcomm} with $D-D^\star$ in place of $E$. The kernel integrates both bounds. Variation of constants for the transport equation, including reversed paths, proves the lemma.
+\end{proof}
+
+\sect{6. The one-step estimate}
+\begin{proposition}\label{onestep}
+For $\alpha>2$ the projections \eqref{P} satisfy
+$\norm{Q_{a'}\cU_H(t)P_a}\le C(1+a'-a)^{3/2-\alpha}$ for $a'>a$ and $|t|\le1$.
+\end{proposition}
+\begin{proof}
+It suffices to take $m\ge 16$. We use three affine transports, specifying the bonds at each step. Starting with $H_0$, add the entire $BC$ family, then $AB+AC$. These transports are $G_1=\cG_{B|C}$ extended by the identity on $A$ and $G_2=\cG_{A|BC}$. The alternative last step, from $H_{AB}+H_C$ to $H$, adds $BC+AC$ and has transport $G_3=\cG_{AB|C}$. Here $H_{AB}$ includes the $AB$ bonds. Consider
+\begin{equation}\label{path}
+ G_3^{-1}\cU_H(t)G_2G_1\iota .
+\end{equation}
+The map $G_2G_1\iota$ has range $\mathop{\rm ran}P_a$ and uniformly bounded inverse on that range. Multiplication by $G_3$ maps the subspace
+$\mathcal S=\cH_{AB}^{\rm HS}\otimes\mathbb C\Omega_C$
+onto $\mathop{\rm ran}P_{a'}$. Thus it suffices to approximate \eqref{path} by a map into $\mathcal S$ with error $O(h)$. Apply Lemma~\ref{products}.
+
+After replacement there are three perturbations of $H_0$,
+\[
+ X=(AB)^\star,\qquad Y=(BC)^\star,\qquad Z=(AC)^\star .
+\]
+All nonscalar sites of $X,Z$ are in $A$ or the first $m/8$ sites of $B$, and those of $Y$ are in the last $m/8$ sites of $B$ or in $C$. Their term norm sums are bounded. We shall separate the two groups in ordinary operator norm, allowing errors $O(m^{-\alpha})$. For any member of the left group and any member of the right group their commutator after free evolutions for times $u,v$ costs at most $C(1+|u|+|v|)^k m^{-\alpha}$ by Lemma~\ref{lr}. The same is true for evolutions with any of the bounded perturbations present, by the successive-evolution statement.
+
+For clarity, write $F=H_0$ and $G_Y$ for the transport from $F$ to $F+Y$. We give the separation steps explicitly.
+\begin{enumerate}
+\item $G_1^\star=G_Y$. In $G_2^\star$ the path is $F+Y+u(X+Z)$. Omit $Y$ in the evolution of the generator $X+Z$. The error before kernel integration is bounded by the time integral of the separated commutator above, by Duhamel. Denote the resulting transport by $L_2$, acting only on $AB$.
+\item In $G_3^\star$ the path is $F+X+u(Y+Z)$. For the $Y$ part omit $X+uZ$, for the $Z$ part omit $uY$. Denote the transport for $Z$ along $F+X+uZ$ by $L_3$. The two resulting generators commute up to $O(m^{-\alpha})$ even at distinct interpolation parameters, by the integrated commutator bound. Hence $G_3^\star=G_Y L_3+O(m^{-\alpha})$. To see the product estimate, differentiate the product of the two partial transports. The error is the commutator of the first transport with the second generator, bounded by inserting their generator commutator and integrating over the first path. Uniform boundedness gives the estimate also for inverses.
+\item Write $V_D(t)=\cU_{F+D}(t)\cU_F(-t)$. The real evolution factors as
+\[
+ \cU_{F+X+Y+Z}(t)=V_{X+Z}(t)\cU_{F+Y}(t)+O(m^{-\alpha}).
+\]
+Indeed the right generator of $V_D$ is $i\ad_{\tau_t^F(D)}$, so the same product estimate applies. Also $V_{X+Z}(t)$ commutes with $G_Y$ up to the same error. Finally
+$\cU_{F+Y}(t)L_2\cU_{F+Y}(-t)=\cU_F(t)L_2\cU_F(-t)+O(m^{-\alpha})$,
+by commuting $V_Y(t)$ through the freely rotated transport. All these bounds use only a fixed number of evolutions and polynomial moments of the kernel.
+\end{enumerate}
+Consequently \eqref{path}, up to $O(h)$, is
+\[
+ L_3^{-1}V_{X+Z}(t)
+ \big[\cU_F(t)L_2\cU_F(-t)\big]\,
+ G_Y^{-1}\cU_{F+Y}(t)G_Y\iota .
+\]
+The final three maps acting on $\iota$ leave its range invariant, since $G_Y$ creates the Gibbs vector of $H_B+H_C+Y$ up to a scalar. All preceding factors act on $AB$ alone. This proves the approximation into $\mathcal S$. Integer rounding of the cuts only changes constants.
+\end{proof}
+
+\sect{7. Recovering the physical commutator}
+There are two issues at the endpoints. The initial observable has to enter a dressed subspace. At the output, right multiplication on a Gibbs vector is not a uniform bound on right multiplication after imaginary time. We use a frequency cutoff only on the last single-site probe.
+
+For a cut with crossing interaction $K$, the sum of incident crossing norms at site $i$ is bounded by $C(1+\dist(i,\text{cut}))^{1-\alpha}$. If a contraction $B$ acts on a site at distance $l\ge1$ from the cut, Lemma~\ref{lr} gives
+\begin{equation}\label{probe}
+ \norm{[K,\tau_t^D(B)]}\le C(1+|t|)^k l^{1-\alpha}.
+\end{equation}
+Indeed the sites within $l/2$ of the probe have incident bound $C l^{1-\alpha}$, and the others use the bounded total crossing strength. The same proof works for a fixed number of evolutions and for the kernel average of the evolved $K$. In particular, left or right multiplication by $B$ commutes with the cut transport up to $O(l^{1-\alpha})$, using its differential equation. For $x$ on the left this gives
+\begin{equation}\label{entry}
+ \norm{Q_a(A_x\Omega_H)}_2\le C l^{1-\alpha}.
+\end{equation}
+
+For a right probe $B=B_y$, choose a real, even, smooth function $\chi$, equal to one on $[-1,1]$ and supported on $[-2,2]$. Define $B_f^D=f(\ad_D)B$ by energy differences and put
+\[
+ f(\omega)=\chi(\omega/M),\qquad
+ g(\omega)=e^{\beta\omega/2}\chi(\omega/M),\qquad M\ge1.
+\]
+For unnormalized or normalized Gibbs vectors, $B_f^D\Omega_D=\Omega_D B_g^D$. Both filters are integrals of real-time evolutions with inverse Fourier kernels whose weighted $L^1$ norms, for any fixed polynomial weight, are at most $C e^{C M}$. This follows by integration by parts using the compact support and derivative bounds. Moreover
+\begin{equation}\label{ultraviolet}
+ \norm{B-B_f^D}\le C e^{-cM}.
+\end{equation}
+For details, the sum of incident term norms is bounded by a constant $\lambda_0$, so successive commutators starting on one site obey $\norm{\ad_D^n B}\le (2\lambda_0)^n n!$. This follows by summing words, since each next interaction adds at most one site. The multiplier $h_n(u)=(1-\chi(u))/u^n$, extended by zero near zero, has inverse Fourier $L^1$ norm at most $C(1+n)^2$ for $n\ge2$, by bounding its own and its second derivative's $L^1$ norms. Apply $M^{-n}h_n(\ad_D/M)$ to $\ad_D^n B$ and take $n$ a sufficiently small positive multiple of $M$, rounded down. Bounded $M$ is absorbed in $C$.
+
+On Hilbert--Schmidt vectors put $\mathcal B_D(X)=B_f^D X-X B_g^D$. For $F=H_L+H_R$, \eqref{probe} and Duhamel give
+$\norm{\mathcal B_H-\mathcal B_F}\le C e^{CM} l^{1-\alpha}$.
+Integrating the two-time form of \eqref{probe} against the two kernels yields
+$\norm{[\mathcal B_F,\cG_{L|R}]}\le C e^{CM} l^{1-\alpha}$.
+Since $\mathcal B_F$ annihilates $\cH_L^{\rm HS}\otimes\mathbb C\Omega_R$, it follows that
+\begin{equation}\label{exit}
+ \norm{\mathcal B_H P_{a'}}\le C e^{CM} l^{1-\alpha}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By reflection take $x<y$. Place the cuts at $x+r/4$ and $x+3r/4$. The vector $Z=\tau_t(A_x)\Omega_H=\cU_H(t)(A_x\Omega_H)$ has norm at most one. Lemma~\ref{doubling}, Proposition~\ref{onestep} and \eqref{entry} give $\norm{Q_{a'}Z}_2\le C r^{-\mu}$ for some $\mu>0$ up to $|t|\le r/v$. Using \eqref{exit}, $\norm{\mathcal B_H}\le C e^{CM}$, and $\mathcal B_H Z=[B_f^H,\tau_t(A_x)]\Omega_H$, we have
+\[
+ \norm{[B,\tau_t(A_x)]\Omega_H}_2
+ \le C e^{-cM}+C e^{CM}(r^{1-\alpha}+r^{-\mu}).
+\]
+Take $M=1+c_*\log r$ with $c_*>0$ small enough. Apply the result also to adjoint probes. In an eigenbasis of $\rho$, the arithmetic-geometric mean inequality gives
+$\norm{Y}_{2,\rho}^2\le(\norm{Y\Omega_H}_2^2+\norm{Y^*\Omega_H}_2^2)/2$.
+This proves the stated decay. For a fixed tolerance handle the finitely many remaining distances by $\norm{[\tau_t(A_x),B_y]}\le 2|t|\norm{[H,A_x]}\le C|t|$, shrinking the time coefficient uniformly.
+\end{proof}
+
+\sect{8. A limit of the method}
+The loss of one square root in Lemma~\ref{replace} is real for arbitrary left input. Consider three consecutive blocks of $m$ qubits each, with Hamiltonian
+\[
+ H=g S_A S_C,\qquad S_D=\sum_{j\in D}\sigma_j^z,\qquad
+ g=J(3m)^{-\alpha},\quad J>0 .
+\]
+All couplings obey the stated power law. Both cuts delete the same Hamiltonian. Their common transport sends $X$ to $e^{-\beta H/4}X e^{-\beta H/4}$. Choose on $A$ the matrix unit $X=|{+}\cdots{+}\rangle\langle{-}\cdots{-}|$ in the $z$ basis. This transport acts as the identity on $X$ tensored with arbitrary $B$ and the identity on $C$. It preserves each matrix-unit sector on $A$ orthogonally in the sense that distinct sectors have orthogonal images. For the unit input $X\otimes\Omega_B\otimes\Omega_C$ in $\mathop{\rm ran}P_a$, real evolution inserts $e^{2itgmS_C}$ on $C$. In its sector the second projection simply projects that factor onto the identity line. The leakage is exactly
+\[
+ \sqrt{1-\cos(2tgm)^{2m}} .
+\]
+At $t=1$ this is asymptotic to $2J3^{-\alpha}m^{3/2-\alpha}$. For $2<\alpha<5/2$ it stays positive in the limit already at times $m^{\alpha-3/2}=o(m)$. At $\alpha=5/2$ it stays positive for each fixed positive multiple of $m$. Thus a better uniform one-step exponent or the same polynomially decaying linear-cone transfer theorem cannot hold for all left inputs in the remaining range. This is not a physical counterexample. The matrix unit uses $m$ sites and the Hamiltonian commutes termwise. The original question restricts the input to a single site. An extension must exploit a property lost by the unrestricted Hilbert-space transfer estimate.
+
+
+\sect{9. A coupling criterion down to the summability threshold for cuts}
+The square-root loss disappears for substantial families, including noncommuting translation-invariant examples. Choose any fixed real basis of Hermitian contractions containing the identity. Write $h_{ij}=\sum_{\mu,\nu} c_{ij}^{\mu\nu} F^\mu_i F^\nu_j$ for $i<j$. Single-site and scalar pieces may be absorbed into the fields. For dyadic $L\ge1$ write
+\[
+ M_L^{\mu\nu}(i,j)=\id_{L\le j-i<2L}\, c_{ij}^{\mu\nu}
+\]
+as a scalar matrix on $\ell^2(\Lambda)$, with other entries zero.
+\begin{theorem}\label{signed}
+Let $2<\alpha<3$. Suppose the matrices for the genuine two-site terms satisfy
+\begin{equation}\label{condition}
+ \norm{M_L^{\mu\nu}}_{\ell^2\to\ell^2}
+ \le C_* L^{1/2+\kappa-\alpha},\qquad 0\le\kappa<\alpha-2 .
+\end{equation}
+Then the conclusion of Theorem~\ref{main} holds, with constants also depending on $C_*,\kappa$ and the basis. Reflection transposes each matrix and exchanges its labels, so no separate hypothesis is required for the other direction.
+\end{theorem}
+\begin{proof}
+First, Lemma~\ref{var} also holds with $n$ the number of occupied sites of a sum, independent of its span. Indeed delete the middle $\lceil n^{1/4}\rceil$ occupied sites in their induced order. The two containing intervals are separated by at least that distance. The tilt and the estimate for the sum of touching interaction norms count only occupied sites, so the recursion is unchanged.
+
+On any $N$ sites this implies, for centered single-site factors $W_i$ with bounded norm and real $z_i$,
+\[
+ \big\|\textstyle\sum_i z_i W_i\Omega\big\|_2
+ \le C\sqrt{\log(2N)}\,\norm z_{\ell^2} .
+\]
+Order the coefficients by decreasing absolute value and group ranks $2^j,\ldots,2^{j+1}-1$. The $j$th contribution is at most $C 2^{j/2}|z|_{(2^j)}$. The sum of the squares of these bounds is at most $C'\norm z_2^2$ by charging each group to the preceding one. Cauchy--Schwarz gives the assertion. Right multiplication has the same estimate.
+
+Use this in Lemma~\ref{replace} for one shell, one crossing family and one label pair. The matrix $M$ between endpoints is a row and column compression of the shell, with at most $2L$ rows and $2L$ columns. Write the right-centered sum as $\sum_{ij}M(i,j)U_i W_j$. The $U_i$ commute on the left segment. On each simultaneous eigenspace, with eigenvalue vector $u$, the right coefficients are $M^{\mathsf T}u$, of norm at most $\sqrt{2L}\norm M$. The estimate on the right and orthogonality of the left eigenspaces thus bound the map on the input by
+\[
+ C\sqrt{L\log(2L)}\,\norm M
+ \le C' L^{1+\kappa-\alpha}\sqrt{\log(2L)} .
+\]
+This also treats the first part of a $BC$ term. The other part has left coefficients $M v$, where $v$ consists of the right means, and obeys the same bound. The estimate concerns the family-wise scalar combinations in the paths, without arbitrary entrywise changes to $M$. The incident bound in \eqref{smallcomm} is unchanged. Summing shells gives the one-step bound for any $1<s<\alpha-1-\kappa$. All remaining steps apply verbatim.
+\end{proof}
+
+\paragraph{A deterministic example.}
+Start with $P_0=Q_0=1$ and define
+\[
+ P_{j+1}=P_j+z^{2^j}Q_j,\qquad Q_{j+1}=P_j-z^{2^j}Q_j .
+\]
+The coefficients of the nested $P_j$ give a sign sequence $\epsilon_n$ indexed from zero. On the unit circle $|P_j|^2+|Q_j|^2=2^{j+1}$. A prefix of either length-$2^j$ polynomial splits into a complete half and a prefix of a signed half, or lies in the first half. Thus every prefix has modulus $O(2^{j/2})$ by geometric summation. This is the classical Rudin--Shapiro construction, see also \cite{Balister}. Subtract two prefixes and use summation by parts to obtain
+\[
+ \sup_{|z|=1}\Big|\sum_{n=L}^{2L-1}\epsilon_n n^{-\alpha} z^n\Big|
+ \le C L^{1/2-\alpha}.
+\]
+Fourier isometry and compression give \eqref{condition} with $\kappa=0$ for $h_{ij}=\epsilon_{j-i}(j-i)^{-\alpha} D_{ij}$, with any fixed bounded two-site Hermitian tensor $D$ translated to $i,j$. For instance $D=\sigma^z\otimes\sigma^z$ in a nonzero transverse field is a noncommuting Hamiltonian. This verifies the full range of exponents for that family, with no removal of distant bonds.
+
+\paragraph{Random signs by distance.}
+Independently choose a fair sign for each positive distance, shared by all locations at that distance. With probability one the same conclusion holds for all finite restrictions, with realization-dependent constants. At one point of the circle, the real and imaginary parts of the signed shell sum have sub-Gaussian tails on scale $L^{1/2-\alpha}$ by the elementary product bound $\cosh x\le e^{x^2/2}$. A grid of $\lceil 20L^2\rceil$ points suffices, since the angular derivative is bounded deterministically by $C L^{2-\alpha}$. A union bound with a large multiple of $\sqrt{\log(2L)}$ gives summable failure probabilities over dyadic $L$. Apply Borel--Cantelli and absorb the logarithm in any fixed $0<\kappa<\alpha-2$. This argument does not assume a uniform bound over every translate of an independent random bond field.
+
+For comparison, if the entries in a scalar shell are positive and equal to $(j-i)^{-\alpha}$, testing a normalized constant vector on a chain of length $4L$ shows that the norm is at least $cL^{1-\alpha}$. Thus \eqref{condition} does not cover all couplings in the lower half of the problem.
+
+
+\sect{10. An improved time scale for all remaining exponents}
+We now allow arbitrary couplings again. We combine the short distance estimate of Section 6 with clipping only at long distances. For $r\ge1$ set
+\[
+ D=\log(e^e+r),\qquad \ell=\log D .
+\]
+\begin{theorem}\label{hybrid}
+For $2<\alpha\le 5/2$ and the Hamiltonians in Section 1 there exist $v,C,\nu>0$ such that, uniformly in the chain, couplings and probes,
+\[
+ \sup_{|t|\le r/(vD^{5-2\alpha}\ell^7)}
+       \norm{[\tau_t(A_x),B_y]}_{2,\rho}\le C r^{-\nu}.
+\]
+In particular at $\alpha=5/2$ this gives a window of order $r/(\log\log r)^7$.
+\end{theorem}
+This is an asymptotic improvement on the logarithmic window in \cite{T}, since $(3-\alpha)-(5-2\alpha)=\alpha-2>0$. The statement does not imply a linear window. The exponent seven is a convenient upper bound. We give the details since a direct comparison of two extensive Gibbs Hamiltonians by operator norm would lose the result.
+
+\paragraph{Thermal transfer estimates.}
+We recall the small imaginary-time argument of \cite[Sec.~3]{T}. Let $\rho_1,\rho_2$ be Gibbs states of two Hamiltonians of the original two-site class on the same sites, with the sum of norms of terms in their difference bounded by a constant. For some fixed $0<q<1/2$,
+\[
+ \norm{\rho_2^{-q}\rho_1^q}\le C,\qquad
+ \norm{\rho_1^{-q} K\rho_1^q}\le C
+\]
+if $K$ is a product of at most four contractions on at most two sites each, with each factor optionally evolved for any real time by the first Hamiltonian. Indeed the commutator series of Section 7 now has $(n+1)!$ in place of $n!$. At small imaginary time it converges uniformly. Differentiate $e^{uH_2}e^{-uH_1}$ and bound the conjugated difference term by term, taking $u=q\beta$. The log partition functions differ by at most $\beta\norm{H_1-H_2}$.
+
+For a projection $P$, Schatten H\"older gives
+\begin{align*}
+ \norm{P\sqrt{\rho_1}}_2
+ &\le \norm{P\rho_2^q}_{1/q}\norm{\rho_2^{-q}\rho_1^q}
+      \norm{\rho_1^{1/2-q}}_{1/(1/2-q)}
+ \le C(\tr P\rho_2)^q .
+\end{align*}
+The last inequality follows by scalar Jensen for the convex power $1/(2q)$ in a diagonalizing basis of $P\rho_2^{2q}P$ on its range. The same argument for $PK\sqrt{\rho_1}$ with $\rho_2=\rho_1$ uses the second conjugation estimate. Splitting a contraction $E$ at the spectral threshold $\sqrt u$ of $|E|$, where $u=\norm{E\sqrt{\rho_1}}_2$, therefore gives
+\begin{equation}\label{holder}
+ \norm{E K\sqrt{\rho_1}}_2\le C u^q.
+\end{equation}
+The same estimates apply with fixed bounded norm in place of one by rescaling.
+
+It suffices to prove the theorem on chains of length at most $N\le C r^p$ for a sufficiently large fixed $p$. Cut off the original chain at distance $\lceil r^p\rceil$ on each side of the interval between the probes, retaining the exterior dynamics separately. Lemma~\ref{lr}, the bounded norm sums at the two cuts, and Duhamel give a norm error $O((1+r)^{k+1}r^{-p(\alpha-1)})$ on the evolved probe for $|t|\le r$. This follows as in \eqref{probe}, with the two distant boundaries. Choose $p$ so the error vanishes. The decoupled and full Gibbs states obey the projection comparison above. Hence a vanishing bound in the decoupled norm $\norm{Y\sqrt\rho}_2$ for a bounded commutator and its adjoint transfers to the full state by a spectral split, then to the symmetric norm. From now on $H$ denotes the Hamiltonian on the retained interval.
+
+\paragraph{Clipping and the choice of restrictions.}
+Let $L_*$ be the first dyadic integer at least $D^2$. At each dyadic $L\ge L_*$ group the bonds of lengths $[L,2L)$ by their pair of aligned length-$L$ cells and by Hermitian basis labels. The cells are distinct and at most two cell steps apart. Use the centering procedure of \cite[Sec.~4]{T}. For each pair of cells take the Gibbs state of $H$ with a cut between them, and subtract the respective means in that product state from the two single-site factors. Assign the resulting fields and constants to single sites. Then
+\[
+ H=T+\sum_b X_b,\quad
+ X_b=L^{-\alpha}\sum_{ij}a_{ij}U_i V_j,\quad
+ \Gamma=T+\sum_b \widehat X_b .
+\]
+Here $T$ contains all fields and all bonds shorter than $L_*$, $|a_{ij}|\le C$, and $U_i,V_j$ are the centered Hermitian factors of norm at most two. Zero coefficients implement the edge mask. All factors in one block commute. The operator $\widehat X_b$ clips the spectrum of $X_b$ to $[-K D L^{1-\alpha},K D L^{1-\alpha}]$, for a constant $K$ chosen below. Both versions are assigned the entire interval spanning the two cells, truncated at the chain ends. In $H_I,\Gamma_I$ on a subinterval $I$, keep a block only if this assigned interval lies in $I$, even for the unclipped version. Restrict $T$ by its individual one- and two-site supports. Use these assigned supports throughout Section 10, including for the projections \eqref{P}. Every fixed cut or site meets $O(1)$ assigned blocks per scale. Their unclipped norm sums per scale are at most $C L^{2-\alpha}$. Both systems have bounded cut strengths. The field strength in $T$ is uniformly bounded by the original incident sum times a fixed constant.
+
+Fix any interval $I$ and one cut of $I$. Consider the path $H(u)$ from the sum of the two restricted halves to $H_I$ adding crossing terms at fraction $u$. For any retained block $b$, the spectral tail of $X_b$ in this Gibbs state is as small as any prescribed inverse power of $r$ at the clipping threshold, by increasing $K$. Here is a detailed justification.
+\begin{enumerate}
+\item In the cut product state used for centering, the tail bound from Lemma~\ref{var} and its last tilt estimate with $p=1$ puts all sums $\sum_i a_{ij} U_i$ within $C\sqrt{Lz}$ with failure probability at most $2L e^{-z}$, $z\ge1$. Condition on the left outcomes and apply the same estimate on the independent right side with the resulting normalized coefficients. Thus $|X_b|\le C L^{1-\alpha}z$ except with probability at most $2(L+1)e^{-z}$.
+\item Extend $H(u)$ by decoupled exterior restrictions of $H$. It differs from the centering Hamiltonian in a bounded sum of one- and two-site norms. Indeed at most four boundaries intervene, each costing $O(1)$ even when all block terms are expanded in centered products. Both Hamiltonians still have the original two-site bounds with enlarged constants. The projection comparison applies. Take $z$ a sufficiently large multiple of $D$, using $L\le N$ for nonempty shells.
+\end{enumerate}
+In particular, for any prescribed $A>0$ we can arrange
+\begin{equation}\label{tiny}
+ \norm{(X_b-\widehat X_b)\Omega_{H(u)}}_2\le r^{-A}
+\end{equation}
+uniformly over these paths for all large $r$. There are polynomially many blocks. Below we increase $A$ before fixing $K$ to pay for fixed powers of $r$ and fixed losses of the exponent in \eqref{holder}. None of these losses depends on $K$, since all clipped norm bounds may also use $\norm{\widehat X_b}\le\norm{X_b}$.
+
+\begin{lemma}\label{gibbs}
+Given any fixed $B_0>0$, choose $K$ sufficiently large. Uniformly in subintervals $I$,
+$\norm{\Omega_{H_I}-\Omega_{\Gamma_I}}_2\le r^{-B_0}$
+for all sufficiently large $r$.
+\end{lemma}
+\begin{proof}
+Write $G,\widehat G$ for the two transports at one cut, $F,\widehat F$ for the decoupled Hamiltonians, and $W,\widehat W$ for the crossing sums. Along the path set $D_1=H(u)$ and $D_2=\Gamma(u)$. We first show
+\[
+ \norm{(\Phi_{D_1}(W)-\Phi_{D_2}(\widehat W))\Omega_{D_1}}_2
+ \le C r^{-B_1}
+\]
+for an arbitrarily large fixed $B_1$. In the integrand, replace the outer evolutions of $W$ first. Duhamel for either unitary difference inserts $D_1-D_2$ with the exact unitary on the right. In the term where $W$ follows the difference on its right, that suffix is a sum of exactly evolved local terms followed by an exact unitary. The last unitary drops out against $\Omega_{D_1}$. Expand $W$ in one- and two-site terms of bounded total strength. Apply \eqref{holder} to each block difference in \eqref{tiny} and sum, with a factor $|t|$. In the remaining term $\tau_t^{D_2}(W-\widehat W)$ replace the right unitary acting on $\Omega_{D_1}$ by the exact one using the same estimate and bounded crossing strength. Now \eqref{tiny} applies directly. Integrate against the kernel. Adjoint symmetry gives the same estimate on the other side of the Gibbs vector.
+
+Variation of constants uses this error only on $G(u)\Omega_F$, a bounded multiple of $\Omega_{D_1}$. Thus $\norm{(G-\widehat G)\Omega_F}_2\le C r^{-B_1}$. Both transports and their inverses have uniformly bounded norms. Normalizing their outputs and using the tensor product triangle inequality therefore bounds the error on $I$ by
+\[
+ C\big(r^{-B_1}+\text{error on left half}+\text{error on right half}\big).
+\]
+Always bisect at the middle. Leaves agree, and the depth is at most $\lceil\log_2 N\rceil$, so the loss is only a fixed power of $r$. Choose $B_1$ and then $A$ accordingly.
+\end{proof}
+
+\paragraph{Two scales for the transfer between cuts.}
+For $\Gamma$, use precisely the transport and orthogonal projection definitions of Section 4. No two-site structure is needed for those definitions. Set $s=\alpha-3/2$.
+\begin{lemma}\label{two}
+Uniformly for integer separations $m\ge 16$ between cuts with nonempty outer segments and for $|t|\le1$ the transfer is at most
+\[
+ C\min\{m^{-s}+D L_*^{1-\alpha},\
+              D m^{1-\alpha}\log^2(2+m)\}.
+\]
+\end{lemma}
+\begin{proof}
+Let $G_1,G_2,G_3$ have the roles of Section 6 for $\Gamma$, using assigned interval supports, and let $U_0=\cU_{\Gamma_A+\Gamma_{BC}}(t)$. In particular $G_1$ adds the terms of $\Gamma_{BC}$ crossing the second cut. Write $V=\cU_\Gamma(t) U_0^{-1}$. With $\iota$ formed from the Gibbs vectors for $\Gamma_B,\Gamma_C$, the map in \eqref{path} is
+\begin{equation}\label{reduced}
+ G_3^{-1} V (U_0 G_2 U_0^{-1})G_1 \iota\,\cU_{\Gamma_A}(t).
+\end{equation}
+This follows from $U_0 G_1\iota=G_1\iota\,\cU_{\Gamma_A}(t)$. We estimate its distance to the subspace of arbitrary $AB$ vectors tensored with $\Omega_{\Gamma_C}$. The last unitary on the input can always be dropped.
+
+\emph{Short distances.} Replace all four map factors preceding $\iota$ in \eqref{reduced} by their versions for $T$, leaving $\iota$ unchanged. The operator norm cost is $O(DL_*^{1-\alpha})$. To verify this, the omitted terms crossing either cut have this total strength, as do those incident on any one site. For an evolved two-site term of $T$, Duhamel bounds the error from changing its evolution by the integral of its commutator with the omitted terms. The commutator with a term on any interval is bounded by twice its norm times the sum of the single-site commutator suprema on the interval, by twirling. Sum first over omitted terms incident on each site and then use Lemma~\ref{lr} for $T$. This costs $C(1+|u|)^{k+1}D L_*^{1-\alpha}$ times the norm of the test term. This argument also applies to a fixed succession of evolutions by telescoping from the inside, using Lemma~\ref{lr} on the retained inner evolutions.
+
+More explicitly, the generator of $V$ on the right is $i\ad$ of the crossing terms evolved with the first cut open. The generators of the three transports consist of multiplications by evolved crossing terms averaged against $f_b$, with an extra rotation for $U_0 G_2 U_0^{-1}$. Thus only evolved crossing terms have to be compared. The preceding bounds integrate against the kernel and over the bounded path parameters. In particular no estimate for the norm of $U_0$ minus its counterpart for $T$ is used.
+
+We can now apply the replacements of Section 5 to the $T$ factors using the means in $\Omega_{\Gamma_B},\Omega_{\Gamma_C}$. Indeed Lemma~\ref{gibbs} implies Lemma~\ref{var} for these two vectors with a uniform constant. For a sum on $n$ sites the change in the first two moments costs at most $C(n+n^2)r^{-B_0}$, and $n\le N$. Choose $B_0>2p+3$. The original restrictions $H_I$ are two-site systems with uniform power bounds. There is one further point in applying Lemma~\ref{products}. The free rotations of $T_A+T_B+T_C$ need not fix these new Gibbs vectors. But each word here has zero total signed free time. The real rotations in $V$ and in $U_0 G_2 U_0^{-1}$ occur in opposite pairs. A transport generator is an integral of a multiplication conjugated by a rotation and its inverse. When a difference is inserted in such a pair, the right suffix alone can have nonzero free time. We address this explicitly next.
+
+For a difference $E$ of long crossing terms of $T$ and their replacements, \eqref{inside} with these input vectors still holds for arbitrary total free time $u$. Indeed replace the final free rotation on $B,C$ by the free rotation for $\Gamma_B+\Gamma_C$ \emph{in the conjugation of $E$ only}. Each one- or two-site constituent of $E$ costs at most $C(1+|u|)^{k+1}D L_*^{1-\alpha}$ times its norm by the omitted-term estimate above, and their total norm sum is bounded. The resulting free rotation preserves the input subspace, so Lemma~\ref{replace} applies. Thus the bound in \eqref{inside} has $h$ replaced by $m^{-s}+D L_*^{1-\alpha}$. The rest of the commutation and telescoping proof is unchanged.
+
+After replacement the $T$ perturbations are $X,Y,Z$ of Section 6. Up to $O(m^{-\alpha})$, the four factors are now $L_3^{-1}G_Y^{-1}$, $V_{X+Z}$, $\cU_F(t)L_2\cU_F(-t)$ and $G_Y$, respectively, with $F=T_A+T_B+T_C$. Here the second follows by factoring out $\cU_{F+Y}(t)$, and the third by omitting the remote $Y$ in the conjugation. Commute $G_Y^{-1}$ to cancel $G_Y$ as in Section 6. The remaining maps act on $AB$ only. This proves the first estimate.
+
+\emph{Long distances.} Choose a large constant $a_0$ and let $R$ be the largest dyadic integer at most $m/(a_0\log(2+m))$. If this is below $L_*$, the first bound suffices for the second. Indeed $m/L_*\le C\log(2+m)$, $\sqrt{L_*}\le\sqrt{2}D$ and $\alpha-1\le 3/2$. This also handles small $m$ for which $R$ is undefined.
+
+For $R\ge L_*$ keep in $\Gamma$ just $T$ and the blocks with $L<R$. Denote this system by $F_R$. Partition into cells of length $R$. Every retained term meets at most four consecutive cells. The total strength of terms spanning more than one cell and touching a given cell is bounded uniformly by the boundary strengths. The omitted terms touching a cell or a specified cut have norm sum at most $C D R^{1-\alpha}$ since a cell meets $O(1)$ such blocks per scale. These facts hold also on all partial paths and restrictions.
+
+For a test on a bounded number of consecutive cells, evolved by a fixed number of retained dynamics of total duration $u$ in absolute value, the commutator with a unit probe in a cell at index distance $j$ is bounded, in units of the test norm, by
+\[
+ C\min(1,e^{c u-c' j}).
+\]
+To see this, remove all within-cell terms by an interaction picture. The other terms retain their cell supports and strengths. The interaction path iteration of Lemma~\ref{lr}, now on cells, has bounded branching weight and advances at most three cells per step, even for the successive time-dependent pieces. The bound sums to $C(1+u)$ over cells. The same argument works for the union of a bounded number of starting cells. In particular the cell twirl estimate and Duhamel, exactly as in the short distance comparison, replace the four map factors by those for $F_R$ at operator norm cost $O(D R^{1-\alpha})$. The omitted strength per \emph{cell} is used here, so no factor of $R$ enters.
+
+All retained crossing terms in each generator now lie within a bounded number of cells of its cut. Generators at opposite cuts may be separated with error $O(m^{-3})$. Here are details to quantify that assertion. First restrict each kernel time to $|u|\le b_0\log(2+m)$ with $b_0$ sufficiently large, at cost $O(m^{-4})$ in the generators by the exponential tail of $f_b$. Twirling off cells beyond one quarter of the cut separation costs $O(m^{-4})$ by the cell bound, after increasing $a_0$ depending on $b_0$. Cutting a retained evolution at the opposite cut also costs $O(m^{-3})$ by the same estimate and Duhamel, since the removed terms have bounded norm sum there. The constants in the cell bound are independent of $a_0$. For these scales no retained term crosses both cuts.
+
+It follows that the retained $G_3$ agrees with the retained $G_1$ up to $O(m^{-3})$ by opening the first cut in its generator. The retained $V$ and rotated $G_2$ have approximations supported near the first cut, and the retained $G_1$ near the second, at the same accuracy by variation of constants. These approximations on disjoint cells commute. Cancel the second-cut factors, leaving maps on $AB$ alone. The cost is at most $C D R^{1-\alpha}+O(m^{-3})\le C D m^{1-\alpha}\log^2(2+m)$. This proves both estimates.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{hybrid}]
+Put $\delta=1/\ell$, $u=1+\delta$, and consider sufficiently large $r$ that $\delta\le\min(1/4,(\alpha-2)/2)$. Lemma~\ref{two} implies the hypothesis of Lemma~\ref{doubling} with exponent $u$ and
+\[
+ C_0=C D^{2(1-s)}\ell^2 .
+\]
+Indeed below $L_*$ use the first estimate, with $D L_*^{1-\alpha}\le L_*^{-s}$. Above it use the second. The factor $(m/L_*)^{-(\alpha-2-\delta)}$ absorbs the growth of $\log^2(2+m)/\log^2(2+L_*)$, while $L_*^\delta$ is bounded. Real cuts and small separations cost only constants.
+
+In Lemma~\ref{doubling} choose $w^u=2^{1+\delta/2}$ and $\theta=\eta=\delta/16$. These satisfy its slack inequality, for instance by differentiating $(1-\delta/16)^{-5/4}$ on $[0,1/4]$. One can take
+\[
+ M\le C C_0/\delta,\quad
+ a_*\le C C_0\delta^{-4},\quad
+ V\le C C_0\delta^{-5}.
+\]
+In fact $a_*=\theta^{-2}(M/\eta)^{1/u}$ suffices, and $2-w\ge c\delta$. In particular the full induction bound of Lemma~\ref{doubling} gives, for any fixed $\epsilon_0>0$,
+\begin{equation}\label{coarse}
+ e_j(V_0\,2^j)\le\epsilon_0\qquad (j\ge0),\qquad
+ V_0=C_{\epsilon_0} C_0\delta^{-5}.
+\end{equation}
+Indeed $R_j\le V_0 2^j/2$ after enlarging the constant, $w\le2$, and $M(2/V_0)^u\le\epsilon_0$. This coarse bound alone would give a distance exponent depending on $r$.
+
+\emph{Restoring a fixed decay exponent.} Choose a fixed $1<p_1<\alpha-1$. By the second estimate of Lemma~\ref{two} we also have $e_0(d)\le C D d^{-p_1}$, absorbing the logarithm in the spare exponent. Take $2<\lambda<2^{p_1}$, then a sufficiently small fixed $\zeta\in(0,1/2)$, then $\epsilon_0$ small enough that
+\[
+ 2(1-\zeta)^{-p_1}+\epsilon_0\zeta^{-p_1}+\epsilon_0\le\lambda .
+\]
+Use $V_0$ of \eqref{coarse} for this $\epsilon_0$. We claim
+\[
+ e_j(d)\le C' D\,\lambda^j(d-V_0 2^j)^{-p_1}\qquad (d>V_0 2^j).
+\]
+For the step set $d=2V_0 2^j+z$, $z>0$, and $q=V_0 2^j+\zeta z$. In \eqref{recur} use the new static bound $CD(d-2q)^{-p_1}$. Pay one factor of $e_j(q)^2$ by \eqref{coarse} and the other by induction. After division by $C'D\lambda^j z^{-p_1}$ the static term is at most $\epsilon_0$ if $C'$ is large. The displayed slack proves the claim, with the initial step immediate. At distance comparable to $r$, using the least dyadic time covering $|t|$ and taking $|t|$ at most a sufficiently small constant times $r/V_0$ gives a bound $O(D r^{-(p_1-\log_2\lambda)})$. Here $V_0=O(D^{5-2\alpha}\ell^7)$ and $V_0=o(r)$.
+
+\emph{Endpoint estimates.} Use the filters in Section 7 at width $M_0\ge1$. For a probe at distance comparable to $r$ from the cut, use the long distance cell comparison in Lemma~\ref{two} with $R$ dyadic and comparable to $\sqrt r$. The analogues of \eqref{entry} and \eqref{exit} now hold with right sides $C e^{C M_0}r^{-c_1}$ for some $c_1>0$. Indeed in a rotated probe or transport generator first replace the evolution by the retained evolution. This costs $C(1+|t|)^2D R^{1-\alpha}$ times the test norm. Omitted crossing terms cost $O(D R^{1-\alpha})$. For retained evolutions the cell separation is of order $\sqrt r$. In the comparison between the coupled and decoupled probe, Duhamel inserts a crossing term. In the commutator of a rotated probe with a transport generator one has two rotated local tests. In both cases the cell bound makes the cost exponentially small in $\sqrt r$ for total absolute times below a sufficiently small multiple of $\sqrt r$. The complementary kernel tails cost $O(e^{CM_0}r^{-2})$ by polynomial moments, including the possible time factor from Duhamel. Apply the annihilation identity for the decoupled clipped Gibbs vector as in Section 7.
+
+To control the high frequencies we avoid applying a two-site commutator series to $\Gamma$. For any prescribed large fixed $B_2$, increase the clipping constant if needed. For a single-site contraction $P$,
+\begin{equation}\label{compare_dyn}
+ \norm{(\tau_t^\Gamma(P)-\tau_t^H(P))\Omega_H}_2\le C |t| r^{-B_2}.
+\end{equation}
+Indeed Duhamel for a unitary difference acting on $\Omega_H$ costs at most $|t|\sum_b\norm{(X_b-\widehat X_b)\Omega_H}_2$. With an exact evolved probe on the right use \eqref{holder} on each block difference inside the time integral. Telescoping the two unitaries from left to right gives \eqref{compare_dyn}. Integrating it against the kernel for $f$, whose first absolute time moment is uniformly bounded, and using \eqref{ultraviolet} for $H$ yields
+\[
+ \norm{E\Omega_H}_2\le C(e^{-c M_0}+r^{-B_2}),\qquad E=B_y-(B_y)_f^\Gamma .
+\]
+The operator norm of $E$ is uniformly bounded by the unweighted kernel norm. For $Z=\tau_t^\Gamma(A_x)\Omega_\Gamma$, the term $\norm{EZ}_2$ is therefore bounded by first changing $Z$ to $\tau_t^H(A_x)\Omega_H$ using Lemma~\ref{gibbs} and \eqref{compare_dyn}, then applying \eqref{holder}. The other order costs at most $\norm{E\Omega_\Gamma}_2$, handled directly by Lemma~\ref{gibbs}. Take $M_0=1+c_*\log r$ with $c_*>0$ sufficiently small. Together with the endpoint estimates, the fixed transfer exponent and the calculation of Section 7, this gives a negative power of $r$ for the commutator times $\Omega_\Gamma$.
+
+Finally replace $\Omega_\Gamma$ by $\Omega_H$ and telescope the unitaries in each commutator word from left to right. Move the exact right unitaries through the probes by exact evolution, then apply \eqref{holder} as in \eqref{compare_dyn}, now with products of at most two probes. Equation \eqref{tiny} makes these errors smaller than any required fixed inverse power. The adjoint argument and the initial volume reduction cost only fixed positive powers. This proves the theorem.
+\end{proof}
+
+\sect{Notes on verification and attribution}
+This manuscript gives an analytical argument for a subrange of \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-2714}{Physics Commons PC-2714}. The linear window for general couplings at the lower exponents and the complete registered Lean theorem remain open in this work. The auxiliary Lean checks concern the midpoint decomposition and the first time-doubling induction, including its power profile and radius formula. They assume the initial physical estimate, recurrence and scalar slack. The second induction and spin-system estimates are analytical. The finite-chain checks are diagnostics. OpenAI Codex assisted with analysis, proofs, writing and verification. Independent expert review is requested.
+
+\begin{thebibliography}{9}\small
+\bibitem{CL} C.-F. Chen and A. Lucas, \emph{Optimal Frobenius light cone in spin chains with power-law interactions}, \href{https://arxiv.org/abs/2105.09960}{arXiv:2105.09960}.
+\bibitem{CLY} C.-F. Chen, A. Lucas and C. Yin, \emph{Speed limits and locality in many-body quantum dynamics}, \href{https://arxiv.org/abs/2303.07386}{arXiv:2303.07386}, Sec.~12.
+\bibitem{Shou} L. Shou, A. Le, T. Upadhyaya, T. C. Mooney and A. V. Gorshkov, \emph{Optimal Frobenius light cones for power-law systems in any dimension}, \href{https://arxiv.org/abs/2611.18829}{arXiv:2611.18829}.
+\bibitem{T} D. Titov, \emph{Propagation at arbitrary fixed temperature in a power-law spin chain}, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/851}{Physics Commons issue 851}, \href{https://github.com/DTitovAI/physics-commons-research/blob/ea269344961d01b05a53e80e4d3777d1271d53d9/pc-2714-thermal-propagation/proof.md}{pinned proof}, Dec.~2026.
+\bibitem{KK} Y. Kimura and T. Kuwahara, \emph{Clustering theorem in 1D long-range interacting systems at arbitrary temperatures}, \href{https://arxiv.org/abs/2403.11431}{arXiv:2403.11431}.
+\bibitem{FF} M. Foss-Feig, Z.-X. Gong, C. W. Clark and A. V. Gorshkov, \emph{Nearly-linear light cones in long-range interacting quantum systems}, \href{https://arxiv.org/abs/1410.3466}{arXiv:1410.3466}.
+\bibitem{Hastings} M. B. Hastings, \emph{Quantum belief propagation}, \href{https://arxiv.org/abs/0706.4094}{arXiv:0706.4094}.
+\bibitem{Capel} \'A. Capel, M. Moscolari, S. Teufel and T. Wessel, \emph{From decay of correlations to locality and stability of the Gibbs state}, \href{https://arxiv.org/abs/2310.09182}{arXiv:2310.09182}.
+\bibitem{Balister} P. Balister, \emph{Bounds on Rudin-Shapiro polynomials of arbitrary degree}, \href{https://arxiv.org/abs/1909.08777}{arXiv:1909.08777}.
+\end{thebibliography}
+\end{document}

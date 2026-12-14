@@ -1,0 +1,16 @@
+beta=0.0000 alpha=2.010 KMS=1.09e-14 wrong_order=1.09e-14 tilt=2.37e-16 orth=6.36e-17 layer=2.97e-15 speed=1.25e-11
+beta=0.0050 alpha=2.010 KMS=4.82e-15 wrong_order=5.58e-05 tilt=3.01e-17 orth=2.46e-17 layer=4.82e-15 speed=1.92e-11
+beta=0.0800 alpha=2.010 KMS=9.31e-15 wrong_order=7.84e-03 tilt=1.14e-16 orth=5.83e-17 layer=3.18e-15 speed=3.77e-11
+beta=0.3000 alpha=2.010 KMS=1.73e-14 wrong_order=9.95e-02 tilt=4.07e-16 orth=5.37e-17 layer=6.60e-15 speed=6.66e-11
+beta=0.7000 alpha=2.010 KMS=2.35e-14 wrong_order=8.68e+00 tilt=3.86e-16 orth=1.06e-16 layer=2.47e-14 speed=2.28e-11
+beta=0.0000 alpha=2.500 KMS=9.91e-15 wrong_order=9.91e-15 tilt=1.53e-16 orth=1.89e-17 layer=3.62e-15 speed=6.43e-11
+beta=0.0050 alpha=2.500 KMS=9.26e-15 wrong_order=1.02e-05 tilt=1.76e-17 orth=1.25e-17 layer=2.19e-15 speed=5.04e-11
+beta=0.0800 alpha=2.500 KMS=4.77e-15 wrong_order=5.28e-03 tilt=1.21e-16 orth=9.01e-17 layer=2.89e-15 speed=2.27e-12
+beta=0.3000 alpha=2.500 KMS=1.09e-14 wrong_order=4.07e-02 tilt=1.41e-16 orth=4.41e-17 layer=5.64e-15 speed=2.15e-12
+beta=0.7000 alpha=2.500 KMS=2.88e-14 wrong_order=1.24e+01 tilt=2.13e-16 orth=3.72e-17 layer=2.77e-14 speed=5.42e-11
+beta=0.0000 alpha=2.800 KMS=7.34e-15 wrong_order=7.34e-15 tilt=1.44e-16 orth=3.86e-17 layer=2.92e-15 speed=3.32e-11
+beta=0.0050 alpha=2.800 KMS=3.42e-15 wrong_order=1.61e-05 tilt=7.32e-17 orth=3.33e-17 layer=5.41e-15 speed=3.27e-10
+beta=0.0800 alpha=2.800 KMS=4.54e-15 wrong_order=2.37e-02 tilt=4.41e-17 orth=3.94e-17 layer=3.30e-15 speed=3.77e-12
+beta=0.3000 alpha=2.800 KMS=1.37e-14 wrong_order=3.55e-01 tilt=2.14e-16 orth=3.07e-17 layer=6.34e-15 speed=8.77e-13
+beta=0.7000 alpha=2.800 KMS=2.05e-14 wrong_order=4.77e-01 tilt=1.74e-16 orth=3.94e-17 layer=2.61e-15 speed=7.35e-13
+PASS 15 noncommuting systems, KMS ordering, tilted identity, layer factorization and front derivative

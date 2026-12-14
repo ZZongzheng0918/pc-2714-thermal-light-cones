@@ -1,0 +1,6 @@
+beta=0.25 action=0.103853 sector_bound=0.124473 bp_residual=1.74e-15
+beta=   1 action=0.0955383 sector_bound=0.102253 bp_residual=8.14e-15
+beta=   2 action=0.121461 sector_bound=0.160118 bp_residual=4.04e-15
+beta=   4 action=0.0928047 sector_bound=0.134711 bp_residual=1.43e-14
+beta=   6 action=0.129277 sector_bound=0.143941 bp_residual=5.38e-15
+PASS 21780 adaptive steps, including crossovers and the critical exponent

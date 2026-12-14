@@ -1,0 +1,6 @@
+beta=0.25 alpha=2.6 transport=2.03e-15 defect=0.00466775 two_step=0.208799 upper=0.381129 thermal=0.0639121
+beta=1 alpha=2.68 transport=4.39e-15 defect=0.0145409 two_step=0.0979058 upper=0.239054 thermal=0.0254158
+beta=3 alpha=2.76 transport=7.71e-15 defect=0.159787 two_step=0.0603727 upper=0.424928 thermal=0.0312848
+beta=6 alpha=2.84 transport=1.07e-14 defect=0.383323 two_step=0.308021 upper=1.13098 thermal=0.0128144
+PASS exact right-sector leakage on 12 commuting instances
+PASS 2400 scalar checks including s=1.001

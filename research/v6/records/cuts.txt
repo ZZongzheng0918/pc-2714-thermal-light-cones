@@ -1,0 +1,3 @@
+PASS greedy window scan on 262144 marked-scale assignments
+PASS exact cube norms, block bounds and deletion of columns on 315 buffers
+PASS weighted spatial bound at 69 distances

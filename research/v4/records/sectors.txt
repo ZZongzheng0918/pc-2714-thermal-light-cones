@@ -1,0 +1,5 @@
+alpha=2.010 sectors=9 max_abs_error_squared_norm=1.955e-15 equal_weight_error=0.005747
+alpha=2.250 sectors=9 max_abs_error_squared_norm=2.202e-15 equal_weight_error=0.00318
+alpha=2.500 sectors=9 max_abs_error_squared_norm=2.099e-16 equal_weight_error=0.001721
+alpha=2.850 sectors=9 max_abs_error_squared_norm=4.476e-16 equal_weight_error=0.000744
+PASS 36 full-vs-sector thermal comparisons on 8 qubits with charge-changing probes

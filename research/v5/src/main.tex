@@ -1,0 +1,466 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Front motion in thermal spin chains},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{12pt}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 14 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Motion of an operator front}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+
+\newcommand{\wt}[1]{\langle #1\rangle}
+\newcommand{\h}[1]{\lVert #1\rVert_\rho}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sg}{\sigma}
+\begin{document}\color{ink}
+\noindent{\fontsize{22}{25}\selectfont\bfseries Motion of an operator front in a thermal\\[2pt]spin chain with long-range interactions}\par
+\smallskip\noindent{\sffamily Zongzheng Zhang\enspace $\cdot$\enspace Tsinghua University\enspace $\cdot$\enspace Research note 5}\par
+\medskip\noindent\textbf{Abstract.}
+At sufficiently high fixed temperature we obtain a propagation window of order $r/\sqrt{\log\log r}$ at the borderline exponent $\alpha=5/2$ in one dimension. We use the orthogonal projections onto successive prefix algebras in the Gibbs inner product. A direct bond adds a new right endpoint to an operator. Up to a summable error, the old endpoint can also be retained as an orthogonal label. This gives a square sum over the distances of the bonds. We also construct actual two-body spin Hamiltonians and extended, trace-zero Hermitian unitaries for which the associated front speed grows at the predicted order. These examples persist at every fixed inverse temperature but are not single-site insertions. A weighted matrix norm characterizes boundedness of the full velocity operator at high temperature and gives a sharp logarithmic criterion for this stronger property. The full linear-window conjecture for arbitrary couplings in the lower range remains open.
+
+\sect{1. Statements}
+Let $H$ be a self-adjoint Hamiltonian on a finite integer interval, with local dimension $d$, on-site terms bounded by $J$ and two-site terms bounded by $J|i-j|^{-\alpha}$. We may take each term Hermitian. Put
+\[
+ \rho=e^{-\beta H}/\tr e^{-\beta H},\quad \wt X=\tr \rho X,\quad
+ \h X=\norm{X\sqrt\rho}_2,\quad
+ \norm{X}_{\rm sym}=\norm{\rho^{1/4}X\rho^{1/4}}_2.
+\]
+The subscript $2$ denotes the ordinary Hilbert--Schmidt norm. The spectral norm is unmarked. Write $\tau_t X=e^{itH}Xe^{-itH}$. For $u\ge1$ put
+\[
+ \Phi_\alpha(u)=
+ \begin{cases}
+ u^{5-2\alpha},&2<\alpha<5/2,\\
+ 1+\log u,&\alpha=5/2,\\
+ 1,&5/2<\alpha<3 .
+ \end{cases}
+\]
+\begin{theorem}\label{main}
+For $2<\alpha<3$ there is $b=b(d,\alpha)>0$ such that if $0\le\beta J\le b$, for single-site contractions $A_x,B_y$ at distance $r\ge1$,
+\begin{equation}\label{mainbound}
+ \norm{[\tau_t A_x,B_y]}_{\rm sym}^2
+ \le C J\,\frac{|t|}{r}\sqrt{\Phi_\alpha(1+\log r)}
+ \quad\text{for all }t\in\mathbb R .
+\end{equation}
+The constant is independent of the chain, couplings and probes.
+\end{theorem}
+
+In particular, at $\alpha=5/2$ any fixed tolerance admits $|t|\le c_\varepsilon r/\sqrt{1+\log(1+\log r)}$. Our companion manuscript \emph{Thermal light cones from dressed cuts} (draft 4) gives a full power of the double logarithm in this denominator at arbitrary fixed positive temperature. The present proof improves the time window at high temperature and pays for it with a weaker decay estimate inside the window. Above $5/2$ that manuscript gives linear propagation at arbitrary fixed positive temperature. Below $5/2$ the time order here agrees with the previous bound.
+
+The question is \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-2714}{Physics Commons PC-2714}. For earlier work see Chen and Lucas \cite{CL} on right endpoints in the tracial case, Chen, Lucas and Yin \cite{CLY} for context, Shou et al.~\cite{Shou} for a spectral clipping method and Titov \cite{T} for the thermal problem. This note uses the front observable of the first approach in a different inner product. The high-temperature estimates below are proved here. The argument does not assume locality of conditional expectations at arbitrary temperature.
+
+\sect{2. High-temperature estimates}
+Except where indicated, rescale to $J=1$. If $J=0$ the claim is immediate. Constants may depend on $d,\alpha$. For a prefix ending at $m$ let $L=\{i\le m\}$, $R=L^c$, and write $\E_m$ for orthogonal projection onto operators supported on $L$ in the inner product $(X,Y)_\rho=\tr\rho X^*Y$. Explicitly, with identity factors suppressed,
+\begin{equation}\label{left}
+ \E_m X=\tr_R(X\rho)(\tr_R\rho)^{-1},\qquad
+ \E_m(YX)=Y\E_m X\quad(Y\text{ supported on }L).
+\end{equation}
+The order follows by testing against every left operator. We use no positivity or adjoint preservation of this projection. Set $\Delta_m=\E_m-\E_{m-1}$, taking the projection for the empty prefix to be the Gibbs mean.
+
+\paragraph{Products and small imaginary rotations.}
+Use the Weyl unitary basis at each site, generated by the cyclic shift and diagonal clock in dimension $d$. Products and adjoints are basis words up to phases. The identity is the only word with nonzero normalized trace. Write $S(W)$ for the support of a word $W$. For $R_0\ge1$ we use the coefficient norm
+\[
+ |X|_{R_0}=\sum_W |x_W| R_0^{|S(W)|}\qquad(X=\textstyle\sum_W x_W W).
+\]
+It dominates operator norm and is submultiplicative. In a series of words we may count absolute coefficients before combining like terms. Each interaction has coefficient sum bounded by a fixed constant times its norm. Each nonidentity single-site basis element is a scalar multiple of $[A,B]$ for two single-site basis elements, with scalar bounded in terms of $d$. Indeed choose a generator that does not commute with it and take the other factor to give the desired product.
+
+Here are bounds on the absolutely expanded series of $e^{uH}W e^{-uH}$. We record the counting in detail, as we will use spatial as well as total coefficients. Put $K(i)=(1+|i|)^{-\alpha}$. In a nested commutator of order $n$ starting at a single site $i$ each new bond touches the union of the preceding supports and adds at most one site. Including both orders in the commutators, total absolute coefficient before the Taylor factor is at most $C^n n!$. More precisely the coefficient mass of histories whose visited sites include $k$ is at most $C_1^n n! K(k-i)$, increasing $C_1$ if necessary. In fact, denoting these masses by $b_n(k)$, one has
+\[
+ b_{n+1}(k)\le C(n+1)b_n(k)+C\sum_h K(k-h)b_n(h).
+\]
+The first term keeps old sites and the second counts newly reached ones. Use $K*K\le C K$ by splitting at half distance. These bounds also apply to restrictions of the interaction.
+
+It follows that for any fixed $R_0$ and sufficiently small $|u|$, the nonconstant Taylor orders for a single-site input have total weighted mass at most $C_{R_0}|u|$ and weighted mass touching $k$ at most $C_{R_0}|u|K(k-i)$. We may include fixed polynomial factors of the support size by first increasing $R_0$. Rotations of arbitrary words factor into single-site rotations, hence for small enough $|u|$ they have operator norm at most $2^{|S(W)|}$. Below we choose finitely many fixed weights first and then a single sufficiently small upper bound on $\beta$.
+
+\begin{lemma}\label{projection}
+Uniformly in the cut at sufficiently small $\beta$ the following statements hold.
+\begin{enumerate}
+ \item $\norm{\E_m X}\le C\norm X$ and
+ $\norm{\rho^{-1/2}(\E_m X)\rho^{1/2}}
+ \le C\norm{\rho^{-1/2}X\rho^{1/2}}$.
+ \item For a single-site contraction $B_j$ with $j\ge k$,
+ $\norm{\rho^{-1/2}(\Delta_k B_j)\rho^{1/2}}\le C(1+j-k)^{1-\alpha}$.
+ \item If $\E_{m-1}Y=0$ and $U_i$ is a single-site contraction at $i\le m$, then
+ $\h{\E_{m-1}(Y U_i)}\le C(1+m-i)^{1-\alpha}\h Y$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first statement let $F=H_L+H_R$ omit the crossing terms and set $M=e^{-\beta H}e^{\beta F}$. Since their total norm is at most $\sum_{l\ge1}l^{1-\alpha}$, both $M$ and $e^{\beta F/2} M e^{-\beta F/2}$ are within $C\beta$ of the identity. To see this, differentiate $e^{-uH}e^{uF}$ on the right, with generator $-e^{-uF}(H-F)e^{uF}$. With the additional conjugation the times are shifted by $\beta/2$. The preceding estimates bound both generators uniformly on $[0,\beta]$. The same reasoning bounds $e^{\pm\beta H/2}e^{\mp\beta F/2}$ and their inverses. Denote by $\mathbb E_R^F$ partial averaging in the normalized right Gibbs state of $F$. Then
+\[
+ \E_m X=\mathbb E_R^F(XM)\big(\mathbb E_R^F M\big)^{-1}.
+\]
+This is a contractive partial average followed by a bounded inverse. Conjugation by $e^{\beta F/2}$ passes through the average, and changing the conjugation to $H$ costs a bounded factor, proving the first statement.
+
+For the second, fix a prefix $L$ and put $w(i)=(1+\dist(i,L))^{1-\alpha}$. For empty $L$ there is nothing to prove. One has $K*w\le C w$ by separating distances larger than half the distance to $L$ and using the tail of $K$. We claim
+\begin{equation}\label{word}
+ |\E_m W-\wt W\id|_4\le C\,4^{|S(W)|}\sum_{i\in S(W)}w(i).
+\end{equation}
+For a proof on any finite chain first bound the supremum of $4^{-|S(W)|}|\E_m W|_4$. Words meeting the prefix can have all their left factors pulled out using \eqref{left}, so it suffices to consider words supported strictly to the right. For a nonempty one write $W=c\,V[A,B]$ at a site $i$ in its support, where $V$ omits that site. Cyclicity on right factors gives
+\begin{equation}\label{KMS}
+ \E_m W=c\,\E_m\big(V B(\rho A\rho^{-1}-A)\big).
+\end{equation}
+Indeed $A$ commutes with $V$ and is a right factor, so
+$\tr_R(VAB\rho)=\tr_R(VB\rho A)$. The rotated difference has $|\cdot|_4$ norm at most $C\beta$. As $|VB|_4\le4^{|S(W)|}$, the supremum is bounded by the maximum of one and $C\beta$ times itself. Hence it is at most one for small $\beta$.
+
+Now take the supremum of the ratio in \eqref{word} for nonidentity words. For a word meeting the prefix the first bound gives at most two. For other words use \eqref{KMS} also for the mean. In the expanded difference the old support costs $C\beta\sum_{h\in S(W)}w(h)$ after division by $4^{|S(W)|}$. New sites cost at most $C\beta\sum_k K(k-i)w(k)\le C'\beta w(i)$ by the visited-site estimate. Thus the remaining ratios are at most $C''\beta$ times the supremum. This proves \eqref{word}. Applying it to the two prefixes for $\Delta_k$ and using the imaginary rotation estimate on all output words proves the second assertion, including $j=k$ by the first uncentered bound.
+
+For the third assertion assume $i<m$. Expand $\rho^{-1} U_i\rho$ and split it as $D+E$, where $D$ is the sum of histories contained in the prefix through $m-1$. Then $\tr_{>m-1}(Y\rho D)=0$, since $D$ can be pulled out to the right. Thus
+\[
+ \h{\E_{m-1}(Y U_i)}
+ =\h{\E_{m-1}(Y\rho E\rho^{-1})}
+ \le \h Y\,\norm{\rho^{1/2}E\rho^{-1/2}} .
+\]
+The last norm is bounded by $C\sum_{k\ge m}K(k-i)$ by the visited-site estimate with weight at least two. For $i=m$ use $\h{Y U_m}\le\h Y\norm{\rho^{-1/2}U_m\rho^{1/2}}$.
+\end{proof}
+
+\sect{3. Two-sided concentration at high temperature}
+The projection $\Delta_m$ need not preserve the operator adjoint, so a separate estimate is needed for right multiplication. We give the concentration proof, including the imaginary rotations it uses.
+
+\begin{lemma}\label{tails}
+Let $S=\sum_i s_i U_i$ where $U_i$ are Hermitian single-site contractions, $s_i$ are real, $\max|s_i|\le a$ and $\sum_i|s_i|\le a l$ with $l\ge1$. Center $S$ by its Gibbs mean. The centered sum and the two Hermitian parts of its conjugate $\rho^{-1/2}(S-\wt S)\rho^{1/2}$ each satisfy
+\[
+ \wt{\id_{|T|\ge u}}\le 2\exp\big[-c\min\{u^2/(a^2 l),u/a\}\big]\quad(u\ge0,\ a>0).
+\]
+All three operators have norm at most $Cal$.
+\end{lemma}
+\begin{proof}
+For a word expansion $T=\sum t_W W$, use the quantities
+\[
+ a_T=\sup_i\sum_{W:\,i\in S(W)} |t_W|\,16^{|S(W)|},
+ \qquad b_T=\sum_W |t_W|\,16^{|S(W)|}.
+\]
+In the three cases the earlier expansion estimates give $a_T\le C a$ by summing $K$ over the possible origins, and $b_T\le C a l$. Taking adjoints does not change the coefficient weights. The centering scalar affects only the total. All three means vanish by cyclicity.
+
+We first record a short imaginary-time estimate for $T$ itself. The coefficient norm is submultiplicative and disjoint words commute. For $1\le r'<r\le 8$ this gives
+\[
+ |[T,X]|_{r'}\le 2 a_T\sum_W|x_W|\,|S(W)|(r')^{|S(W)|}
+       \le \frac{C a_T}{r-r'} |X|_r ,
+\]
+using $h(r'/r)^h\le (1-r'/r)^{-1}$. For the $n$th commutator use $n$ equal decrements of radius from 8 to 1. Since $n!\ge(n/e)^n$, for $|u|a_T$ sufficiently small one obtains
+\begin{equation}\label{rotation}
+ \norm{e^{uT} X e^{-uT}-X}\le C |u| a_T |X|_8 .
+\end{equation}
+
+Set $O=e^{\lambda T}$ and
+$D(W)=\wt{W O}/\wt O-\wt W$. We claim
+\[
+ |D(W)|\le C|\lambda| a_T\,8^{|S(W)|}
+ \quad\text{for }|\lambda|a_T\le c_0 .
+\]
+The identity word contributes zero. For every nonempty word take the same factorization $c\,V[A,B]$ as before, and write $A'=\rho A\rho^{-1}$. Moving $A$ cyclically gives the exact equation
+\[
+ D(W)=c\,D(VB(A'-A))
+       +c\,\frac{\wt{VB[O,A']}}{\wt O},
+\]
+where $D$ extends linearly. The first contribution, divided by $8^{|S(W)|}$, is bounded by $C\beta$ times the supremum of the claimed left ratio. For the other one use, with $Y=VB[O,A']$,
+\[
+ |\tr \rho Y|\le(\tr\rho O)\norm{O^{-1/2}Y O^{-1/2}} .
+\]
+In that last expression the conjugate of $VB$ costs at most $C8^{|S(W)|}$ by \eqref{rotation}. The remaining difference
+$O^{1/2}A'O^{-1/2}-O^{-1/2}A'O^{1/2}$ costs at most $C|\lambda| a_T$ because $|A'|_8\le C$. Taking the supremum and absorbing $C\beta$ proves the claim. The supremum is finite on every finite interval.
+
+Consequently $|\partial_\lambda\log\wt{e^{\lambda T}}|\le C|\lambda| a_T b_T$. Integration and the exponential Markov inequality at both signs, taking $|\lambda|$ a small constant times $\min\{u/(a^2 l),1/a\}$, give the result. Zero input is immediate.
+\end{proof}
+
+\begin{lemma}\label{comm}
+Suppose $D$ satisfies $\norm D+\norm{\rho^{-1/2}D\rho^{1/2}}\le C_0$, and $p_D=\h D^2\in(0,1]$. For $S$ as in Lemma~\ref{tails},
+\[
+ \h{[S,D]}^2\le C a^2 l\,p_D\,\min\{l,\log(e/p_D)\}.
+\]
+\end{lemma}
+\begin{proof}
+Center $S$. For $SD\sqrt\rho$ use $D\rho D^*\le C_0^2\rho$ and for $DS\sqrt\rho$ use $D\sqrt\rho\,(\rho^{-1/2} S\rho^{1/2})$ with $\sqrt\rho D^*D\sqrt\rho\le C_0^2\rho$. In either case the spectral tail to integrate for a Hermitian factor is at most the smaller of $p_D$ and $C_0^2$ times the bound of Lemma~\ref{tails}. On its entire spectral range $[0,Cal]$ the latter tail can be bounded by $C e^{-c' u^2/(a^2 l)}$. Integration against $2u\,\dd u$, splitting at a constant times $a\sqrt{l\log(e/p_D)}$, gives $C a^2 l\,p_D\log(e/p_D)$. The total norm bound gives the other choice.
+\end{proof}
+
+\sect{4. Square summation of the two endpoints}
+Take $x<y$, put $r=y-x$, and amalgamate all layers through $x$ into one. Denote the new projections by $P_x=\E_x$, $P_m=\Delta_m$ for $m>x$. Put $f(m)=\min(m-x,r)$ and $F=\sum_{m\ge x} f(m)P_m$. For $X=\tau_t A_x$ put $X_m=P_m X$, $p_m=\h{X_m}^2$. Then $\sum_m p_m\le1$. Since $\tau_t$ commutes with Gibbs conjugation, Lemma~\ref{projection} and the single-site imaginary rotation estimate imply
+\[
+ \norm{X_m}+\norm{\rho^{-1/2} X_m\rho^{1/2}}\le C
+\]
+uniformly in real time. Terms with $p_m=0$ will be omitted.
+
+The generator $\cL=i[H,\cdot]$ is skew-adjoint for the Gibbs inner product. Thus
+\[
+ \left|\frac{\dd}{\dd t}(X,FX)_\rho\right|
+ \le 2\left(\sum_{k>x}\h{Y_k}^2\right)^{1/2},\qquad
+ Y_k=\sum_{x\le m<k}(f(k)-f(m)) P_k\cL X_m .
+\]
+This follows by pairing the $k,m$ and $m,k$ terms and using Cauchy--Schwarz against $(X_k)_k$.
+
+Expand each bond in a fixed Hermitian contraction basis. Single-site components cannot raise the endpoint. By a triangle inequality it suffices to bound one basis pair with terms $c_{ij}U_i B_j$, $i<j$, real $|c_{ij}|\le C(j-i)^{-\alpha}$. For $j>m$ put
+\[
+ S_{mj}=\sum_{i\le m} c_{ij} U_i,\qquad Z_{mj}=[S_{mj},X_m].
+\]
+Terms with both sites to the left of $k$ acting on $X_m$ give zero after $P_k$ when $m<k$. Terms strictly to the right of $m$ commute with $X_m$. Thus by the left module identity \eqref{left} the contribution to $Y_k$ is exactly
+\[
+ i\sum_{j\ge k}
+ \left(\sum_{x\le m<k}(f(k)-f(m)) Z_{mj}\right) \Delta_k B_j .
+\]
+Only $m<y$ matters. The right multiplication norm in this formula is at most $C(1+j-k)^{1-\alpha}$ by Lemma~\ref{projection}. This is summable in $j-k$.
+
+Decompose $Z_{mj}=P_m Z_{mj}+Z_{mj}^{-}$. At $m=x$ the remainder vanishes. Otherwise it is $\E_{m-1} Z_{mj}$. For $i<m$, left multiplication by $U_i$ preserves the kernel of $\E_{m-1}$. For right multiplication use the third part of Lemma~\ref{projection}. The term $i=m$ costs a constant in either order. Consequently, writing $l=j-m$,
+\begin{align}
+ \h{Z_{mj}^{-}} &\le C\sqrt{p_m}\sum_{i\le m}(j-i)^{-\alpha}(1+m-i)^{1-\alpha}
+ \le C\sqrt{p_m}\, l^{-\alpha},\label{leak}\\
+ \h{Z_{mj}}^2 &\le C p_m l^{1-2\alpha}\min(l,\log(e/p_m)).\label{Znorm}
+\end{align}
+The second line follows from Lemma~\ref{comm} with $a=C l^{-\alpha}$ since the absolute column sum is at most $C l^{1-\alpha}$.
+
+For each fixed $n=j-k\ge0$, take the square sum in $k$ before summing over $n$. The inner remainder in parentheses is bounded by
+\[
+ C\sum_{x\le m<\min(k,y)}(k-m)^{1-\alpha}\sqrt{p_m}.
+\]
+It has $\ell^2(k)$ norm at most $C$ by convolution with an $\ell^1$ kernel. In the main part the terms for different $m$ are orthogonal before the common right multiplication. Using $f(k)-f(m)\le k-m\le l$ and \eqref{Znorm}, the sum of squares of the main inner terms over $k$ is at most
+\begin{align*}
+ C \sum_{m=x}^{y-1} p_m\sum_{l\ge1} l^{3-2\alpha}\min\{l,\log(e/p_m)\}
+ &\le C'\sum_{m=x}^{y-1} p_m\Phi_\alpha(\log(e/p_m)).
+\end{align*}
+Indeed for fixed $m,n$ each $l=k+n-m$ occurs at most once. Split the series at $\log(e/p_m)$ and integrate the two powers. The right multiplication and summation in $n$ now cost only a uniform constant.
+
+We have proved the following sharper form of the speed inequality. The proof works for any evolved contraction whose initial conjugate by $\rho^{-1/2}$ is uniformly bounded.
+\begin{equation}\label{speed}
+ \left|\frac{\dd}{\dd t}(X,FX)_\rho\right|
+ \le C \left(1+\sum_{m=x}^{y-1}p_m\Phi_\alpha(\log(e/p_m))\right)^{1/2}.
+\end{equation}
+The constant in this more general version depends on the conjugate norm bound. Include a dummy mass $1-\sum_{m=x}^{y-1}p_m$ in the probability distribution and apply concavity of $\Phi_\alpha$ and the entropy bound for $r+1$ points. The result is at most $C'\sqrt{\Phi_\alpha(1+\log r)}$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Initially $(A_x,F A_x)_\rho=0$. Integration in either direction gives
+\[
+ r\,\h{X-\E_{y-1}X}^2\le (X,F X)_\rho
+ \le C |t|\sqrt{\Phi_\alpha(1+\log r)} .
+\]
+By support $[\E_{y-1}X,B_y]=0$. Left multiplication by $B_y$ costs at most one and right multiplication at most $\norm{\rho^{-1/2}B_y\rho^{1/2}}\le C$. This proves the desired bound in the right Gibbs norm. Apply it separately to both adjoint probes. In an eigenbasis of $\rho$, the arithmetic-geometric mean inequality gives $\norm Y_{\rm sym}^2\le(\h Y^2+\h{Y^*}^2)/2$. Reflection handles $x>y$, and restoring $J$ proves \eqref{mainbound}.
+\end{proof}
+
+\sect{5. A sharp obstruction for extended unitaries}
+The logarithms in \eqref{speed} are not removable by appealing to unitarity or a bound on the conjugated operator alone. This statement can be tested in the original spin algebra. Take $J=1$ and write $F$ for the observable of Section 4 with $x$ and $y$ the first and last sites. Its expectation has the useful representation
+\[
+ (X,F X)_\rho=\sum_{b=x}^{y-1}\h{X-\E_b X}^2.
+\]
+
+\begin{theorem}\label{rare}
+Fix $2<\alpha\le5/2$ and any finite $\beta\ge0$. There is a sequence of commuting, two-site qubit Hamiltonians on $N$ sites satisfying the power law, and trace-zero Hermitian unitaries $X$ with uniformly bounded $\norm{\rho^{-1/2}X\rho^{1/2}}$, for which
+\[
+ \frac{\dd}{\dd t}(\tau_t X,F\tau_t X)_\rho
+ \ \ge\ c \sqrt{\Phi_\alpha(1+\log N)}
+ \qquad(0\le t\le T_N),\qquad T_N\longrightarrow\infty .
+\]
+Each $X$ is unitarily equivalent to a one-site Pauli. These are extended initial conditions. For these very Hamiltonians every true single-site pair satisfies the strict linear window.
+\end{theorem}
+\begin{proof}
+Write $Z$ for Pauli $z$. Choose large $m$, $L=\lceil\sqrt m\rceil$, and $K_0=2^m$. Use one free tag qubit followed by $K_0$ independent cells of $2m$ spins. Each cell consists of a sending half $A$ and a receiving half $C$. Number $A_i$ from the interface toward the left and $C_j$ from the interface toward the right. Within a cell use
+\[
+ H_{\rm cell}=\sum_{i=1}^m\sum_{j=L}^m (i+j-1)^{-\alpha} Z_{A_i}Z_{C_j},
+ \qquad b_j=\id_{\{j\ge L\}}\sum_{i=1}^m(i+j-1)^{-\alpha}.
+\]
+The total bond strength per cell is bounded uniformly and $b_j\asymp j^{1-\alpha}$ for $L\le j\le m$. The lower bound follows by summing the first $j$ terms. Call a cell selected locally if all its sending spins agree in the $Z$ basis. Both signs qualify. The one-cell Gibbs probability $p$ of local selection is comparable to $2^{1-m}$ since the energy of a cell is bounded. The probability of at least one such cell is $1-(1-p)^{K_0}\ge c_\beta>0$.
+
+Let $E_h$ be the diagonal projection specifying that cell $h$ is the first locally selected cell and $E_*$ the projection for no selection. Define
+\[
+ D_m=\Big(\sum_{j=L}^m j^2 b_j^2\Big)^{1/2},\qquad
+ \theta_j=\eta\, j b_j/D_m
+\]
+with a small fixed $\eta>0$. Inside cell $h$ write $V_h$ for the flip of all sending spins, multiplied on its right by $\exp(-i Z_{A_1}\sum_j\theta_j Z_{C_j})$. The flip conjugates the phase to its inverse, so $V_h$ is a Hermitian unitary preserving the selection projections. Use the initial operator
+\[
+ X=\sigma^x_{\rm tag}\left(E_*+\sum_{h=1}^{K_0} E_h V_h\right).
+\]
+It is a Hermitian unitary of trace zero by the free tag, hence has the eigenvalue multiplicities of a single-site Pauli. It is a phase times a permutation of basis states, changing energy in at most one cell by at most $2\sum_j b_j\le C$. Thus $\norm{\rho^{-1/2} X\rho^{1/2}}\le e^{C\beta}$ uniformly.
+
+For a diagonal Gibbs density, the matrix units of different flip patterns are orthogonal in the right Gibbs inner product. Prefix projection kills a pattern flipping any omitted site. Otherwise it averages the coefficient over the omitted input spins conditional on the prefix, by \eqref{left}. Distinct surviving flip patterns stay orthogonal. The no-selection component is stationary. For branch $h$, cuts before completion of its sending half have zero projected component, and cuts after its receiving half keep the entire component. These cuts have time-independent contributions. It remains to consider cuts just after the sending half and then after the first $k$ receivers, $0\le k<m$.
+
+On this branch the sending sign is $s_0=\pm1$. Conditional on the sending spins, the receiving spins are independent with weights proportional to $\exp(-\beta s_0 b_j z_j)$ for $z_j=\pm1$. The evolved phase is $\exp(-i s_0\sum_j(\theta_j+2t b_j) z_j)$. Its conditional average on one omitted spin has squared modulus
+\[
+ q_j(t)=1-\operatorname{sech}^2(\beta b_j)\sin^2(\theta_j+2t b_j).
+\]
+The event of first selection depends only on the retained spins at the cuts under consideration. Thus the full change in the expected position is exactly
+\begin{equation}\label{rareformula}
+ (1-(1-p)^{K_0})\sum_{k=0}^{m-1}
+ \left[\prod_{j>k}q_j(0)-\prod_{j>k}q_j(t)\right].
+\end{equation}
+
+Take $T_N=c_0 L^{\alpha-3/2}$. For $0\le t\le T_N$,
+\[
+ \sum_j(\theta_j+2t b_j)^2\le 2\eta^2+C t^2 L^{3-2\alpha}\le 1/8
+\]
+by choosing $\eta,c_0$ small. All factors are positive and each product is at least $7/8$, by the sum bound. Also $-q'_j(t)=2 b_j\operatorname{sech}^2(\beta b_j)\sin(2\theta_j+4t b_j)\ge c_\beta b_j\theta_j$. Differentiating \eqref{rareformula} therefore gives a lower bound $c\sum_j j b_j\theta_j=c\eta D_m$. Now $N=1+2m\,2^m$ and
+\[
+ D_m^2\asymp\sum_{j=L}^m j^{4-2\alpha}
+ \asymp\begin{cases}
+ m^{5-2\alpha},&2<\alpha<5/2,\\
+ \log m,&\alpha=5/2 .
+ \end{cases}
+\]
+This proves the claimed speed. Finally for genuine single-site probes, commuting terms allow deletion of all but the incident terms when evolving a probe. Without the mutual bond the commutator vanishes. Restoring it costs at most $4|t|r^{-\alpha}$ in operator norm.
+\end{proof}
+
+There is an exact reason why this input cannot occur along a single-site orbit of the Hamiltonian just constructed. Diagonal time evolution changes phases but never changes the set of flipped sites of a matrix element. Every selected branch flips all $m$ sending spins and the tag. Even at time zero the expected position in this example is of order $N$, since first selection in a middle fraction of the cells has probability bounded below. The example excludes a uniform speed argument for an enlarged input class. It leaves open bounds for locally generated trajectories and bounds that charge fast motion to earlier time spent preparing it.
+
+
+\sect{6. Exactly when the front velocity operator stays bounded}
+
+Here we give a separate test for a linear cone, with no entropy estimate. This test characterizes a stronger property than the physical conjecture. It applies also to noncommuting interactions. Normalize $J=1$ and number sites from $1$ to $n$. Take a basis of traceless Hermitian matrices $U^\mu$ orthonormal for normalized trace, adjoining the identity. The norms are bounded in terms of $d$, and $d=1$ is trivial. Absorb the fields and scalars into one-site terms. For $i<j$ write the genuine two-site part as $\sum_{\mu,\nu} c^{\mu\nu}_{ij} U_i^\mu U_j^\nu$. Put
+\[
+ D_*=\max_{1\le m<n,\mu,\nu}
+  \sup_{\substack{u_i\in\mathbb R\\|u_i|\le1}}
+  \left(\sum_{j>m}(j-m)^2
+    \left|\sum_{i\le m} c_{ij}^{\mu\nu}u_i\right|^2\right)^{1/2}.
+\]
+Empty maxima are zero. Write $F_0=\sum_{k=1}^n k\Delta_k$, assigning zero to the constant space. Set $\mathcal V=[F_0,\cL]$, a self-adjoint map in the right Gibbs inner product. Its operator norm is the largest absolute instantaneous derivative of the expected front position over all unit vectors in that Hilbert space.
+
+\begin{theorem}\label{criterion}
+For $2<\alpha<3$ and sufficiently small $\beta\ge0$ depending only on $d,\alpha$,
+\begin{equation}\label{character}
+  c(1+D_*)\le 1+\norm{\mathcal V}_{\rho\to\rho}\le C(1+D_*).
+\end{equation}
+In particular a family with uniformly bounded $D_*$ in just one orientation admits a strictly linear window for every fixed tolerance, even below $5/2$.
+\end{theorem}
+
+\paragraph{A vector inequality.}
+For a real matrix $M$ with $\sup_{|u_i|\le1}\norm{M u}_2\le D$ and Hilbert-space vectors $\norm{v_i}\le1$,
+\begin{equation}\label{gauss}
+ \sum_j\norm{\sum_i M_{ji} v_i}^2\le(\pi/2)D^2.
+\end{equation}
+Realify the space and make each vector unit by adjoining a private perpendicular direction. This can only increase the sum. With $G$ their Gram matrix, take signs of projections onto a standard Gaussian vector in their span. By rotation in the plane of each pair, the sign correlation is $(2/\pi)\arcsin G_{ik}$, since the disagreement probability equals the angle divided by $\pi$. The entrywise series of $\arcsin G-G$ is positive semidefinite, as its coefficients are nonnegative and each entrywise power is a Gram matrix of tensor powers. Testing against $M^{\mathsf T}M$ and taking expectation proves \eqref{gauss}.
+
+\paragraph{The upper bound.}
+For any $Z$ supported through $m$ define
+\[
+ S_{mj}^\nu=\sum_{\mu,i\le m} c^{\mu\nu}_{ij} U_i^\mu,\qquad
+ Y_{j\nu}=[S_{mj}^\nu,Z],\qquad
+ \mathcal B_m(Z)^2=\sum_{j>m,\nu}(j-m)^2\h{Y_{j\nu}}^2 .
+\]
+By \eqref{gauss} applied to the vectors $[U_i^\mu,Z]$ in the Gibbs Hilbert space, using the uniform small imaginary-time bound for right multiplication,
+\begin{equation}\label{cutvector}
+ \mathcal B_m(Z)\le C D_* \h Z.
+\end{equation}
+In Section 4 use this bound instead of \eqref{Znorm} in the orthogonal square sum. More explicitly for fixed $n'=j-k\ge0$ and receiver label $\nu$ the sum over $k$ of the squared main terms before right multiplication is at most
+$\sum_m \mathcal B_m(X_m)^2\le C D_*^2\h X^2$.
+The leakage estimate \eqref{leak} is homogeneous and needs only the Hilbert norm. Its contribution is at most $C\h X$ in the square-sum norm. The same summable convolution over $n'$ applies. With all individual layers present the constant component commutes with $H$. This proves the upper bound by testing the self-adjoint map on arbitrary unit vectors. It also gives the same bound for the capped position $F$ of Section 4. Integration for a single-site initial vector gives
+$\norm{[\tau_t A_x,B_y]}_{\rm sym}^2\le C(1+D_*)|t|/r$ for $x<y$. Exchanging probes and reversing time gives the other orientation in the symmetric norm.
+
+\paragraph{Lower bounds for the innovations.}
+We record two uniform estimates at small $\beta$. For any site $k$, delete all terms touching it and call the normalized Gibbs density of the remaining system tensored with the maximally mixed site $\sg_k$. Then
+\[
+ (1-C\beta)\sg_k\le \rho\le (1+C\beta)\sg_k .
+\]
+Indeed the comparison in the proof of Lemma~\ref{projection} applies to deletion at a single site as well. Conjugating the unnormalized density by the inverse square root of the decoupled one puts it within $C\beta$ of the identity. Taking traces controls normalization. Also
+\begin{equation}\label{smallprojection}
+ \norm{\rho^{-1/2}(\E_{k-1} U_k^\nu)\rho^{1/2}}\le C\beta,
+ \qquad
+ \norm{\rho^{-1/2}(\Delta_k U_j^\nu)\rho^{1/2}}
+ \le C\beta(1+j-k)^{1-\alpha}\quad(j>k).
+\end{equation}
+For the first use \eqref{KMS} and the uncentered word bound. For the second, the proof of \eqref{word} gives the extra factor $\beta$ whenever the input word is strictly to the right, as the ratio is then bounded by $C\beta$ times the already bounded supremum. The same first bound holds for every traceless single-site matrix of bounded norm.
+
+For fixed $m$ apply $\Delta_k$ to $\cL Z$ with $k>m$. Its expression is $i\sum_{j\ge k,\nu}Y_{j\nu}\Delta_k U_j^\nu$. For $j=k$ first replace $\Delta_k U_k^\nu$ by $U_k^\nu$. In the $\sg_k$ norm,
+\[
+ \left\|\sum_\nu Y_{k\nu}U_k^\nu\right\|_{\sg_k}^2
+   =\sum_\nu\norm{Y_{k\nu}}_{\sg_k}^2
+\]
+since $Y_{k\nu}$ are supported away from $k$. Comparison of densities proves a lower bound by a fixed multiple of the corresponding Gibbs square sum in the original system. In the $\ell^2(k)$ norm with weights $k-m$, the error of this replacement and all terms with $j>k$ together cost $C\beta\,\mathcal B_m(Z)$ by \eqref{smallprojection}, since $k-m\le j-m$ and the kernel is summable. Absorption gives the lower bound in
+\begin{equation}\label{readout}
+ c\,\mathcal B_m(Z)\le
+ \left(\sum_{k>m}(k-m)^2\h{\Delta_k\cL Z}^2\right)^{1/2}
+ \le C\,\mathcal B_m(Z).
+\end{equation}
+The upper bound follows by the same estimates.
+
+\paragraph{Reading off the coefficients.}
+Fix $m,\mu,\nu$ and real signs or amplitudes $|u_i|\le1$. Take a product unit vector $\zeta$ in the prefix. Vary the product unit vector $\xi$ keeping $\xi_m$ fixed perpendicular to $\zeta_m$. Let $Z=|\xi\rangle\langle\zeta|$ on the prefix, extended by the identity. Its Gibbs norm depends only on $\zeta$. We claim
+\[
+ \h{\E_{m-1} Z}\le C\beta\h Z.
+\]
+Indeed write $Z=Z_{<m}Z_m$ with $Z_m$ traceless. Pull the first factor out by \eqref{left} and apply \eqref{smallprojection} on the right. Comparison with $\sg_m$ gives $\h{Z_{<m}}\le C\sqrt d\,\h Z$ by the normalized trace of $Z_m^* Z_m$. Put $W=\Delta_m Z$. By the definition of $\mathcal V$,
+\[
+ \left(\sum_{k>m}(k-m)^2\h{\Delta_k\cL W}^2\right)^{1/2}
+ \le\norm{\mathcal V}_{\rho\to\rho}\h Z .
+\]
+Apply \eqref{readout} to $W$ and \eqref{cutvector} to the removed part. This yields
+\[
+ \mathcal B_m(Z)\le C\big(\norm{\mathcal V}_{\rho\to\rho}+\beta D_*\big)\h Z.
+\]
+In particular the vector indexed by $j>m$ with components
+\[
+ (j-m)\frac{(Z,[S_{mj}^\nu,Z])_\rho}{\h Z^2}
+ =(j-m)\left(
+ \langle\xi,S_{mj}^\nu\xi\rangle-
+ \frac{\wt{|\zeta\rangle\langle\zeta| S_{mj}^\nu}}{\wt{|\zeta\rangle\langle\zeta|}}
+ \right)
+\]
+has Euclidean norm at most the last constant factor by Cauchy--Schwarz. Suppressed tensor identities on the suffix are understood. The second term is independent of $\xi$.
+
+Choose two ensembles for $\xi$ with respective single-site density matrices $(\id\pm\delta u_i U_i^\mu)/d$ at $i<m$ and the same fixed pure state at $m$. These are valid for a fixed sufficiently small $\delta>0$ depending only on $d$, by the basis norm bound. Take independent spectral mixtures at the sites. Subtracting the two expectations cancels the second term and gives exactly the entries
+$2\delta(j-m)\sum_{i<m}c_{ij}^{\mu\nu}u_i$.
+The omitted $i=m$ term has uniformly bounded Euclidean norm by $\sum_{l\ge1}l^{2-2\alpha}<\infty$. Taking suprema and absorbing $C\beta D_*$ proves \eqref{character}. This finishes the theorem.
+
+\paragraph{A sharp logarithmic test.}
+For bonds of norm at most $C l^{-5/2}(\log(e+l))^{-b}$ with $b>1/2$, the column sums beyond a cut are at most $C' l^{-3/2}(\log(e+l))^{-b}$ at offset $l$. Thus $D_*^2$ is bounded by a constant times $\sum_{l\ge1}l^{-1}(\log(e+l))^{-2b}$ and the linear window follows at high temperature. For a coherent positive component of this exact size at every distance, taking $u_i=1$ and summing over the last $l$ senders shows divergence when $0\le b\le1/2$. This sharp threshold applies to the full velocity operator. It is not a necessary condition for physical propagation, as is already clear in commuting chains.
+
+
+\sect{7. A sufficient estimate along the actual orbit}
+
+The norm in Theorem~\ref{criterion} tests all inputs. For a true orbit one can leave a substantial transient error in a sufficient estimate. This is useful because a growing instantaneous velocity need not persist over a macroscopic trip.
+
+Keep the high-temperature hypotheses and units $J=1$. With $X_m(s)=P_m\tau_s A_x$ as in Section 4 and the full coefficient sums $S_{mj}^\nu$ of Section 6 define for dyadic $L\ge1$
+\[
+ \mathcal C_L(s)=L^{2\alpha-2}
+ \sum_{x\le m<y}\ \sum_{L\le j-m<2L}\ \sum_\nu
+     \h{[S_{mj}^\nu,X_m(s)]}^2.
+\]
+The direct bound is $C L$ since the norm of each sum of operators, including its conjugate for right multiplication, costs $C L^{1-\alpha}$. The crucial feature is that the $X_m$ here all come from a single evolved insertion.
+
+\begin{proposition}\label{orbit}
+Suppose there exist $0\le\gamma<2\alpha-4$ and a uniform $C$ such that, for both time directions, all single-site contractions, $0\le T\le r$ and all dyadic $L$,
+\begin{equation}\label{amort}
+ \int_0^T\mathcal C_L(\pm s)\dd s
+       \le C\big(T L^\gamma + L^{2\alpha-3}\big).
+\end{equation}
+Then $\norm{[\tau_t A_x,B_y]}_{\rm sym}^2\le C'\sqrt{|t|/r}$ for $|t|\le r$, which suffices for the registered time window in this temperature regime.
+\end{proposition}
+\begin{proof}
+Keep the main square sum in Section 4 before \eqref{Znorm}, now combining the sending labels at the same receiver. Since $f(k)-f(m)\le\min(j-m,r)$ and $j=k+n'$ runs once at each $k$ for fixed $n'$, the derivative bound becomes
+\[
+ \left|\frac{\dd}{\dd s}(X,FX)_\rho\right|^2
+ \le C\left(1+\sum_{L\ {\rm dyadic}}
+       L^{4-2\alpha}\min(1,r/L)^2 \mathcal C_L(s)\right).
+\]
+The old endpoint leakage contributes just the constant. Integrating, the first term of \eqref{amort} costs $O(T)$ since $4-2\alpha+\gamma<0$. The second costs only $O(r)$ since
+$\sum_{L\le r}L+\sum_{L>r}r^2/L\le C r$ on dyadic scales. Cauchy--Schwarz in time bounds the total displacement by $C\sqrt{T(T+r)}$. Apply the same endpoint argument as in Theorem~\ref{main}, including the adjoint orbit.
+\end{proof}
+
+For the diagonal Ising systems of Theorem~\ref{rare}, and indeed arbitrary diagonal qubit Hamiltonians with the stated decay, the physical orbits satisfy $\mathcal C_L(s)\le C/L$ at all times. In the Pauli basis only the $Z_i Z_j$ coefficient occurs. Every $Z_i$ with $i\ne x$ commutes with the evolved insertion and still commutes after prefix projection by diagonality of $\rho$. Thus only the term $i=x$ in a sending sum survives. Its coefficient is at most $C L^{-\alpha}$, and the squared norms of the layers sum to at most one. This directly explains why the extended initial state giving the lower bound does not obstruct local propagation in the same system. For general noncommuting chains \eqref{amort} is an unproved sufficient condition. The linear-in-$L$ estimate alone does not yield it when $\alpha\le5/2$.
+
+\sect{8. Scope and verification}
+The proof of Theorem~\ref{main} needs both a high-temperature smallness assumption and a logarithmic loss at $\alpha=5/2$. Theorem~\ref{rare} concerns a different quantifier over inputs. Theorem~\ref{criterion} supplies a sufficient condition on couplings and does not impose a necessary condition on the original probes. Proposition~\ref{orbit} is conditional. None of these results solves the full registered problem. OpenAI Codex assisted with research, proofs, writing and finite checks. An auxiliary Lean module checks the algebraic trace order, the projection difference identity under its module hypotheses, and a finite square-sum inequality. Neither the four auxiliary checks nor the finite diagnostics establish the uniform analytic estimates. Independent mathematical review is needed.
+
+\begin{thebibliography}{9}\small
+\bibitem{CL} C.-F. Chen and A. Lucas, \emph{Optimal Frobenius light cone in spin chains with power-law interactions}, \href{https://arxiv.org/abs/2105.09960}{arXiv:2105.09960}.
+\bibitem{CLY} C.-F. Chen, A. Lucas and C. Yin, \emph{Speed limits and locality in many-body quantum dynamics}, \href{https://arxiv.org/abs/2303.07386}{arXiv:2303.07386}, Sec.~12.
+\bibitem{Shou} L. Shou, A. Le, T. Upadhyaya, T. C. Mooney and A. V. Gorshkov, \emph{Optimal Frobenius light cones for power-law systems in any dimension}, \href{https://arxiv.org/abs/2611.18829}{arXiv:2611.18829}.
+\bibitem{T} D. Titov, \emph{Propagation at arbitrary fixed temperature in a power-law spin chain}, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/851}{Physics Commons issue 851}, \href{https://github.com/DTitovAI/physics-commons-research/blob/ea269344961d01b05a53e80e4d3777d1271d53d9/pc-2714-thermal-propagation/proof.md}{pinned proof}, Dec.~2026.
+\end{thebibliography}
+\end{document}

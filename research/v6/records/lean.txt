@@ -1,0 +1,13 @@
+Lean 4.35.0 (x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc)
+Mathlib environment, lean -j 3 formal/Resonance.lean, exit 0
+Source SHA-256 2d9d01ad6e32e3e3dece1c251c69ac98135016e82650aa0c52c5a8ba8b07ade0
+Scope: eight auxiliary lemmas. No official result.
+
+'Resonance.scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resonance.cutBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resonance.fewCheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resonance.tagEcho' depends on axioms: [propext]
+'Resonance.relativePhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resonance.future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resonance.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resonance.exceeds' depends on axioms: [propext, Classical.choice, Quot.sound]

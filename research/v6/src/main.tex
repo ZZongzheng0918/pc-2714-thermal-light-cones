@@ -1,0 +1,459 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Thermal spin chains with disordered bonds and rare resonant transitions},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{12pt}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 14 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Disorder and rare resonances}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+
+\newcommand{\wt}[1]{\langle #1\rangle}
+\newcommand{\h}[1]{\lVert #1\rVert_\rho}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sg}{\sigma}
+
+\newcommand{\Cs}{\mathcal C}
+\newcommand{\Ls}{\mathcal D}
+\newcommand{\pol}{\mathrm{pol}}
+\newcommand{\plus}{\boldsymbol{+}}
+\newcommand{\minus}{\boldsymbol{-}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\begin{document}\color{ink}
+\noindent{\fontsize{22}{25}\selectfont\bfseries Thermal spin chains with disordered bonds\\[2pt]and rare resonant transitions}\par
+\smallskip\noindent{\sffamily Zongzheng Zhang\enspace $\cdot$\enspace Tsinghua University\enspace $\cdot$\enspace Research note 6}\par
+\medskip\noindent\textbf{Abstract.}
+For power-law interactions in one dimension with $2<\alpha<3$, we prove a linear propagation window at every fixed positive temperature when the long bonds are independent centered random tensors. At a prescribed separation $r$ the exceptional probability is exponentially small in $r$. The proof composes estimates only at a selected set of cuts. We also test an earlier proposed route to the unrestricted Physics Commons problem PC-2714. At every fixed finite inverse temperature, a static two-body qubit Hamiltonian and a single-site Pauli insertion violate the proposed integrated bound on squared commutators of the prefix layers. A single family makes the weighted sum diverge even at the marginal exponent $5/2$. The mechanism is coherent tunnelling between two rare spin configurations. We calculate the leading tunnelling coefficient by averaging an ordered product over a random walk with independent Laplace increments. The witness has zero physical commutator with a distant spectator. It rules out one method of proving the conjecture. Sections 8--10 give two localized alternatives and the disordered-chain theorem.
+
+\sect{1. The estimate under test}
+Use a finite interval of qubits, $J=1$, $\norm{h_i}\le1$, and $\norm{h_{ij}}\le |i-j|^{-\alpha}$ for the on-site and two-site terms of $H$. The unmarked norm is the spectral norm. Fix $0\le\beta<\infty$ and put
+\[
+ \rho=\frac{e^{-\beta H}}{\tr e^{-\beta H}},\quad
+ \h{O}^2=\tr(\rho O^*O),\quad
+ A(t)=e^{itH}A_xe^{-itH},\quad r=y-x>0 .
+\]
+For clarity $X_i,Y_i,Z_i$ denote Pauli matrices. Extend prefix operators by the identity. Orthogonal projection in the right Gibbs inner product onto operators on sites through $b$ is
+\[
+ \E_b O=\tr_{>b}(O\rho)(\tr_{>b}\rho)^{-1}.
+\]
+Indeed, against every prefix test the two right-weighted partial traces agree. Let $P_x=\E_x$, $P_b=\E_b-\E_{b-1}$ for $b>x$. For $\nu\in\{X,Y,Z\}$ put
+$S_{bj}^\nu=\sum_{i\le b,\mu}c_{ij}^{\mu\nu}\mu_i$,
+where $c_{ij}^{\mu\nu}$ is the coefficient of $\mu_i\nu_j$ in the Pauli expansion with both factors nontrivial. For dyadic $L\ge1$ set
+\begin{equation}\label{cost}
+ \Cs_L(t)=L^{2\alpha-2}\sum_{x\le b<y}\ 
+ \sum_{L\le j-b<2L}\ \sum_{\nu}
+ \h{[S_{bj}^\nu,P_b A(t)]}^2.
+\end{equation}
+The hypothesis of Proposition 7 in the companion note \cite{five} asks for uniform $C$ and $0\le\gamma<2\alpha-4$ such that for all such chains and single-site contractions,
+\begin{equation}\label{target}
+ \int_0^T \Cs_L(\pm t)\dd t\le C(T L^\gamma+ L^{2\alpha-3}),\qquad 0\le T\le r.
+\end{equation}
+The implication proved there is conditional. Here we test its premise.
+\newpage
+\sect{2. What fails and by how much}
+\begin{theorem}\label{main}
+Fix $2<\alpha\le5/2$ and $0\le\beta<\infty$. Put $\lambda=\max(\alpha,79/32)$. For every sufficiently large integer $k$, set
+\[
+ m=2^{32k},\qquad \Ls=\{2^\ell:31k\le\ell\le32k\}.
+\]
+There exist a static chain, $A_x=X_x$ at the leftmost site and an arbitrarily large time $T\le r$ such that simultaneously for $L\in\Ls$ and $T/2\le t\le T$,
+\begin{equation}\label{point}
+ \Cs_L(t)\ \ge\ c L^{2\alpha+1-2\lambda}.
+\end{equation}
+The constant is independent of $k,L,T$. One can take $r=\lceil T\rceil$ and $[A(t),B_y]=0$ for every $B_y$ at every time.
+\end{theorem}
+
+For a single shell the elementary upper bound on \eqref{cost} in the high-temperature regime is $C L$ \cite[Sec.~7]{five}. The lower bound reaches this order for $\alpha\ge79/32$. For the rest of the range it still suffices to disprove \eqref{target}. Indeed $2\alpha+1-2\lambda\ge2\alpha-4>\gamma$. Take $L=m$, then $T\ge m^{2\alpha-3}$. Integrating on just the last half of the interval contradicts any fixed $C$ as $m$ increases. Positive time alone suffices.
+
+There is also a failure after summing with the actual weights from the velocity estimate. Define
+\begin{equation}\label{budget}
+ D_r(t)=\sum_{L\ {\rm dyadic}} L^{4-2\alpha}\min(1,r/L)^2\Cs_L(t).
+\end{equation}
+For $T\ge m$ we obtain
+\[
+ \frac1T\int_0^T D_r(t)\dd t\ \ge\
+ \frac c2\sum_{L\in\Ls}L^{5-2\lambda}\ \ge\ \frac c2(k+1).
+\]
+The simultaneous lower bounds are important at $\alpha=5/2$, where a single shell would only give a constant. They also imply divergence of the average of $\sqrt{D_r(t)}$. Any fixed upper restriction $T\le\delta r$ with $\delta>0$ can be accommodated by increasing the spectator distance.
+
+\medskip\noindent\textbf{Proof strategy.}
+A Pauli flip at one tag compares two Hamiltonians. Each is a sum of independent cells. A small perturbation splits pairs of exactly degenerate states of a cell. Its leading effect can be selected to occur essentially only when all sender spins agree. These sectors are exponentially rare, so many independent cells are used. The last sender in each cell gives a different orthogonal layer in \eqref{cost}. All relevant layers can contribute for an interval of times of length $T/2$.
+
+The order of choices matters. We first fix the cell size and the unperturbed fields, then an auxiliary field $g$, then the cell count, then a much smaller perturbation $h$. The spectator distance is chosen last. No lower bound on field strengths appears in the problem.
+
+\newpage
+\sect{3. The cell and its spectrum}
+The cell starts with one auxiliary qubit $R$, followed by $m$ contiguous senders numbered locally $1,\ldots,m$. If $b$ is the position of sender $m$, place a receiver group $C_L$ at offsets $L,\ldots,2L-1$ from $b$ for each $L\in\Ls$. Unused sites are inert. Write $U_C=\sum_{j\in C}U_j$ for $U=X,Y,Z$ and $M_L=\sum_{i=m-L+1}^m Z_i$. With $a=1/4$ and $w_L=(4L)^{-\lambda}$ let
+\begin{align}
+ H_0&=-a\sum_{i=1}^{m-1} Z_i Z_{i+1}+Z_R\sum_i\kappa_i Z_i+gX_R
+       +\sum_{L\in\Ls}(q_L X_{C_L}+w_L M_L Z_{C_L}),\label{cell}\\
+ &\sum_i\kappa_i=0,\qquad \sum_i|\kappa_i|<m^{-5},\qquad
+ 0<g<m^{-5},\qquad m^{-7/8}<q_L<2m^{-7/8}.\nonumber
+\end{align}
+Use $H_+(h)=H_0+h\sum_i X_i$ and $H_-(h)=Z_m H_+(h) Z_m$ in the two tag sectors. Thus in the actual chain the last perturbation term of each cell is $hZ_xX_m$, with $x$ the single common tag. All other perturbation terms are on-site. Every sender--receiver bond has distance less than $3L$ and every auxiliary--sender bond distance at most $m$. Taking $h$ small after fixing the number of cells respects every tag bond. This verifies the two-body bounds with slack.
+
+\medskip\noindent\textbf{Collective spin spaces.}
+Split each receiver group into invariant copies of spin $s_L/2$. In a copy, $Z_{C_L}$ has simple labels $d_L=-s_L,-s_L+2,\ldots,s_L$, with $0\le s_L\le L$. Here is a direct derivation. Suppress $C_L$ and use $J_\pm=(X\pm iY)/2$. Then $[Z,J_\pm]=\pm2J_\pm$, $[J_+,J_-]=Z$. Starting at a unit highest vector $v$ with label $s$, the squared norm of $J_-^{j+1}v$ equals $(j+1)(s-j)$ times that of $J_-^j v$ by commutation. The ladder closes after $s+1$ vectors. Repeat on its invariant orthogonal complement. The basis can be real. Rotations give norm $s$ for any unit Pauli direction and $X^2+Y^2+Z^2=s(s+2)I$ by the ladder identity. The group flip $\prod_{j\in C_L}X_j=i^L e^{-i\pi X_{C_L}/2}$ preserves each copy. Inert factors are omitted below.
+
+\medskip\noindent\textbf{Doublets.}
+At $h=0$ fix one copy in each group. For a sender string $z\in\{\pm1\}^m$, let $H_z^0$ denote the remaining matrix, including $D_z=-a\sum_{i<m} z_i z_{i+1}$ as a scalar. Its eigenvalues are
+\begin{equation}\label{energy}
+ E=D_z+\sigma\sqrt{g^2+(\kappa\cdot z)^2}
+    +\sum_{L\in\Ls} d_L\sqrt{q_L^2+w_L^2 M_L(z)^2},
+ \qquad \sigma=\pm1.
+\end{equation}
+Here $M_L(z)$ denotes the corresponding sum of signs. Strings $\plus,\minus$ with all signs equal are called polar. Changing $z$ to $-z$ preserves the energy. The unitary flipping every spin in the cell by $X$ commutes with $H_+(h)$ for all $h$ and exchanges the two strings.
+\newpage
+\sect{4. Selecting the tunnelling doublets}
+Choose $\kappa,q$ generically within \eqref{cell}. At $g=0$ there are no further coincidences in a fixed copy except for the free auxiliary label at the polar strings. Indeed, differing $d_L$ are separated by varying $q_L$. For nonpolar $z$ the linear form $\kappa\cdot z$ on $\sum_i\kappa_i=0$ is nonzero as a function. Two such forms coincide up to sign only for $z'=\pm z$, since a constant difference or sum of sign strings forces equality up to sign or two polar strings. On any open region where the nonzero forms have fixed signs, the remaining distinct labels are separated by varying $\kappa$ or by the opposite signs of the same nonzero form. Avoid finitely many closed sets of empty interior, simultaneously for all copies. With these choices, for all sufficiently small $g>0$ only the pair $z,-z$ remains at each energy, since the two polar auxiliary labels split by $2g$.
+
+Fix such $g$ for now. For a pair $e$ choose real unit internal vectors $v_z,v_{-z}$ at its common energy $E$. The flip exchanges the two full vectors up to a common sign. Let $\sigma_x^{(e)}$ denote the matrix swapping them in this chosen basis. For a permutation $\pi$ of the $m$ senders, write $z_j$ for $z$ with its first $j$ senders in order $\pi$ reversed. Define
+\begin{equation}\label{coefficient}
+ a_e=\sum_\pi
+ \left\langle v_{-z},
+ (E-H_{z_{m-1}}^0)^{-1}\cdots(E-H_{z_1}^0)^{-1}v_z\right\rangle .
+\end{equation}
+All inverses are within the chosen copy. For a polar path starting at $\plus$ write
+\[
+ A_m=\sum_\pi\prod_{j=1}^{m-1}(D_{z_j}-D_{\plus})^{-1}>0,\qquad
+ T_h=(2h^m A_m)^{-1}.
+\]
+
+\begin{lemma}\label{echo}
+As $h\downarrow0$ at fixed cell parameters, uniformly for $0\le u\le1$,
+\begin{equation}\label{echoform}
+ W_h(u)=e^{iuT_h H_+(h)}e^{-iuT_h H_-(h)}
+ \ \longrightarrow\ W(u)=\bigoplus_e \exp\big(iu(a_e/A_m)\sigma_x^{(e)}\big).
+\end{equation}
+For nonpolar pairs $a_e\to0$ as $g\downarrow0$ with $m,\kappa,q$ fixed.
+\end{lemma}
+\begin{proof}
+Eliminate the complement $Q$ of the pair projection $P$ at spectral parameter $\xi$ near $E$. For $H=H_+(h)$ the matrix on the pair is
+\[
+ PHP+PHQ(\xi-QHQ)^{-1}QHP ,
+\]
+with the inverse on $Q$. It has equal diagonals by the flip and is real symmetric. The Neumann series in $h$ converges near $(E,0)$. Off-diagonal entries require at least $m$ sender flips since the unperturbed resolvents and $Q$ preserve all sender strings. At order $m$ each sender is flipped once, all intermediate strings lie in $Q$, and the coefficient at $\xi=E$ is exactly \eqref{coefficient}.
+
+The two scalar equations for the symmetric and antisymmetric eigenvalues have roots $E+O(h)$ by the implicit function theorem. The common diagonal has $\xi$-derivative $O(h^2)$, since $PHQ=O(h)$. Subtracting the equations therefore gives the signed splitting $2h^m a_e+O(h^{m+1})$. The corresponding vectors approach the symmetric and antisymmetric vectors with error $O(h)$ by back substitution, also if $a_e=0$. In the original basis on $P$, $Z_m$ acts by $\operatorname{diag}(z_m,-z_m)$. Replacing the perturbed eigenvectors by their limits in $e^{itH}Z_m e^{-itH}Z_m$ costs $O(h)$ uniformly in $t$ because all phases have modulus one. The common phase then cancels and the relative phase gives \eqref{echoform}. Only finitely many copies occur at fixed $m$.
+
+For a nonpolar pair the intermediate inverses remain bounded at $g=0$ by the separation just proved. They then commute with $Z_R$. The limiting endpoint vectors have opposite $Z_R$ eigenvalues since $\kappa\cdot z\ne0$. Every summand vanishes in this limit.
+\end{proof}
+
+\newpage
+\sect{5. Polar splitting via a random walk}
+Call a collection of copies good if $\sum_L s_L\le \sqrt m\log m$. Start at $\plus$. Let $\chi$ be the tensor product of the auxiliary $X_R$ eigenvector with label $\sigma$ and the receiver $X_{C_L}$ eigenvectors with labels $d_L$. Choose the two polar vectors by rotating these receiver axes from $X$ to the corresponding fields about $Y$ through angles of magnitudes $\arctan(w_L L/q_L)$. Use the rotations continuous from zero, thus fixing both signs.
+
+\begin{lemma}\label{polar}
+With this convention on every good copy,
+\[
+ \norm{v_{\plus}-\chi}+\norm{v_{\minus}-\chi}=o(1),\qquad
+ a_e/A_m=(-1)^{m-1}(1+o(1)),\qquad A_m=a^{1-m}.
+\]
+The errors are uniform in the allowed fields and labels as $k\to\infty$.
+\end{lemma}
+\begin{proof}
+Write $H_z^0=D_z+B+V_z$, where $B=gX_R+\sum_L q_L X_{C_L}$ and $B\chi=E_0\chi$. With $\theta=(31/32)(47/32)=1457/1024$, we have
+\begin{align*}
+ \max_L Lw_L&\le m^{-\theta},&
+ \norm{B}&\le C m^{-3/8}\log m=:B_m,\\
+ \max_z\norm{V_z}&\le m^{-5}+m^{1/2-\theta}\log m=:\eta_m,&
+ |E-D_{\plus}-E_0|&\le\eta_m.
+\end{align*}
+The last inequality follows directly from \eqref{energy}. Each endpoint rotation has generator of norm at most $C m^{1/2+7/8-\theta}\log m=:\epsilon_m=o(1)$ by summing over the groups. This proves the vector estimate. Also $m^{3/4}\eta_m=o(1)$.
+
+Every nonpolar intermediate string has $D_z-D_{\plus}\ge2a$. For large $m$ the entire good-copy spectrum on it lies above $E$. Express each negative resolvent in \eqref{coefficient} as minus the integral of $\exp[-t_j(H_{z_j}^0-E)]$ over $t_j\ge0$. The scalar weight is
+\[
+ \exp\left[-\sum_{j=1}^{m-1}t_j(D_{z_j}-D_{\plus})\right].
+\]
+Its integral summed over permutations is $A_m$.
+
+\medskip\noindent\textbf{Integrating over flip times.}
+Assign each sender $i$ a flip time $t'_i$, with $t'_1=0$ and consecutive ordered gaps $t_j$. The order specifies $\pi$. This gives all of $\mathbb R^{m-1}$ up to ties with unit Jacobian on each chamber, since one obtains the times by cumulative sums to the left and right of the fixed time. Each adjacent pair contributes a wall precisely between its two flip times, so
+\[
+ \sum_j t_j(D_{z_j}-D_{\plus})=2a\sum_{i=1}^{m-1}|t'_{i+1}-t'_i|.
+\]
+Changing to successive spatial increments again has unit Jacobian. Thus $A_m=(1/a)^{m-1}$ and under the normalized scalar measure the increments are independent with density $a e^{-2a|v|}$. Write $S=\sum_j t_j=\max_i t'_i-\min_i t'_i$. Factoring out the common sign and $A_m$ in \eqref{coefficient}, it remains to average
+\begin{equation}\label{ordered}
+ \left\langle v_{\minus},
+ \prod_{j=m-1,\ldots,1}
+ e^{-t_j(B-E_0+V_{z_j}-\delta)}v_{\plus}\right\rangle ,
+ \qquad \delta=E-D_{\plus}-E_0 .
+\end{equation}
+
+\medskip\noindent\textbf{Long durations.}
+The magnitude of \eqref{ordered} is at most $e^{C B_m S}$. For $0\le u\le a$ the increment moment generating function is $4a^2/(4a^2-u^2)\le e^{C_a u^2}$. Since $e^{u S}\le\sum_{i,j}e^{u(t'_i-t'_j)}$,
+\[
+ \av e^{uS}\le m^2 e^{C_a m u^2},\qquad
+ \Prob(S>m^{3/4})\le m^2 e^{-c_a\sqrt m}.
+\]
+For the second estimate use $u$ a sufficiently small constant times $m^{-1/4}$. Cauchy--Schwarz and the first estimate at $2CB_m$ bound the tail contribution by $o(1)$ since $m B_m^2=O(m^{1/4}\log^2 m)$.
+
+\par\noindent\textbf{Short durations.}
+For $S\le m^{3/4}$ it is important to use the individual fields. Put $D=B-E_0$. Move the free evolution to the right of the ordered product $U(S)$ in \eqref{ordered}. Explicitly, $U(S)e^{SD}$ has the iterated integral expansion in $-(V_z-\delta)$ conjugated by $e^{-vD}$, $0\le v\le S$. This follows by inserting perturbations at ordered times $s$ between free exponentials and moving the free factors to the right, giving $v=S-s$. On a group, conjugating $Z_C$ by $e^{-v q X_C}$ gives a linear combination of $Z_C,Y_C$ with absolute coefficient sum $e^{2|v q|}$ by the Pauli commutators. The same bound holds for $Y_C$ and for the auxiliary spin with field $g$. All these factors are bounded since $S\max(q_L,g)=O(m^{-1/8})$. Consequently
+\[
+ \norm{U(S)e^{SD}-I}\le e^{C S\eta_m}-1=o(1).
+\]
+If $v_{\plus}=R_+\chi$, the same argument for the generator of $R_+$ gives $\norm{e^{-SD} R_+ e^{SD}-I}\le e^{C\epsilon_m}-1=o(1)$. Now $D\chi=0$, so $U(S)v_{\plus}=\chi+o(1)$. This proves that \eqref{ordered} is $1+o(1)$ on the short event. The tail estimate completes the proof.
+\end{proof}
+
+\sect{6. Thermal weight and replication}
+Fix $m,\kappa,q$. By Lemma~\ref{echo}, choose $g>0$ small enough for the required separation and
+\begin{equation}\label{nonpol}
+ |a_e/A_m|\le e^{-m^2}\quad\text{for every nonpolar pair in every copy}.
+\end{equation}
+No lower bound on the spectral gaps uniform in $m$ is needed. Put $\omega=e^{-\beta H_0}/\tr e^{-\beta H_0}$ for one cell and $p=\Prob_\omega(z=\plus\text{ or }\minus)$. The two strings have equal weights. Uniformly over all strings, the norm of the internal Hamiltonian after removing $D_z$ is $O(m^{1/8}+1)$ even on the full space, since $\sum L\le2m$ and $\sum w_L L^2=O(1)$. Comparing the internal partition functions to their dimension gives
+\[
+ \log p=-(m-1)\log(1+e^{-2\beta a})+O_\beta(m^{1/8}+1).
+\]
+Indeed, without the internal fields the sender partition function is $2(2\cosh\beta a)^{m-1}$. Thus $p\to0$ and $p\ge e^{-C_\beta m}$.
+
+Conditioned on either polar string and either auxiliary $X_R$ label, each group is in a product state with single-spin Bloch vector of length
+$\tanh(\beta\sqrt{q_L^2+w_L^2 L^2})\le C_\beta m^{-7/8}$.
+Consequently
+\[
+ \av[s_L^2]\le\av[X_{C_L}^2+Y_{C_L}^2+Z_{C_L}^2]
+ \le3L+C_\beta L(L-1)m^{-7/4}\le C'_\beta L.
+\]
+Cauchy--Schwarz, the dyadic sum of $\sqrt L$ and Markov's inequality show that bad copies have conditional probability $O_\beta(1/\log m)$. This bound is on the entire exceptional weight, regardless of its phases.
+
+Use $K=\lfloor 1/(8p)\rfloor$ consecutive identical cells to the right of site $x$. For large $m$, $1/16\le Kp\le1/8$. At $h=0$ the full Gibbs state is $(I_x/2)\otimes\omega^{\otimes K}$, omitting inert factors. At $t=uT_h$ the $(+,-)$ tag block of $A(t)$ for $A_x=X_x$ is $W_h(u)^{\otimes K}$ and the other off-diagonal block is its adjoint. As $h\downarrow0$ use the limiting state above and $W(u)$ from \eqref{echoform}. In this limit each completely traced future cell gives the real scalar
+\[
+ d(u)=\tr(\omega W(u))\ge 1-2p-e^{-m^2}\ge1-3p .
+\]
+Indeed $\omega$ is a scalar on each energy pair so only the cosine is traced. For $0\le n\le K$ and $0\le u\le1$ we have $d(u)^n\ge1-3np\ge5/8$ by Bernoulli's inequality.
+
+\sect{7. The prefix channel and the lower bound}
+Let $b$ be the last sender of cell $i$. Write $F$ for the one-cell projection onto the auxiliary and all senders. In the limit above the $(+,-)$ tag block after $\E_b$ is
+\[
+ W(u)^{\otimes(i-1)}\otimes F W(u)\ d(u)^{K-i}
+\]
+extended by identities. This product calculation uses the right-weighted partial trace $\tr_{>b}(O\rho)$. Consider the entry of $F W(u)$ from $(\plus,\sigma)$ to $(\minus,\sigma)$ in the sender $Z$ and auxiliary $X_R$ bases. It equals
+\begin{equation}\label{entry}
+ i\sum_{\xi}\Pr(\xi\mid\plus,\sigma)\,
+       \sin(u a_e/A_m)\langle v_{\plus},v_{\minus}\rangle .
+\end{equation}
+Here $\xi$ records the receiver copies including multiplicities and all $d_L$, and $e$ is their polar pair at the specified $\sigma$. Indeed, the input column of $\omega$ at the polar string and label has precisely the corresponding receiver Gibbs weights. Multiplication by $W(u)$ sends each input to its partner with the displayed sine factor. Tracing the receiver outer product gives the overlap and multiplying by the inverse prefix density divides by the input marginal. The auxiliary vector is exactly the same on the two strings.
+
+By Lemma~\ref{polar}, uniformly on $1/2\le u\le1$ the real coefficients of $i$ on good copies have a common sign and absolute value bounded below by a positive constant. Bad copies can subtract at most their total weight $o(1)$. The resulting entry therefore has modulus at least a constant. For $\E_{b-1}$ this entry vanishes by support, since sender $m$ is flipped. Thus subtraction in $P_b$ leaves this entire channel intact.
+
+For $j\in C_L$ the only two-site terms ending at $j$ give $S_{bj}^Z=w_L M_L$. The commutator multiplies \eqref{entry} by $-2w_L L$. To take a lower bound in the squared Gibbs norm, keep just the input tag $-$ and sender string $\plus$ of this cell, and project the output onto tag $+$ and sender string $\minus$, retaining both auxiliary labels. The input projection commutes with the limiting density. Earlier cells contribute one by unitarity, the input weight is $p/4$, and the future scalar has modulus at least $5/8$. We obtain, in the limit,
+\[
+ \h{[S_{bj}^Z,P_b A(uT_h)]}^2\ \ge\ c p w_L^2 L^2 .
+\]
+At fixed $m,g,K$ all matrices on the occupied sites have fixed finite dimension. The densities and inverse prefix marginals are continuous at $h=0$ by strict positivity. Lemma~\ref{echo} is uniform in $u$. Hence half the lower bound holds for all sufficiently small $h>0$, simultaneously on the indicated interval, cells and groups. Using $K$ different cuts and $L$ receivers per cut gives
+\[
+ \Cs_L(uT_h)\ge c' L^{2\alpha-2} K p L^3 (4L)^{-2\lambda}
+       \ge c''L^{2\alpha+1-2\lambda}.
+\]
+Finally choose $h$ small enough for all distance constraints and for $T=T_h$ to exceed the occupied length by an arbitrary amount. Append inert qubits through $y=x+\lceil T\rceil$. They cancel in the projections and norms and the physical commutator at $y$ is identically zero. This proves Theorem~\ref{main}.\hfill$\square$
+
+\sect{8. A sufficient condition using many spatial cuts}
+A connected interaction graph does not restore \eqref{target}. For each finite example choose a margin in \eqref{point} and add arbitrarily small nonzero interactions on absent bonds within the envelope. At fixed chain length and $T$, continuity is uniform on $[0,T]$. One can preserve half the lower bound and make the physical commutator arbitrarily small there. The issue is that the large positive terms may be confined to a small part of the route from $x$ to $y$.
+
+Here is a replacement that can ignore those terms. It uses the high-temperature projection and concentration estimates proved in \cite[Secs.~2--4]{five}. Assume their temperature range, $2<\alpha\le5/2$, and a single-site contraction. Put
+\[
+ X_b(t)=P_b A(t),\quad p_b(t)=\h{X_b(t)}^2,\quad
+ Z_{bj}^\nu(t)=[S_{bj}^\nu,X_b(t)],\quad
+ N=\left\lceil(1+\log r)^{1/(2\alpha-4)}\right\rceil .
+\]
+For time direction $\epsilon=\pm1$, horizon $T>0$ and each edge $\ell\in I=\{x+1,\ldots,y\}$ define
+\begin{align}
+ Q_\ell &=\int_0^T
+   \sum_{\substack{x\le b<\ell\le j\\j-b\le N}}
+    (j-b)\sum_\nu \h{Z_{bj}^\nu(\epsilon t)}^2\dd t,\qquad
+ R_T(A_x)=\sum_{\ell\in I}\frac{1}{1+Q_\ell}.\label{resistance}
+\end{align}
+The sign, interval and Hamiltonian are implicit in $R_T$. Only a distance $N$ about each edge is used in the sum, although the input is the full orbit.
+
+\begin{proposition}\label{many}
+Uniformly in the chain and the choice of time direction,
+\begin{equation}\label{new}
+ \h{[A(\epsilon T),B_y]}^2
+ \le C\left(\sqrt{T/R_T(A_x)}+T/R_T(A_x)\right)
+\end{equation}
+for single-site contractions $B_y$. If at least $\eta r$ edges have $Q_\ell\le M$ for every orbit and $T\le r$ with fixed $\eta>0,M<\infty$, the linear window follows in this temperature range.
+\end{proposition}
+
+\begin{proof}
+Choose any numbers $v_\ell\in[0,1]$ on $I$ and extend by zero. Put $f(b)=\sum_{x<\ell\le b}v_\ell$, $F=\sum_{b\ge x} f(b)P_b$ and $G(t)=(A(\epsilon t),F A(\epsilon t))_\rho$. Keep the numbers fixed throughout differentiation. We first claim
+\begin{equation}\label{inhom}
+ |G'(t)|^2\le C\left(1+\sum_{x\le b<y,\ j>b,\nu}
+    (f(j)-f(b))^2\h{Z_{bj}^\nu(\epsilon t)}^2\right).
+\end{equation}
+To see this, pair upper and lower matrix entries of the skew generator $i[H,\cdot]$ and use Cauchy--Schwarz against the orthogonal output components. As in \cite[Sec.~4]{five}, for each $\nu$ take the square sum over output indices $k>x$ of
+\[
+ \sum_{j\ge k}\left(\sum_{x\le b<k}(f(k)-f(b))Z_{bj}^\nu\right) P_k\nu_j .
+\]
+This uses the left module identity for the prefix projections at $k,k-1$. The norm of right multiplication by $P_k\nu_j$ is at most $C(1+j-k)^{1-\alpha}$. For fixed $n=j-k\ge0$ the part with $P_b Z_{bj}^\nu$ is orthogonal over $b$ before this multiplication. Its squared sum is bounded by the sum on the right of \eqref{inhom}, since $f$ is nondecreasing and each $j$ occurs once. The other part has norm at most $C\sqrt{p_b}(j-b)^{-\alpha}$ before weighting, by the leakage bound of \cite[Sec.~4]{five}. Its weighted sum is dominated by convolution of $\sqrt{p_b}$ with $(k-b)^{1-\alpha}$ since $f(k)-f(b)\le k-b$. The resulting square sum is $O(1)$. Sum the norms over $n$ by summability to obtain \eqref{inhom}.
+
+For $l=j-b>N$ use $f(j)-f(b)\le l$ and the bound $\sum_\nu\h{Z_{bj}^\nu}^2\le C p_b l^{1-2\alpha}\log(e/p_b)$ from the same reference. The full long-distance contribution is at most
+\[
+ C\sum_{x\le b<y} p_b\log(e/p_b)\sum_{l>N}l^{3-2\alpha}
+ \le C'(1+\log r)N^{4-2\alpha}\le C'.
+\]
+Zero masses contribute zero. The entropy estimate follows from concavity and $\sum p_b\le1$. For $j-b\le N$, Cauchy--Schwarz gives $(f(j)-f(b))^2\le(j-b)\sum_{b<\ell\le j}v_\ell^2$. Thus $G(0)=0$ implies
+\[
+ f(y)\h{A(\epsilon T)-\E_{y-1}A(\epsilon T)}^2
+ \le G(T)\le C\sqrt{T\left(T+\sum_{\ell\in I}v_\ell^2 Q_\ell\right)} .
+\]
+Now set $v_\ell=(1+Q_\ell)^{-1}$, using the entire orbit to choose a single fixed test. Then $f(y)=R_T$ and $\sum v_\ell^2Q_\ell\le R_T$. Divide by $R_T$. The prefix part commutes with $B_y$, whose right multiplication norm is uniformly bounded at high temperature. This proves \eqref{new}. For the last assertion $R_T\ge\eta r/(1+M)$. Apply the estimate to the adjoint probes as well and use $\norm{\rho^{1/4}O\rho^{1/4}}_2^2\le(\h O^2+\h{O^*}^2)/2$ by the scalar arithmetic-geometric mean in the eigenbasis of $\rho$.
+\end{proof}
+
+\medskip\noindent\textbf{Necessary behavior of a counterexample.}
+If a sequence with $T=o(r)$ has symmetric commutator norm at least a fixed $\delta>0$, then for one of the insertion or its adjoint, $R_T\le C_\delta T$. For each $M\ge0$ this implies
+\[
+ \#\{\ell\in I:Q_\ell\le M\}\le C_\delta(1+M)T .
+\]
+In particular the integrated cost would have to diverge on almost all edges in the sense of a vanishing fraction below any fixed threshold. The unperturbed family in Theorem~\ref{main} can have occupied length $o(r)$ and $Q_\ell=0$ on the rest. This is exactly the behavior the spatial test permits. Proving a sufficient lower bound on $R_T$ for arbitrary dynamics is still open.
+
+
+\sect{9. A deterministic test at every fixed positive temperature}
+We can also discard exceptional cuts in the dressed Hilbert spaces of \cite{four}. This gives an unconditional application to independent disordered bonds. Sections 9--10 allow any fixed local dimension $d$ and $2<\alpha<3$, still with $J=1$ and now with $0<\beta<\infty$. Use a fixed real Hermitian product basis containing the identity, with one-site factors of norm at most one. Scalar and field pieces can be absorbed into on-site terms, increasing their bound by a constant depending only on the basis and $\alpha$. Denote genuine two-site coefficients by $c_{ij}^{\mu\nu}$.
+
+For a cut just after site $b$, define a shell matrix $M_{b,L}^{\mu\nu}$ with rows $i\le b$, columns $L\le j-b<2L$ and entries $c_{ij}^{\mu\nu}$. Call the cut regular with constant $K_0$ if for every dyadic $L\ge1$ and every label pair,
+\begin{equation}\label{regular}
+ \sup_{\norm{u}_\infty\le1}\norm{(M_{b,L}^{\mu\nu})^{\mathsf T}u}_2
+ \ \le K_0 L^{1-\alpha}.
+\end{equation}
+Only the direction from left to right is tested. In this section vector norms are ordinary Euclidean or maximum norms. Count regular cuts among $x\le b<y$ and write $n$ for their number.
+
+\begin{theorem}\label{count}
+There exist $v,C,\zeta>0$ depending only on $K_0,d,\alpha,\beta$ and the basis such that, for $n\ge1$ and all single-site contractions,
+\begin{equation}\label{countbound}
+ \norm{\rho^{1/4}[A(t),B_y]\rho^{1/4}}_2\le C n^{-\zeta}
+ \qquad (|t|\le n/v).
+\end{equation}
+No regularity at intervening cuts is required.
+\end{theorem}
+
+\begin{proof}
+We spell out the inputs used from the companion \cite[Secs.~2, 6, 7, 12, 13]{four}. Write $\Omega=\sqrt\rho$ and $\mathcal U(t)X=e^{itH}Xe^{-itH}$ on Hilbert--Schmidt space. For each physical cut $b$ there is a dressed orthogonal projection $\Pi_b$, the projection onto the transported space of arbitrary left vectors tensored with the right Gibbs vector. The transport is defined separately at each cut. For $b<b'$ with $m'=b'-b\ge1$, the one-step calculation of Section 13 there gives
+\begin{align}
+ \sup_{|t|\le1}\norm{(1-\Pi_{b'})\mathcal U(t)\Pi_b}
+ &\le C\big((m')^{1-\alpha}+D(b,b')\big),\label{localone}\\
+ D(b,b')&=\max_{\mu,\nu}\sup_{\norm u_\infty\le1}
+  \Big(\sum_{j>b'}\big|\sum_{i\le b}c_{ij}^{\mu\nu}u_i\big|^2\Big)^{1/2}.\nonumber
+\end{align}
+This step uses just the two cuts displayed. In detail, the direct interaction across the buffer is replaced by its mean on the right. In each joint eigenspace of a fixed label on the left, the centered right sum has coefficient norm at most $D(b,b')$. The weighted thermal fluctuation theorem of Section 12 there bounds its action on the input by $C D(b,b')$. The remaining incident and commutation errors cost $C(m')^{1-\alpha}$, using only the original power law. No choice of a uniform envelope at other cuts enters \eqref{localone}.
+
+If $b$ is regular then deleting columns and summing over $2L>m'$ gives $D(b,b')\le C_\alpha K_0(m')^{1-\alpha}$. Enumerate the regular cuts as $b_1<\cdots<b_n$. We have $b_j-b_i\ge j-i$, so \eqref{localone} holds for this list with bound $C(j-i)^{-(\alpha-1)}$. In particular it includes $t=0$.
+
+Here are details of the composition in this new coordinate. On the real interval $[1,n]$ set $P_s=\Pi_{b_{\lfloor s\rfloor}}$. For any gap $l>0$ the one-step bound is $C l^{-(\alpha-1)}$ by rounding for $l\ge2$ and contractivity otherwise. Define $e_j(l)$ by taking the supremum of the transfer norm over gaps at least $l$ in this interval and $|t|\le 2^j$, with empty supremum zero. At half time insert
+\[
+ I=P+(I-P')+P'(I-P)-(I-P')P,
+ \quad P=P_{s+q},\quad P'=P_{s'-q},
+\]
+for a transfer from $s$ to $s'$ and $0<2q<l$. All intermediate indices remain in the interval. Hence with $p_0=\alpha-1>1$,
+\[
+ e_{j+1}(l)\le 2e_j(l-q)+e_j(q)^2+C(l-2q)^{-p_0}.
+\]
+The doubling lemma of \cite[Sec.~2]{four} now applies with the same constants independent of the length of the list. It gives a power bound $C l^{-\mu}$, $\mu>0$, for $|t|\le l/V$. This is why no extension of the list to an infinite sequence or nesting of its projections is needed.
+
+For $n\ge 12$, take the cuts of ranks $\lceil n/4\rceil$ and $\lceil 3n/4\rceil$. Their rank gap and their physical distances to the respective probes are at least $c n$. By the entry bound of \cite[Sec.~7]{four} the initial leakage of $A_x\Omega$ at the first cut is $O(n^{1-\alpha})$. The evolved leakage at the second cut is therefore at most $C(n^{1-\alpha}+n^{-\mu})$ for $|t|\le n/v$. The exit estimate in that section with frequency width $M\ge1$ gives
+\[
+ \norm{[A(t),B_y]\Omega}_2
+ \le C e^{-cM}+C e^{CM}(n^{1-\alpha}+n^{-\mu}).
+\]
+Taking $M=1+c_*\log n$ with $c_*>0$ small and applying the same argument to the adjoints proves \eqref{countbound}. Enlarge the constant for bounded $n$.
+\end{proof}
+
+Thus it suffices to have a positive density of regular cuts between the probes. Conversely a sequence with $r\to\infty$, $T=o(r)$ and fixed nonzero response must have $n=O(1+T)$ for every fixed $K_0$. This necessary condition concerns only the couplings. Uniform positive Ising bonds with magnitudes $(j-i)^{-\alpha}$ can violate regularity at every bulk cut, since $L$ consecutive sending sites with signs all $+1$ already give a lower bound $c L^{3/2-\alpha}$ in \eqref{regular} whenever the two sides fit. Thus this test alone cannot resolve the full question.
+
+\sect{10. Independent centered bonds}
+\begin{theorem}\label{random}
+Fix a range $R_0\ge0$. On each pair with $j-i>R_0$, let the two-site tensors be independent across pairs and centered in each genuine two-site coefficient. Assume the original norm bounds almost surely. All fields and shorter bonds may be arbitrary within the bounds. For each fixed pair $x<y$ at distance $r$ there is an event of probability at least $1-e^{-c r}$ on which
+\[
+ \norm{\rho^{1/4}[A(t),B_y]\rho^{1/4}}_2\le C r^{-\zeta}
+ \qquad (|t|\le r/v)
+\]
+simultaneously for all single-site contractions and all times in the window. The constants are uniform in the interval and in the laws, depending only on $R_0,d,\alpha,\beta$ and the basis. The event can be chosen simultaneously for every finite restriction of a common infinite sample containing this pair.
+\end{theorem}
+Examples include arbitrary bounded deterministic bond tensors multiplied by a separate independent fair sign on each long pair. Different coefficients of the same tensor need not be independent.
+
+\begin{proof}
+Pad matrices with zeros if necessary. For $L>R_0$ split the rows at $b$ into blocks $a=0,1,\ldots$ given by $aL\le b-i<(a+1)L$. A fixed label block $B_a$ has at most $L$ rows and columns. Its independent centered entries are bounded by
+$K_1 ((1+a)L)^{-\alpha}=:s_a$.
+For real Euclidean unit vectors $u,v$, convexity of the exponential on the bounding interval and centering imply
+\[
+ \av e^{t u^{\mathsf T} B_a v}
+ \le\prod_{i,j}\cosh(t u_i v_j s_a)\le e^{t^2 s_a^2/2}.
+\]
+The resulting two-sided tail at $z s_a$ is at most $2e^{-z^2/2}$. Each unit sphere has a $1/4$-net of size at most $9^L$ by packing disjoint balls of radius $1/8$ in the ball of radius $9/8$. Approximating both arguments costs at most half the operator norm. Therefore
+\[
+ \Prob\{\norm{B_a}>2D(1+a)\sqrt L\,s_a\}
+ \le 2\cdot 9^{2L}\exp[-D^2(1+a)^2 L/2].
+\]
+Declare $(b,L)$ bad if any block or label fails this test. Given any fixed large $H_*>0$, choosing $D$ large enough and summing the tails gives $\Prob\{(b,L)\text{ bad}\}\le e^{-H_* L}$. On success, a vector of maximum norm one has Euclidean norm at most $\sqrt L$ in each block, hence the left side of \eqref{regular} is at most
+\[
+ 2D K_1 L^{1-\alpha}\sum_{a\ge0}(1+a)^{1-\alpha}.
+\]
+The series converges since $\alpha>2$. For $L\le R_0$ the deterministic absolute column sums give $C L^{3/2-\alpha}$, absorbed by increasing $K_0$. Declare no bad events at those scales.
+
+\medskip\noindent\textbf{Counting losses with dependent cuts.}
+Call a cut marked if it has a bad scale. Scan $x,\ldots,y-1$ from left to right. At the first remaining marked $b$, select one bad $L$ and skip the next $2L$ positions including $b$. Continue until none remain. If at least $r/2$ cuts are marked then the resulting disjoint intervals $[b,b+2L)$ have $\sum L\ge r/4$. For a fixed list, its bad events are independent because their receiver columns $[b+L,b+2L)$ are disjoint. This uses independence by pair even when their sending sites overlap. Taking a union bound over deterministic disjoint lists, then dropping the disjointness only in the sum of the numerical weights, gives
+\begin{align*}
+ \Prob\{\text{at least }r/2\text{ marked}\}
+ &\le e^{-H_* r/8}
+  \sum_{\text{disjoint lists}}\prod_{(b,L)} e^{-H_*L/2}\\
+ &\le e^{-H_* r/8}\left(1+\sum_{L\ {\rm dyadic}}e^{-H_* L/2}\right)^r
+ \le e^{-c r}.
+\end{align*}
+The last inequality holds for large fixed $H_*$. All unmarked cuts are regular. Apply Theorem~\ref{count} with $n\ge r/2$, adjusting the velocity and prefactor. Block tests on the infinite sample use countably many finite matrices. Passing every test at a cut persists on every finite restriction by compression, proving the simultaneous assertion.
+\end{proof}
+
+\medskip\noindent\textbf{Consequences and quantifiers.}
+Summing the exceptional probabilities over distances shows that almost surely, for any fixed origin, the estimate holds for every sufficiently distant target in the positive direction. The reverse direction follows by exchanging probes and reversing time. On a finite chain of length $N_0$, a union bound gives simultaneous control at all separations at least $C_p\log(2N_0)$ except on an event of probability at most $N_0^{-p}$ for any fixed $p>0$. These statements allow rare stretches of atypical bonds somewhere on an infinite chain. They give no uniform assertion over every deterministic choice of the signs.
+\par\medskip\noindent\textbf{A deterministic component.}
+The proof also allows a fixed background for which at least $\eta r$ cuts are regular with a uniform constant, even if the other cuts fail every useful bound. Add the independent centered long bonds above, assuming the component bounds up to fixed constants and the original norm envelope for the sum. Use the scan to exclude $\eta r/2$ or more marked cuts. The exponent $-H_* r/8$ becomes $-H_*\eta r/8$, still sufficient on increasing $D$ with $\eta$ fixed. At each surviving background cut, \eqref{regular} follows by the triangle inequality. Thus the same conclusion holds with constants depending on $\eta$ and the background bound. This argument concerns the coefficients of the total Hamiltonian. No commutativity between these components is needed.
+
+For example, use the chain $1,\ldots,4m$ with probes at its ends. On the middle $2m$ sites put positive $Z_i Z_j$ couplings $(j-i)^{-\alpha}/3$ on all pairs. Throughout the chain add nearest-neighbor $X_iX_{i+1}/3$ and bounded transverse fields. All cuts outside the middle interval obey \eqref{regular} uniformly. In the middle, choosing two groups of order $m$ sites separated by a buffer of order $m$ gives $D(b,b')\ge c m^{3/2-\alpha}$ by testing ones. For $\alpha\le5/2$ no integrable nonincreasing envelope uniform over this family is possible in the all-cuts criterion of \cite[Sec.~13]{four}. Theorem~\ref{count} gives a linear window for the end probes. One may further add independent centered bonds of norm at most $(j-i)^{-\alpha}/3$ throughout the chain and retain the high-probability conclusion.
+
+\sect{11. Checks and scope}
+The accompanying program enumerates every path through $m=8$ using exact rational arithmetic for the scalar weights. It separately uses three senders and one receiver at $L=1$ to compare \eqref{coefficient} and \eqref{echoform} with direct diagonalization. The small example tests the finite-matrix identities. It does not sample the asymptotic shell family. For $a=1/4$, $w_1=1/32$, $q_1=0.47$, $\kappa=(0.00066,-0.00020,-0.00046)$, $g=0.0013$ and $u=0.78$, the errors are as follows.
+\begin{center}
+\begin{tabular}{rcc}
+\hline
+$h$ & Maximum polar splitting error & $\norm{W_h(u)-W(u)}$\\
+\hline
+$8\cdot10^{-3}$ & $1.02\cdot10^{-3}$ & $0.1092$\\
+$2\cdot10^{-3}$ & $6.37\cdot10^{-5}$ & $0.3137$\\
+$5\cdot10^{-4}$ & $4.00\cdot10^{-6}$ & $0.05895$\\
+$10^{-6}$ & $1.59\cdot10^{-11}$ & $0.0003433$\\
+\hline
+\end{tabular}
+\end{center}
+The splitting error compares the signed gap divided by $2h^m A_m$ with $a_e/A_m$. The last line uses 55-digit arithmetic for the eigenvalues and phases. At the smaller gaps double precision loses accuracy in the subtraction. Convergence need not be monotone. The code also checks the projection at $\beta=0.41$. These diagnostics provide no uniform spectral-gap estimate and none is used.
+
+A separate finite check exhausts the $4^9$ assignments with each position unmarked or marked at one of $L=1,2,4$. It checks disjoint receiver sets and coverage, and tests the matrix and spatial inequalities on finite inputs. The Lean supplement proves the interval selection lemma for arbitrary finite marked sets and positive integer scales, together with several algebraic and scalar inequalities. The spectral, thermal and dynamical arguments in this note are mathematical proofs on paper. This is a research note about a sufficient condition for \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-2714}{PC-2714}. For unrestricted interactions the linear window for $2<\alpha\le5/2$ remains unresolved here. The units $J=1$ cause no restriction, since for $J>0$ one rescales $H$ by $1/J$, time by $J$ and inverse temperature by $J$. For $J=0$ the commutator vanishes.
+
+\begin{thebibliography}{1}
+\bibitem{four} Z. Zhang, \emph{Thermal light cones from dressed cuts in long-range quantum spin chains}, research note 4, accompanying manuscript. See Sections 2, 6, 7, 12 and 13.
+\bibitem{five} Z. Zhang, \emph{Motion of an operator front in a thermal spin chain with long-range interactions}, research note 5, accompanying manuscript. See in particular Sections 2--4 and Proposition 7.
+\end{thebibliography}
+\end{document}

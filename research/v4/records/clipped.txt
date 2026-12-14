@@ -1,0 +1,6 @@
+beta=0.3 reduced_map=1.229e-15 transport=3.880e-15
+beta=1 reduced_map=3.017e-15 transport=7.481e-15
+beta=2 reduced_map=3.031e-15 transport=8.908e-15
+beta=4 reduced_map=3.700e-15 transport=5.432e-15
+beta=6 reduced_map=3.201e-15 transport=3.757e-15
+PASS noncommuting clipped transport and reduced identity

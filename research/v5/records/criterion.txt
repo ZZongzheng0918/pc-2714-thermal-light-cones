@@ -1,0 +1,10 @@
+alpha=2.05 beta=0 coefficient_error=7.15e-17 readout=[1.00000,1.00000] D=0.1414 speed_norm=0.6852
+alpha=2.05 beta=0.04 coefficient_error=5.56e-17 readout=[0.99693,1.00149] D=0.1414 speed_norm=0.6850
+alpha=2.05 beta=0.3 coefficient_error=3.28e-17 readout=[0.97657,1.01038] D=0.1414 speed_norm=0.6854
+alpha=2.5 beta=0 coefficient_error=2.94e-17 readout=[1.00000,1.00000] D=0.1249 speed_norm=0.5759
+alpha=2.5 beta=0.04 coefficient_error=3.04e-17 readout=[0.99882,1.00181] D=0.1249 speed_norm=0.5759
+alpha=2.5 beta=0.3 coefficient_error=4.83e-17 readout=[0.99122,1.01305] D=0.1249 speed_norm=0.5760
+alpha=2.87 beta=0 coefficient_error=5.11e-17 readout=[1.00000,1.00000] D=0.1303 speed_norm=0.5959
+alpha=2.87 beta=0.04 coefficient_error=5.11e-17 readout=[0.99831,1.00197] D=0.1303 speed_norm=0.5965
+alpha=2.87 beta=0.3 coefficient_error=3.56e-17 readout=[0.98563,1.01548] D=0.1303 speed_norm=0.6019
+PASS 81 signed coefficient tests and 162 readout comparisons

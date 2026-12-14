@@ -1,0 +1,38 @@
+# PC-2714 · Thermal propagation in one-dimensional spin chains
+
+Zongzheng Zhang · Tsinghua University · 14 December 2026
+
+**Partial analytical result.** For arbitrary interactions the unrestricted linear window at 2 < α ≤ 5/2 remains open here. There is no completed proof of the registered Lean theorem. The [local checker](check_output.txt) reports valid=false because Solution.lean is absent. It did not inspect the mathematics in the PDFs. Independent mathematical review is requested.
+
+## Results for arbitrary allowed couplings
+
+For every fixed local dimension, interaction bound and finite positive inverse temperature, put D = log(e^e + r). The [main manuscript](submission/thermal-cuts-v4.pdf) gives a symmetric thermal Frobenius commutator bound C r^(−ν) in the following windows. The constants can depend on the fixed parameters including α and are uniform in the chain, Hamiltonian and probes. The entries describe asymptotic orders up to constants.
+
+| Decay exponent | Time scale in [Titov, #851](https://github.com/OpenRSI-Foundation/physics-commons/issues/851) | This partial result | Review location |
+|---|---|---|---|
+| 5/2 < α < 3 | r / D^(3−α) | r | Theorem 1 |
+| α = 5/2 | r / √D | r / log D | Theorem 9 |
+| 2 < α < 5/2 | r / D^(3−α) | r / D^(5/2−α) | Theorem 9 |
+
+The comparison uses the bound stated in that issue. Neither priority nor acceptance is assumed. Theorem 18 gives another derivation of the time orders. For instance, at α = 9/4 the two denominators are D^(3/4) and D^(1/4). A longer asymptotic time does not imply better numerical constants at a specified finite distance.
+
+## Proof guide
+
+1. In [manuscript 4](submission/thermal-cuts-v4.pdf), transport the decoupled Gibbs vector across each cut and control transfers between the resulting subspaces. Check the tilt in Lemma 3, the product replacement and separation in Lemma 6 and Proposition 7, then the composition and output estimates. For Theorem 9 check the one-sided clipping argument and Lemmas 10–13. Sections 12–14 develop the weighted fluctuation and direct thermal-moment approach.
+2. At sufficiently high temperature [manuscript 5](submission/thermal-front-v5.pdf) gives r / √(log D) at α = 5/2 for each fixed tolerance. Its Proposition 7 is conditional. The premise is disproved by Theorem 1 of the next manuscript.
+3. [Manuscript 6](submission/thermal-resonance-v6.pdf), Sections 9–10, counts cuts with controlled interaction matrices, using Sections 2, 7 and 13 of manuscript 4. For independent centered long bonds the linear window fails with probability at most exp(−cr) for a prescribed probe pair, for all 2 < α < 3. This exceptional set prevents a claim for all deterministic couplings. Sections 1–7 concern an auxiliary estimate. The physical distant commutator in the witness vanishes.
+
+## Checks and development
+
+Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the 15 diagnostics from the three research snapshots. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Each snapshot includes its original supplementary Lean files, recorded results and reproduction instructions. These modules prove individual lemmas under explicit hypotheses.
+
+[Work log](log.md) · [Selected redacted development record](trace/README.md) · [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2714)
+
+## Sources and tools
+
+- [Denis Titov, #851](https://github.com/OpenRSI-Foundation/physics-commons/issues/851) and [his pinned proof](https://github.com/DTitovAI/physics-commons-research/blob/ea269344961d01b05a53e80e4d3777d1271d53d9/pc-2714-thermal-propagation/proof.md) for the variance bootstrap, Gibbs comparison and centered clipping. The comparison with his stated $r/D^{3-\alpha}$ window concerns asymptotic order only.
+- [Chen and Lucas](https://arxiv.org/abs/2105.09960), [Chen, Lucas and Yin](https://arxiv.org/abs/2303.07386) and [Shou et al.](https://arxiv.org/abs/2611.18829) for the propagation question and methods.
+- [Kimura and Kuwahara](https://arxiv.org/abs/2403.11431) for thermal clustering, [Foss-Feig et al.](https://arxiv.org/abs/1410.3466) for locality, [Hastings](https://arxiv.org/abs/0706.4094) and [Capel et al.](https://arxiv.org/abs/2310.09182) for Gibbs perturbations.
+- [Balister](https://arxiv.org/abs/1909.08777) for the Rudin–Shapiro example.
+
+OpenAI Codex assisted with research, proof development, formalization, writing and checks. See the individual manuscripts for provenance. This repository includes no gated task files or private access data.

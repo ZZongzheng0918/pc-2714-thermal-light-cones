@@ -1,0 +1,15 @@
+beta=0.20 top_cov=1.33259 max_sampled_log_mgf_ratio=0.61564 reversal_residual=1.11e-16
+beta=1.00 top_cov=2.71802 max_sampled_log_mgf_ratio=0.99012 reversal_residual=8.33e-17
+beta=2.00 top_cov=3.31000 max_sampled_log_mgf_ratio=1.16797 reversal_residual=8.65e-17
+beta=5.00 top_cov=1.49996 max_sampled_log_mgf_ratio=1.26489 reversal_residual=8.4e-17
+L    scaled_forward   scaled_reverse  scaled_spectral_lower_bound
+  16       0.071031         0.058437          0.115907
+  32       0.044923         0.042735          0.085099
+  64       0.054728         0.049620          0.099094
+ 128       0.052496         0.049849          0.099480
+ 256       0.054270         0.051327          0.102506
+ 512       0.053345         0.050845          0.101675
+1024       0.050440         0.049913          0.099782
+2048       0.052386         0.051119          0.102215
+4096       0.052357         0.051230          0.102458
+PASS exact polarized-sector calculation for 21 signed matrices
