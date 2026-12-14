@@ -11,4 +11,5 @@ for line in (root/"SHA256SUMS").read_text(encoding="utf-8").splitlines():
 for ver in ("v4","v5","v6"):
     folder=root/"research"/ver
     subprocess.run([sys.executable,"-I","-B",str(folder/"reproduce.py")],cwd=folder,check=True)
+subprocess.run([sys.executable,"-I","-B",str(root/"formal"/"examples.py")],cwd=root/"formal",check=True)
 print("All auxiliary checks passed. The registered theorem is not verified.")

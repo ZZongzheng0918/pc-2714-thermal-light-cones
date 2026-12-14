@@ -1,0 +1,13 @@
+n=5, alpha=2.25, beta=0.8, J=K=1, r=4, |t|=0.4
+model         max_pair  min_signal  max_signal  upper
+commuting     0.000000  0.05546229  0.05546229  0.07071068
+nearest       2.000000  0.03132648  0.03132648  0.32231455
+hub           0.420448  0.04324835  0.04324835  0.80000000
+endpoint algebra, Frobenius residuals
+left_quadrature      1.413e-15
+right_quadrature     2.168e-15
+intertwining         1.079e-15
+Gibbs_link           2.722e-15
+transported_pair     2.008e-15
+output_detector      3.394e-15
+reversed sign        1.076e+00 (negative control)

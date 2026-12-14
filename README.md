@@ -4,6 +4,14 @@ Zongzheng Zhang · Tsinghua University · 14 December 2026
 
 **Partial analytical result.** For arbitrary interactions the unrestricted linear window at 2 < α ≤ 5/2 remains open here. There is no completed proof of the registered Lean theorem. The [local checker](check_output.txt) reports valid=false because Solution.lean is absent. It did not inspect the mathematics in the PDFs. Independent mathematical review is requested.
 
+## Lean supplement
+
+[Mathematical guide](formal/ProofNotes.md) · [Source and replay instructions](formal/README.md) · [Lean audit](formal/records/lean.txt)
+
+For every allowed chain and every fixed $2<\gamma<\alpha$, [power_window](formal/src/Power.lean.inc) proves the requested tolerance bound in the smaller window $|t|\le c r^{(\alpha-\gamma)/(\alpha-\gamma+2)}$. The constant is independent of the chain length and the probes. This formal result is weaker than the analytical time scales in the table below.
+
+For $\alpha>5/2$, [upper_of_affine](formal/src/Affine.lean.inc) reduces the full linear window to a Gibbs transport construction and a unit-time estimate on its dressed subspaces. Those inputs are open in Lean. The supplement includes 192 named theorems checked with Lean 4.35.0 and Mathlib. Their axiom reports do not discharge hypotheses in theorem statements. The three PDFs in `submission/` are unchanged.
+
 ## Results for arbitrary allowed couplings
 
 For every fixed local dimension, interaction bound and finite positive inverse temperature, put D = log(e^e + r). The [main manuscript](submission/thermal-cuts-v4.pdf) gives a symmetric thermal Frobenius commutator bound C r^(−ν) in the following windows. The constants can depend on the fixed parameters including α and are uniform in the chain, Hamiltonian and probes. The entries describe asymptotic orders up to constants.
@@ -24,7 +32,7 @@ The comparison uses the bound stated in that issue. Neither priority nor accepta
 
 ## Checks and development
 
-Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the 15 diagnostics from the three research snapshots. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Each snapshot includes its original supplementary Lean files, recorded results and reproduction instructions. These modules prove individual lemmas under explicit hypotheses.
+Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the 15 diagnostics from the three research snapshots and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Each snapshot includes its original supplementary Lean files, recorded results and reproduction instructions. These modules prove individual lemmas under explicit hypotheses.
 
 [Work log](log.md) · [Selected redacted development record](trace/README.md) · [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2714)
 

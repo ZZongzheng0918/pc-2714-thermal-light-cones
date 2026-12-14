@@ -1,0 +1,9 @@
+# Development of the Lean supplement
+
+This is a retrospective technical summary of work on 14 December 2026. It supplements the earlier trajectory with links to the checkable artifacts. It omits private paths, user messages, credentials, and gated definitions.
+
+1. The [first stage](../formal/src/Ballistic.lean.inc) assembled the non-nested projection recurrence. [Spin](../formal/src/Spin.lean.inc) connected it to the task's actual observable and norm definitions. This yielded conditional upper-range results and complete results for structured families.
+2. The [second stage](../formal/src/Power.lean.inc) removed distant bonds only at selected cuts. Bounding their cost and evolving the remaining layers gave a polynomial window for general couplings. This argument does not yield the registered linear time scale.
+3. The [filter calculation](../formal/src/Gaussian.lean.inc) moved the frequency approximation to the decoupled Hamiltonian. Transporting the two operators separately gave an exact output identity. Reversing the sign in the phase failed the finite-dimensional test as expected. See the [residuals](../formal/records/examples.txt).
+4. The [ODE bounds](../formal/src/FlowBounds.lean.inc) show how to handle normalization, inverse transport and distant probe errors given the equations and Gibbs congruence. The [remaining hypothesis](../formal/src/Affine.lean.inc) includes existence of the required flows and the one-step bound. These are substantive open obligations.
+5. The combined local input was checked with Lean 4.35.0. After extracting the portable archive, the reconstructed input was byte-identical to the checked file. The [audit](../formal/records/lean.txt) records the input digest and the axiom dependencies of all 192 declarations. No full solution was produced by that run.

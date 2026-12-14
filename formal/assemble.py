@@ -1,0 +1,107 @@
+"""Assemble the PC-2714 research lemmas using the authorized local task."""
+from pathlib import Path
+import argparse
+import hashlib
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parent
+TASK_SHA = "648ca906d5827e18c3e72d6155a44cadff7ac74dd4be2ed668b7effaaf214e88"
+PARTS = ("Propagation.lean", "Ballistic.lean.inc", "Spin.lean.inc",
+         "Upper.lean.inc", "Commuting.lean.inc", "Dressing.lean.inc",
+         "Layers.lean.inc", "Nearest.lean.inc", "Hub.lean.inc",
+         "Gaussian.lean.inc",
+         "Probe.lean.inc",
+         "Fiber.lean.inc",
+         "CutCost.lean.inc",
+         "Buffers.lean.inc",
+         "Mesh.lean.inc",
+         "Power.lean.inc",
+         "EdgeLocal.lean.inc",
+         "Average.lean.inc",
+         "Path.lean.inc",
+         "Reduction.lean.inc", "FlowBounds.lean.inc", "Affine.lean.inc")
+STANDARD = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def assemble(challenge):
+    raw = challenge.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != TASK_SHA:
+        raise ValueError("Unrecognized task revision. Check the SHA-256 of Challenge.lean.")
+    task = raw.decode("utf-8")
+    defs = task[task.index("open scoped"):task.index(
+        "open PC002714 in\ntheorem linear_thermal_frobenius_light_cone")]
+    parts = []
+    names = []
+    for part in PARTS:
+        text = (ROOT / "src" / part).read_text(encoding="utf-8")
+        if part == PARTS[0]:
+            assert text.startswith("import Mathlib\n")
+            text = text[len("import Mathlib\n"):]
+        if re.search(r"\b(?:sorry|admit|axiom|native_decide|unsafe)\b", text):
+            raise ValueError("Unexpected proof escape in " + part)
+        # All declarations here are named and occur at the start of a line.
+        ns = []
+        for line in text.splitlines():
+            if line.startswith("namespace "):
+                ns.append(line.split()[1])
+            elif line.startswith("end ") and ns and line.split()[1] == ns[-1]:
+                ns.pop()
+            else:
+                m = re.match(r"^(?:@\[[^]]+\] )?theorem (\S+)", line)
+                if m:
+                    names.append(".".join(ns + [m[1]]))
+        if ns:
+            raise ValueError("Unclosed namespace in " + part)
+        parts.append(text.strip())
+    if not names or len(names) != len(set(names)):
+        raise ValueError("Missing or duplicate declarations")
+    audit = "\n".join("#print axioms " + name for name in names)
+    return "import Mathlib\n\n" + defs + "\n\n".join(parts) + "\n\n" + audit + "\n", names
+
+
+def audit_log(log, names):
+    if any(word in log for word in ("sorryAx", "error:", "error(", "warning:")):
+        raise ValueError("Unexpected diagnostics")
+    entries = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", log)
+    seen = set(re.findall(r"'([^']+)' does not depend on any axioms", log))
+    for decl, deps in entries:
+        extra = {x.strip() for x in deps.split(",")} - STANDARD
+        if extra:
+            raise ValueError((decl, extra))
+        seen.add(decl)
+    if set(names) != seen:
+        raise ValueError("Mismatched theorem list " + str(set(names) ^ seen))
+    print("Axioms checked for", len(seen), "theorems")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("challenge", type=Path)
+    p.add_argument("--check", action="store_true", help="Run Lean with Mathlib on LEAN_PATH")
+    p.add_argument("--record", action="store_true", help="Compare input and names with recorded run")
+    args = p.parse_args()
+    src, names = assemble(args.challenge)
+    target = ROOT / "tmp" / "FilterAudit.lean"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    data = src.encode("utf-8")
+    target.write_bytes(data)
+    digest = hashlib.sha256(data).hexdigest()
+    print("Generated locally", target.name, len(data), "bytes", digest, len(names), "theorems", flush=True)
+    if args.record:
+        record = (ROOT / "records" / "lean.txt").read_text(encoding="utf-8")
+        if digest + "  FilterAudit.lean" not in record:
+            raise ValueError("Different assembled input")
+        audit_log(record, names)
+    if args.check:
+        result = subprocess.run(["lean", "-j4", target.name], cwd=target.parent,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        log = result.stdout.decode("utf-8")
+        sys.stdout.write(log)
+        result.check_returncode()
+        audit_log(log, names)
+
+
+if __name__ == "__main__":
+    main()
