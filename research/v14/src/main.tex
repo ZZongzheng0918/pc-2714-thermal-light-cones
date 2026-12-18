@@ -1,0 +1,557 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Thermal moments on subintervals and propagation in a spin chain},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{12pt}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 18 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Thermal moments on subintervals}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom\linespread{1.13}
+
+\newcommand{\wt}[1]{\langle #1\rangle}
+\newcommand{\h}[1]{\lVert #1\rVert_\rho}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sg}{\sigma}
+
+\newcommand{\Cs}{\mathcal C}
+\newcommand{\Ls}{\mathcal D}
+\newcommand{\pol}{\mathrm{pol}}
+\newcommand{\plus}{\boldsymbol{+}}
+\newcommand{\minus}{\boldsymbol{-}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Nq}{\mathcal N}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Frob}{\mathrm{HS}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SC}{\mathcal C}
+\newcommand{\Ncal}{\mathcal N}
+\newcommand{\var}{\vartheta}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\cut}{\mathsf{P}}
+\newcommand{\pa}{\mathsf Z}
+\newcommand{\px}{\mathsf X}
+\newcommand{\bR}{\mathcal R}
+\newcommand{\bD}{\mathcal D}
+\newcommand{\xH}{\mathsf H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\hh}[1]{\lvert #1\rvert_2}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ddotX}{\mathcal X''}
+\newcommand{\J}{\mathcal J}
+\newcommand{\bbE}{\mathbb E}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\LL}{\log(\e+r)}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\suf}{\mathcal M}
+\newcommand{\bud}{\mathcal E}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\ecrit}{b_*}
+\newcommand{\Mix}{\mathcal F}
+\newcommand{\avI}{\mathop{\mathrm{av}}}
+\begin{document}\color{ink}
+\noindent{\fontsize{22}{25}\selectfont\bfseries Thermal moments on subintervals\\[2pt]and propagation in a spin chain}\par
+\smallskip\noindent{\sffamily Zongzheng Zhang\enspace $\cdot$\enspace Tsinghua University\enspace $\cdot$\enspace Research note 14}\par
+
+\medskip\noindent\textbf{Abstract.}
+We give a smaller logarithmic loss for the symmetric thermal light cone at fixed positive temperature. For $2<\alpha<5/2$, the exponent in the time denominator can be taken arbitrarily close from above to $(5/2-\alpha)/[\alpha-1+(\alpha-2)^2]$. We allow arbitrary interactions under the power-law bound. The proof keeps a thermal moment only on the region to the right of a previous cut. All earlier degrees of freedom enter with their Hilbert--Schmidt norm. Moving this cut reduces the moment growth rate. Further cuts split the sending region according to which moment is available. An iteration on the duration of a propagation step gives the improved exponent. We also bound the half-slot correlation from note 13 and prove decay of the exit samples on a growing interval of indices. A strictly linear window remains open.
+
+\sect{1. The estimate}
+Let $\Lambda$ be a finite integer interval with fixed local dimension and
+\[
+ H=\sum_i h_i+\sum_{i<j}h_{ij},\qquad
+ \norm{h_i}\le J,\qquad \norm{h_{ij}}\le J|i-j|^{-\alpha}.
+\]
+The terms are self-adjoint, supported on the indicated sites. Set
+$\rho_H=\e^{-\beta H}/\tr\e^{-\beta H}$, $\Omega_H=\sqrt{\rho_H}$, $\beta>0$,
+$U(t)Z=\e^{\ii tH}Z\e^{-\ii tH}$, and let $\HS{\cdot}$ be unnormalized Hilbert--Schmidt norm. Throughout the propagation argument set
+\begin{equation}\label{exponents}
+ p=\alpha-1,\qquad s=p-1/2,\qquad b_0=1-s,\qquad D_p=p+(p-1)^2,\qquad \ecrit=b_0/D_p .
+\end{equation}
+The scale $\LL$ depends on probe separation $r$, regardless of the size of the containing interval.
+
+\paragraph{How to read the note.}
+Theorem~\ref{thmain} gives the physical time window. Lemma~\ref{pace} is the moving-cut estimate, and Proposition~\ref{iteration} uses it recursively. For the exit observable of \cite{thirteen}, Theorem~\ref{corr} controls the paired outputs and \eqref{newsample} states the new range of phase indices. The scope is a partial analytical result on \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-2714}{Physics Commons PC-2714}.
+
+\newpage
+\begin{theorem}\label{thmain}
+Fix $2<\alpha<5/2$ and $\ecrit<b<b_0$. There are $C,c,\nu>0$ depending only on these fixed parameters, $J,\beta$ and local dimension such that, for any two single-site contractions $A_x,B_y$ separated by $r\ge2$,
+\begin{equation}\label{cone}
+ \boxed{\displaystyle
+ \HS{\rho_H^{1/4}[U(t)A_x,B_y]\rho_H^{1/4}}\le C r^{-\nu}
+ \quad\text{for}\quad |t|\le c r/(\LL)^b.}
+\end{equation}
+For $z_0=A_x\Omega_H$ the same bound holds for $\HS{Q_i U(t)z_0}$ at cuts a fixed positive fraction of $r$ ahead of $x$ and at most $r$ away, orienting from $x$ towards $y$. Here $Q_i$ is defined below. Constants in this version may depend on the fraction.
+\end{theorem}
+
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}
+\hline
+$\alpha$ & Earlier $b_0$ & First step & Second step & Limit $\ecrit$\\\hline
+$9/4$ & $1/4$ & $8/37$ & $16/79$ & $4/21$\\
+$7/3$ & $1/6$ & $9/62$ & $27/202$ & $3/26$\\\hline
+\end{tabular}
+\end{center}
+The earlier exponent is from \cite[Sec.~14]{four}. The limit in the last column is excluded. The constants can depend on the number of iterations. At $\alpha=5/2$ the earlier divisor $1+\log\log(\e+r)$ still applies. The iteration below does not improve that endpoint.
+
+\paragraph{Where the improvement occurs.}
+A previous estimate uses a global moment threshold of order $\log r$ even for very short stages. Suppose instead a time interval of length $h$ begins with a vector in a cut space. The moment on the isolated right region costs only a constant at entry, and grows by at most $\exp(C h)$ during that interval. Advancing the mark by $v$ sites per time unit improves this to a cost of order $\exp(C h v^{1-p})$. Couplings from the part of the chain to its left still need the old threshold. We pay this cost over a macroscopic fraction of the current gap. This separation is used again inside the shorter step.
+
+The proof uses the dressed cuts, local commutator bounds, thermal concentration and scalar composition lemma of \cite{four}, included in the bundle. Sections 2--6 establish the new norm, the estimate with several cuts and the iteration. Sections 7--10 return to the physical outputs.
+
+\newpage
+\sect{2. A thermal norm to the right of a cut}
+For a cut $u$ write $H=F+K$, where $K$ contains its crossing bonds. The transport $S$ is the value at one of
+\[
+ S'(v)=-\tfrac\beta4\int_{\mathbb R}g_{\beta/2}(w)
+      U_{F+vK}(w)K\,\dd w\, S(v),\qquad S(0)=1,
+ \qquad \widehat g_c(\omega)=\frac{\tanh(c\omega/2)}{c\omega/2}.
+\]
+Use the continuous value at zero. The kernel has an exponential moment of positive order. Write $G(Z)=SZS^*$ and let $P_u$ project orthogonally onto the range of $G(Y\otimes\Omega_{>u})$ for arbitrary $Y$ on the left. All Gibbs factors on subintervals use the isolated Hamiltonians. Put $Q_u=1-P_u$. These are precisely the cuts of \cite[Sec.~4]{four}. Integer rounding extends them to real indices.
+
+Choose a second cut $a\le u$, possibly the empty prefix denoted by $-\infty$. Write $L=\Lambda_{\le a}$ and $R=\Lambda_{>a}$. In a Hilbert--Schmidt orthonormal basis $(e_j)$ of the matrices on $L$, write $Z=\sum_j e_j\otimes Z_j$. Let $\mathcal R_a Z$ be the rectangular row matrix $[Z_1\ Z_2\ \cdots]$. For $0<q<1/2$, $1/k_q=1/2-q$, set
+\begin{equation}\label{defM}
+ \suf_{a,q}(Z)=\max_{W=Z,Z^*}
+          \norm{\rho_R^{-q}\mathcal R_a W}_{k_q}.
+\end{equation}
+The Schatten norms use ordinary trace. Changing the prefix basis multiplies the row on the right by a unitary. At $q=0$ this gives Hilbert norm. For $a=-\infty$ it is the global two-sided norm $N_q$ of \cite[Sec.~14]{four}. H\"older gives $\HS{Z}\le\suf_{a,q}(Z)$. If $E$ is a spectral projection acting only in $R$,
+\begin{equation}\label{event}
+ \max\{\HS{E Z},\HS{Z E}\}\le(\tr\rho_R E)^q \suf_{a,q}(Z).
+\end{equation}
+Indeed use $\norm{E\rho_R^q}_{1/q}\le(\tr\rho_R E)^q$ by scalar Jensen on the compression. The row representation keeps the cost independent of the dimension of the prefix. All estimates apply also on isolated subintervals with the cut restricted accordingly.
+
+\newpage
+\begin{lemma}\label{norms}
+For one sufficiently small fixed $q>0$, uniformly in $a\le u$,
+\begin{align}
+ \suf_a(U(t)Z)&\le \e^{C|t|}\suf_a(Z),&
+ \suf_{-\infty}(U(t)Z)&=\suf_{-\infty}(Z),\label{grow}\\
+ \suf_a(P_u Z)+\suf_a(Q_u Z)&\le C\suf_a(Z),&
+ \suf_u(P_u Z)&\le C\HS{Z}.\label{start}
+\end{align}
+We suppress $q$ in $\suf_a$. The last estimate uses the new cut $u$ in the norm, even if $Z$ has no previous moment bound.
+\end{lemma}
+\begin{proof}
+For each of the two row norms separately, changing the density on $R$ by a bounded sum of one- and two-site perturbations costs a bounded factor at small weight, by the short imaginary-time estimate in \cite[Secs.~10,14]{four}. We give details about uniformity of the other maps.
+
+A norm-one linear operator on the Hilbert space of prefix matrices acts on the row by a contraction on the block index. For multiplication on $R$ by a local matrix $D$, the row sees either left multiplication by $\rho_R^{-q}D\rho_R^q$ or right multiplication by repeated copies of $D$. These have uniformly bounded cost at sufficiently small weight $q_0$ for unit local matrices. The other row norm uses adjoints. A two-site term crossing the mark $a$ has a product expansion of bounded length with cost proportional to its norm since the local dimension is fixed.
+
+Free evolution separated at $a$ is isometric, and the crossing generator is bounded by the sum of crossing term norms, uniformly finite for $\alpha>2$. The interaction picture therefore gives \eqref{grow}. With the matching isolated density the same assertion holds on any interpolating Hamiltonian in a transport. At its Hilbert endpoint the norm is one. Interpolation gives $\exp(Cq |t|/q_0)$ for $0<q\le q_0$. For a different but uniformly comparable density include a constant from the change of weight. For clarity, the row map is a linear identification with the entire rectangular matrix space. Apply the Schatten three-lines argument to
+\[
+ X\longmapsto \rho_R^{-zq_0}\mathcal R_a
+           T\mathcal R_a^{-1}(\rho_R^{zq_0}X)
+\]
+at $\operatorname{Re}z=0,1$, using the conjugate operator $W\mapsto T(W^*)^*$ for the second norm. Imaginary powers are unitary. The proof with singular values in \cite[Sec.~14]{four} works for rectangular matrices, or one may use zero padding.
+
+\newpage
+A left or right multiplier by a rotated crossing term is a composition of two opposite evolutions with the original multiplier between them. Its norm in either row space costs at most $C\exp(C' q |w|)$ times the term norm. Choose the weight small enough for this to be integrable against the transport kernel, then integrate the transport equation. This bounds $G,G^*$ and their inverses. Adjoints of the generators have the same multiplier bounds.
+
+For the undressed projection $E$ at $u$, first separate the density on $R$ at $u$. Tensoring with the isolated final Gibbs vector preserves either norm by the Schatten product formula. Contraction with that vector is also contractive. On the weighted row it pairs the extra square factor with $\rho_{>u}^{1/2+q}$, of dual norm one. This follows by testing against any dual rectangular matrix tensored with the extra factor. Thus $E$ is bounded. This argument applies also to taking the left coordinate of a vector in the undressed space.
+
+To handle orthogonality after transport, let $T=EG^*GE+(1-E)$. Its Hilbert spectrum stays between fixed positive constants. Choose $\lambda>0$ with $\norm{1-\lambda T}_{2\to2}\le\theta<1$. The previously proved bounds at a positive weight give a constant $K$ on each weighted row space. Interpolate to a small fraction $\eta$ of this weight so that $\theta^{1-\eta}K^\eta<1$. A geometric series bounds $T^{-1}$ there. The formula $P_u=GE T^{-1}EG^*$ proves the first part of \eqref{start}. Finally $G^{-1}P_uZ=Y\otimes\Omega_{>u}$ with $\HS Y\le C\HS Z$. The row norm with mark $u$ equals $\HS Y$ before restoring $G$. This proves the last part.
+\end{proof}
+
+
+\newpage
+\sect{3. Advancing the cut without a constant loss per step}
+It matters which equivalent norm is used when a cut moves. For $A\ge0$ supported on $R$ put
+\[
+ d_H(A)=\norm{\rho_H^q A\rho_H^q}_{1/(2q)},\qquad
+ \widetilde\suf_a(Z)=
+ \max_{Y=Z,Z^*}\sup_{0\ne A\ge0,\ \supp A\subset R}
+       \frac{\HS{A^{1/2}Y}}{\sqrt{d_H(A)}} .
+\]
+This norm decreases as $a$ advances. Replacing the density by the product across $a$ gives exactly $\suf_a$ by Schatten duality on the positive matrix $\rho_R^{-q}(\mathcal R_a Y)(\mathcal R_a Y)^*\rho_R^{-q}$. The two denominators are uniformly comparable by the short imaginary-time comparison on both sides. Thus the two norms are uniformly equivalent. Only the global denominator is used at consecutive steps.
+
+\begin{lemma}\label{pace}
+There are fixed $v_*,C$ such that for $v\ge v_*$, $T\ge1$, $|t|\le T$ and $a+vT$ still inside the interval,
+\begin{equation}\label{move}
+ \suf_{a+vT}(U(t)Z)\le C\exp(C T v^{1-p})\suf_a(Z).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First advance an integer distance $l$ in a sufficiently short time $|\tau|\le\tau_0$. Separate the Hamiltonian at $a$, writing $H=F+K$, and write the unitary on spins as
+\[
+ \e^{\ii\tau H}=W(\tau)\e^{\ii\tau F},\qquad
+ W'(\tau)=\ii W(\tau) U_F(\tau) K .
+\]
+There is a unitary $W_0$ supported on sites up to $a+l$ such that $E=W-W_0$ has the following bounds with $\epsilon=C l^{1-p}$,
+\begin{align}
+ \norm{\rho_H^{\pm q} E\rho_H^{\mp q}}&\le\epsilon,\label{err1}\\
+ E=\sum_j B_j\otimes D_j,\qquad
+ \sum_j \norm{B_j}\norm{\rho_R^{-q}D_j\rho_R^q}&\le\epsilon.\label{err2}
+\end{align}
+Here $B_j$ acts on the prefix and $D_j$ on $R$. To verify both assertions, use the maximum of the two global conjugated operator norms, the ordinary operator norm and the infimum of the product cost in \eqref{err2}. This is a submultiplicative norm. The infimum is understood up to an arbitrarily small slack.
+
+\newpage
+Take $W_0$ from the same differential equation with the generator restricted by deleting all terms of $F,K$ touching sites beyond $a+l$. In the commutator series for $U_F(\tau)K$, a nonzero term of order $n$ is a connected list of the first bond and $n$ further terms, each touching the existing support. Terms missing from the restricted series reach beyond $a+l$ and contain a bond of length at least $l/(n+1)$. The first bond crosses $a$. Its total norm sum is bounded and its tail at length $L$ is $O((1+L)^{1-p})$. Each subsequent choice has norm sum $O(n'+2)$ at step $n'+1$ and tail $O((n'+2)(1+L)^{-p})$. Marking the long choice and using the weaker first tail suffices.
+
+After expanding the local terms in products, each product of $n+1$ local factors costs at most $C^{n+1}$ times its coefficient in the indicated norm. This follows from the small imaginary-time bound for individual factors and submultiplicativity, including on the isolated suffix. The commutators and basis expansions cost only another exponential. Thus the generator difference is bounded by
+\[
+ C l^{1-p}\sum_{n\ge0}(C|\tau|)^n(n+2)^{p+3}.
+\]
+The factorial in the series cancels the product of support sizes up to a polynomial. The unrestricted and restricted generators themselves have bounded norm for small $\tau_0$. Integrating the two equations gives \eqref{err1}--\eqref{err2}.
+
+Take $A\ge0$ supported after $a+l$ and $A_F=\e^{-\ii\tau F}A\e^{\ii\tau F}$. The latter acts only on $R$. The full rotation of $A$ preserves $d_H$. Also $W_0^* A W_0=A$. In the norm $\norm{\rho_H^q(\cdot)\rho_H^q}_{1/(2q)}$ the difference $W^* A W-A$ costs $C\epsilon d_H(A)$ by \eqref{err1} and the product rule for the two factors. Indeed the globally conjugated norms of $W$ and $W_0$ are bounded by the same series argument. Conjugation by $\e^{\ii\tau F}$ costs a bounded factor by comparison with the separated density. Hence
+\[
+ d_H(A_F)\le(1+C\epsilon)d_H(A).
+\]
+No fixed equivalence factor multiplies the leading one.
+
+\newpage
+For $Y=Z,Z^*$ the numerator with $W_0$ in place of $W$ equals $\HS{A_F^{1/2}Y}$ by commutation and unitarity. The error is bounded by
+\[
+ \HS{A^{1/2}E U_F(\tau)Y}
+ \le C\epsilon\sqrt{d_H(A)}\,\widetilde\suf_a(Z).
+\]
+Indeed for a product $B_j\otimes D_j$ first remove $B_j$ at cost $\norm{B_j}$, then use the separated denominator for $D_j^* A D_j$. It is at most $\norm{\rho_R^{-q}D_j\rho_R^q}^2$ times that for $A$. The separated evolution is isometric for the row norm. Converting the two norms here costs constants only on the error. The rightmost unitary in the evolution of $Y$ can be suppressed in Hilbert--Schmidt norm. Taking the supremum proves
+\[
+ \widetilde\suf_{a+l}(U(\tau)Z)\le
+ (1+C l^{1-p})\widetilde\suf_a(Z).
+\]
+Subdivide a duration allowance $T$ into $\lceil T/\tau_0\rceil$ equal parts and the real advance $vT$ into as many equal parts. The actual rotations use $t$ divided by the same integer. Rounded increments are at least $c v$ for $v_*$ large. Multiply the inequalities and convert only at the two ends. This proves \eqref{move}.
+\end{proof}
+
+\paragraph{Comparison with stationary marks.}
+A stationary mark would require a threshold of order $T$ to pay for \eqref{grow}. Formula \eqref{move} allows a smaller threshold of order $Tv^{1-p}$, while using space of order $Tv$. The proof of the next sections balances these costs. It uses only a finite number of marks at every fixed target exponent.
+
+\sect{4. One step with several starting cuts}
+A list of marks and thresholds will be used inside the proof. Take
+\[
+ -\infty=a_0<a_1\le\cdots\le a_k\le x,\qquad
+ M_0\ge M_1\ge\cdots\ge M_k=M\ge1.
+\]
+The left endpoint of the current corridor is $x$. A list of length one ($k=0$) is allowed. Define
+\begin{equation}\label{cost}
+ F_x=\sum_{j=0}^{k-1}\sqrt{M_j}(1+x-a_{j+1})^{-p},
+ \qquad \bud(Z)=\sum_{j=0}^k \e^{-M_j}\suf_{a_j}(Z).
+\end{equation}
+The sum defining $F_x$ is zero for $k=0$. It decreases if $x$ moves to the right.
+
+\newpage
+\begin{lemma}\label{one}
+For $x\le u<v$, $l=v-u>0$ and $|t|\le2$,
+\begin{align}
+ \HS{Q_v U(t)P_u Z}
+ &\le C\left[\min\{(1+l)^{-s},\sqrt M(1+l)^{-p}\}+F_x\right]\HS Z
+                 +C\bud(Z).\label{oneineq}
+\end{align}
+The constants may depend on the number of marks. The assertion includes time zero. The fixed time bound two in place of one only changes local constants in the finite products below.
+\end{lemma}
+\begin{proof}
+We detail the change to the one-step comparison in \cite[Secs.~5,6,13,14]{four}. Use the three consecutive segments $A,B,C$ ending at $u,v$ and the end of the interval, respectively. Bounded $l$ and empty ends are immediate. The input after undoing the two transports is of the form
+\[
+ \iota Y=Y\otimes\Omega_B\otimes\Omega_C,\quad
+ \HS Y\le C\HS Z,\quad
+ \suf_{a_j,A}(Y)\le C\suf_{a_j}(Z).
+\]
+The last bound uses Lemma~\ref{norms}, including the transport bounds and unembedding on the right. A bounded partition ratio may be absorbed into $Y$. All moments on $A$ use the appropriate isolated suffix.
+
+Split each product-basis family of the direct $AC$ interaction by the sending site, into the intervals $(a_j,a_{j+1}]$ and $(a_k,u]$. Denote one part by $\sum c_{ih} W_i V_h$, with $h\in C$ and Hermitian single-site contractions. As in the cited comparison subtract the centered interaction
+\[
+ E_j=\sum_h X_h (V_h-\langle V_h\rangle_C),\quad
+ X_h=\sum_i c_{ih}(W_i-\langle W_i\rangle_{(a_j,u]}).
+\]
+Here and below intersect intervals with the chain. The means in $X_h$ use the isolated region to the right of its own mark within $A$. This choice is allowed because the retained terms are still a left field, a right field and a scalar, with the same incident envelopes. For $a_0=-\infty$ it is the usual mean on $A$.
+
+Put $w_h^2=\sum_i |c_{ih}|^2$. By the weighted sub-Gaussian estimate of \cite[Sec.~12]{four} on the indicated suffix and \eqref{event}, either multiplication by the spectral indicator of $|X_h|>z w_h$ on $Y$ has Hilbert norm at most
+\[
+ \min\{\HS Y,\ C\e^{-c z^2}\suf_{a_j,A}(Y)\}.
+\]
+Zero columns need no estimate.
+
+\newpage
+Split the tail integral at $C'\sqrt{M_j}$ with $C'$ sufficiently large. This bounds either multiplication by $X_h$ by
+\[
+ C w_h\big(\sqrt{M_j}\HS Z+\e^{-M_j}\suf_{a_j}(Z)\big).
+\]
+The covariance matrix on $C$ of the centered receiving factors has bounded spectral norm by the same concentration estimate. Applying this matrix to the vector of sender products in Hilbert space gives the preceding bound for either multiplication by $E_j$ on $\iota Y$, with $w_h$ replaced by $\norm c_{\mathrm F}$. Summing the squares of bonds over the gap gives
+\[
+ \norm c_{\mathrm F}\le C
+ \begin{cases}
+ (1+v-a_{j+1})^{-p}, & j<k,\\
+ (1+l)^{-p}, & j=k .
+ \end{cases}
+\]
+Indeed at length $n$ at most $n$ bonds cross a given cut. For $j<k$ use $v\ge x$. The independent Hilbert-only comparison with exponent $s$ is available on the entire interaction from \cite[Sec.~13]{four}.
+
+We spell out the use of free rotations in the product comparison. Moving all free rotations to the input changes $Y$ to $U_A(w)Y$ and preserves the two Gibbs vectors. For a marked weight the cost of this rotation is at most $C\e^{C' q |w|}$, by interpolation in Lemma~\ref{norms}. It occurs only in the additive term after the tail split. The free times entering the comparison are bounded by a fixed multiple of one plus the sum of the integration times of the transport kernels. If necessary reduce $q$ once more so that their product times this exponential and the commutator polynomials is integrable. Equivalently the marked bounds at smaller $q$ follow by interpolation with the Hilbert endpoint. The finite number of rotations here is that of a single one-step comparison, independent of the depth of later iteration.
+
+For the remaining errors the incident norm of the removed interaction at any site is $O((1+l)^{-p})$. Thus the product commutator estimate of \cite[Sec.~5]{four} allows its multiplier to be moved to the free input at this cost. The adjacent $AB,BC$ families stay intact. Their separation, including the retained fields, costs $O((1+l)^{-p})$ by convolution of the summable incident envelopes of \cite[Sec.~13]{four}. After separation the right transports along the two paths from the free Hamiltonian to $BC$ with the added right field both send the right Gibbs vector to the same line, preserved by the right rotation. This is the cancellation of \cite[Sec.~14]{four}. The centered means enter only through the retained fields. Combining the two bounds proves \eqref{oneineq}.
+\end{proof}
+\newpage
+\sect{5. Composing estimates with moving marks}
+Assign each mark $a_j$ with $j>0$ a speed $v_j\ge v_*$ and define $\lambda_j=v_j^{1-p}$, $\lambda_0=0$. Over a duration allowance $T$ reserve disjoint ordered intervals $[a_j,A_j]$ with $A_j=a_j+v_j T\le x$. They may share endpoints. The empty prefix is fixed. Replace the earlier costs by
+\begin{equation}\label{future}
+ F=\sum_{j<k}\sqrt{M_j}(1+x-A_{j+1})^{-p},\qquad
+ \bud_\tau(Z)=\sum_{j=0}^k\e^{-M_j+\tau\lambda_j}\suf_{a_j}(Z).
+\end{equation}
+Thus $F$ dominates $F_x$ wherever the marks stand during the allotted time. For a subinterval starting at allowance time $t_0$, the error expression uses marks $a_j+v_j t_0$ in place of $a_j$. The remote cost can always be bounded with the final reserved positions $A_j$.
+
+Take a basic allowance $h\ge1$ and $T\ge h$. Suppose that for each subgap $[u,v]$ of $[x,x+d]$, each block of allowance $H\in[h,2h]$ inside the reservation and all $|t|\le H$, including zero,
+\begin{equation}\label{grid}
+ \HS{Q_v U(t)P_u Z}\le [g(v-u)+f]\HS Z+A\bud_{C H}(Z)
+\end{equation}
+with the marks at the block start. Here $A\ge1$, $f\ge0$ are constants, and $g$ is decreasing, positive and continuous with $g(\ell z)\le \ell^{-2}g(z)$ for $0<\ell\le1$. Put $I(g)=\int_0^\infty\min(1,g(l))\dd l<\infty$, $N=T/h$. If
+\begin{equation}\label{gridcond}
+ d\ge C_1 N I(g),\qquad N f\le 1/C_1 ,
+\end{equation}
+then for $|t|\le T$, with the initial marks,
+\begin{equation}\label{gridout}
+ \HS{Q_{x+d}U(t)P_x Z}
+ \le C_1 N [g(d)+f]\HS Z+C_1 A (1+N)^{C_1}\bud_{C_1 T}(Z).
+\end{equation}
+
+Indeed put $j=\lfloor\log_2 N\rfloor$ so $H=T/2^j\in[h,2h)$. Use the profile $g(l)+f\min(1,(d/l)^2)$, whose integral after capping at one is at most $I(g)+2fd$. Apply the scalar adaptive lemma of \cite[Sec.~10]{four}. The radius at level $j$ is at most $C2^j(I(g)+2fd)\le d/2$ by \eqref{gridcond}. Its capped Hilbert coefficient is at most $C N[g(d)+f]$ by the stated scaling.
+
+\newpage
+At a doubling split the actual time into two equal signed parts. The four-term midpoint identity uses $P+(1-P')+P'(1-P)-(1-P')P$ at two interior cuts. The Hilbert coefficients are capped at one. An error in the second half of a doubling acts on a vector obtained by a first-half evolution and at most two projections or complements. Use the marks at the midpoint for that error. By \eqref{start} and \eqref{move} its cost relative to the initial marks of this doubling is at most $C\exp(C 2^i H\lambda_j)$ at mark $j$ for first-half allowance $2^i H$. The empty prefix uses exact invariance. More explicitly, pulling back an error with multiplier $\exp(C_0 2^i H\lambda_j)$ through the first half costs at most $C\exp((C_0+C)2^i H\lambda_j)$. Choose $C_0\ge C$ so the next allowance covers this exponent. This also bounds the static error at the midpoint and the first-half contributions. The interval reservations contain each shifted mark, even when the actual time is negative or shorter. As in the additive induction of \cite[Sec.~14]{four}, only a fixed number of errors are added per level. Summing the allowances geometrically gives \eqref{gridout}.
+\sect{6. The iteration}
+Define recursively for $n\ge0$
+\begin{equation}\label{rec}
+ \eta_n=\frac{1}{2[p-1+D_p b_n]},\quad b_{n+1}=\eta_n b_n,\quad \theta_n=\eta_n+(p-1)b_{n+1} .
+\end{equation}
+Since $2[p-1+D_p b_n]=1+2D_p(b_n-\ecrit)$, we have
+\begin{equation}\label{conv}
+ b_{n+1}-\ecrit=
+ \frac{2(p-1)}{1+2D_p(b_n-\ecrit)}(b_n-\ecrit).
+\end{equation}
+Here $0<2(p-1)<1$. Thus $b_n$ decreases strictly to $\ecrit$ and $0<\eta_n<1$ at every finite stage. Set $H_0(M)=1$, $H_{n+1}(M)=M^{\theta_n}$.
+
+\begin{proposition}\label{iteration}
+For each fixed $n,k$, with the reservations of Section 5, the following holds for all sufficiently large $M$. Suppose
+\[
+ T\ge H_n(M),\qquad d\ge C T M^{b_n},\qquad TF\le C^{-1}.
+\]
+For $|t|\le T$,
+\begin{equation}\label{it}
+ \HS{Q_{x+d}U(t)P_x Z}\le
+ C T\left(\sqrt M\,d^{-p}+F\right)\HS Z+
+ C(1+T)^C\bud_{C T}(Z).
+\end{equation}
+The constants can depend on $n,k$ but not on any thresholds or locations.
+\end{proposition}
+\begin{proof}
+For $n=0$ use Lemma~\ref{one} with $h=1$ in Section 5. Splitting at $l=M$ bounds the integral of the minimum profile by $C M^{1-s}$. The distance-independent part is $C F$. This proves \eqref{it}.
+
+\newpage
+Assume the statement at $n$ for every finite number of marks. In the step to $n+1$ put $h=M^{\theta_n}$, $V_*=M^{b_{n+1}}$. For any block of allowance $H\in[h,2h]$ within the reservation, use the marks at the block start. For each subgap $l=v-u>0$ and $|t|\le H$ we claim
+\begin{equation}\label{block}
+ \HS{Q_v U(t)P_u Z}
+ \le C h(\sqrt M\, l^{-p}+F)\HS Z+
+ C(1+h)^C\bud_{C h}(Z).
+\end{equation}
+The exact balance is
+\begin{equation}\label{balance14}
+       h V_*=(h\sqrt M)^{1/p},\quad h V_*^{1-p}=M^{\eta_n},\quad V_*=(M^{\eta_n})^{b_n}.
+\end{equation}
+Use Hilbert contraction if $h(\sqrt M\, l^{-p}+F)$ exceeds a sufficiently small fixed constant. This includes every gap below a sufficiently large fixed multiple of $h V_*$. For $l\ge M^4$ simply use the base case at time $H$ with the old marks. Indeed $H\le 2M^{5/4}$ and $b_0<1/2$. It remains to consider
+\[
+ C_2 h V_*\le l\le M^4,\qquad hF\le 1/C_2 ,
+\]
+where $C_2$ can be chosen arbitrarily large at fixed $n,k$.
+
+\paragraph{Adding a mark.}
+Set $Y=P_u Z$. Add a mark at $u$ of speed $V_*$ with threshold $m=D h V_*^{1-p}=D M^{\eta_n}$, for a sufficiently large fixed $D$. We have $m\le M$ for large $M$. Its reservation ends at $u+HV_*$, which is at most $u+l/6$ for $C_2\ge12$. All earlier reservations end by $u$. Also $\suf_u(Y)\le C\HS Z$ by \eqref{start}. Old marks have $\suf_{a_j}(Y)\le C\suf_{a_j}(Z)$.
+
+Start the new corridor at $u'=u+l/3$ and finish at $v$. Lemma~\ref{one} at time zero, with the old list, gives
+\[
+ \HS{Q_{u'}Y}\le C(\sqrt M\,l^{-p}+F)\HS Z+C\bud(Z).
+\]
+Use unitarity to discard this component. For the new list the remote term at $u'$ is at most
+\[
+ F_{u'}^{\rm new}\le F+C\sqrt M\,l^{-p}.
+\]
+The old separations have increased. The new endpoint is at least $l/6$ from the new corridor.
+
+\newpage
+Apply the induction hypothesis to $Q_v U(t)P_{u'}Y$ at $T=H$ and last threshold $m$. Its conditions hold. First $H_n(m)\le h$ for large $M$. For $n\ge1$ this follows from $\theta_{n-1}=\eta_{n-1}+(p-1)b_n<1+(p-1)b_n$ and $h=(M^{\eta_n})^{1+(p-1)b_n}$. Second, $l\ge C_2 h V_*$ ensures $2l/3\ge C H m^{b_n}$. Finally $H F^{\rm new}_{u'}$ is sufficiently small by \eqref{balance14} and the choice of $C_2$.
+
+The leading term has the size in \eqref{block}, since $m\le M$ and $H\le 2h$. Old errors have the asserted form by Lemma~\ref{norms}. The new error is at most
+\[
+ C(1+h)^C \exp((-D+C) M^{\eta_n})\HS Z.
+\]
+Here $H V_*^{1-p}\le 2 M^{\eta_n}$ is included in $C$. Take $D$ larger than that rate by at least two, then take $C_2$ large enough. The constants of the induction hypothesis were fixed independently of $D$. Since $l\le M^4$ and $h$ is a positive power of $M$, this last error is absorbed into $C h\sqrt M\,l^{-p}\HS Z$. This is why the very large gaps were treated separately. The new mark has disappeared from \eqref{block}.
+
+\paragraph{Returning to the outer time scale.}
+Use \eqref{grid} with $g(l)=C h\sqrt M\,l^{-p}$, $f=C h F$ and the additive term in \eqref{block}. Its integral is at most $C'(h\sqrt M)^{1/p}$ since $p>1$. By \eqref{balance14},
+\[
+ (T/h)I(g)\le C' T M^{b_{n+1}},\qquad
+ (T/h) f=C T F .
+\]
+Thus the hypotheses at $n+1$ give \eqref{gridcond}. Equation \eqref{gridout} proves \eqref{it} at that level. This concludes the induction.
+\end{proof}
+
+\paragraph{A limitation of this recurrence.}
+At $b_n=\ecrit$ the exponent $\eta_n$ would equal one. A new threshold $D M$ with $D>1$ would no longer be smaller than $M$. Equation \eqref{conv} also keeps every finite iterate strictly above $\ecrit$. We make no claim that the model itself requires this loss. A further reduction would need a new estimate, for example a smaller moment growth rate in \eqref{move}.
+\newpage
+\sect{7. The physical input and the symmetric norm}
+\begin{proof}[Proof of Theorem~\ref{thmain}]
+Fix $b$ and choose a finite $n$ with $b_n<b$. Use only the empty prefix, with $M=K\log(\e+r)$ and $K$ sufficiently large depending on the iteration constants. Now $F=0$ in Proposition~\ref{iteration}, and its error is
+$C(1+T)^C\e^{-M}N_q(Z)$ without any time exponential. Take $T=c r/(\LL)^b$. It exceeds $H_n(M)$ for large $r$. For distances $d$ comparable to $r$ the radius condition holds. We have
+\[
+ \HS{Q_{u+d}U(t)P_u Z}
+ \le C T\sqrt M\, r^{-p}\HS Z + C r^{-4}N_q(Z)
+ \qquad (|t|\le T).
+\]
+In particular the first coefficient is $O(r^{-(p-1)/2})$. For a single-site insertion $Z=A_x\Omega_H$, the initial moment is bounded and $\HS{Q_u Z}\lesssim r^{-p}$ for an entry cut separated from $x$ by a fixed fraction of $r$ on the right. This is the entry estimate of \cite[Sec.~7]{four}. Choose $u$ halfway to the desired cut and use contraction on the discarded component. This gives the second assertion of the theorem.
+
+For completeness use the exit estimate of \cite[Sec.~7]{four} at the middle cut $i$, with frequency cutoff $L\ge1$. For Hermitian contractions it gives
+\[
+ \HS{\rho_H^{1/4}[U(t)A_x,B_y]\rho_H^{1/4}}
+ \le C\e^{-c' L}+C\e^{C L}
+   \big(r^{-p}+\HS{Q_i U(t)(A_x\Omega_H)}\big).
+\]
+The first term removes the high frequencies of the local test. On the remaining band the left and right multipliers of the test can be compared across $\Omega_H$. Take $L=1+c''\log r$ with $c''$ sufficiently small. Splitting general contractions into real and imaginary Hermitian parts changes only the constant. Increasing the constant covers bounded $r$.
+\end{proof}
+
+\paragraph{Uniform field.}
+For example the result applies at all fixed $\beta,J>0$ to
+\[
+ H=h\sum_{x=0}^r\mathsf X_x+
+   J\sum_{0\le x<y\le r}(y-x)^{-\alpha}\mathsf Z_x\mathsf Z_y,
+ \qquad 0<h\le J.
+\]
+Neither the location of weak-field intervals nor any cancellation of bond signs enters the proof. The exponent remains positive for all $2<\alpha<5/2$.
+
+\newpage
+\sect{8. The half-slot correlation}
+We next answer a question about the output representation of \cite[Secs.~11--12]{thirteen}. In this section allow $2<\alpha\le5/2$. Set $L_r=\log(\e+r)$, $m_0=\lfloor r/4\rfloor$, $I=[m_0,2m_0)\cap\zz$ in coordinates starting at the first probe, and
+\[
+ V=\begin{cases}L_r^{b_0},&\alpha<5/2,\\
+ 1+\log L_r,&\alpha=5/2,\end{cases}
+ \quad B=K_0 V,\quad
+ z(t)=U(t)z_0,\quad v_i=Q_i z(t),\quad q_i(t)=\HS{v_i}^2 .
+\]
+Here $K_0,c_2$ are fixed positive constants. Let $\avI_i$ mean the uniform average over $I$.
+
+Recall the construction. Take $m=\lfloor L_r^{1/3}\rfloor$, $a=m-\lfloor L_r^{1/4}\rfloor$, $d=\lceil r L_r^{-1/12}\rceil$, and
+\[
+ M=\max(2m,\lceil C_0 m V|t|/d\rceil),\qquad \Delta=t/M.
+\]
+Use increasing cuts $c_1,\ldots,c_{m-1}$ in $[r/32,r/6]$ as in that construction, and $c_m=i-d$. Start $m$ live registers numbered from zero with $z_0/\sqrt a$ on the first $a$, zero elsewhere. At slot $n=1,\ldots,M$ evolve each by $U(\Delta)$, then exchange the $Q_{c_l}$ parts on adjacent registers $(l-1,l)$ for $1\le l<m$ with $l\equiv n\bmod 2$. For the last $2m$ slots use edge $m$ as well at its parity. Its new right register is initially empty and becomes a saved output. Propagate each saved output freely to time $t$ and denote the results, in chronological order, by $B_1,\ldots,B_m$. The sum of live values at the end is $W$. Put
+\begin{equation}\label{lag}
+ P_i^{\rm out}=\sum_{k=1}^m \HS{B_k}^2,\qquad
+ R_i=\frac{m}{m-b'}\sum_{k=1}^{m-b'}\operatorname{Re}
+      \langle B_k,B_{k+b'}\rangle,\qquad b'=\lfloor m/2\rfloor .
+\end{equation}
+$P_i^{\rm out}$ is a scalar. It is denoted by $p_i(t)$ in note 13. Orthogonality gives $P_i^{\rm out}\le1$, $|R_i|\le2 P_i^{\rm out}$ and $\sum B_k+W=\sqrt a\,z(t)$.
+
+\newpage
+\begin{theorem}\label{corr}
+For $|t|\le c_2r$,
+\begin{equation}\label{improved}
+ \avI_i |R_i(t)-q_i(t)|\le C L_r^{-1/12}.
+\end{equation}
+This improves the exponent $1/24$ for this particular lag in \cite[Sec.~12]{thirteen}. If $2<\alpha<5/2$ and $\ecrit<b<b_0$, then for some $\nu,c>0$
+\begin{equation}\label{real}
+ \sup_{i\in I,\ |t|\le c r/L_r^b}
+   \big(P_i^{\rm out}(t)+|R_i(t)|+q_i(t)\big)\le C r^{-\nu}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put $E_k=B_k-v_i/\sqrt m$ and $D_i=\sum_k\HS{E_k}^2$. By (23) and (26) of \cite{thirteen},
+\[
+ \avI_i D_i\le C L_r^{-1/12},\qquad \HS{Q_i W}\le C r^{-\nu'} .
+\]
+The second estimate follows there by comparing the last $2m$ slots with ordinary interchanges, which empty the live registers. Each difference has a left projection at least $d$ before $i$, and its remaining time is at most $2m|\Delta|$.
+
+In the linear term of \eqref{lag} the paired error sum is exactly
+\[
+ \sum_{k=1}^{m-b'}(E_k+E_{k+b'})
+   =\sum_{k=1}^m E_k+\id_{\{m\ {\rm odd}\}}E_{b'+1}.
+\]
+Its inner product with $v_i$ has real part
+\[
+ (\sqrt a-\sqrt m)q_i(t)-\operatorname{Re}\langle v_i,Q_i W\rangle
+ +\id_{\{m\ {\rm odd}\}}\operatorname{Re}\langle v_i,E_{b'+1}\rangle .
+\]
+The coefficient is $\sqrt m/(m-b')\le2/\sqrt m$. The quadratic error in \eqref{lag} costs at most $2D_i$. Consequently
+\[
+ |R_i-q_i|\le C(1-a/m+r^{-\nu'}+D_i+1/m),
+\]
+where $2\sqrt{D_i/m}\le D_i+1/m$ covers the extra term. Averaging proves \eqref{improved}. This estimate explains why free propagation of the outputs can preserve their correlation. Time separation alone does not force their scalar products to vanish.
+
+\newpage
+For \eqref{real} compare the actual register evolution with the evolution in which no exchange is made. The latter has zero output and remains flat on the first $a$ registers. In a telescoping sum use this comparison evolution for the prefix and the actual evolution for the suffix. All discrepancies at step $n$ vanish except possibly at edge $a$. There the two affected entries have opposite errors of magnitude $\HS{Q_{c_a}z(n\Delta)}/\sqrt a$ when the edge is used. The suffix preserves squared norm including saved outputs. We obtain the finite inequality
+\begin{equation}\label{none}
+ \sqrt{P_i^{\rm out}(t)}\le
+ \sqrt{2/a}\sum_{\substack{1\le n\le M\\ n\equiv a\bmod 2}}
+      \HS{Q_{c_a}z(n\Delta)}.
+\end{equation}
+By Theorem~\ref{thmain} all these terms are polynomially small since $c_a$ is a macroscopic distance from the first probe. There are at most $O(L_r^{11/12})$ terms. The loss is absorbed by decreasing $\nu$. The assertions for $R_i$ and $q_i$ follow from \eqref{lag} and the same theorem.
+\end{proof}
+
+\sect{9. A growing interval of phase indices}
+Let $\langle f\rangle_j$ denote the cut and sign average of
+\[
+ \int_{|w|\le c_2 B} f_i(\pm rw/B)\, k(w-j)\dd w,\qquad
+ k(w)=\frac{1-\cos w}{\pi w^2},\qquad k(0)=1/(2\pi).
+\]
+Write $\mathsf E_j=\langle P^{\rm out}\rangle_j$ and let $Z_j$ use $q_i$ on the entire line. For $|j|\le c_2B/2$, the omitted mass is $O(B^{-1})$. Equation \eqref{improved} gives
+\begin{equation}\label{phasecorr}
+ |\langle R\rangle_j-Z_j|\le C(L_r^{-1/12}+B^{-1}).
+\end{equation}
+For the improved window define $\gamma_* = b_0-\ecrit=b_0(1-1/D_p)$. Fix $0<\gamma<\gamma_*$, choose $b=b_0-\gamma$, and put $W_r=cK_0 L_r^\gamma$ with $c$ from \eqref{real}. For $|w|\le W_r$ every integrand in \eqref{real} is polynomially small. For $|j|\le W_r/2$ the kernel mass outside this interval is $O(1/W_r)$. This proves
+\begin{equation}\label{newsample}
+ \boxed{\displaystyle
+ \sup_{|j|\le W_r/2}\big(Z_j+\mathsf E_j+\langle |R|\rangle_j\big)
+      \le C_\gamma L_r^{-\gamma}.}
+\end{equation}
+
+\newpage
+\sect{10. The two field tests and the remaining range}
+For the uniform Ising model with endpoint Pauli $\mathsf X$ probe, let $I_{17}$ and $I_{18}$ be the scalar and vector integrals of \cite[Eqs.~(17)--(18)]{twelve}, with its original short intervals and admissible fixed exponents. That note gives $I_{17}=Z_j+O(r^{-\mu})$ and $I_{18}=X_j+O(r^{-\mu})$, with $\norm{X_j}^2\le Z_j$. Thus \eqref{newsample} gives the actual smallness estimate
+\[
+ \sup_{|j|\le W_r/2}\left(|I_{17}|+\norm{I_{18}}^2\right)
+          \le C_\gamma L_r^{-\gamma}.
+\]
+For the fixed-reference integral of \cite[Eq.~(3)]{thirteen} use the same argument with vector error $O(\sqrt{B^{-1}+(j/B)^2})$. In the stated range its square is $O(L_r^{-\gamma})$, since $\gamma<\gamma_*<b_0/2$. The scalar critical-layer profile in that note is also small on this range.
+
+\paragraph{What remains open.}
+At $\alpha=9/4$ we can take every $\gamma<5/84$ with $\gamma>0$, whereas the full phase criterion of \cite[Sec.~3]{ten} asks for all $j=o(L_r^{1/4})$. For example $\lfloor L_r^{1/8}\rfloor$ is beyond the range proved here. At $\alpha=5/2$, \eqref{improved} holds but gives no new growing interval by itself. Theorem~\ref{thmain} does not give a strictly linear cone.
+
+\sect{11. Checks and dependencies}
+The accompanying Lean 4.35.0 audit lists 403 named results. Nine new results in \texttt{Scale} concern the recurrence and its rate. Seven in \texttt{Pairing} concern paired sums, comparison and scalar errors. They do not formalize the spin estimates or the full registered theorem. The finite script tests row norms, the moving-cut duality, free evolution, probability inequalities and even and odd output identities. In four five-spin examples the largest residual of the output identities was below $9\cdot10^{-14}$. These checks do not establish an asymptotic theorem. OpenAI Codex assisted with analysis, writing, formalization and numerical checks.
+
+\begin{thebibliography}{9}\small
+\bibitem{four} Z. Zhang, \emph{Thermal light cones from dressed cuts in long-range quantum spin chains}, note 4, especially Sections 4--7, 10, 12--14.
+\bibitem{ten} Z. Zhang, \emph{Total variation of projected spectral windows in thermal spin dynamics}, note 10.
+\bibitem{twelve} Z. Zhang, \emph{Field response and sparse barriers in thermal spin chains}, note 12.
+\bibitem{thirteen} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/c8742dad57b210fb7ba3c4358a5ca784d737cb0c/research/v13/output/pdf/ordered-transmission-v13.pdf}{\emph{Fixed thermal measurements and ordered transmission in Ising chains}}, note 13.
+\end{thebibliography}
+\end{document}

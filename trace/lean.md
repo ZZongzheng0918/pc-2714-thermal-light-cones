@@ -60,3 +60,7 @@ The [norm comparison and score estimate](../formal/src/Remainder.lean.inc) accom
 ## Research note 13
 
 The new fragments cover [signed cells](../formal/src/Gates.lean.inc), [endpoint comparisons](../formal/src/Corner.lean.inc) and [orthogonal exchanges](../formal/src/Relay.lean.inc). The [finite diagnostics](../research/v13/records/gates.txt) test both time directions, schedules, masks and terminal outputs. The combined audit now includes 387 named results. The large-distance limit is open.
+
+## Research note 14
+
+[Scale](../formal/src/Scale.lean.inc) and [Pairing](../formal/src/Pairing.lean.inc) check scalar recurrences and finite error bounds. The [numerical checks](../research/v14/records/suffix.txt) cover weighted rows, moving cuts and output identities. The combined audit lists 403 named results. The propagation estimates are analytical.

@@ -45,3 +45,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## Fixed thermal measurements and ordered transmission, 18 December 2026
 
 [Research note 13](research/v13/output/pdf/ordered-transmission-v13.pdf) obtains a fixed-measurement integral and a positive comparison by orthogonal exchanges. [Verification scope](research/v13/ProofGuide.md) distinguishes the finite lemmas from the analytical arguments. The exit probability still needs a decay estimate.
+
+## Thermal moments on subintervals, 18 December 2026
+
+[Note 14](research/v14/output/pdf/suffix-moments-v14.pdf) applies a moving cut to reduce the logarithmic loss below exponent 5/2. The [proof guide](research/v14/ProofGuide.md) records the dependence on earlier estimates and the open range of phase indices.

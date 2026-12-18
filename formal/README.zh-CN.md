@@ -4,7 +4,9 @@
 
 Zongzheng Zhang，Tsinghua University。由 OpenAI Codex 协助推导、形式化和检验。
 
-**本次公开的补充材料共 387 条定理，较第 12 稿新增 17 条。** 已消除原先一般长程模型中关于 Gibbs 输运存在性的假设。一般非对易模型的线性时间窗仍有待证明。本版作为部分解的补充材料公开，原题的完整解检查器尚未通过。
+**本次公开的补充材料共 403 条定理，较第 13 稿新增 16 条。** 已消除原先一般长程模型中关于 Gibbs 输运存在性的假设。一般非对易模型的线性时间窗仍有待证明。本版作为部分解的补充材料公开，原题的完整解检查器尚未通过。
+
+第 14 稿核验了[指数递推与时长平衡](src/Scale.lean.inc)、[奇偶配对和误差合并](src/Pairing.lean.inc)等辅助步骤。解析定理及其依赖见[证明说明](../research/v14/ProofGuide.md)。
 
 第 13 稿核验了[矩形差分](src/Gates.lean.inc)、[激活恒等式](src/Corner.lean.inc)与[正交交换及退出平衡](src/Relay.lean.inc)等辅助步骤。解析定理及其依赖见[证明说明](../research/v13/ProofGuide.md)。
 
