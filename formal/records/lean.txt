@@ -1,4 +1,4 @@
-a07dcff71cbb86e0695a3b1434c2626b503be054cd67a2b9e4417516b5ad374a  ResponseAudit.lean
+2011443f1d061e44bb499b9da310d6caa5a34b61807b0ef6449452b49220c75a  GateAudit.lean
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 'ThermalCut.split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThermalCut.scalar_step' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -370,3 +370,20 @@ Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d
 'SpinCut.rank_scale12' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SpinCut.conditional_lift12' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SpinCut.resonance_minorant12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.rect_sum13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.rect_eq_zero13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.rect_small13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.fixed_ref13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.activation_pair13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.discarded_cells13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.influence13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.layer13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.gap_corner13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.stationary_gate13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.kick_comm13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.pair_sum13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.pair_energy13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.exit_balance13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.exit_count13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.exit_bound13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.relay_error13' depends on axioms: [propext, Classical.choice, Quot.sound]

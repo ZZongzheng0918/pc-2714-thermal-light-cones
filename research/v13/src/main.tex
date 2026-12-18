@@ -1,0 +1,638 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Fixed thermal measurements and ordered transmission in Ising chains},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{12pt}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 18 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Ordered transmission}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom\linespread{1.13}
+
+\newcommand{\wt}[1]{\langle #1\rangle}
+\newcommand{\h}[1]{\lVert #1\rVert_\rho}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sg}{\sigma}
+
+\newcommand{\Cs}{\mathcal C}
+\newcommand{\Ls}{\mathcal D}
+\newcommand{\pol}{\mathrm{pol}}
+\newcommand{\plus}{\boldsymbol{+}}
+\newcommand{\minus}{\boldsymbol{-}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Nq}{\mathcal N}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Frob}{\mathrm{HS}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SC}{\mathcal C}
+\newcommand{\Ncal}{\mathcal N}
+\newcommand{\var}{\vartheta}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\cut}{\mathsf{P}}
+\newcommand{\pa}{\mathsf Z}
+\newcommand{\px}{\mathsf X}
+\newcommand{\bR}{\mathcal R}
+\newcommand{\bD}{\mathcal D}
+\newcommand{\xH}{\mathsf H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\hh}[1]{\lvert #1\rvert_2}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ddotX}{\mathcal X''}
+\newcommand{\J}{\mathcal J}
+\newcommand{\bbE}{\mathbb E}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\act}{\mathcal U}
+\newcommand{\trn}{\mathcal G}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\proj}{\mathcal P}
+\newcommand{\qq}{\mathcal Q}
+\newcommand{\nor}[1]{\left\lVert #1\right\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diff}{\mathfrak D}
+\begin{document}\color{ink}
+\noindent{\fontsize{22}{25}\selectfont\bfseries Fixed thermal measurements and\\[2pt]ordered transmission in Ising chains}\par
+\smallskip\noindent{\sffamily Zongzheng Zhang\enspace $\cdot$\enspace Tsinghua University\enspace $\cdot$\enspace Research note 13}\par
+
+\medskip\noindent\textbf{Abstract.}
+We study the mixed field integral and interval activation test of note 12 for a homogeneous long-range transverse-field Ising chain. We hold the measured Gibbs vector and projection fixed through both field changes. Two intervals of length $\lceil r^{1/(\alpha-1)}\rceil$ suffice, including at this critical exponent. For the activation test we identify the leading response on the scale of one expected inactive interval. We also prove a comparison of two evolutions with different distant couplings, using a common left coordinate in a direct sum of thermal spaces. It reduces the homogeneous sample to a signed sum of products ordered in space and time. The number of required transmissions can grow as $\log r/\log\log r$. We bound the aggregate contribution of early and incorrectly ordered terms. A separate argument with orthogonal exchanges gives an equivalent positive test for general interactions. Decay of this test remains open.
+
+\sect{1. The question and the measured vector}
+Use sites $0,\ldots,r$ and Pauli matrices $\px,\pa$. Fix $\beta,J>0$, $2<\alpha\le5/2$, $0<h\le J$, and
+\begin{equation}\label{model}
+ H=h\sum_a\px_a+\sum_{a<b}J|a-b|^{-\alpha}\pa_a\pa_b .
+\end{equation}
+The probe is $A=\px_0$. Write $\act_D(t)O=\e^{\ii tD}O\e^{-\ii tD}$, $\rho_D=\e^{-\beta D}/\tr\e^{-\beta D}$, $\Omega_D=\sqrt{\rho_D}$ and $\hh{\cdot}$ for Hilbert--Schmidt norm. For the pair $0,r$ we seek a linear window in which
+\[
+ \hh{\rho_H^{1/4}[\act_H(t)A,B_r]\rho_H^{1/4}}\le\eps
+       \quad (|t|\le c_\eps r)
+\]
+for all right-site Hermitian contractions $B_r$. The target of PC-2714 allows arbitrary single-site probes, finite intervals and two-site interactions under the stated power law, with fixed local dimension. Even for \eqref{model} the final smallness estimate is still needed.
+
+\paragraph{Reading guide.}
+Sections 2--6 treat the two field integrals. Sections 7--10 give a signed expansion with delayed openings. Sections 11--12 give an independent positive test. Equation~\eqref{both} links it to both original integrals in \cite{twelve}.
+
+\newpage
+For a cut after site $i$ decompose $D=F+K$ by removing all crossing terms $K$. The straight transport $S=S(1)$ is defined by
+\[
+ S'(v)=-\tfrac\beta4\int_{\mathbb R}g_{\beta/2}(u)\act_{F+vK}(u)K\,\dd u\ S(v),
+ \qquad S(0)=1,\qquad \widehat g_b(w)=\frac{\tanh(bw/2)}{bw/2}.
+\]
+The multiplier is one at zero. The kernel is a probability density with all polynomial moments. Let $P_i^D$ be the orthogonal projection onto the matrices $S(Y_L\otimes\Omega_R)S^*$ with arbitrary $Y_L$ and the isolated right Gibbs vector. Write $Q_i^D=1-P_i^D$. These are the spaces of \cite[Sec.~4]{four}.
+
+Put $m_0=\lfloor r/4\rfloor$, $I=[m_0,2m_0)\cap\zz$, $p=\alpha-1$, $s=p-1/2$, $L_r=\log(\e+r)$ and
+\[
+ V=\begin{cases}L_r^{3/2-p},&p<3/2,\\ 1+\log L_r,&p=3/2,\end{cases}
+ \qquad B=K_0 V,\qquad k(w)=\frac{1-\cos w}{\pi w^2}.
+\]
+Here $K_0>0$ is fixed and $k(0)=1/(2\pi)$. Use signed physical time $t=\pm rw/B$. Take the normalized direct sum over $i\in I$ and both signs, with measure $k(w-j)\dd w$ on $|w|\le c_2B$ for fixed $c_2>0$. In this space define
+\begin{equation}\label{fixed}
+ Y_j(D)=\big(Q_i^H((\act_D(t)A)\Omega_H)\big)_{i,\pm,w},
+ \qquad X_j=Y_j(H).
+\end{equation}
+Only the real evolution changes with $D$. Denote by $\X_j(D)$ the vector using $D$ also in the state and the projection. Thus $X_j=\X_j(H)$. Let $Z_j(D)$ be the squared norm of $\X_j(D)$ with $w$ integrated over the whole line. For $|j|\le c_2B/2$ the omitted positive mass is $O(B^{-1})$. By \cite[Sec.~3]{ten}, decay of $Z_j(H)$ for all $j=o(B)$ suffices for the desired window for the given family.
+
+Use the error scales
+\[
+ L=\lceil r^{1/p}\rceil,\qquad e_j=B^{-1}+(j/B)^2 .
+\]
+All implicit constants may depend on the fixed parameters. All statements concern sufficiently large $r$.
+
+\newpage
+\sect{2. Removing the moving thermal factors}
+Choose two disjoint intervals $U,W$ of length $L$ between offsets $r/32$ and $r/6$, optionally separated by a fixed fraction of $r$. Replace $h$ there by $u,v$, respectively, keeping the field $h$ elsewhere. Denote the resulting Hamiltonian by $D(u,v)$. Put $F_U=\sum_{a\in U}\px_a$ and similarly for $W$.
+\begin{theorem}\label{mixed}
+For $|j|\le c_2B/2$,
+\begin{equation}\label{mixedtest}
+ \boxed{\displaystyle
+ \norm{X_j-\int_0^h\int_0^h
+       \partial_u\partial_v Y_j(D(u,v))\dd v\dd u}
+ \le C\sqrt{e_j}.}
+\end{equation}
+The same bound holds with $\X_j$ in place of $Y_j$. In particular, either integral vanishes along $j=o(B)$ if and only if the homogeneous phase sample does. The same fixed-reference estimate works with any two disjoint intervals of length at least $L$ in the indicated region.
+\end{theorem}
+For \eqref{mixedtest} the integrand in each component is $Q_i^H$ applied to the following operator times $\Omega_H$, with $D=D(u,v)$,
+\begin{equation}\label{duh}
+ -t^2\sum_{(P,R)}\int_0^1\int_0^a
+  \act_D((1-a)t)
+  [P,\act_D((a-b)t)[R,\act_D(bt)A]]\dd b\dd a .
+\end{equation}
+The sum includes both orders of $F_U,F_W$. This follows by twice differentiating the finite-dimensional group. The formula uses $t$ of either sign, with $t^2$ from rescaling. No derivative of the state or of a Gram inverse occurs. The distinction matters because even a constant observable multiplied by different thermal vectors can have large mixed differences. Section 6 quantifies this issue for the original moving-reference test.
+
+\paragraph{Proof strategy.}
+The fundamental theorem of calculus leaves just the three configurations with one or both intervals off. To bound them while measuring in $\rho_H$ one cannot compare $\rho_H$ with the decoupled-field density by the sum of the switched field norms. This sum grows like $L$. Instead condition only the evolution on the frozen spins. When the operator being tested is diagonal on those spins, a comparison of probabilities costs only the interaction across their boundaries. This also gives the estimate for many switches below.
+
+\newpage
+\sect{3. Bounds for weighted words and long bonds}
+We state the analytic inputs and how their constants are used. In this note intermediate Hamiltonians may have some bonds or fields removed. For a small fixed $q_*>0$ set $1/a_*=1/2-q_*$ and
+\[
+ N_D(Z)=\max\{\norm{\rho_D^{-q_*}Z}_{a_*},
+                  \norm{Z\rho_D^{-q_*}}_{a_*}\}.
+\]
+The small imaginary-time estimate and weighted projection bounds of \cite[Sec.~14]{four} apply with fixed enlarged on-site and pair caps. In particular $N_D$ dominates $\hh{\cdot}$ and is invariant under the matching real evolution. A single-site contraction acts by left or right multiplication with uniformly bounded cost. A change of Hamiltonian by a sum of one- and two-site terms of total norm $b$ costs at most $\exp(Cb)$ in these comparisons. Indeed along the interpolation the logarithmic derivative of $\e^{q_*\beta D}$, multiplied on the right by its inverse, is an integral of short imaginary-time conjugates of the perturbation. Each term costs at most a fixed multiple of its norm. The partition function contributes at most $\exp(Cb)$ as well. The same holds for the inverse.
+
+Consequently if a unitary word $T$ consists of real evolutions and single-site unitaries, the one-sided weighted norm $\norm{\rho_D^{-q_*}T\Omega_F}_{a_*}$ costs at most $\exp(C b)$ when $b$ bounds the number of local insertions plus the total change of Hamiltonian from $F$ through the word to $D$, measured as above. For any spectral projection $P$,
+\begin{equation}\label{holder}
+ \hh{P T\Omega_F}^2\le\e^{C b}(\tr\rho_D P)^{2q_*}.
+\end{equation}
+This follows by Schatten H\"older and $\norm{P\rho_D^{q_*}}_{1/q_*}\le(\tr P\rho_D)^{q_*}$, using scalar Jensen in an eigenbasis of the compression. Integrating \eqref{holder} over the spectral projections of $R^*R$ gives
+\begin{equation}\label{compare}
+ \hh{R T\Omega_F}\le \e^{Cb}\norm R_{\op}^{1-2q_*}\hh{R\Omega_D}^{2q_*}.
+\end{equation}
+Use concavity of $x^{2q_*}$ on the interval of integration of length $\norm R_{\op}^2$. In particular the exponent is paid once for an entire sequence of changes.
+
+\paragraph{A bilinear tail.}
+Let $A_1,A_2$ be disjoint segments, possibly with holes occupied by isolated spins. In the product of their free Gibbs states with no longitudinal fields consider
+$E=\sum_{a\in A_1,b\in A_2}c_{ab}\pa_a\pa_b$.
+
+\newpage
+Simultaneous sign reversal gives zero one-site means in each segment. The sub-Gaussian estimate of \cite[Sec.~12]{four} implies
+\begin{equation}\label{tails}
+ \bP(|E|>x\norm c_{\mathrm F})\le C\e^{-c_0 x},
+ \qquad \norm c_{\mathrm F}^2=\sum_{a,b}|c_{ab}|^2 .
+\end{equation}
+The law here is that of the commuting $\pa$ measurements in the product state. Condition on the first segment and apply the linear $L^k$ estimate on the second. For $k\ge2$ this costs $C\sqrt{k}$ times the $L^k$ norm of the Euclidean length of the random coefficient vector. By the triangle inequality in $L^{k/2}$ and the linear estimate on the first segment, the latter is bounded by $C\sqrt{k}\norm c_{\mathrm F}$. Optimizing Markov's inequality gives \eqref{tails}. No sign cancellation in $c$ is used. The zero matrix case is immediate.
+
+When every contributing pair crosses a fixed cut and has length at least $L'$, with the original power-law cap,
+\begin{equation}\label{fro}
+ \norm c_{\mathrm F}^2\lesssim\sum_{l\ge L'} l^{1-2\alpha}\lesssim (L')^{-2p}.
+\end{equation}
+Combining \eqref{tails} with \eqref{holder} and integrating the minimum of one and $\exp(C b-c x)$ gives
+\begin{equation}\label{word}
+ \hh{E T\Omega_F}\le C(1+b)\norm c_{\mathrm F}.
+\end{equation}
+The reference at the left end of the word in \eqref{holder} is the decoupled density used in \eqref{tails}. The total interaction across a cut has bounded norm sum for $\alpha>2$.
+
+\sect{4. A frozen interval with the original measurement}
+Switch off the field on $d\ge1$ of a collection of disjoint candidate intervals, all of length at least $L$ in the entry region. Call the switched Hamiltonian $H_S$ and the union of off sites $D_0$. Choose one off interval. Let $E$ consist of the bonds from the active sites strictly to its left to the active sites strictly to its right. Here active simply means outside $D_0$. Set $K=H_S-E$. The evolved probe under $K$ is supported to the left of the chosen interval together with $D_0$. Indeed in each joint $\pa$ configuration on $D_0$ the two active parts are independent and the initial operator respects the configuration. It follows that the support ends no later than $r/6$.
+
+\newpage
+\begin{lemma}\label{off}
+For every $i\in I$ and every real $t$,
+\begin{equation}\label{offbound}
+ \hh{Q_i^H((\act_{H_S}(t)A)\Omega_H)}
+   \le C r^{1-p}+C(1+d)|t| L^{-p}.
+\end{equation}
+With the switched state and projection in place of $H$, the factor $1+d$ can be replaced by a constant.
+\end{lemma}
+\begin{proof}
+First consider a bounded left observable $O$ separated from the cut by $l$. The transport $S$ and its inverse can be localized to a strip of radius $l/2$ about the cut with operator error $C l^{1-p}$. To see this, sum the commutator bound $C(1+\operatorname{dist})^{-p}$ with single-site unitaries from \cite[Sec.~7]{four} outside the strip and average them successively. The same reasoning applies to the inverse. Since $S^{-1}O S$ thus differs from $O$ by $O(l^{1-p})\norm O$, Gibbs transport gives $\hh{Q_i^H(O\Omega_H)}\le C l^{1-p}\norm O$. This handles $\act_K(t)A$.
+
+For the Duhamel difference we need $\hh{E T\Omega_H}$ for words formed from $H_S,K$ and at most one $A$. Left unitary factors can be dropped. All remaining words are diagonal in the frozen indices. Compare the measured state first to the product of the isolated $D_0$ Gibbs density with its \emph{original} transverse field and the free active density with $E$ deleted. The change is $O(1+d)$ because only boundary bonds and $E$ are removed. For the event $T^*\id_{\{|E|>x\norm c_{\mathrm F}\}}T$, apply \eqref{holder} to this change with identity word. It is a projection since $A$ is unitary.
+
+In the product density the probability is a convex combination over the diagonal entries of the frozen Gibbs state. For each fixed configuration the active word uses at most a fixed number of Hamiltonians. They differ from the free active product by $E$ and induced longitudinal fields of total norm $O(1+d)$. The scalar frozen energy drops out. Equations~\eqref{holder} and \eqref{tails} in each sector give an upper bound $C\exp(C d-c x)$, uniform in that configuration. Raising this bound to the power $2q_*$ in the first comparison changes only the constants. Tail integration and \eqref{fro} give $\hh{E T\Omega_H}\lesssim (1+d)L^{-p}$.
+
+\newpage
+Explicitly the integrand is $\act_{H_S}(t-u)[E,\act_K(u)A]$ times $\ii$. Each of its two products has the indicated form after dropping left unitaries. Thus integration costs at most $C(1+d)|t|L^{-p}$. For the switched measurement condition only on the single chosen interval, treating all other field values as part of the free active system. The central symmetry and uniform bounds used in \eqref{tails} still hold, and only two boundaries are cut. This proves the lemma.
+\end{proof}
+
+For $|j|\le c_2B/2$ we have
+\[
+ \int_{|w|\le c_2 B} (w/B)^2 k(w-j)\dd w\le C e_j .
+\]
+Use $w^2\le 2(w-j)^2+2j^2$ and the mass-one kernel. With $r L^{-p}\le1$ and contraction for the infinite tail we obtain
+\begin{equation}\label{mask}
+ \norm{Y_j(H_S)}^2\le C(1+d)^2 e_j,\qquad
+ Z_j(H_S)\le C e_j\qquad (d\ge1).
+\end{equation}
+The first bound and the fundamental theorem of calculus give \eqref{mixedtest} by the triangle inequality at the other three corners. The second proves the moving-reference assertion. This completes Theorem~\ref{mixed}. \hfill$\square$
+
+\sect{5. The last interval of activation probabilities}
+Place $k_0\asymp r/L$ disjoint candidate intervals of length $L$ in the entry region. Each is independently on with probability $q$. Let $P_j(q)=\bbE_q Z_j(H_S)$, $P_j^\circ(q)=\bbE_q\norm{Y_j(H_S)}^2$, and $z=Z_j(H)$, $z^\circ=\norm{X_j}^2$. For this paragraph $k_0$ counts switches, distinct from the kernel $k$.
+\begin{theorem}\label{switch}
+For $|j|\le c_2 B/2$ and $0\le q\le1$,
+\begin{align}
+ 0\le P_j(q)-q^{k_0}z&\le C(1-q^{k_0})e_j,\\
+ |P_j'(q)/k_0-q^{k_0-1}z|&\le C e_j.\label{profile}
+\end{align}
+For the fixed measurement the corresponding absolute errors are bounded by $C(1+k_0(1-q))^2 e_j$. Consequently on $q=1-u/k_0$ for bounded $u\ge0$ both the mean and its derivative divided by $k_0$ equal $\e^{-u}z+O_u(e_j+1/k_0)$.
+\end{theorem}
+
+\newpage
+\begin{proof}
+Separate the all-on mask. For the derivative use the average over each coordinate of the expected on-minus-off difference with the other switches independent. The all-on term in the positive part has weight $q^{k_0-1}$. Every remaining term obeys \eqref{mask}. For the fixed measurement use the second moment of one plus a binomial count, with at most one forced extra off. Finally $|z-z^\circ|\le C/B$ and $(1-u/k_0)^{k_0}=\e^{-u}+O_u(1/k_0)$ on compact sets.
+\end{proof}
+Thus for $j=o(B)$ the integral of $P'_j$ from $1-u/k_0$ to one equals $(1-\e^{-u})z+o(1)$ for fixed $u$. At this critical length the scaling function is known. Its amplitude is still the homogeneous sample. In particular the narrow width alone does not imply decay.
+
+\paragraph{The shorter intervals of equation (17) in note 12.}
+Keep the original lengths $l=\lfloor r^\gamma\rfloor$, $0<\gamma<1/p$, and $k_0\asymp r/l$. In this paragraph use the moving measurement. Write
+\[
+ D(q)=\frac{(1-q)l^{p-1}}{\sqrt{L_r}}.
+\]
+For $k_0(1-q)\ge r^{c_0}$ with any fixed $c_0>0$, the estimate before the power specialization in \cite[Sec.~7]{twelve} gives, for some $\nu>0$,
+\begin{equation}\label{short}
+ P_j(q)\le C\left(r^{-\nu}+\frac{1}{B D(q)}\right)
+       \quad\text{when}\quad |j|\le c B D(q).
+\end{equation}
+Indeed except with probability $\exp(-c k_0(1-q))$ at least $n=k_0(1-q)/2$ intervals are off, up to integer rounding. The rank radius there is bounded by $C(1+|t|)\sqrt{L_r}\,l^{-p}$. It is below $n/4$ through $|t|\le c' r D(q)$, and the transfer tail is $O(n^{1-p})$. Lifting to the physical cut is uniform over the frozen configurations. The remaining positive kernel tail costs $O(1/(BD(q)))$. This proves \eqref{short}.
+
+Consequently along $j=o(B)$, the lower limit of the remaining signed integral in that test can be moved to $1-\delta_r$, where
+\[
+ \delta_r=l^{1-p}\sqrt{L_r}\,\frac{1+|j|}{B}\,b_r
+\]
+for any subpolynomial $b_r\to\infty$. In fact $k_0\delta_r=r^{1-p\gamma+o(1)}$, and $P_j(1-\delta_r)=o(1)$. This refines the fixed power cutoff. No monotonicity is assumed.
+
+\newpage
+\sect{6. Distinguishing motion of the reference from propagation}
+We give an independent reason to hold the state fixed. At any strength, the original vector in note 12 is localized to the appropriate thermal measurement sector. This also applies if its evolved operator is replaced by a bounded insertion with the same moment bound.
+
+\begin{lemma}\label{variance}
+For any bounded transverse fields in the Ising family and $V_z=\sum_i z_i\px_i$ with real coefficients, the second directional derivative of $\log\tr\exp(-\beta H)$ along $V_z$ is at least $c\norm z_{\ell^2}^2$, with $c>0$ independent of volume.
+\end{lemma}
+\begin{proof}
+Write $\rho=\rho_H$ and choose $s_i\in\{\pm1\}$ so that $s_i\tr\rho\px_i\le0$. Put $A_i=|s_i\rangle\langle-s_i|$ in the $\px_i$ basis. For $B$ define
+\[
+ \diff_B(\rho)=B\rho B^*-\tfrac12\{B^*B,\rho\},\qquad
+ \diff_B^*(F)=\tfrac12(B^*[F,B]+[B^*,F]B).
+\]
+Then $\diff_{A_i}^*(V_z)=z_i(s_i-\px_i)$. We regularize $A_i$ by a centered real-time Gaussian average $B_i$ of $\act_H(t)A_i$ with small fixed standard deviation $\tau>0$. Define $S_i=\diff_{B_i}(\rho)$, $R_i=S_i\rho^{-1}$. The local commutator estimate of \cite[Sec.~4]{four} implies
+\[
+ \norm{B_i-A_i}\le C\tau,\qquad
+ \norm{[\px_j,B_i-A_i]}\le C\tau(1+|i-j|)^{-\alpha}.
+\]
+For the second inequality integrate the derivative with input $[H,A_i]$, using the incident sum and convolution of the power-law envelope. Thus the error in $\tr S_i V_z$ compared with $z_i(s_i-\tr\rho\px_i)$ is at most $C\tau\sum_j(1+|i-j|)^{-\alpha}|z_j|$. Set $S=\sum_i s_i z_i S_i$. By summability, for small fixed $\tau$,
+\[
+ \tr S V_z\ge\tfrac12\norm z_{\ell^2}^2.
+\]
+
+The choice of Gaussian ensures bounded $R_i$. Indeed $\rho B_i^{(*)}\rho^{-1}$ has a real-time integral with Gaussian kernel shifted by an imaginary constant of magnitude $\beta$, as follows entrywise in the energy basis. Its absolute moments of every fixed order are finite, depending on $\tau,\beta$.
+
+\newpage
+Moreover $R_i=B_i(\rho B_i^*\rho^{-1})-\tfrac12 B_i^*B_i-\tfrac12\rho B_i^*B_i\rho^{-1}$. Each factor is localized in the sense of the commutator estimate, so
+\[
+ |\tr R_i^* S_j|=|\tr\rho\diff_{B_j}^*(R_i^*)|
+       \le C(1+|i-j|)^{-\alpha}.
+\]
+Use the two real-time integrals and the product rule here. Therefore $R=S\rho^{-1}$ satisfies $\tr\rho R^* R\lesssim\norm z_{\ell^2}^2$. Centering $V_z$ costs nothing since $\tr S=0$. Cauchy--Schwarz against $R$ in the state $\rho$ proves
+$\operatorname{Var}_\rho(V_z)\ge c\norm z_{\ell^2}^2$.
+
+Finally $\norm{[V_z,[H,V_z]]}\le C\norm z_{\ell^2}^2$ by summing the norms incident to each site and using $2|z_i z_j|\le z_i^2+z_j^2$. In energy coordinates the expected double commutator weights the symmetrized variance entries of the centered matrix by $2|w|\tanh(\beta |w|/2)$, $w$ the energy difference. This bounds the variance above a fixed large frequency by less than half the lower bound. On the remaining band the Hessian weights those entries by $\beta^2\tanh(\beta w/2)/(\beta w/2)$, bounded below, by differentiation of the matrix exponential. This proves the lemma.
+\end{proof}
+
+\paragraph{Localization of the moving test.}
+Take equal-size sets $U,W$ of size $N$ and consider $\X_j(D(u,v))$ measured in its own state and projection. Let $\Pi$ denote right multiplication by the joint spectral projection where the two commuting sums $F_U,F_W$ lie within $K\sqrt{N L_r}$ of their respective means in $H$. By Lemma~\ref{variance}, integrating the Hessian along the straight segment of fields gives
+\[
+ \left|\left(\la F_U\ra_{D(u,v)}-\la F_U\ra_H,
+              \la F_W\ra_{D(u,v)}-\la F_W\ra_H\right)\right|_2
+ \ge c N \sqrt{(u-h)^2+(v-h)^2}.
+\]
+The sub-Gaussian bound of \cite[Sec.~12]{four}, the right-handed form of \eqref{holder} for weighted vectors, and the uniform moment bounds for $Q_i^D((\act_D(t)A)\Omega_D)$ give, for any prescribed $M$ and large enough $K$,
+\[
+ \norm{(1-\Pi)X_j}\lesssim r^{-M},\qquad
+ \norm{\Pi\X_j(D(u,v))}\lesssim r^{-M}
+\]
+for the second inequality whenever $\max(|h-u|,|h-v|)\ge C K\sqrt{L_r/N}$.
+
+\newpage
+If $N\gg L_r$, integrate the projected mixed derivative over the square $[h-b,h]^2$, $b=C K\sqrt{L_r/N}$. The three nonterminal corners are negligible. The integral is therefore $X_j+O(r^{-M})$ in norm, by the four-corner identity. This spatially extensive change in the equilibrium factors can concentrate a signed response near the terminal parameter even when no dynamical estimate has been used. It gives no small bound on that response. The fixed-reference formula \eqref{duh} removes this effect.
+
+\sect{7. Comparing two evolutions on the same left region}
+For the rest of the proof write $D_1,D_2$ for two Ising Hamiltonians with bounded fields and the same bond cap, differing only in a region to the right. We will use a finite sequence of switched interactions, one at a time. The following comparison avoids multiplying a short-time leakage bound by the entire observation time.
+
+\begin{theorem}\label{comparison}
+Suppose the two Hamiltonians agree except for terms wholly to the right of a corridor of length $d\ge r^{c_0}$, $c_0>0$, and the total difference in term norms is bounded. Let $O$ be supported strictly to the left of the corridor, $\norm O\le C$, and
+$N_{D_\ell}(O\Omega_{D_\ell})\le r^{o(1)}$ for $\ell=1,2$. Then for $|t|\le c d/V$ there is a common bounded observable $M_t$ supported to the left of the last quarter of the corridor with
+\begin{equation}\label{common}
+ \max_{\ell=1,2}\hh{(\act_{D_\ell}(t)O-M_t)\Omega_{D_\ell}}\le C r^{-\nu}
+\end{equation}
+for some $\nu>0$. The same holds if $O$ is bounded and has the same moment bounds but is only within $r^{-\nu_0}$ in the respective thermal norms of one common bounded observable on the specified left support, for fixed $\nu_0>0$.
+\end{theorem}
+We prove this using the weighted propagation proof of \cite[Secs.~10,14]{four}. It is essential to keep a single left coordinate for both evolutions. Two separate leakage estimates need not imply \eqref{common}.
+
+\paragraph{Joint cut.}
+Use the direct sum of the two Hilbert--Schmidt spaces with the sum of squared norms, and the sum of the two moment norms. At a cut $a$ inside the corridor, denote the common isolated left Hamiltonian by $D_A$, the right ones by $D_{R,\ell}$, and partition functions by $Z$ with corresponding subscripts. The coordinate map is
+\newpage
+\begin{equation}\label{joint}
+ \trn_a(Y)_\ell=w_{a,\ell} S_{a,\ell}(Y\otimes\Omega_{R,\ell})S_{a,\ell}^*,\qquad
+ w_{a,\ell}=\sqrt{Z_A Z_{R,\ell}/Z_\ell}.
+\end{equation}
+Here $S_{a,\ell}$ is the individual crossing transport. In particular $\trn_a(\Omega_A)_\ell=\Omega_{D_\ell}$. Let $\proj_a$ project orthogonally onto this common range and $\qq_a=1-\proj_a$. All the weights and inverses are uniformly bounded because the crossing norm sum is bounded. At Hilbert level the singular values of $\trn_a$ stay in a fixed compact subset of $(0,\infty)$.
+
+The maps $\trn_a,\trn_a^*$ are bounded for the respective weighted norms separately on the left and on the right. Indeed each summand is a tensor embedding or its adjoint with the appropriate Gibbs vector, and the transport and its adjoint satisfy these bounds by \cite[Sec.~14]{four}. For the tensor adjoint the conjugated partial trace uses the right factor $\rho_R^{1/2+q_*}$ of dual norm one. The Gram inverse on the common left space is also bounded after choosing $q_*$ smaller if necessary. Specifically choose $b>0$ so that $\id-b\trn_a^*\trn_a$ has Hilbert norm at most $\theta<1$. At an initial small weight its norm is bounded by $C$ in either weighted space. Interpolation as in the proof of the projection lemma there bounds its norm at the fraction $\delta$ of that weight by $\theta^{1-\delta}C^\delta<1$ for small $\delta$. Sum the geometric series. Thus $\proj_a,\qq_a$ and coordinate recovery are bounded uniformly in both norms.
+
+\paragraph{One step with a common output.}
+For two cuts $a<b$ inside the corridor set $l=b-a$. On the direct sum let $U(t)=\bigoplus_\ell\act_{D_\ell}(t)$. We claim for $|t|\le1$, $M\ge1$,
+\begin{equation}\label{step}
+ \hh{\qq_b U(t)\proj_a z}\le
+ C\min\{(1+l)^{-s},\sqrt M(1+l)^{-p}\}\hh z
+       +C\e^{-M}N(z).
+\end{equation}
+Here and below $\hh{\cdot}$ on a direct sum uses the direct-sum Hilbert norm. We check the compatibility of the two outputs in the one-step construction. The segments are $A,B_0,C$ from left to right, with $B_0$ between the cuts. Use $F_\ell=D_A+D_{B_0}+D_{C,\ell}$ and interactions $X$ between $A,B_0$, $Y_\ell$ between $B_0,C$ and $E_\ell$ between $A,C$. All one-site $\pa$ means vanish on every isolated segment of either branch by spin reversal.
+
+\newpage
+Write $G_1,G_2,G_3$ for the unnormalized transport maps on matrices in a branch as in \cite[Sec.~6]{four}. They add respectively $Y_\ell$ to $F_\ell$, then $X+E_\ell$ to $F_\ell+Y_\ell$, or $Y_\ell+E_\ell$ to $F_\ell+X$. The input at $a$ with common left coordinate $D$ is
+\[
+ b_\ell G_2G_1(D\otimes\Omega_{B_0}\otimes\Omega_{C,\ell}),
+ \qquad b_\ell=\sqrt{Z_A Z_{B_0}Z_{C,\ell}/Z_\ell}.
+\]
+Indeed $G_1$ supplies exactly the missing partition ratio. In $G_3^{-1}\act_{D_\ell}(t)G_2G_1$ remove the direct interaction $E_\ell$ while keeping both adjacent families intact. The restricted product comparison of \cite[Secs.~5,6,14]{four} gives two bounds on the error on these inputs,
+\[
+ C(1+l)^{-s}\hh D,\qquad
+ C(1+l)^{-p}\big(\sqrt M\,\hh D+\e^{-M}N_{D_A}(D)\big).
+\]
+For clarity, the Hilbert-only bound follows by diagonalizing the commuting sending factors and using the receiver Gram bound. The receiver coefficient at depth $k$ is at most $C(l+k)^{-p}$, giving the stated square sum. For the weighted bound center both sides, already centered here, and apply the weighted sender estimate to each column. Their squared Euclidean norms sum to $O(l^{-2p})$. In each case the incident sum of the removed family is $O(l^{-p})$, so commuting a removed multiplier through the products costs $O(l^{-p})$ by the real-time estimates in the cited comparison. The additive form follows by splitting the moment ratio at $\exp(2M)$.
+
+After this deletion the separating commutators between the adjacent families cost $O(l^{-p})$ by the convolution of the two incident envelopes in \cite[Secs.~13,14]{four}. There is no retained branch-dependent left field. The two remaining right transports in $G_1$ and $G_3$ both follow $F_\ell\to F_\ell+Y_\ell$. Their composition with the right evolution between them fixes the initial right Gibbs vector exactly, including its scale. All remaining maps act on $AB_0$ alone, using only $D_A,D_{B_0},X$ and the time. Hence the separated output after $G_3^{-1}$ is
+\[
+ b_\ell\, D'(t)\otimes\Omega_{C,\ell}
+\]
+with one and the same $D'(t)$. The ratio $b_\ell/w_{b,\ell}=\sqrt{Z_A Z_{B_0}/Z_{AB_0}}$ is independent of $\ell$. Reapplying $G_3$ therefore gives a common coordinate at $b$, not two arbitrary coordinates. This proves \eqref{step} by the bounded coordinate recovery.
+
+\newpage
+\paragraph{Composition and readout.}
+The adaptive lemma of \cite[Sec.~10]{four} applies to the profile in \eqref{step}, whose integral is $O(V)$ for $M=D_* L_r$. The weighted additive error multiplies by a fixed factor at each time doubling, as in Section 14 there. These arguments use only contraction in Hilbert space, uniform boundedness on the moment norm and the zero-time case of \eqref{step}. They use no cut outside the corridor. At a separation comparable to $d$ the transfer through time $c d/V$ is bounded by
+\[
+ C(1+|t|)\sqrt{L_r}\,d^{-p}\hh z+C r^{-5}N(z),
+\]
+choosing $D_*$ sufficiently large and then $c$ small. Place the entry and exit cuts at fractions $1/4$ and $1/2$ of the corridor. At entry use the common bounded left approximation $O_0$ from the hypothesis, with $O_0=O$ in the exact support case. Section 4 applied to the coordinate $O_0\Omega_A$ gives initial leakage at most $C(d^{1-p}+r^{-\nu_0})$. Thus both outputs admit a common coordinate $D'$ at exit to within $O(r^{-\nu'})$.
+
+To recover one observable write $O_\ell=\act_{D_\ell}(t)O$ and $S_\ell$ for the exit transports. Undoing them gives
+\[
+ \hh{(S_\ell^{-1} O_\ell S_\ell)(\Omega_{AB_0}\otimes\Omega_{C,\ell})
+                    -D'\otimes\Omega_{C,\ell}}\lesssim r^{-\nu'} .
+\]
+Set $T$ to the right Gibbs expectation of $S_1^{-1}O_1 S_1$ in branch one. Then $\norm T\le C$ and $\hh{T\Omega_{AB_0}-D'}\lesssim r^{-\nu'}$ by contraction. Hence $S_\ell(T\otimes1)S_\ell^{-1}$ works in each branch.
+
+These two dressings are within $O(d^{1-p})$ in operator norm. For each rotated crossing generator compare evolution by the two paths by Duhamel. The path difference has bounded total norm and is supported beyond the corridor. Crossing terms reaching within $d/8$ of that difference have total norm $O(d^{1-p})$. For the others the local commutator costs $O(d^{-\alpha})$ times an integrable time polynomial and the product of term norms. Integrate the transport equation and use the bounded inverses. Finally localize the first dressing to radius $d/8$ as in Section 4. This gives a common bounded observable ending by the last quarter, proving Theorem~\ref{comparison}. \hfill$\square$
+
+\newpage
+\sect{8. Ordered transmission at the fully active field}
+We give a second representation of the fixed-reference integral. Its generators have bounded norm independently of the lengths of the two field intervals. Choose
+\[
+ 1/p<\gamma<1,\quad R=\lceil r^\gamma\rceil,\qquad
+ 2\le m\le c_*\,\frac{\log r}{\log\log r}
+\]
+with $c_*>0$ sufficiently small. Place $m$ equally spaced cuts, up to rounding, strictly inside $[r/32,r/6]$, with spacing comparable to $d=r/(m+1)$ and a fixed proportional margin to the ends. Delete every bond longer than $R$ crossing one or more of these cuts. Call the resulting Hamiltonian $H'$. Write $K_l$ for the remaining crossing operator at cut $l$. These have disjoint supports for large $r$ and uniformly bounded norm sums. Define
+\[
+ H_a=H'-\sum_{l>a}K_l,\qquad U_a(v)=\act_{H_a}(v),\qquad 0\le a\le m .
+\]
+The subscript here counts cuts opened in order. In particular $H_m=H'$. Put
+\[
+ M=\lceil C_* m V\rceil,\quad \Delta=t/M,\qquad
+ D_l=U_l(\Delta)-U_{l-1}(\Delta).
+\]
+Choose $C_*$ large enough depending on $c_2$ and the comparison constants. For $0\le b_1<\cdots<b_m<M$ with $b_{l+1}\ge b_l+2$, set
+\begin{equation}\label{path}
+ C_{\mathbf b} =
+ U_m((M-1-b_m)\Delta)D_m
+ U_{m-1}((b_m-b_{m-1}-1)\Delta)\cdots
+ D_1 U_0(b_1\Delta)A .
+\end{equation}
+There is one free factor between every consecutive pair of differences. Denote their signed sum over these tuples by $T_m(t)$.
+\begin{theorem}\label{ordered}
+There are $\nu>0$ and fixed choices of $c_*,C_*$ such that
+\begin{equation}\label{timecontrol}
+ \sup_{|t|\le c_2r,\,i\in I}
+ \hh{Q_i^H\big((\act_H(t)A-T_m(t))\Omega_H\big)}
+     \le C r^{-\nu}.
+\end{equation}
+In particular let $\mathcal T_{m,j}$ have components $Q_i^H(T_m(t)\Omega_H)$ in the space of \eqref{fixed}. Then
+\[
+ |Z_j(H)-\norm{\mathcal T_{m,j}}^2|\le C(B^{-1}+r^{-\nu})
+             \qquad(|j|\le c_2B/2).
+\]
+\end{theorem}
+The number of ordered openings may therefore tend to infinity. The sum is taken before squaring.
+
+\newpage
+\sect{9. Proof of the ordered expansion}
+\paragraph{Removing long crossings.}
+Assign every removed term to its first selected cut. The assigned family $E_l$ has coefficient norm at most $C R^{-p}$ by \eqref{fro}, and $\sum_{l}\sum_{e\in E_l}\norm e\lesssim mR^{1-p}=o(1)$. Duhamel comparison between $H$ and $H'$ now gives
+\begin{equation}\label{long}
+ \hh{(\act_H(t)A-\act_{H'}(t)A)\Omega_H}
+ \le C |t|mR^{-p}.
+\end{equation}
+Indeed for the word estimate \eqref{word} take the product across the assigned cut in the full, unconditioned Hamiltonian. Reaching this product costs $O(1)$ in addition to the change between $H,H'$. Use the two orders of each commutator as in Section 4. Since $\gamma p>1$, this is polynomially small throughout the time window.
+
+\paragraph{Opening times.}
+For $\mathbf k\in\{0,\ldots,M\}^m$ let $G(\mathbf k)$ be the observable produced from $A$ by $M$ consecutive steps of duration $\Delta$ numbered from zero. At step $a$ use $H'-\sum_{l:k_l>a}K_l$. Thus gate $l$ opens at step $k_l$, and time $M$ means never. For a cell $\mathbf b\in\{0,\ldots,M-1\}^m$ put
+\[
+ C'_{\mathbf b}=\sum_{\epsilon\in\{0,1\}^m}
+            (-1)^{|\epsilon|}G(\mathbf b+\epsilon).
+\]
+By finite telescoping, $\sum C'_{\mathbf b}$ equals $G(\mathbf0)$ plus the signed endpoint terms with at least one cut never opened. Each such term is supported to the left of that cut since every surviving bond crosses at most one selected cut. Its measured leakage amplitude is $O(r^{1-p})$ by Section 4. Summing at most $2^m$ of them costs $r^{1-p+o(1)}$.
+
+If $b_{l+1}<b_l$ for some $l$, then $k_{l+1}\le k_l$ for both choices of the later spatial gate. Before $k_l$ the observable cannot reach cut $l+1$, and at and after $k_l$ both choices agree. Thus the two terms cancel and $C'_{\mathbf b}=0$ exactly. If the indices are strictly increasing, the two choices affect only their own distinct time steps. Factoring the independent differences gives \eqref{path}. It remains to discard cells with equal or neighboring indices.
+
+\newpage
+\paragraph{A pair of close openings.}
+Take $0\le b_{l+1}-b_l\le1$. Fix the other choices in the cell and compare $k_{l+1}=b_{l+1}$ and $b_{l+1}+1$. Until step $b_{l+1}$ the two histories are identical. If cut $l$ has not yet opened by the end of this step, they still give identical outputs. Otherwise the common input at the start of this step has had at most one full step since cut $l$ opened. Immediately before that opening the input was supported on the left of cut $l$.
+
+We record why these statements of support give the required thermal comparison. Each history, up to any step, has operator norm one. Relative to any other Hamiltonian of this schedule family, the moment norm of its product with the matching Gibbs vector is at most $\exp(Cm)=r^{o(1)}$. To see this, conjugate the word and its adjoint by $\rho^{-q_*}$ and $\rho^{q_*}$. Each unitary between changes commutes with its own weight. Changing weights costs the exponential of the sum of the changed term norms, $O(m)$ since each gate opens once. A single local insertion has bounded cost. The left moment follows by factoring out $\rho^{1/2-q_*}$, and the right moment uses the operator norm. Similarly, after the step at which the choices differ, propagating a bounded difference through the whole common suffix to the final measured state costs at most \eqref{compare} with $b=O(m)$.
+
+Use two disjoint corridors inside the gap between cuts $l$ and $l+1$, each of length at least $c'd$, with the second ending before the support of $K_{l+1}$. This is possible since $R=o(d)$. If the one preliminary step occurred, use Theorem~\ref{comparison} with identical Hamiltonians on the first corridor. The common input at step $b_{l+1}$ is then close to a bounded observable left of the second corridor. Its error in either measurement for the next step is polynomially small by \eqref{compare} with identity word and cost $O(m)$. With no preliminary step it already has the required support.
+
+The two choices at step $b_{l+1}$ differ by $K_{l+1}$ alone, strictly beyond the second corridor. Apply Theorem~\ref{comparison} there. Its duration condition holds because $|\Delta|\le c_2 r/(C_*mV)$. Both outputs are close to the same bounded observable. By \eqref{compare} on the common suffix, their difference in the final thermal norm is $O(r^{-\nu_1})$ for some fixed $\nu_1>0$. Only a fixed number of changes of error exponent was needed, independently of $m$. Applying the final orthogonal projection can only decrease this error.
+
+\newpage
+\paragraph{Counting all discarded cells.}
+There are at most $(2M)^m$ paired contributions even if the ordering restriction is ignored. Since $\log(2M)\le C\log\log r$ and $m\le c_*\log r/\log\log r$, taking $c_*$ sufficiently small makes the total cost at most $C r^{-\nu_1/2}$. The exponent $\nu_1$ can be fixed before this choice because $\exp(Cm)=r^{o(1)}$ and $d=r^{1-o(1)}$. This proves \eqref{timecontrol}, together with \eqref{long} and the endpoint bounds. The positive kernel has mass at most one on the truncated window. Passing to its vector norm and using $\norm{X_j}\le1$ proves the sample assertion. \hfill$\square$
+
+\sect{10. The remaining sum at short relative times}
+One can choose a coarser grid separately at each time by taking
+\[
+ M(t)=\max\{1,\lceil C_*mV |t|/r\rceil\}.
+\]
+The proof just given only needs the duration bound and an upper bound on the number of cells, so the same estimate holds. At scaled frequency coordinate $w$ in \eqref{fixed}, $M(t)\le1+C m|w|$. The minimum number of slots for a surviving tuple is $2m-1$. If no tuple fits, the signal already has a polynomial bound. This observation recovers a small part of the initial time window directly.
+
+For a sequence $0\le j=o(B)$ take any $b_r\to\infty$ with $j+b_r=o(B)$. The part $|w-j|>b_r$ of the true squared sample costs $O(1/b_r)$. On the remaining interval the number of surviving tuples is at most
+\[
+ \binom{M(t)-m+1}{m}\le [C(1+j+b_r)]^m
+\]
+when $M(t)\ge2m-1$. In particular the full test reduces to the norm of the signed sum on this smaller window. Equations \eqref{mixedtest} and \eqref{timecontrol} show that the fixed-reference field integral and this ordered representation on the full truncated window differ by at most $C(\sqrt{e_j}+r^{-\nu})$ in vector norm.
+
+The estimate does not prove that the ordered sum tends to zero. Absolute values lose the interference between different times of passage. Similarly the derivative in \eqref{profile} can be of order $k_0$ if the unknown amplitude is positive. The fixed homogeneous nonzero field and the unrestricted PC-2714 conclusion remain unresolved here. The role of the ordered representation is to isolate the part that survives both long-crossing removal and the delayed-opening test.
+
+\newpage
+\sect{11. A positive test with ordered spatial crossings}
+A separate construction avoids the cost of counting the summands in Section 10. It uses the original dynamics throughout, with no deletion of long bonds. Orthogonal exchanges keep all amplitudes in the same register coherent. Delaying observation at the last edge makes the cost of recombining the observations bounded even when $V|t|/r$ grows. We give both directions of comparison.
+
+Write $z_0=A\Omega_H$, $z(t)=\act_H(t)z_0$ and $q_i(t)=\hh{Q_i^H z(t)}^2$. Let an overbar denote the uniform average over $i\in I$. In this section only, take the integer parameters
+\[
+ m=\lfloor L_r^{1/3}\rfloor,\qquad a=m-\lfloor L_r^{1/4}\rfloor,\qquad
+ \delta=L_r^{-1/12},\qquad d=\lceil\delta r\rceil .
+\]
+There are $m$ live registers numbered $0,\ldots,m-1$. For each $i$ assign increasing cuts $c_1,\ldots,c_m$, with $c_m=i-d$ and the others in $[r/32,r/6]$. Place $c_1,\ldots,c_a$ equally spaced in $[r/32,r/16]$ and $c_{a+1},\ldots,c_{m-1}$ equally spaced in $[r/12,r/6]$, up to rounding. Use
+\[
+ M=\max\{2m,\lceil C_0 m V|t|/d\rceil\},\qquad
+ \Delta=t/M,\qquad U=\act_H(\Delta).
+\]
+The fixed $C_0$ is sufficiently large. All registers start at zero except the first $a$, which each start at $z_0/\sqrt a$. At slots $n=1,\ldots,M$ do the following.
+
+\begin{enumerate}
+\item Apply $U$ to each register. On disjoint pairs $(l-1,l)$ with $1\le l<m$ and $l\equiv n\bmod 2$, send their values $x,y$ to
+\begin{equation}\label{swap}
+  (P x+Q y,\ Q x+P y),\qquad P=P_{c_l}^H,\quad Q=1-P .
+\end{equation}
+Leave unpaired registers unchanged, subject to the next rule.
+\item Only in the final $2m$ slots, when $m\equiv n\bmod 2$, use \eqref{swap} at $l=m$ with a fresh empty register $y=0$. Keep $Px$ in register $m-1$. Save $b_n=Qx$ as an output which never returns. Write $\mathcal D$ for these $m$ slots.
+\end{enumerate}
+
+\newpage
+Define the exit probability $p_i(t)=\sum_{n\in\mathcal D}\hh{b_n}^2$ and $B_n=U^{M-n}b_n$. Both depend on $i$. These are probabilities in an auxiliary Hilbert space. Individual paths inside one output are added before squaring. In every path contributing to any $b_n$, the first crossings of edges $a,a+1,\ldots,m$ occur in this order at strictly increasing slots, each by the corresponding $Q$. This follows from nearest-neighbor motion of the register index. Reflection and repeated crossings are allowed.
+
+\begin{theorem}\label{relay}
+Uniformly for $|t|\le c_2r$, the exit probability belongs to $[0,1]$. For some $\nu>0$,
+\begin{align}
+ q_i(t)&\le (m/a)\,p_i(t)+C r^{-\nu},\label{lowerp}\\
+ \overline{\sum_{n\in\mathcal D}
+   \hh{B_n-Q_i^H z(t)/\sqrt m}^2}
+   +\overline{|p_i(t)-q_i(t)|}
+       &\le C\left(d/r+1-a/m+r^{-\nu}\right).\label{align}
+\end{align}
+Thus the measured component of the physical orbit is recovered in mean square as $m$ nearly equal, freely transported outputs. No independence assumption enters the estimate.
+\end{theorem}
+\begin{proof}
+The pair map is an isometry and preserves the sum of its two entries, since $P,Q$ are complementary orthogonal projections. Let $x_j(n)$ be the live registers after slot $n$. We have the exact identities
+\begin{equation}\label{balance}
+ \sum_j\hh{x_j(M)}^2+p_i(t)=1,\qquad
+ \sum_j x_j(M)+\sum_{n\in\mathcal D}B_n=\sqrt a\, z(t).
+\end{equation}
+
+\paragraph{Smallness of the live part at the final cut.}
+For any two cuts $u,v$ with $v-u\ge d$, the weighted transfer estimate of \cite[Secs.~10,14]{four} gives
+\begin{equation}\label{last}
+ \hh{Q_v^H\act_H(\tau)P_u^H y}
+ \le C(1+|\tau|)\sqrt{L_r}\, d^{-p}\hh y+C r^{-5}N_H(y)
+ \qquad (|\tau|\le 2m|\Delta|).
+\end{equation}
+Indeed $2m|\Delta|\le 2d/(C_0 V)$ and the adaptive radius is less than $d/2$ after increasing $C_0$. The leading coefficient is $r^{1-p+o(1)}$.
+
+\newpage
+Here $M=O(mV/\delta)=O(L_r^{11/12})$. Since $U$ preserves $N_H$ and each $P,Q$ has bounded cost in it, the sum of the moment norms of all live values at any slot is at most $C^M\sqrt m\, N_H(z_0)=r^{o(1)}$. The latter initial norm is bounded by locality of $A$. These bounds require no control of moments of individually normalized rare events.
+
+During the last $2m$ slots replace every active pair operation by the ordinary interchange, i.e. take $P=0$. An input in an arbitrary live register then exits within these slots. In fact it moves one place per slot towards the right, or first to the left until it reaches zero, waits one slot there and then moves right. The longest route uses $(m-1)+1+m$ slots. Thus the product of the ordinary live maps on this segment is zero.
+
+Telescope the difference from this zero product with the actual prefix and ordinary suffix. Each discrepancy is a signed copy of $P_{c_l}^H(x-y)$ on each affected live wire, with $y=0$ at the last edge. The suffix merely transports by a power of $U$ and permutes or drops entries. Apply \eqref{last} with $v=i$ to each surviving term. There are $O(m^2)$ terms. This gives
+\begin{equation}\label{live}
+ \sum_j \hh{Q_i^H x_j(M)}\le C r^{-\nu}.
+\end{equation}
+Applying $Q_i^H$ to \eqref{balance} and using Cauchy--Schwarz over exactly $m$ outputs gives \eqref{lowerp}, decreasing $\nu$ if necessary. The proof works unchanged for any $1\le a\le m$, including $a=\lfloor m/2\rfloor$ with an order-one factor.
+
+\paragraph{A reverse comparison.}
+First use a flat input on all $m$ live registers, $z_0/\sqrt m$ in each. Indicate this case by a superscript $*$. Before the terminal segment every register stays exactly equal to the freely propagated flat input. The map from the live array at that time to all terminal outputs is a contraction by the energy identity.
+
+Split the free vector at the \emph{final} time into $P_{i-2d}^H z(t)$ and $Q_{i-2d}^H z(t)$. Propagate both back by $2m$ steps and distribute each flatly. The second part contributes at most $\sqrt{q_{i-2d}(t)}$ to the total output norm. For the first part compare with leaving the last edge closed throughout, which gives zero output.
+
+\newpage
+In this comparison use the closed prefix and actual suffix. With the closed prefix the input is flat. At an output slot $n$ the difference has norm at most
+\[
+ \sqrt{2/m}\ \hh{Q_{i-d}^H U^{n-M}P_{i-2d}^H z(t)} .
+\]
+The factor $\sqrt2$ accounts for both the displaced live value and the emitted value. Use \eqref{last} at negative or positive time and $N_H(z(t))=N_H(z_0)$. The subsequent map preserves total squared norm including any saved outputs. Summing the $m$ errors therefore gives
+\[
+ p_i^*(t)\le q_{i-2d}(t)+C r^{-\nu}.
+\]
+
+\paragraph{Alignment and the absolute error.}
+Put $v_i=Q_i^H z(t)$. Expanding the square and using \eqref{balance} and \eqref{live} gives
+\begin{equation}\label{polar}
+ \sum_{n\in\mathcal D}\hh{B_n-v_i/\sqrt m}^2
+   =p_i(t)+(1-2\sqrt{a/m})q_i(t)+O(r^{-\nu}).
+\end{equation}
+For $a=m$ the right side is bounded above by $q_{i-2d}(t)-q_i(t)+O(r^{-\nu})$. After averaging, only the two end strips remain, of total cost $O(d/r)$ because $0\le q_i\le1$. No nesting of dressed cuts is necessary.
+
+The squared norm of the change from the flat input to the original one is $2(1-\sqrt{a/m})$. This also bounds the sum of squared distances between the transported outputs by contraction. The squared triangle inequality now bounds the averaged left side of \eqref{polar} by $C(d/r+1-a/m+r^{-\nu})$. Rearranging the same identity bounds the average absolute difference, proving \eqref{align}.
+\end{proof}
+
+\paragraph{The positive integral.}
+Let $\mathsf E_j$ be the average of $p_i(t)$ with the same signs, cuts and truncated kernel as \eqref{fixed}. Equations \eqref{align} and \eqref{fixed} imply
+\begin{equation}\label{exit}
+ \boxed{\displaystyle |Z_j(H)-\mathsf E_j|\le
+ C\big(B^{-1}+L_r^{-1/12}\big)\qquad (|j|\le c_2B/2).}
+\end{equation}
+The pointwise estimates used here cover negative $t$ with no change to the order of the register operations.
+
+\newpage
+\sect{12. Consequences and limits of the positive test}
+\paragraph{A single separation in output time.}
+Write the slots in $\mathcal D$ in increasing order as $n_1,\ldots,n_m$, and $b=\lfloor m/2\rfloor$. Define
+\[
+ R_i(t)=\frac{m}{m-b}\sum_{k=1}^{m-b}
+   \operatorname{Re}\la B_{n_k}, B_{n_{k+b}}\ra_{\Frob}.
+\]
+In this expression the physical separation of the outputs is $2b|\Delta|$. Replacing each entry by $v_i/\sqrt m$ gives $q_i(t)$. By Cauchy--Schwarz in the slot index, the change is at most four times the square root of the sum in \eqref{polar}, since both arrays have norm at most one. Hence
+\[
+ \overline{|R_i(t)-q_i(t)|}\le C L_r^{-1/24}.
+\]
+A nonvanishing sample would require coherence between outputs separated by half the observation slots. This is a statement about propagated amplitudes. The squared norms at different slots can be summed, but the amplitudes cannot be assigned independent random phases.
+
+\paragraph{Scope beyond the Ising model.}
+Section 11 and the preceding correlation bound also apply with arbitrary one- and two-site terms of norms bounded by $J$ and $J|x-y|^{-\alpha}$ respectively, fixed local dimension, fixed positive temperature and $2<\alpha\le5/2$. Translate and orient coordinates from the first probe towards the second. The finite interval can extend beyond the probes. For any single-site contraction replace the one in \eqref{balance} by $\hh{z_0}^2\le1$. All other estimates are unchanged. The only spin inputs to Section 11 were \eqref{last}, moment stability and the bounded initial moment from \cite[Sec.~14]{four}. In particular no frozen spins, spin reversal or comparison of two different Hamiltonians is used there.
+
+\paragraph{The original two integrals.}
+Let $I_{17}$ be the signed scalar integral of \cite[Eq.~(17)]{twelve} and $I_{18}$ its vector integral in Eq.~(18), with the original short intervals and lower field limit $r^{-2}$. For every fixed admissible choice of exponents in that note, uniformly for $|j|\le c_2B/2$,
+\begin{equation}\label{both}
+ |I_{17}-\mathsf E_j|+
+ \left|\norm{I_{18}}^2-\mathsf E_j\right|
+ \le C(B^{-1}+L_r^{-1/12}).
+\end{equation}
+Indeed those formulas give $I_{17}=Z_j(H)+O(r^{-\nu})$ and $I_{18}=X_j+O(r^{-\nu})$. Use the kernel tail and \eqref{exit}. This comparison does not require replacing the Gibbs vector separately for every short interval.
+
+\paragraph{What is still needed.}
+For \eqref{model}, combining \eqref{mixedtest} and \eqref{exit} replaces the squared norm of the fixed mixed integral by $\mathsf E_j$ up to $O(\sqrt{e_j}+L_r^{-1/12})$. The moving activation integral on the last $u/k_0$ of the critical probability interval equals $(1-\e^{-u})\mathsf E_j+o(1)$ for bounded fixed $u$ along $j=o(B)$. For the general problem, $\mathsf E_j\to0$ on all such sequences would suffice by \cite[Sec.~3]{ten}. The energy identity bounds it by one. It does not yield the required decay, even at a fixed uniform nonzero field.
+\newpage
+\sect{13. Verification and scope}
+The accompanying Lean 4.35.0 audit has 387 named results, including 17 additions. The 58 earlier source fragments are unchanged.
+\begin{center}\small
+\begin{tabular}{@{}p{.20\linewidth}p{.72\linewidth}@{}}
+\hline
+\textbf{Fragment}&\textbf{Finite or algebraic content}\\\hline
+\texttt{Gates}&Two-coordinate telescoping, reversed and small cells, four-corner subtraction and aggregate norm estimates.\\[4pt]
+\texttt{Corner}&Influence comparison, terminal probability identity, a scalar separation estimate and matrix commutator identities.\\[4pt]
+\texttt{Relay}&Pair sums and squared norms, exit balance, Cauchy--Schwarz, scalar errors and telescoping.\\\hline
+\end{tabular}
+\end{center}
+The Gaussian regularization, concentration, weighted analytic lemmas, direct-sum transport, propagation estimates and main theorems are mathematical arguments in the text. The audit is not an end-to-end Lean proof of those claims. The official full-solution target is not discharged.
+
+\paragraph{Independent numerical checks.}
+The script \texttt{checks/gates.py} compares \eqref{duh} integrated in field strength with a direct four-corner difference for five spins. A 13-point Gauss--Legendre rule is used in each variable, with the triangular time domain parametrized by a square. The projected norm refers to the mixed difference at one physical time.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\hline
+$\beta$&$\alpha$&$h$&$t$&Projected norm&Quadrature error\\\hline
+0.45&2.05&0.62&0.84&0.046540&$4.36\cdot10^{-15}$\\
+1.20&2.45&0.77&$-1.15$&0.131089&$1.45\cdot10^{-14}$\\\hline
+\end{tabular}
+\end{center}
+A second test uses six spins, three cuts and five time slots. The maximum discrepancy over the telescoping, ordering and product identities is below $4.1\cdot10^{-15}$. The terminal rule with four registers and nineteen slots was checked in both time directions with errors below $4.1\cdot10^{-14}$. Other checks use the filtered variance witness and a bounded activation array over 512 masks. These examples verify finite identities only. OpenAI Codex assisted with analysis, formalization, numerical checks and writing.
+
+\begin{thebibliography}{9}\small
+\bibitem{four} Z. Zhang, \emph{Thermal light cones from dressed cuts in long-range quantum spin chains}, research note 4, companion manuscript.
+\bibitem{ten} Z. Zhang, \emph{Total variation of projected spectral windows in thermal spin dynamics}, research note 10, companion manuscript.
+\bibitem{eleven} Z. Zhang, \emph{Thermal phase samples in dense transverse-field Ising chains}, research note 11, companion manuscript.
+\bibitem{twelve} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/69cddc9fc426f9865db1c99e8c6831389f5638bf/research/v12/output/pdf/field-response-v12.pdf}{\emph{Field response and sparse barriers in thermal spin chains}}, research note 12.
+\end{thebibliography}
+\end{document}

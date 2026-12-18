@@ -56,3 +56,7 @@ The [thermal derivative](../formal/src/Tangent.lean.inc) removes the stationary 
 ## Research note 12
 
 The [norm comparison and score estimate](../formal/src/Remainder.lean.inc) accompany the resonance calculation. [Switches](../formal/src/Switches.lean.inc) treats finite averaging and rank estimates. [Diagnostics](../research/v12/records/response.txt) include padded cuts and an independent quadrature of the signed remainder. The combined audit includes 370 named results.
+
+## Research note 13
+
+The new fragments cover [signed cells](../formal/src/Gates.lean.inc), [endpoint comparisons](../formal/src/Corner.lean.inc) and [orthogonal exchanges](../formal/src/Relay.lean.inc). The [finite diagnostics](../research/v13/records/gates.txt) test both time directions, schedules, masks and terminal outputs. The combined audit now includes 387 named results. The large-distance limit is open.

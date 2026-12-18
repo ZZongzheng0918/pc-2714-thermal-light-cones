@@ -41,3 +41,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## Field response and sparse barriers, 18 December 2026
 
 [Research note 12](research/v12/output/pdf/field-response-v12.pdf) gives a lower bound for the zero-field vector response and combines multiple conserved intervals in the propagation estimate. The [proof guide](research/v12/ProofGuide.md) summarizes the hypotheses and verification scope.
+
+## Fixed thermal measurements and ordered transmission, 18 December 2026
+
+[Research note 13](research/v13/output/pdf/ordered-transmission-v13.pdf) obtains a fixed-measurement integral and a positive comparison by orthogonal exchanges. [Verification scope](research/v13/ProofGuide.md) distinguishes the finite lemmas from the analytical arguments. The exit probability still needs a decay estimate.

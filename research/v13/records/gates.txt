@@ -1,0 +1,9 @@
+fixed reference  beta 0.45  alpha 2.05  t 0.84  mixed_norm 0.0465395789  double_Duhamel_error 4.36e-15
+filtered score  lower 0.69250233  variance 1.087814  identity_error 0
+fixed reference  beta 1.20  alpha 2.45  t -1.15  mixed_norm 0.131088949  double_Duhamel_error 1.45e-14
+filtered score  lower 0.024120416  variance 0.82193178  identity_error 2.18e-13
+3 cuts  216 schedules  125 cells  sum_norm 0.034109051  max_identity_error 3.96e-15
+activation array  512 masks  normalized_error 0.006843  cap 0.017000
+terminal relay  4 levels  19 slots  time 6.20  exit_probability 0.53267655  max_error 4.02e-14
+terminal relay  4 levels  19 slots  time -4.70  exit_probability 0.22211899  max_error 9.33e-15
+All finite identities passed. No inference about the limiting speed.
