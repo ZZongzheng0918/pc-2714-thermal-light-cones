@@ -68,3 +68,7 @@ The new fragments cover [signed cells](../formal/src/Gates.lean.inc), [endpoint 
 ## Research note 15
 
 [Order](../formal/src/Order.lean.inc) and [Velocity](../formal/src/Velocity.lean.inc) check order inequalities, scalar amplification, shifts and exponent calculations. The [numerical checks](../research/v15/records/velocity.txt) cover positive majorants, two block constructions, radius sums and finite projection paths. The combined audit lists 430 named results. The propagation estimates are analytical.
+
+## Research note 16
+
+[Entropy](../formal/src/Entropy.lean.inc), [Corridor](../formal/src/Corridor.lean.inc), [Resonance](../formal/src/Resonance.lean.inc) and [Protected](../formal/src/Protected.lean.inc) check scalar entropy budgets, cutoff conditions, resonance bounds and iteration steps. The [numerical checks](../research/v16/records/entropy.txt) include projected paths and their signed rate balance. The combined record contains 465 named results. The operator analysis remains a paper proof.

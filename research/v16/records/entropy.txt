@@ -1,0 +1,15 @@
+uniform transverse field, 20 row tests, entropy 1.523e-10 split 1.032e-16 tilted slope 1.876e-10
+largest absolute far current 0.00508502
+branch P signed square 0.0000165  far 0.0000347  entropy -0.0003439  absolute square 0.0000568  jump -0.0004903  balance error 1.471e-15
+branch Q signed square 0.0010930  far -0.0000953  entropy -0.0120470  absolute square 0.0027487  jump -3.5261218  balance error 3.816e-17
+dressed m=1 projection 1.62e-16  MF error 0.05157 <= 0.2176  exact rotated Y 0.1030929
+dressed m=2 projection 3.92e-16  MF error 0.0918 <= 0.2305  exact rotated Y 0.0661370
+dressed m=3 projection 1.91e-15  MF error 0.09895 <= 0.2234  exact rotated Y 0.0447680
+product dynamics only n=  16 response / linear term 0.99989039
+product dynamics only n=  64 response / linear term 0.99993719
+product dynamics only n= 256 response / linear term 0.99996394
+product dynamics only n=1024 response / linear term 0.99997929
+cut scale     256 scaled row envelope 1.128232
+cut scale    4096 scaled row envelope 1.116017
+cut scale   65536 scaled row envelope 1.113301
+cut scale 1048576 scaled row envelope 1.113051

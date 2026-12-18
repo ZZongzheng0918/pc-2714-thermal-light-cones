@@ -53,3 +53,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## Optimal growth of thermal moments at a moving cut, 18 December 2026
 
 [Note 15](research/v15/output/pdf/moving-cuts-v15.pdf) determines the velocity power for arbitrary inputs and gives improved physical windows through α = 5/2. The [proof guide](research/v15/ProofGuide.md) distinguishes the obstruction for correlated inputs from the open physical question.
+
+## Entropy transfer and resonance on projected Gibbs paths, 19 December 2026
+
+[Note 16](research/v16/output/pdf/projected-entropy-v16.pdf) shows that projected block inputs can resonate while physical probes obey a linear cone. The [proof guide](research/v16/ProofGuide.md) explains the positive-bond family and the unresolved signed estimate in the homogeneous case.
