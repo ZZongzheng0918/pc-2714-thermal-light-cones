@@ -1,0 +1,13 @@
+spectral window sweep, max residual 3.46e-14
+four spins beta 0.41, raw frequency cost 0.1467477, M0 0.0571726, M1 0.0050565, max residual 4.94e-14
+spectral window sweep, max residual 1.65e-14
+four spins beta 1.70, raw frequency cost 0.1728988, M0 0.0602637, M1 0.0093205, max residual 2.71e-14
+spectral window sweep, max residual 3.08e-14
+four spins beta 4.00, raw frequency cost 0.1213448, M0 0.0411425, M1 0.0033030, max residual 1.1e-13
+180 grids including ties and adjacent floats, max identity residual 4.44e-16
+delayed clock M    8, cost 0.602851, cost/sqrt(M) 0.213140
+delayed clock M   32, cost 0.903388, cost/sqrt(M) 0.159698
+delayed clock M  128, cost 1.501918, cost/sqrt(M) 0.132752
+delayed clock M  512, cost 2.697823, cost/sqrt(M) 0.119228
+delayed clock M 2048, cost 5.088387, cost/sqrt(M) 0.112439
+Frequency-tail diagnostics passed.

@@ -4,6 +4,12 @@ Zongzheng Zhang · Tsinghua University · 18 December 2026
 
 **Partial analytical result.** For arbitrary interactions the unrestricted linear window at 2 < α ≤ 5/2 remains open here. There is no completed proof of the registered Lean theorem. The [local checker](check_output.txt) reports valid=false because Solution.lean is absent. It did not inspect the mathematics in the PDFs. Independent mathematical review is requested.
 
+## Projected spectral windows · 18 December
+
+[Research note 9](research/v9/output/pdf/frequency-cancellation-v9.pdf) · [Proof guide](research/v9/ProofGuide.md) · [Window checks](research/v9/checks/tails.py) · [中文摘要](research/v9/README.md)
+
+Theorem 2 gives an equivalent form of the frequency estimate in note 8. It measures the total variation of a projected spectral window after subtracting the line through its endpoints. The initial interval contributes a vanishing amount to a weighted current integral at every fixed positive temperature. At sufficiently high temperature and exponent 5/2 the unfiltered frequency cost is bounded by a constant times the square root of a double logarithm. Section 9 develops a separate one-sided bound. The general uniform estimate remains open. This supplements [issue 935](https://github.com/OpenRSI-Foundation/physics-commons/issues/935) without changing the original submission.
+
 ## Signed currents and frequency cancellation · 18 December
 
 [Research note 8](research/v8/output/pdf/signed-thermal-current-v8.pdf) · [Verification map](research/v8/ProofGuide.md) · [Finite checks](research/v8/checks/signed.py) · [中文摘要](research/v8/README.md)
@@ -30,7 +36,7 @@ The [Gibbs transport theorem](formal/src/Gibbs.lean.inc) now constructs the same
 
 For $\alpha>2$ there are two sufficient routes to a linear window. The [short-time estimate](formal/src/Step.lean.inc) tests every input in a dressed cut subspace. The [single-site criterion](formal/src/Drift.lean.inc) instead tracks physical one-site orbits. Its [signed derivative formula](formal/src/Current.lean.inc) is proved. A size-independent bound on the required growth remains open for arbitrary noncommuting interactions. See [Sections 5 and 6](formal/ProofNotes.md) for the hypotheses and a limitation of the all-input test.
 
-The [audit](formal/records/lean.txt) covers 306 named theorems checked with Lean 4.35.0 and Mathlib v4.35.0. The 28 new theorems cover [signed growth](formal/src/Net.lean.inc), [frequency pairing](formal/src/Balance.lean.inc) and [finite extrapolation](formal/src/Cosine.lean.inc). These implications retain explicit hypotheses. The previous 21 additions include an unconditional [one-cut speed bound](formal/src/Orbit.lean.inc), [window estimates](formal/src/Window.lean.inc), and a [conditional reduction](formal/src/FluxTree.lean.inc) that requires a uniform bound on the costs of a recursive splitting procedure.
+The [audit](formal/records/lean.txt) covers 332 named theorems checked with Lean 4.35.0 and Mathlib v4.35.0. The [26 additions for note 9](research/v9/ProofGuide.md) cover discrete tail and filter estimates, a one-sided cover and conditional implications. The 28 theorems added in note 8 cover [signed growth](formal/src/Net.lean.inc), [frequency pairing](formal/src/Balance.lean.inc) and [finite extrapolation](formal/src/Cosine.lean.inc). These implications retain explicit hypotheses. The previous 21 additions include an unconditional [one-cut speed bound](formal/src/Orbit.lean.inc), [window estimates](formal/src/Window.lean.inc), and a [conditional reduction](formal/src/FluxTree.lean.inc) that requires a uniform bound on the costs of a recursive splitting procedure.
 
 ## Results for arbitrary allowed couplings
 
@@ -52,7 +58,7 @@ The comparison uses the bound stated in that issue. Neither priority nor accepta
 
 ## Checks and development
 
-Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the diagnostics from all five research snapshots and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Notes 7 and 8 use the shared formal directory. The earlier snapshots preserve their original supplements. These modules prove individual lemmas under explicit hypotheses.
+Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the diagnostics from all six research snapshots and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Notes 7 through 9 use the shared formal directory. The earlier snapshots preserve their original supplements. These modules prove individual lemmas under explicit hypotheses.
 
 [Work log](log.md) · [Selected redacted development record](trace/README.md) · [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2714)
 

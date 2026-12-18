@@ -32,3 +32,11 @@ This retrospective summary records the additional research assisted by OpenAI Co
 1. [Net](../formal/src/Net.lean.inc) keeps the signed integral and allows one additive error. [Balance](../formal/src/Balance.lean.inc) verifies a sufficient estimate on pairs of frequencies.
 2. A separate discrete extrapolation argument uses conjugate phases. Its application to the cumulative spectral measure is analytical. A nearest-neighbor transfer example limits the scope of the sign-change test.
 3. The [finite diagnostics](../research/v8/records/signed.txt) test spectral reconstruction, phase cancellation and endpoint transfer. The [combined audit](../formal/records/lean.txt) covers 306 theorems. The general linear window remains open here.
+
+## Frequency cancellation, 18 December 2026
+
+OpenAI Codex assisted with the following supplementary work.
+
+1. [Tails](../formal/src/Tails.lean.inc) and [TailBound](../formal/src/TailBound.lean.inc) estimate an absolute cumulative cost using two quadratic forms. [Grid](../formal/src/Grid.lean.inc) and [Cover](../formal/src/Cover.lean.inc) formalize conditional implications.
+2. [Detrend](../formal/src/Detrend.lean.inc) checks the finite filter estimates. The projection formula and passage to continuous variables are on paper.
+3. [Finite diagnostics](../research/v9/records/tails.txt) compare a direct spectral-window sweep with the coefficient expansion. The [audit](../formal/records/lean.txt) now covers 332 theorems. The universal variation bound is still open.

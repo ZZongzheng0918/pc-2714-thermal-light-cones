@@ -25,3 +25,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## Signed thermal currents, 18 December 2026
 
 [Research note 8](research/v8/output/pdf/signed-thermal-current-v8.pdf) studies the signed rate on physical orbits. The [verification map](research/v8/ProofGuide.md) covers the 28 new Lean theorems. The uniform bound in Section 4, Eq. (7), is a sufficient condition still to be established in general. The new material is supplementary.
+
+## Projected spectral windows, 18 December 2026
+
+[Research note 9](research/v9/output/pdf/frequency-cancellation-v9.pdf) gives a two-sided comparison for the filtered cost, an early-time estimate and a one-sided alternative. The [proof guide](research/v9/ProofGuide.md) distinguishes the 26 new formal results from the analytical arguments and open hypotheses.

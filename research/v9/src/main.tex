@@ -1,0 +1,435 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Frequency cancellation and the onset of thermal operator spreading},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{12pt}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 18 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Frequency cancellation}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+
+\newcommand{\wt}[1]{\langle #1\rangle}
+\newcommand{\h}[1]{\lVert #1\rVert_\rho}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sg}{\sigma}
+
+\newcommand{\Cs}{\mathcal C}
+\newcommand{\Ls}{\mathcal D}
+\newcommand{\pol}{\mathrm{pol}}
+\newcommand{\plus}{\boldsymbol{+}}
+\newcommand{\minus}{\boldsymbol{-}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Nq}{\mathcal N}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Frob}{\mathrm{HS}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SC}{\mathcal C}
+\newcommand{\Ncal}{\mathcal N}
+\newcommand{\var}{\vartheta}
+\begin{document}\color{ink}
+\noindent{\fontsize{22}{25}\selectfont\bfseries Frequency cancellation and the onset\\[2pt]of thermal operator spreading}\par
+\smallskip\noindent{\sffamily Zongzheng Zhang\enspace $\cdot$\enspace Tsinghua University\enspace $\cdot$\enspace Research note 9}\par
+
+\medskip\noindent\textbf{Abstract.}
+We recast Eq.~(7) of \cite{eight} as a bound on the total variation of a projected spectral window after subtracting its endpoint line. We obtain a bound on the absolute integral of the cumulative coefficients from two nonnegative quadratic forms. It works even without a frequency cutoff. The contribution of the initial interval to the harder form tends to zero at every fixed positive temperature. At sufficiently high temperature and $\alpha=5/2$, the resulting bound on the full frequency cost is $O(\sqrt{1+\log\log(\e+r)})$. A finite-dimensional construction shows how late oscillations can inflate the cost despite a long quiet interval. We give a one-sided alternative which avoids this effect. Uniformity for all permitted Hamiltonians with $2<\alpha\le5/2$ is still open.
+
+\sect{1. The question in scaled variables}
+On a finite spin chain let the static Hamiltonian have one-site terms of norm at most $J$ and two-site terms of norm at most $J|i-j|^{-\alpha}$. Fix $d,J,\beta>0$ with $d$ the local dimension. Set $\rho=\e^{-\beta H}/\tr\e^{-\beta H}$ and $\Omega=\sqrt{\rho}$. The goal in PC-2714 is that for every $\varepsilon>0$ a uniform $c>0$ gives
+\[
+ \norm{\rho^{1/4}[\tau_t(A_x),B_y]\rho^{1/4}}_2\le\varepsilon
+ \qquad(|t|\le cr),\qquad \tau_t(A)=\e^{\ii Ht}A\e^{-\ii Ht}.
+\]
+Here $A_x,B_y$ are Hermitian single-site contractions a distance $r$ apart and $\norm{\cdot}_2$ is Hilbert--Schmidt norm. We work with $r$ large and orient the chain from $x$ toward $y$.
+
+Use the straight thermal projections $P_i$ of \cite[Sec.~4]{four} at offsets $i$ from $x$. Specifically, delete terms crossing the cut to give $F=H_L+H_R$, put $K=H-F$, and solve
+\[
+ S'(u)=-\tfrac{\beta}4\int f_{\beta/2}(t)\tau_t^{F+uK}(K)\dd t\, S(u),
+ \qquad S(0)=1,\quad\widehat f_b(w)=\tanh(bw/2)/(bw/2).
+\]
+The value at zero is one. Project orthogonally onto $S(1)(Y_L\otimes\Omega_R)S(1)^*$ over all $Y_L$, where $\Omega_R$ is the normalized right Gibbs vector. Write $Q_i=1-P_i$, $z(t)=\tau_t(A_x)\Omega$, $q_i(t)=\norm{Q_i z(t)}_2^2$, $m=\lfloor r/4\rfloor$, $I=[m,2m)\cap\mathbb Z$. Define
+\[
+ E(t)=\frac1{2m}\sum_{i\in I}(q_i(t)+q_i(-t)),\quad
+ f(\tau)=E(r\tau)=a_0+\sum_{j=1}^n a_j\cos(x_j\tau),\quad 0=x_0<x_1<\dots<x_n.
+\]
+The $x_j$ are $r$ times the positive differences of energy gaps. Combine equal frequencies first. The $a_j$ are real and $0\le f\le1$. Throughout,
+\[
+ p=\alpha-1,\quad s=\alpha-3/2,\qquad
+ V=\begin{cases}[\log(\e+r)]^{1-s}&s<1,\\1+\log\log(\e+r)&s=1,\\1&s>1.\end{cases}
+\]
+A constant $C$ is independent of chain size, positions, probes and $r$. For a smooth even $\phi$ equal to one on $[-1,1]$ and zero outside $[-2,2]$, the precise question from \cite[Eq.~(7)]{eight} is whether, at every sufficiently large fixed $K$,
+\[
+ \boxed{\displaystyle\sup_{r,H,x,y,A_x}
+   \int_0^{2KV}\left|\sum_{x_j\ge u}\phi(x_j/(KV))a_j\right|\dd u<\infty.}
+\]
+The change of variable $u=r\xi$ absorbs the distance factor in the original formula.
+
+\newpage
+\sect{2. Two exact quadratic forms}
+For $u>0$ let
+\[
+ S(u)=\sum_{x_j\ge u}a_j,\quad B(u)=\sum_{x_j\ge u} x_j a_j,\quad
+ P(u)=B(u)-uS(u)=\int_u^\infty S(v)\dd v.
+\]
+In these formulas $S$ denotes a scalar tail. Put $\SC(f)=\int_0^\infty |S|$, $M_0=\int_0^\infty S^2$ and $M_1=\int_0^\infty B^2$. For clarity, $M_1$ uses the \emph{cumulative frequency-weighted} coefficients. It retains cross terms between different frequencies.
+
+\begin{theorem}\label{main}
+For any finite cosine sum one has
+\begin{align}
+ M_0&=\frac2\pi\int_0^\infty\frac{|f(\tau)-f(0)|^2}{\tau^2}\dd\tau,\quad
+ M_1=\frac2\pi\int_0^\infty\frac{|f'(\tau)|^2}{\tau^2}\dd\tau,\label{two}\\
+ M_1&=\int_0^\infty u^2 S(u)^2\dd u+2\int_0^\infty P(u)^2\dd u,\label{primitive}\\
+ \SC(f)&\le\sqrt\pi(M_0M_1)^{1/4},\qquad
+ \SC(f)\le R+M_0+M_1/R^2\quad(R>0).\label{cs}
+\end{align}
+When $0\le f\le1$ one also has $\SC(f)\le C M_1^{1/3}$.
+\end{theorem}
+\begin{proof}
+Integrating each step gives
+\[
+ \int_0^\infty S(u)\sin(u\tau)\dd u=\frac{f(0)-f(\tau)}{\tau},\qquad
+ \int_0^\infty B(u)\cos(u\tau)\dd u=-\frac{f'(\tau)}{\tau}.
+\]
+Apply sine and cosine Plancherel. For \eqref{primitive} expand $B=uS+P$ and integrate $-u(P^2)'$. The primitive is continuous and piecewise affine, so there are no jumps. Cauchy--Schwarz with weight $1+u^2/R^2$ gives
+$\SC(f)^2\le(\pi R/2)(M_0+M_1/R^2)$. Optimize $R$, treating zero energies by continuity.
+
+Here is the finite version used in Lean. On a cell $(l,h]$ put $s_0=S(h)$ and $b=B(h)$. Then
+\[
+ (h-l)b^2-lP(l)^2+hP(h)^2
+ =\tfrac{h-l}3\big[(l^2+lh+h^2)s_0^2+2(P(l)^2+P(l)P(h)+P(h)^2)\big].
+\]
+Young's inequality bounds $|s_0|$ by $R^2/((R+l)(R+h))+(R+l)(R+h)s_0^2/(4R^2)$. Use $(R+l)(R+h)\le4(R^2+(l^2+lh+h^2)/3)$, multiply by $h-l$ and sum. The first term telescopes to at most $R$. Finally
+$|f(\tau)-f(0)|\le\min(1,\sqrt{\pi M_1/6}\,\tau^{3/2})$
+by Cauchy--Schwarz. Splitting at $\tau=M_1^{-1/3}$ gives $M_0\le C M_1^{1/3}$.
+\end{proof}
+
+\paragraph{Why this controls Eq.~(7) of note 8.}
+Multiplying $a_j$ by $w(x_j)=\phi(x_j/(KV))$ gives exactly the cost there in rescaled units. For its tail $S_w$ one has
+$S_w(u)=w(u)S(u)+\int_u^\infty w'(v)S(v)\dd v$ almost everywhere. Consequently
+\begin{equation}\label{filter}
+ \SC(f_w)\le(\norm{\phi}_\infty+\sup_v |v\phi'(v)|)\SC(f)
+\end{equation}
+uniformly in $K$. Also $|f(\tau)-f(0)|\le|\tau|\SC(f)$ by the first transform. A uniform raw cost therefore suffices directly.
+
+\newpage
+\sect{3. An equivalent test on projected spectral windows}
+A different formulation targets exactly the filtered estimate. Let $L=r[H,\cdot]$ on Hilbert--Schmidt space and $\mathsf E$ its spectral projections. For width $u\ge0$ put
+\begin{equation}\label{sweep}
+ W_0(u)=\frac1m\sum_{i\in I}\int_{\mathbb R}
+    \left|Q_i\mathsf E((v,v+u])z(0)\right|^2\dd v .
+\end{equation}
+Here $|\cdot|$ denotes Hilbert norm. Sum the amplitudes in the window before squaring. This quantity is nonnegative, and orthogonality before applying $Q_i$ gives $W_0(u)\le u|z(0)|^2\le u$. Define
+\[
+ \Delta(B)=\operatorname{Var}_{[0,B]}
+       \left(W_0(u)-\frac{u}{B}W_0(B)\right),\qquad
+ C_B=\SC(f_{\phi(\cdot/B)}).
+\]
+Here $\operatorname{Var}$ denotes total variation of a real function. The subtraction removes the line through the two endpoints. Take $0\le\phi\le1$.
+
+\begin{theorem}\label{detrend}
+For every $B>0$ and every finite chain,
+\begin{equation}\label{equiv}
+ \tfrac12\Delta(B)\le C_B\le
+  (1+2\norm{\phi'}_\infty)\Delta(2B).
+\end{equation}
+Thus the uniform estimate in \cite[Eq.~(7)]{eight} for every sufficiently large fixed $K$ is equivalent to a uniform bound on $\Delta(KV)$ for every such $K$.
+\end{theorem}
+\begin{proof}
+For eigenvalues $\lambda,\mu$ of $L$ the measure of starting points $v$ whose window contains both is $(u-|\lambda-\mu|)_+$. Expanding \eqref{sweep} and pairing conjugate terms gives exactly
+\begin{equation}\label{windowslope}
+ W_0(u)=a_0 u+\sum_{j=1}^n a_j(u-x_j)_+,\qquad
+ W_0'(u)=f(0)-S(u)\quad\text{almost everywhere}.
+\end{equation}
+In particular $\Delta(B)=\int_0^B|S-\bar S_B|$ with $\bar S_B=B^{-1}\int_0^B S$. For $w(u)=\phi(u/B)$ the difference $S_w-S$ is constant on $(0,B)$, so subtracting the mean and using the triangle inequality yields the lower bound.
+
+In the multiplier formula of Section 2 we can replace $S$ by $S-c$ for \emph{any} constant since $w(u)+\int_u^\infty w'(v)\dd v=0$. Fubini therefore gives
+\[
+ C_B\le\int_0^{2B}(|w(v)|+v|w'(v)|)|S(v)-c|\dd v.
+\]
+Take $c=\bar S_{2B}$ for the upper bound.
+\end{proof}
+
+A time-domain identity for the same window is
+\[
+ W_0(u)=\frac2\pi\int_0^\infty f(\tau)\frac{1-\cos(u\tau)}{\tau^2}\dd\tau .
+\]
+Apply the Dirichlet integral to each cosine product to obtain \eqref{windowslope}. The elementary bound $0\le W_0(u)\le u$ allows variations proportional to $B$. The unresolved step is to control the variation of the deviation from linearity on growing intervals.
+
+\newpage
+\sect{4. The initial time interval costs a vanishing amount}
+The integrand in $M_1$ appears singular at zero. A global Lipschitz bound alone gives no integrable majorant there. In this section all temperatures are allowed. Put
+\[
+ \delta=r^{-p}\sqrt{\log(\e+r)},\qquad h=ar/V
+\]
+for a fixed sufficiently small $a>0$. The derivative $\dot E$ below uses physical time.
+
+\begin{theorem}\label{early}
+For actual one-site insertions,
+\begin{align}
+ |\dot E(t)|&\le C(1+|t|)\delta^2\qquad (|t|\le h),\label{local}\\
+ r^3\int_0^h |\dot E(t)|^2\frac{\dd t}{t^2}
+   &\le C[(r\delta)^3+(r\delta)^4/V]=o(1).\label{initial}
+\end{align}
+\end{theorem}
+
+\paragraph{Inputs from the previous estimates.}
+Let $j=\lfloor r/8\rfloor$ and $D_i=[\ii[H,\cdot],P_i]$. Thus $D_i$ is self-adjoint and off diagonal across $P_i$, and $\dot q_i=\langle z,D_i z\rangle$. Use the norm
+$\Ncal(X)=\max(\norm{\rho^{-b} X}_{q},\norm{X\rho^{-b}}_{q})$ for fixed small $b>0$ and $1/q=1/2-b$. The following bounds from \cite[Secs.~6--7,14]{four} and \cite[Secs.~2--5]{seven} specify the exact dependencies.
+\begin{enumerate}
+\item $\Ncal(z(t))+\Ncal(P_j z(t))+\Ncal(Q_j z(t))\le C$ and $|Q_j z(t)|\le C(1+|t|)\delta$ for $|t|\le h$, where $|\cdot|$ is Hilbert norm. For the latter, insert the initial projection at $\lfloor r/16\rfloor$ and use its $O(r^{-p})$ entry error. Apply the buffer estimate of \cite[Sec.~14]{four} with separation comparable to $r$ and parameter proportional to $\log(\e+r)$, including the unit-time estimate when $|t|\le1$.
+\item Uniformly for $i\in I$ and all physical times, with $w=P_jz(t)$,
+$|Q_i w|+|D_i w|\le C\delta$. This uses the static and differentiated buffer estimates of \cite[Sec.~4]{seven} on the input $z(t)$.
+\item For $|v|\le1$, $\Ncal(v)\le C$, one has
+$\sum_{i\in I}|\langle v,D_i v\rangle|\le C V |v|^2+C r^{-6}$.
+In the summation lemma of \cite[Sec.~2]{seven}, increase the coefficient of $\log(\e+r)$ in the moment parameter to absorb the polynomial error. This retains the factor $|v|^2$.
+\end{enumerate}
+\begin{proof}
+Split $z=w+v$ with $v=Q_j z$. Off diagonality gives
+$|\langle w,D_iw\rangle|\le2|Q_iw|\,|D_iw|$.
+Both mixed terms together cost at most $2|v|\,|D_iw|$. Summing first on $v$ and dividing by $m$ gives the all-time inequality
+\begin{equation}\label{compressed}
+ \frac1m\sum_{i\in I}|\dot q_i(t)|
+ \le C\left(\delta^2+\delta|v|+(V/r)|v|^2+r^{-7}\right).
+\end{equation}
+When $|t|\le h$ substitute input 1 and use $V(1+|t|)/r\le C$. This proves \eqref{local}, including after reflection in time.
+
+For $|t|\le1$ we also have $|\ddot E(t)|\le C\delta$. Indeed, $\sup_t |E^{(3)}(t)|\le C$: in each of at most three commutators of $A_x$ with $H$, each existing term grows its support by at most one and the sum of incident norms per site is bounded. The real evolution preserves the resulting norm bounds. Apply a forward difference of length $\delta$ to $\dot E$ using \eqref{local} on $[-2,2]$. Since $\dot E(0)=0$, the integrand in \eqref{initial} before multiplication by $r^3$ is bounded on $(0,1]$ by $C\min(\delta^2,\delta^4/t^2)$. Splitting at $\delta$ gives $O(\delta^3)$. The interval $[1,h]$ contributes at most $C h\delta^4$, as claimed.
+\end{proof}
+
+\newpage
+\sect{5. What remains of the uniform estimate}
+In scaled time $|f'|\le CV$ by \cite[Sec.~1]{seven}. From \eqref{two} and \eqref{initial},
+\begin{equation}\label{reduction}
+ M_1\le o(1)+\frac2\pi\int_{a/V}^{V^2}\frac{|f'(\tau)|^2}{\tau^2}\dd\tau+C,
+ \qquad M_1\le C V^3 .
+\end{equation}
+We take $a<1$. For the first bound use $\int_{V^2}^\infty V^2/\tau^2\dd\tau=1$. For the second integrate from $a/V$ to infinity. Thus
+\begin{equation}\label{uniform}
+ \SC(f)\le C V,\qquad
+ \int_{\Lambda}^{\infty}|S(u)|\dd u\le C V^{3/2}/\sqrt{\Lambda}.
+\end{equation}
+The second assertion follows from \eqref{primitive} and Cauchy--Schwarz. It gives a uniform bound for the entire tail above $V^3$ and a vanishing bound above any larger scale $\Lambda/V^3\to\infty$. These estimates use neither frequency spacing nor the number of levels.
+
+\paragraph{Exact cost of testing all Lipschitz symbols.}
+For a function $g$ on the grid with $|g(x_j)-g(x_{j-1})|\le x_j-x_{j-1}$,
+\[
+ \sum_j a_j[g(x_j)-g(0)]=\sum_j S(x_j)[g(x_j)-g(x_{j-1})]\le\SC(f).
+\]
+Taking each slope equal to the sign of $S(x_j)$ gives equality. Thus there is no further saving from regrouping pairs if one insists on exact representation and pays absolute amplitude times frequency separation. Indeed the maximizing symbol extends to a Lipschitz function on the line. Every pair, even one using off-grid frequencies, pays at least its contribution against this symbol.
+
+\paragraph{An oriented moment without the absolute value.}
+For these physical signals,
+\begin{equation}\label{first}
+ -\tfrac\pi2\sum_j x_j a_j
+ =\int_0^\infty \frac{f(\tau)-f(0)}{\tau^2}\dd\tau
+ =\int_{a/V}^\infty \frac{f(\tau)}{\tau^2}\dd\tau+o(1).
+\end{equation}
+The first equality uses $\int_0^\infty (1-\cos v)v^{-2}\dd v=\pi/2$ by integration by parts and the Dirichlet integral. For the second, in physical time bound the increment on $[0,\delta]$ by $C\delta t^2$, on $[\delta,1]$ by $C\delta^2 t$, and on $[1,h]$ by $C\delta^2 t^2$ using Section 4. The early integral costs at most $C r\delta^2[1+\log(1/\delta)+h]=o(1)$. Subtracting $f(0)$ on the remaining interval costs $O(V r^{-2p})$ by the initial entry estimate. The signed moment can thus be tested by a nonnegative integral up to vanishing error.
+
+\paragraph{Implication for the target.}
+By \cite[Secs.~1,3]{eight}, $f(0)=O(r^{-2p})$. A uniform bound on the integral in \eqref{reduction} gives a uniform raw cost, and hence $f(\tau)\le f(0)+C|\tau|$. For either time direction at least one cut then satisfies $q_i(\pm r\tau)\le2f(\tau)$. The readout of \cite[Sec.~7]{four} bounds the target by $C/L+C_L(r^{-p}+\sqrt{q_i})$ for any fixed $L\ge1$. Choose $L$, then $r$ large and $|\tau|$ small. The bounded distances follow by integrating the bounded local commutator with $H$ from time zero. The intermediate integral is a sufficient condition. Section 8 gives a reason to seek a weaker one.
+
+\newpage
+\sect{6. An improved bound at high temperature}
+Here $\beta J$ is sufficiently small depending only on $d,\alpha$. For $J=0$ the signal is constant. Otherwise absorb $J$ into time units. Define
+\[
+ W=\begin{cases} V&s<1,\\ \sqrt V&s=1,\\1&s>1.\end{cases}
+\]
+\begin{theorem}\label{high}
+For $2<\alpha<3$ the actual dressed signal has $\SC(f)\le C W$. In particular at $\alpha=5/2$ this improves the order in \eqref{uniform} from $1+\log\log(\e+r)$ to its square root. If the directional test $D_*$ of \cite[Sec.~6]{five} is uniformly bounded in the chosen orientation, then $\SC(f)\le C$ throughout this range. For real interaction coefficients $c_{ij}^{\mu\nu}$ in a fixed traceless Hermitian basis, the test is
+\[
+ D_*^2=\max_{k,\mu,\nu}\sup_{|v_i|\le1}
+ \sum_{j>k}(j-k)^2\left|\sum_{i\le k}c_{ij}^{\mu\nu}v_i\right|^2 .
+\]
+\end{theorem}
+The distinction between the two projections below matters. The estimate with $W$ from \cite{five} concerns ordinary prefix projections. Eq.~(7) of \cite{eight} concerns dressed projections. We prove a comparison for their full frequency costs.
+
+\paragraph{A weighted position estimate.}
+Use the inner product $\tr(\rho X^*Y)$, with norm $\h X$. Let $\E_i$ project orthogonally onto operators supported through offset $i$ and put $\Pi_0=\E_0$, $\Pi_k=\E_k-\E_{k-1}$ for $k>0$. Write $X=\tau_t(A_x)$, $X_k=\Pi_k X$, $p_k=\h{X_k}^2$, $\ell_k=\min(k,r)$ and $\cL=\ii[H,\cdot]$. The ordinary signal $g$ is defined as $f$ with $q_i(t)$ replaced by $\sum_{k>i}p_k(t)$.
+
+For any real position score $d_k$ one has
+\[
+ \left|\frac{\dd}{\dd t}\sum_k d_k p_k\right|
+ \le 2\sum_{k>0}\h{X_k}\h{Y_k},\qquad
+ Y_k=\sum_{0\le j<k}(d_k-d_j)\Pi_k\cL X_j .
+\]
+If $|d_k-d_j|\le b_k(k-j)$ for $j<k$ and the score is constant from $r$ on, then
+\begin{equation}\label{weighted}
+ \left|\frac{\dd}{\dd t}\sum_k d_k p_k\right|
+ \le C W\left(\sum_{k>0} b_k^2 p_k\right)^{1/2}.
+\end{equation}
+For precision, in the square sum of \cite[Sec.~4]{five} replace $Y_k$ by $Y_k/b_k$ when $b_k>0$ and by zero otherwise. The coefficient in each row has modulus at most $k-j$ and vanishes for $j\ge r$. The remainder is dominated by convolution of $\sqrt{p_j}$ with $C l^{1-\alpha}$, $l\ge1$. In the main part orthogonality in $j$ before common right multiplication bounds the squared sum, for each fixed receiver offset, by
+\[
+ C\sum_{0\le j<r}p_j\sum_{l\ge1} l^{3-2\alpha}\min(l,\log(\e/p_j))\le C W^2.
+\]
+Zero masses are omitted. The last step splits at $\log(\e/p_j)$ and uses concavity and entropy on at most $r+1$ cells. The right multiplication costs a summable factor $C(1+n)^{1-\alpha}$ at offset $n\ge0$. Cauchy--Schwarz now proves \eqref{weighted}. Under the bounded $D_*$ test the vector estimate in \cite[Sec.~6]{five} replaces the last sum by $C D_*^2$ and one takes $W=1$.
+
+\newpage
+Take $d_k=\ell_k^2$, $b_k=2\ell_k$. For $Z=\sum_k\ell_k^2 p_k$ this gives $|Z'|\le CW\sqrt Z$, $Z(0)=0$, so $\sqrt Z\le CW|t|$ by regularizing the square root. Next take $d_k=\#\{i\in I:i<k\}$, $b_k=\id_{\{k>m\}}$. Then $\sum b_k^2p_k\le\min(1,Z/m^2)$. After division by $m$, scaling and evenization,
+\begin{equation}\label{gain}
+ |g'(\tau)|\le C W\min(1,W|\tau|),\qquad
+ M_1(g)\le C W^3,\quad\SC(g)\le C W .
+\end{equation}
+Integrate the square bound on either side of $1/W$ and apply Theorem~\ref{main}. The second use of \eqref{weighted} retains a factor measuring the probability of having arrived.
+
+\sect{7. Transferring the cost between the two projections}
+\begin{lemma}\label{compare}
+For the same temperature regime and some $\gamma>0$,
+$\norm{f-g}_\infty\le C r^{-\gamma}$ and $\SC(f-g)=o(1)$.
+\end{lemma}
+\begin{proof}
+At one cut let $S=S(1)$ be the matrix in Section 1. Up to a scalar $\Omega=S\Omega_F S^*$, where $\Omega_F$ is the decoupled vector. Consequently the dressed range consists exactly of $(S Y_L S^{-1})\Omega$. We need a uniform bound on the $Y_L$ chosen by orthogonal projection of $X\Omega$, for $\norm X\le1$.
+
+Write $G:Z\mapsto S Z S^*$ and let $\Pi$ be the decoupled orthogonal projection onto $Y_L\Omega_F$. In coordinates $Z=T\Omega_F$ the map $\Pi$ acts by a partial Gibbs average and is contractive in $\norm T$. In these same coordinates $G^*G$ acts by
+\[
+ T\longmapsto (S^*S)T(\Omega_F S^* S\Omega_F^{-1}).
+\]
+Both exterior factors are $1+O(\beta)$ in operator norm in units $J=1$. Indeed in the transport generator conjugation by $\e^{\pm\beta(F+uK)/2}$ commutes with its real rotations. The conjugated $K$ is uniformly bounded by the small imaginary-time series of \cite[Sec.~2]{five} applied to each term, using the bounded sum of crossing norms. Changing the conjugating Hamiltonian from $F+uK$ to $F$ costs bounded relative exponentials: differentiate $\e^{vF}\e^{-v(F+uK)}$ for $|v|\le\beta/2$ and use the bound on $\e^{vF}K\e^{-vF}$. Integrating the transport equation gives the claim for $S$ in both conjugations, hence also for $S^*$.
+
+Now $\Pi G^*G\Pi$ on the decoupled range has bounded inverse in these coordinates by a Neumann series. Its normal equation has right side $\Pi G^*(X\Omega)$, with uniformly bounded coordinate since the unprojected coordinate is a bounded scalar times $S^* X S(\Omega_F S^*S\Omega_F^{-1})$. This proves $\norm{Y_L}\le C$. The ordinary best approximant satisfies the same bound by \cite[Sec.~2]{five}.
+
+\newpage
+The transport $S$ can be approximated in operator norm within $C l^{2-\alpha}$ by a matrix supported at distance at most $l$ from the cut. To see this, sum the commutator estimate of \cite[Sec.~4]{four} for the rotated crossing terms against a one-site unitary at distance $k$. The incident envelope $(1+k)^{1-\alpha}$ is preserved up to constants by convolution with $(1+|j|)^{-\alpha}$. The time polynomial is integrable against the transport kernel. The differential equation therefore gives the same envelope for $S$. Average successively over exterior one-site unitaries and sum the errors. For large $l$ the local approximant has bounded inverse with the same accuracy.
+
+Conjugate $Y_L$ by this local approximant. It gives an ordinary test at cut $i+l$ within $C l^{2-\alpha}$ of the dressed best approximant at $i$. Conversely an ordinary best approximant at $i$ almost commutes with the transport at $i+l$, using a truncation of radius $\lfloor l/2\rfloor$. It gives a dressed test there. Hence either squared error at $i+l$ is bounded above by the other at $i$ plus $C l^{2-\alpha}$. Sum over the interval, paying $O(l/m)$ for the ends, and take $l=\lfloor\sqrt r\rfloor$. This gives the claimed uniform bound with $\gamma=(\alpha-2)/2$.
+
+For $h=f-g$ put $\epsilon=\norm h_\infty$. Then
+$|h(\tau)-h(0)|\le\min(2\epsilon,CV|\tau|)$.
+It follows that $M_0(h)\le C\epsilon V$, while $M_1(h)\le 2M_1(f)+2M_1(g)\le CV^3$. By \eqref{cs},
+\[
+ \SC(f-g)\le C\epsilon^{1/4}V=o(1).
+\]
+This step only compares signals. It requires no comparison of the derivatives of the two projections.
+\end{proof}
+Theorem~\ref{high} follows by the triangle inequality and \eqref{gain}. For instance, at $\alpha=5/2$ the additional bond envelope $C l^{-5/2}/\log(\e+l)^b$ with $b>1/2$ makes $D_*$ bounded. Indeed the column sum at depth $l$ is $O(l^{-3/2}\log(\e+l)^{-b})$ and the sum of its square times $l^2$ converges. The full power envelope with coherent coefficients need not pass that test.
+
+\sect{8. A delayed signal tests the absolute cost}
+The next example concerns a finite-dimensional unitary orbit and one orthogonal projection. No spatial Hamiltonian or Gibbs cut is asserted. It tests a proposed inference from scalar regularity, finite spectral support and a long quiet interval.
+
+\begin{proposition}\label{clock}
+Suppose $V\to\infty$ as in Section 1. There exist finite-dimensional Hermitian generators of uniformly bounded physical norm, unit vectors and orthogonal projections for which the even projected probability $f(\tau)$ in scaled time satisfies
+\[
+ \norm{f'}_\infty\le CV,\qquad
+ \sup_{|\tau|\le1}(|f|+|f'|+|f''|)\le C r^{-9},\qquad
+ c\sqrt V\le\SC(f_w)\le C\sqrt V
+\]
+with $w(u)=\phi(u/(KV))$ for any fixed $K\ge1$ as in \cite{eight}.
+\end{proposition}
+
+\newpage
+\begin{proof}
+Use normalized measure on the circle. Take a smooth nonzero even bump $0\le\chi\le1$ supported in $\pi/2\le|\tau|\le\pi$. Write $\widehat\chi_k$ for its Fourier coefficients. Choose a fixed positive integer $L$ so large that $\sum_{j\ne0}|\widehat\chi_{jL}|\le\widehat\chi_0/4$. Let $M$ be the largest power of two with $2LM\le V$. Take signs $\epsilon_j$ with
+\[
+ \left|\sum_{j=1}^M\epsilon_j\e^{\ii j\theta}\right|\le\sqrt{2M}.
+\]
+Indeed start with $P=Q=1$ and at length $m$ use $P+z^mQ,P-z^mQ$. The sum of the squared moduli doubles at each step on the unit circle. Shift the final powers by one. Define
+\[
+ h(\tau)=\tfrac12\chi(\tau)
+ \left(1+\frac1{2\sqrt{2M}}\sum_{j=1}^M\epsilon_j\cos(jL\tau)\right).
+\]
+This function takes values in $[0,3/4]$ and its first two derivatives are $O(V)$ and $O(V^2)$ by the trigonometric Bernstein inequality. For $M/2<j\le M$, the coefficient at $jL$ has magnitude at least $c/\sqrt M$: the diagonal term of the product uses $\widehat\chi_0$, the other translated coefficients cost at most a quarter of that term and the unshifted bump coefficient is $O(M^{-2})$.
+
+Take $N=r$ and let $J_N$ be the probability kernel proportional to $|\sum_{k=0}^{N-1}\e^{\ii k\tau}|^{12}$. Put $f=J_N*h$. The normalizing integral is comparable to $N^{11}$ by using the interval of size $1/N$ near zero for a lower bound and $\min(N,\pi/|\tau|)$ for the absolute sum for an upper bound. Thus the kernel is $O(N^{-11})$ away from zero and has second moment $O(N^{-2})$. This proves the quiet-interval estimate by putting each derivative on $h$, and gives $\widehat J_N(k)=1+O(k^2/N^2)$ for the required harmonics. The filter equals one there.
+
+On the integer grid include zero coefficients. Since $a_k w(k)=S_w(k)-S_w(k+1)$ for $k\ge1$, twice the filtered cost dominates $\sum_{k\ge1}|w(k)a_k|\ge c\sqrt M$. Conversely $M_0=O(1)$ and $M_1=O(V^2)$ by the quiet interval, evenness and the derivative bound. Apply \eqref{cs} and \eqref{filter}.
+
+For the realization let $D$ be the diagonal matrix with entries $0,\ldots,6(N-1)$, and $v$ the normalized coefficient vector of $(\sum_{k=0}^{N-1}z^k)^6$. Compress multiplication by $h$ to those Fourier modes to obtain $0\le T\le1$. The expectation of $T$ on $\e^{\ii\tau D}v$ equals $f(\tau)$ by evenness. In a doubled space use generator $(D\oplus D)/r$, vector $(v,0)$ and projection
+\[
+ \begin{pmatrix}T&\sqrt{T(1-T)}\\\sqrt{T(1-T)}&1-T\end{pmatrix}.
+\]
+This proves the proposition.
+\end{proof}
+
+\paragraph{Sharpness at the shorter scale.}
+A related scalar example also saturates the order $V$ in \eqref{uniform}. Use $h(\tau)=\chi(\lfloor V\rfloor\tau)$ with maximum one and the same kernel. Its first two derivatives are bounded by $CV,CV^2$. It stays $O(r^{-9})$ after smoothing on $|\tau|\le 1/V$, by the kernel estimate outside a distance $c/V$. The first absolute moment of $J_N$ is $O(1/N)$, so smoothing costs $O(V/N)$ uniformly. The increment is bounded below at some $\tau\asymp1/V$. Applying $w$ costs at most $C/K$ in supremum norm by convolution and the derivative bound. Hence for sufficiently large fixed $K$ the filtered cost is at least $cV$. Here $M_1\le CV^3$ by using the second derivative up to $1/V$ and the first thereafter.
+
+\newpage
+\sect{9. A one-sided estimate that charges only increases}
+A proof of the registered statement can avoid the obstruction of Section 8. The following comparison quantifies the cost of an upper envelope. Frequencies in the envelope need not be physical energy gaps.
+
+For a continuous even signal $f$, tolerance $\eta\ge0$ and $0\le t\le1$, put
+\[
+ H_\eta(t)=\max_{|\tau|\le t}(f(\tau)-f(0)-\eta)_+,\qquad
+ D_\eta=\sum_{k\ge0}2^k H_\eta(2^{-k}).
+\]
+Let $L_\eta$ be the infimum of $\sum_j b_j u_j$ over finite or countable lists with $b_j,u_j\ge0$ and
+\begin{equation}\label{cap}
+ f(\tau)-f(0)-\eta\le\sum_j b_j(1-\cos(u_j\tau))\qquad (|\tau|\le1).
+\end{equation}
+
+\begin{theorem}\label{cover}
+With universal constants,
+\[
+ c D_\eta\le L_\eta\le D_\eta/(1-\cos(1/2)).
+\]
+At $\eta>0$ the upper bound is achieved as an inequality by a finite list. For the physical signals, uniform boundedness of $D_\eta$ at every fixed $\eta>0$ suffices for PC-2714. Only dyadic scales $a/V<2^{-k}\le1$ need to be considered for large $r$.
+\end{theorem}
+\begin{proof}
+For necessity take maxima in \eqref{cap}, use $1-\cos v\le\min(2,v^2/2)$ and sum the nonnegative terms. For each $u\ge0$ one has
+$\sum_{k\ge0} 2^k\min(2,u^2 4^{-k}/2)\le C u$
+by splitting at $2^k=u$. For sufficiency take $u_k=2^k$ and $b_k=H_\eta(2^{-k})/(1-\cos(1/2))$. If $2^{-k-1}\le|\tau|\le2^{-k}$, the $k$th term alone covers the excess. Continuity at zero makes the list finite when $\eta>0$. The last assertion follows from input 1 of Section 4 applied directly to each middle cut. Finally $1-\cos v\le |v|$ gives $f(\tau)\le f(0)+\eta+L_\eta|\tau|$. Apply the readout argument in Section 5.
+\end{proof}
+
+The condition has a precise scope. For bounded signals, requiring $D_\eta$ uniformly bounded for every $\eta>0$ is equivalent to a uniform upper modulus at zero for the signals themselves. Indeed such a modulus leaves only a fixed finite number of nonzero terms per tolerance. It is a reformulation of the front estimate. The original question asks only about two local probes, so no converse from that question to the front estimate is asserted. In Proposition~\ref{clock}, $D_\eta=0$ for all sufficiently large $r$ at any fixed positive tolerance even though the cost of the actual filtered coefficients diverges.
+
+\paragraph{What a bound on the signed moment would buy.}
+Let $A=\int_{a/V}^\infty f(\tau)\tau^{-2}\dd\tau$. Suppose $A$ were uniformly bounded. A peak $f(\tau_*)\ge\epsilon>0$ in $[0,1]$ must occur after $a/V$ for large $r$. The Lipschitz bound keeps $f\ge\epsilon/2$ on a subsequent interval of length $c_\epsilon/V$. Therefore $A\ge c'_\epsilon/(V\tau_*^2)$, giving a window of order $r/\sqrt V$ for fixed tolerance.
+
+A sufficient additional condition for a linear window would be
+\[
+ H_\eta(t)\le C_\eta\,t^{-1}\!\int_t^{2t} f(v)\dd v
+ \qquad (t=2^{-k}>a/V).
+\]
+Indeed the dyadic intervals have disjoint interiors and $t^{-2}\le4/v^2$ there. Under this condition $D_\eta\le4C_\eta A$ for large $r$. This separates the task of bounding the signed moment of \eqref{first} from ruling out large increases supported on very short time intervals. Neither bound is assumed in Theorems~\ref{early} and~\ref{high}.
+
+\newpage
+\sect{10. Locating the unresolved frequencies}
+One can also eliminate a fixed low-frequency interval from the cost problem itself. For every $U>0$ and every bounded finite cosine sum,
+\begin{equation}\label{low}
+ \int_0^U |S(u)|\dd u\le C U\norm f_\infty .
+\end{equation}
+To see this, let $l$ be the sum filtered by $\phi(x_j/U)$ with the smooth flat-top filter of \cite{eight}. Its convolution kernel and first two derivatives have $L^1$ norms $O(1),O(U),O(U^2)$ by scaling. Thus $|l'(\tau)|\le C\norm f_\infty\min(U,U^2|\tau|)$ by evenness. Equations \eqref{two}--\eqref{cs} give $\SC(l)\le CU\norm f_\infty$ by also using $|l(\tau)-l(0)|\le C\norm f_\infty\min(1,U|\tau|)$. On $(0,U]$ the difference of the two tails is the constant $f(0)-l(0)$, which proves \eqref{low}.
+
+Taking $U=1$, the part of Eq.~(7) in \cite{eight} with physical frequencies at most $1/r$ is uniformly bounded, including the contribution there from higher frequencies. The remaining filtered interval is $1<u<2KV$ in scaled units. In particular, for general chains the open issue can be attacked either by bounding the absolute cumulative mass in this interval or by controlling the earlier increases through Section 9. A bound on the entire intermediate integral in \eqref{reduction} would settle the stronger unfiltered question.
+
+\sect{11. Verification and limitations}
+The Lean audit has 332 named theorems, including 26 additions. It checks discrete summation by parts, attainment of the Lipschitz dual, the discrete filter estimate with a free constant, the cell identity, a telescoping two-energy estimate, a finite one-sided cover and both conditional implications for the thermal target. In the formal statements frequencies are in physical units. In particular the unscaled energies equal $M_0/r$ and $M_1/r^3$. Taking the physical splitting parameter $R/r$ in \eqref{cs} gives the corresponding cost in those units. The continuum transforms, thermal estimates, comparison of projections and example are analytic arguments. Neither uniform input has been established for the full class.
+
+Independent numerical diagnostics check the frequency identities on three four-spin instances with the three available cuts averaged, and on 180 grids including coincident and adjacent floating-point nodes. Sliding windows computed directly from vectors agreed with the coefficient formula within $3.5\cdot10^{-14}$. The largest recorded residuals in the general tests are $1.1\cdot10^{-13}$ and $4.44\cdot10^{-16}$, respectively. The delayed-signal experiment uses a sampled bump, triangular Fourier averaging and a cubic taper. This finite variant illustrates the growth of the cost. The proof of Proposition~\ref{clock} uses the higher-power kernel stated there. OpenAI Codex assisted with analysis, coding and writing.
+
+\begin{thebibliography}{9}\small
+\bibitem{four} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/c95681904014abdaac67898bfc134d4d321d9efd/submission/thermal-cuts-v4.pdf}{\emph{Thermal light cones from dressed cuts in long-range quantum spin chains}}, research note 4.
+\bibitem{five} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/c95681904014abdaac67898bfc134d4d321d9efd/research/v5/output/thermal-front-v5.pdf}{\emph{Motion of an operator front in a thermal spin chain}}, research note 5.
+\bibitem{seven} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/c95681904014abdaac67898bfc134d4d321d9efd/research/v7/output/pdf/thermal-current-v7.pdf}{\emph{Instantaneous flow across thermal cuts in quantum spin chains}}, research note 7.
+\bibitem{eight} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/c95681904014abdaac67898bfc134d4d321d9efd/research/v8/output/pdf/signed-thermal-current-v8.pdf}{\emph{Signed thermal currents and frequency cancellation in long-range spin chains}}, research note 8.
+\end{thebibliography}
+\end{document}

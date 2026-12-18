@@ -4,12 +4,14 @@ Zongzheng Zhang · Tsinghua University · 18 December 2026
 
 [Proof guide](ProofNotes.md) · [中文说明](README.zh-CN.md) · [Axiom audit](records/lean.txt) · [Finite checks](records/examples.txt) · [Transport checks](records/transport.txt) · [Issue #935](https://github.com/OpenRSI-Foundation/physics-commons/issues/935)
 
-This supplement checks 306 named theorems in Lean 4.35.0 with Mathlib v4.35.0. The registered linear-window problem remains open in this formalization. See the [development record](../trace/lean.md) for scope and limitations.
+This supplement checks 332 named theorems in Lean 4.35.0 with Mathlib v4.35.0. The registered linear-window problem remains open in this formalization. See the [development record](../trace/lean.md) for scope and limitations.
 
-See the [28 new theorems for note 8](../research/v8/ProofGuide.md) and [21 earlier additions for note 7](../research/v7/ProofGuide.md) for the hypotheses and scope.
+See the [26 additions for note 9](../research/v9/ProofGuide.md), [28 theorems for note 8](../research/v8/ProofGuide.md) and [21 earlier additions for note 7](../research/v7/ProofGuide.md) for the hypotheses and scope.
 
 | Result | Where to read it |
 |---|---|
+| Cumulative tails and weighted squares | [Tails](src/Tails.lean.inc), [TailBound](src/TailBound.lean.inc) and [Grid](src/Grid.lean.inc) |
+| Upper covers and removal of an affine trend | [Cover](src/Cover.lean.inc) and [Detrend](src/Detrend.lean.inc) |
 | Oriented current and conditional pairing bound | [Net](src/Net.lean.inc) and [Balance](src/Balance.lean.inc) |
 | Discrete extrapolation with unit phases | [Extrapolate](src/Extrapolate.lean.inc), [Annihilator](src/Annihilator.lean.inc) and [Cosine](src/Cosine.lean.inc) |
 | Single-site velocity and complementary cut probabilities | [Orbit](src/Orbit.lean.inc) |
