@@ -64,3 +64,7 @@ The new fragments cover [signed cells](../formal/src/Gates.lean.inc), [endpoint 
 ## Research note 14
 
 [Scale](../formal/src/Scale.lean.inc) and [Pairing](../formal/src/Pairing.lean.inc) check scalar recurrences and finite error bounds. The [numerical checks](../research/v14/records/suffix.txt) cover weighted rows, moving cuts and output identities. The combined audit lists 403 named results. The propagation estimates are analytical.
+
+## Research note 15
+
+[Order](../formal/src/Order.lean.inc) and [Velocity](../formal/src/Velocity.lean.inc) check order inequalities, scalar amplification, shifts and exponent calculations. The [numerical checks](../research/v15/records/velocity.txt) cover positive majorants, two block constructions, radius sums and finite projection paths. The combined audit lists 430 named results. The propagation estimates are analytical.

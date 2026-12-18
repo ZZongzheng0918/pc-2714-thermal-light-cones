@@ -49,3 +49,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## Thermal moments on subintervals, 18 December 2026
 
 [Note 14](research/v14/output/pdf/suffix-moments-v14.pdf) applies a moving cut to reduce the logarithmic loss below exponent 5/2. The [proof guide](research/v14/ProofGuide.md) records the dependence on earlier estimates and the open range of phase indices.
+
+## Optimal growth of thermal moments at a moving cut, 18 December 2026
+
+[Note 15](research/v15/output/pdf/moving-cuts-v15.pdf) determines the velocity power for arbitrary inputs and gives improved physical windows through α = 5/2. The [proof guide](research/v15/ProofGuide.md) distinguishes the obstruction for correlated inputs from the open physical question.

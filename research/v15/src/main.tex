@@ -1,0 +1,585 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Optimal growth of thermal moments at a moving cut},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{12pt}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 18 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Thermal moments at a moving cut}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom\linespread{1.12}
+
+\newcommand{\wt}[1]{\langle #1\rangle}
+\newcommand{\h}[1]{\lVert #1\rVert_\rho}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sg}{\sigma}
+
+\newcommand{\Cs}{\mathcal C}
+\newcommand{\Ls}{\mathcal D}
+\newcommand{\pol}{\mathrm{pol}}
+\newcommand{\plus}{\boldsymbol{+}}
+\newcommand{\minus}{\boldsymbol{-}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Nq}{\mathcal N}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Frob}{\mathrm{HS}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SC}{\mathcal C}
+\newcommand{\Ncal}{\mathcal N}
+\newcommand{\var}{\vartheta}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\cut}{\mathsf{P}}
+\newcommand{\pa}{\mathsf Z}
+\newcommand{\px}{\mathsf X}
+\newcommand{\bR}{\mathcal R}
+\newcommand{\bD}{\mathcal D}
+\newcommand{\xH}{\mathsf H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\hh}[1]{\lvert #1\rvert_2}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ddotX}{\mathcal X''}
+\newcommand{\J}{\mathcal J}
+\newcommand{\bbE}{\mathbb E}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\LL}{\log(\e+r)}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\suf}{\mathcal M}
+\newcommand{\bud}{\mathcal E}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\ecrit}{b_*}
+\newcommand{\Mix}{\mathcal F}
+\newcommand{\avI}{\mathop{\mathrm{av}}}
+
+\newcommand{\de}{d_q}
+\newcommand{\Ralg}{\mathfrak R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Mtil}{\widetilde{\mathcal M}}
+\newcommand{\vk}{\kappa}
+\newcommand{\bc}{b_{\rm c}}
+\begin{document}\color{ink}
+\noindent{\fontsize{22}{25}\selectfont\bfseries Optimal growth of thermal moments\\[2pt]at a moving cut}\par
+\smallskip\noindent{\sffamily Zongzheng Zhang\enspace $\cdot$\enspace Tsinghua University\enspace $\cdot$\enspace Research note 15}\par
+
+\medskip\noindent\textbf{Abstract.}
+We determine the optimal power of the cut velocity in a uniform exponential estimate for thermal moments on the right of a cut. We approximate a rotated test by a test with smaller support and bound the signed error above and below by the same positive operator on that support. These ordered bounds compose through large times. A commuting model built from correlated blocks gives the matching lower bound for arbitrary inputs. A simultaneous induction over all durations gives polynomial decay of the symmetric thermal commutator up to times $c r/\log^b(\e+r)$ with $b=(5/2-\alpha)(3-\alpha)$ for $2<\alpha<5/2$. At $5/2$ the divisor is of order $(\log\log r)^{3/4}$. We examine the difference between arbitrary and localized inputs and give a separate route using the latter.
+
+\sect{1. Two different velocity questions}
+On a finite integer interval with fixed local dimension let
+\[
+ H=\sum_i h_i+\sum_{i<j} h_{ij},\qquad
+ \norm{h_i}\le J,\quad \norm{h_{ij}}\le J|i-j|^{-\alpha}.
+\]
+The terms are Hermitian and supported on the indicated sites. Let $\beta,J>0$ be fixed,
+$\rho_H=\e^{-\beta H}/\tr\e^{-\beta H}$, $\Omega_H=\rho_H^{1/2}$ and $U(t)X=\e^{\ii tH}X\e^{-\ii tH}$. Schatten norms use ordinary trace. Set
+\begin{equation}\label{pars}
+ u=\alpha-2\in(0,1/2],\quad p=1+u,\quad b_0=1/2-u,\quad
+ \vk=\frac{u}{1-u},\quad \bc=b_0(1-u).
+\end{equation}
+The question in \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-2714}{PC-2714} concerns evolution from a single site at fixed tolerance. A separate auxiliary question in \cite[Lemma 3]{fourteen} concerns all matrices, including those with highly atypical correlations far ahead of a moving cut. The distinction affects how far a velocity estimate can go.
+
+\paragraph{Guide.}
+Theorem~\ref{all} and Sections 2--4 determine the rate for the auxiliary problem. Sections 5--7 use it in a single time-doubling induction with moving positions. Propositions~\ref{path} and \ref{smooth} give two sufficient conditions for removing the remaining loss. Section 9 tests a weaker initial condition by an exact example.
+
+\newpage
+\begin{theorem}[Physical input]\label{physical}
+There are $c,C,\nu>0$ depending only on the fixed parameters such that for single-site contractions $A_x,B_y$ separated by $r\ge2$,
+\begin{equation}\label{result}
+ \HS{\rho_H^{1/4}[U(t)A_x,B_y]\rho_H^{1/4}}
+ \le C r^{-\nu}\qquad\left(|t|\le c r/W(r)\right),
+\end{equation}
+where
+\[
+ W(r)=\begin{cases}
+  (\LL)^{\bc},& 0<u<1/2,\\
+  (1+\log\log(\e+r))^{3/4},&u=1/2 .
+ \end{cases}
+\]
+The same conclusion holds for $\HS{Q_i U(t)(A_x\Omega_H)}$ at dressed cuts a fixed positive fraction of $r$ ahead of $x$ and at most $r$ away, allowing dependence on that fraction. The orientation is from $x$ towards $y$.
+\end{theorem}
+The projections $Q_i=1-P_i$ are those of \cite[Sec.~4]{four} and \cite[Sec.~2]{fourteen}. The estimate includes fixed nonzero uniform transverse fields with two-site Ising couplings of the same sign at every distance. A linear window for all the indicated interactions remains open.
+
+\begin{center}\small
+\begin{tabular}{@{}cccccc@{}}
+\hline
+$\alpha$ & Old rate power & New rate power & Limit in \cite{fourteen} & New $\bc$ & Sample power\\\hline
+$9/4$ & $1/4$ & $1/3$ & $4/21$ & $3/16$ & $1/16$\\
+$7/3$ & $1/3$ & $1/2$ & $3/26$ & $1/9$ & $1/18$\\\hline
+\end{tabular}
+\end{center}
+The last two columns give attained exponents. The fourth column was a strict lower threshold in note 14. Smaller time-denominator powers and larger sample powers improve the estimates.
+
+\paragraph{The moment.}
+Let $\Ralg_a$ be the matrix algebra on sites strictly to the right of $a$, extended by identity. Real positions use the integer part. In a Hilbert--Schmidt orthonormal basis $(e_j)$ on the prefix write $Z=\sum_j e_j\otimes Z_j$ and $\rr_a Z=[Z_1\ Z_2\ \ldots]$. As in \cite{fourteen}, put
+\begin{equation}\label{row15}
+ \suf_{a,q}(Z)=
+ \max_{Y=Z,Z^*}\norm{\rho_{>a}^{-q}\rr_a Y}_{k_q},
+ \qquad \frac1{k_q}=\frac12-q.
+\end{equation}
+Here $\rho_{>a}$ uses the isolated suffix Hamiltonian. Fix $q>0$ sufficiently small as specified in \cite[Lemmas 2--4]{fourteen}. We suppress $q$ on moment norms. The scale has no dependence on chain length.
+
+\newpage
+\begin{theorem}[Arbitrary input]\label{all}
+Uniformly in all matrices $Z$, $T\ge1$, $|t|\le T$, $v\ge v_0$ and cuts inside the interval,
+\begin{equation}\label{pace15}
+ \boxed{\displaystyle \suf_{a+vT}(U(t)Z)
+       \le C\exp(C T v^{-\vk})\,\suf_a(Z).}
+\end{equation}
+Conversely, if a bound $C_0\exp(Tg(v))$ on this ratio holds uniformly with $C_0$ fixed, then $g(v)\ge c(C_0,q,J,\alpha)v^{-\vk}$ for all sufficiently large $v$. The converse already holds for qubits with commuting interactions.
+\end{theorem}
+The proof uses a short-time estimate from \cite[Sec.~3]{fourteen} and a different composition for long times. It does not iterate the old velocity bound.
+
+\sect{2. A positive bound on a signed error}
+For any matrix $A$ put
+\[
+ \de(A)=\norm{\rho_H^q A\rho_H^q}_{1/(2q)},\qquad
+ \Mtil_a(Z)=\max_{Y=Z,Z^*}
+   \sup_{0\ne A\in\Ralg_a,\ A\ge0}
+     \frac{\HS{A^{1/2}Y}}{\sqrt{\de(A)}}.
+\]
+This norm decreases with $a$. The global weight makes $\de$ isometric under $U(t)$. We use the following facts.
+\begin{enumerate}
+\item If $-B\le X\le B$, then $\de(X)\le\de(B)$. Indeed after the congruence by $\rho_H^q$ the middle matrix is the square root of the positive bound times a contraction times the same square root, on its support. Apply Schatten H\"older.
+\item For $A\in\Ralg_a$ the isolated norm $d_{q,R}(A)$, formed with $\rho_R=\rho_{>a}$ on $R$, is uniformly equivalent to $\de(A)$. In fact the product density across $a$ gives exactly $d_{q,R}$, and changing to the full density costs a constant by short imaginary time comparison \cite[Secs.~10,14]{four}. The crossing norm sum is bounded.
+\item Replacing $\de$ by $d_{q,R}$ in the supremum gives \eqref{row15}, by Schatten duality applied to $\rho_R^{-q}(\rr_a Y)(\rr_a Y)^*\rho_R^{-q}$. Thus $\Mtil_a\asymp\suf_a$.
+\end{enumerate}
+
+\newpage
+For $a<b$, let $d=b-a$. Define $E(T,d)$ as the least uniform cost $e$ with the following property. For every Hermitian $A\in\Ralg_b$ and $|t|\le T$, there are Hermitian $C$ and positive $B$ in $\Ralg_a$ satisfying
+\begin{equation}\label{order}
+       -B\le U(-t)A-C\le B,\qquad
+       \de(B)\le e\,\de(A).
+\end{equation}
+Infima can always be used with arbitrarily small slack. In a fixed finite dimension an optimal pair exists by compactness of bounded closed sets. The first fact above yields $\de(C)\le(1+e)\de(A)$. When $A\ge0$ we have
+\begin{equation}\label{positive}
+ 0\le U(-t)A\le C+B,\qquad \de(C+B)\le (1+2e)\de(A).
+\end{equation}
+Consequently $\Mtil_b(U(t)Z)\le\sqrt{1+2e}\,\Mtil_a(Z)$ by testing $YY^*$ for $Y=Z,Z^*$. Both the coefficient one and the location of the positive bound are essential.
+
+\begin{lemma}\label{short}
+For a fixed $\tau_0>0$ one has $E(\tau_0,d)\le C_1 d^{-u}$ for $d\ge1$.
+\end{lemma}
+\begin{proof}
+Write $H=F+K$ with $K$ the bonds crossing $a$. For $|t|\le\tau_0$ use the factorization from \cite[Sec.~3, Eqs.~(8)--(9)]{fourteen}
+\[
+ \e^{\ii tH}=W\e^{\ii tF},\qquad W=W_0+D,
+ \qquad D=\sum_j L_j\otimes R_j,\qquad
+ \sum_j \norm{L_j}\norm{\rho_R^{-q}R_j\rho_R^q}\le\epsilon=C d^{-u}.
+\]
+Here $W_0$ is unitary on the prefix through $b$, and the product decomposition is across $a$. This follows there by deleting connected words reaching beyond $b$ from the interaction-picture expansion. Rounding changes only the constant. The infimum over decompositions admits finite choices with an extra factor two.
+
+We need a positive bound supported after $b$ to commute it past $W_0$. Put
+\[
+ G_b=\rho_{>b}^{-q}|\rho_{>b}^q A\rho_{>b}^q|\rho_{>b}^{-q}
+\]
+on the isolated suffix after $b$ and extend by identity.
+
+\newpage
+By construction $d_{q,>b}(G_b)=d_{q,>b}(A)$. By two applications of the product comparison,
+\[
+ -G_b\le A\le G_b,\qquad
+ d_{q,R}(G_b)\le C\de(A),\qquad W_0^*G_bW_0=G_b .
+\]
+In particular, taking $|A|$ without the congruence is unnecessary. Write
+$c_j=\norm{L_j}\norm{\rho_R^{-q}R_j\rho_R^q}$ and discard zero summands. Cauchy--Schwarz on vectors gives
+\begin{align*}
+ D^*G_bD&\le
+ \epsilon\sum_j c_j^{-1}\norm{L_j}^2 R_j^*G_bR_j=:B_1\in\Ralg_a,\\
+ d_{q,R}(B_1)&\le
+ \epsilon\sum_j c_j^{-1}\norm{L_j}^2
+     \norm{\rho_R^{-q}R_j\rho_R^q}^{\,2}d_{q,R}(G_b)
+ \le C\epsilon^2\de(A).
+\end{align*}
+Identities on the prefix are implicit. The factorization $A=G_b^{1/2}K_A G_b^{1/2}$ with $\norm{K_A}\le1$ bounds the two cross terms in $W^*AW-A$. Using $2xy\le\epsilon x^2+\epsilon^{-1}y^2$, we obtain
+\[
+ \pm(W^*AW-A)\le \epsilon G_b+(1+\epsilon^{-1})B_1 .
+\]
+Conjugate by the free rotation $U_F(-t)$. It preserves $\Ralg_a$ and $d_{q,R}$ on this algebra. With $C=U_F(-t)A$ and the rotated right side as $B$, the comparison of norms gives \eqref{order} at cost $O(\epsilon+\epsilon^2)$. This proves the lemma.
+\end{proof}
+
+\sect{3. Composition without a fixed loss per doubling}
+\begin{lemma}\label{double}
+For $0<l\le d/2$, set $n=E(T,l)$ and $f=E(T,d-l)$. Then
+\begin{equation}\label{doublecost}
+ E(2T,d)\le 2f+4nf+n^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Normalize $\de(A)=1$ and put $V=U(-t/2)$, $|t|\le 2T$. Approximate $VA$ at $b-l$ and $a+l$ by $C_n,C_f$, with respective bounds $B_n,B_f$. We have $\de(C_n)\le1+n$ and $\de(C_f-C_n)\le f+n$.
+
+\newpage
+Use the exact splitting
+\[
+ V^2 A=V C_n+V(C_f-C_n)+V(VA-C_f).
+\]
+The first term admits an approximation in $\Ralg_a$ at cost $(1+n)f$. The difference in the second term is supported after $a+l$, so this term costs $(n+f)n$. The third term lies between $\pm V B_f$. Use \eqref{positive} at distance $l$ to dominate $V B_f$ by a positive element of $\Ralg_a$ at cost $f(1+2n)$. Add the first two approximants and all three positive bounds. Their total cost is the right side of \eqref{doublecost}. The argument uses Hermitian inputs at both intermediate positions.
+\end{proof}
+
+\begin{lemma}\label{adaptive}
+For $T\ge1$ and $d\ge C_2 T^{1/u}$,
+\begin{equation}\label{outer}
+ E(T,d)\le C_3 T d^{-u}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Increase $C_1$ to at least one. For $j\ge0$ set
+\[
+ T_j=2^j\tau_0,\quad R_0=0,\quad
+ L_j=(2^{40} C_1 2^j)^{1/u},\quad R_{j+1}=2R_j+L_j .
+\]
+Since $2^{1/u}>2$, $R_j\le C\,2^{j/u}$. We show for $d>R_j$ with $d-R_j\ge1$ that
+\begin{equation}\label{shape}
+ E(T_j,d)\le z_j(1+64z_j^{1/4}),\qquad
+ z_j=C_1 2^j(d-R_j)^{-u}.
+\end{equation}
+The initial case is Lemma~\ref{short}. At level $j+1$ put $D=d-2R_j>L_j$, $z=C_1 2^j D^{-u}$, $\theta=z^{1/4}<1/1024$, and $l=R_j+\theta D$. Then $l<d/2$, $\theta D\ge1$ and $(1-\theta)D\ge1$.
+The two arguments in \eqref{shape} are bounded by $z\theta^{-u}\le\theta^3$ and $z(1-\theta)^{-u}\le z(1+2\theta)$, respectively. Thus
+\[
+ n\le 2\theta^3,\qquad
+ f\le z(1+2\theta)[1+64(1+2\theta)\theta]\le z(1+68\theta).
+\]
+
+\newpage
+Consequently $2f+4nf+n^2\le 2z(1+70\theta)$. For example the last two terms are at most $16\theta^7+4\theta^6$. Since $64\cdot2^{1/4}>70$ and $z_{j+1}\ge 2z$, this proves \eqref{shape}. Take the first dyadic allowance at least $T$, choosing $\tau_0\le1$. For $d\ge C_2T^{1/u}$ we then have $d-R_j\ge d/2\ge1$ and $z_j\le1$. This proves \eqref{outer}.
+\end{proof}
+
+\paragraph{Proof of the upper bound in Theorem~\ref{all}.}
+Take $T_*=c_* v^\vk$ with $c_*$ small and $v_0$ large, so $T_*\ge2$. For each allowance $1\le S\le T_*$,
+\[
+ v S\ge C_2 S^{1/u},\qquad S(v S)^{-u}\le c_*^{1-u}.
+\]
+Here $(1+\vk)u=\vk$. Equations \eqref{outer} and \eqref{positive} give bounded growth of $\Mtil$ over this entire block. Split $T$ into $\lceil T/T_*\rceil$ equal allowances, the advance $vT$ into matching distances and $t$ into the same number of signed times. Each allowance is at least one. The number of blocks is at most $1+c_*^{-1}T v^{-\vk}$. The equivalence at the two ends proves \eqref{pace15}. In particular, before the first block ends we have the more precise estimate
+\begin{equation}\label{prefirst}
+ \Mtil_{a+d}(U(t)Z)\le (1+C T d^{-u})\,\Mtil_a(Z)
+ \quad(d\ge C_2 T^{1/u}).
+\end{equation}
+
+\sect{4. An exactly solvable lower bound}
+Let three consecutive regions have $r$ qubits each. Place the initial cut $a$ after the first region. The middle region has zero Hamiltonian. Divide both outer regions into $N$ groups of $L=r/N$ qubits, taking $r$ a multiple of $N$. For corresponding groups write
+\begin{equation}\label{example}
+ H=J(3r)^{-\alpha}\sum_{i=1}^N
+     \left(\sum_{x\in L_i}\pa_x\right)
+     \left(\sum_{y\in R_i}\pa_y\right),
+\end{equation}
+where $\pa$ denotes Pauli $Z$. Every two-site coefficient obeys the required envelope. Both isolated suffix Hamiltonians vanish for any advance between zero and $r$.
+
+\newpage
+On one pair use the two aligned basis vectors on either side, with labels $s=\pm1$. On the right let $Z_{\rm log}$ be the diagonal sign on this span and $\psi$ the equal superposition. Put
+\[
+ \psi_s=\exp(-\ii s\pi Z_{\rm log}/4)\psi,\qquad
+ \sigma_i=\tfrac12\sum_{s=\pm1}|s\rangle\langle s|\otimes
+          |\psi_s\rangle\langle\psi_s|.
+\]
+The vectors $\psi_+$ and $\psi_-$ are orthogonal. Let $\sigma$ be the product of these states and the maximally mixed middle region, and take $Z=\sqrt{\sigma}$. At time
+\begin{equation}\label{time}
+ T=\frac{\pi(3r)^\alpha}{4 J L^2}=c_J N^2 r^u,\qquad c_J=\pi 3^\alpha/(4J),
+\end{equation}
+the evolution $U(T)$ makes the two conditional right states identical to $|\psi\rangle\langle\psi|$ for each pair. This sign uses the convention $\e^{+\ii TH}$ on the left.
+
+For a positive square root and a maximally mixed reference of dimension $D$, \eqref{row15} gives
+\[
+ \suf_{a}(\sqrt\sigma)=D^q\norm{\sigma_{>a}}_{1/(1-2q)}^{1/2}
+\]
+because the row Gram matrix is the partial trace. A maximally mixed independent middle factor cancels. A flat state of rank $k$ contributes $(D/k)^q$. Thus
+\begin{equation}\label{gain}
+ \suf_{a+vT}(U(T)Z)/\suf_a(Z)=2^{qN}
+ \qquad(0\le vT\le r).
+\end{equation}
+Choose $N$ fixed so that $qN\log2-\log C_0\ge1$ and take the least multiple of $N$ above $(c_J N^2 v)^{1/(1-u)}$. Then $vT\le r$ and $T\le C_N v^\vk$ for large $v$. The proposed uniform bound forces $g(v)\ge 1/T$. This completes Theorem~\ref{all}.
+
+\paragraph{What the example tests.}
+The correlated input is highly nonlocal. In this commuting model two single-site probes at distance $r$ satisfy the operator norm bound $4J|t|r^{-\alpha}$ by removing the direct bond. All diagonal terms not touching the first probe can be canceled. The moment obstruction is compatible with a linear physical cone.
+
+\newpage
+\sect{5. Turning the rate into a propagation bound}
+Inserting $\vk$ into the fixed-depth calculation of \cite[Sec.~6]{fourteen} replaces its denominator parameter by
+\[
+ p+u\vk=\frac1{1-u}.
+\]
+The resulting recursion $b\mapsto b/[2(u+b/(1-u))]$ has fixed point $\bc$, positive for $u<1/2$. Indeed the difference from $\bc$ is multiplied by $2u/[2(u+b/(1-u))]$. This improves the earlier limit $b_0/(1+u+u^2)$ when $u<1/2$. We now give a separate argument attaining $\bc$ and improving the double logarithm when $u=1/2$. It uses all scales at once. From here on $0<u\le1/2$.
+
+\paragraph{Input from the earlier notes.}
+For $a_0=-\infty\le a_1\le\ldots\le a_k\le x$, let $M_0\ge\ldots\ge M_k=M\ge1$, and put
+\begin{equation}\label{charges}
+ F_x=\sum_{i<k}\frac{\sqrt{M_i}}{(1+x-a_{i+1})^p},
+ \qquad \bud(Z)=\sum_{i=0}^k\e^{-M_i}\suf_{a_i}(Z).
+\end{equation}
+Only $a_0$ is the empty prefix. For $l>0$ and $|t|\le1$, including zero, we use
+\begin{equation}\label{base}
+ \HS{Q_{x+l}U(t)P_x Z}
+ \le C_0(\sqrt M\, l^{-p}+F_x)\HS Z+C_0\bud(Z).
+\end{equation}
+This is the weighted part of \cite[Lemma 4]{fourteen}. Here it is important that $C_0$ is uniform in the list length. We detail this point since the earlier statement allowed dependence on that length.
+
+In the product basis of the removed interaction assign each sender to exactly one interval and subtract its mean in the isolated suffix specified by that interval. For one family, the centered operator for column $h$ and group $i$ is $X_{ih}=\sum_{j\ {\rm in\ group}\ i} c_{jh}(W_j-\langle W_j\rangle_i)$. By the weighted concentration estimate \cite[Sec.~12]{four} and \cite[Eq.~(4)]{fourteen}, its left or right action on the free input costs at most a constant times
+\[
+ \left(\sum_{j\ {\rm in\ group}\ i}|c_{jh}|^2\right)^{1/2}
+ \big(\sqrt{M_i}\HS Z+\e^{-M_i}\suf_{a_i}(Z)\big)
+\]
+before the free-time factors of the comparison.
+
+\newpage
+The receiving covariance norm is bounded. Sum the column squares within each group before adding groups by the triangle inequality. The group coefficient is at most $C(1+x+l-a_{i+1})^{-p}$ for $i<k$ and $C(1+l)^{-p}$ for $i=k$. The first terms are paid individually in \eqref{charges} and \eqref{base}, and every error coefficient is uniformly bounded. No estimate of a sum by its maximum times the number of groups is used.
+
+For the other terms of the comparison, the centered bonds, retained fields and constants are summed \emph{before} applying the incident and separation bounds of \cite[Secs.~5,13,14]{four}. Each original bond produces a bounded number of terms of norm at most $C|c_{jh}|$, assigned to its original endpoints or subsets. Thus the absolute incident and total envelopes used in those bounds have the same constants for every partition. The number of transports, rotations and commutations stays fixed. The factor $C\exp(Cq|w|)$ for a free rotation at each mark multiplies its own additive error and is integrable against the same kernels at one fixed small $q$. This proves the stated uniformity. The weighted argument and Lemmas 2--3 of \cite{fourteen} use $p>1$ and remain valid at $p=3/2$, where the earlier power iteration was not used. The argument of Sections 2--4 above also includes $u=1/2$.
+
+\paragraph{Space measured relative to a moving origin.}
+Take $v\ge v_0$ and put $\lambda=v^{-\vk}$. Advance every nonempty mark by $vS$ over an allowance $S$. Keep the empty prefix fixed. If the left endpoint advances by at least $vS$, $F$ cannot increase. There is no need for disjoint intervals of travel. Only the order at the current time matters.
+
+For the error at duration $T$ use
+\begin{equation}\label{budget}
+ \bud_T(Z)=\e^{-M_0}\suf_{a_0}(Z)+
+ \sum_{i=1}^k \exp(-M_i+C_* T\lambda)\suf_{a_i}(Z).
+\end{equation}
+By \eqref{pace15} and \cite[Lemma 2]{fourteen}, an error for a second half, evaluated after a first half and a bounded number of projections or complements at positions no earlier than the current marks, costs at most $C\bud_T(Z)$ upon return to the initial marks. Choose $C_*$ at least the rate constant of \eqref{pace15}. For the empty prefix use exact invariance under rotation. Each projection estimate is componentwise and independent of the list length.
+
+\newpage
+\sect{6. A simultaneous induction over all durations}
+Fix a common cap $M_{\max}\ge1$ for all thresholds. Write $T_j=2^j$. For positive constants chosen below set
+\begin{align}
+ m_j&=\min\{M_{\max},K(1+j+T_j\lambda)\},&
+ \Delta_j&=(K_1 T_j\sqrt{m_j})^{1/p},\label{threshold}\\
+ R_0&=0,& R_j&=2R_{j-1}+\Delta_j\quad(j\ge1).\label{radius}
+\end{align}
+The new distance used at scale $j$ is $\Delta_j$. The base velocity $v$ is paid once in the final radius.
+
+\begin{proposition}\label{uniform}
+Put $\eps=2^{-112}$, $\Phi(z)=z(1+256z^{1/8})$, $c_j=2-2^{-j}$. For suitably chosen constants $A,B,D,K,K_1$ independent of $j,v,M_{\max}$ and the list, take $T=T_j$, $|t|\le T$ and $d=vT+R_j+l$ with $l>0$. If $BT F_x\le\eps/100$, then
+\begin{align}
+ \HS{Q_{x+d}U(t)P_x Z}
+ &\le \min(1,c_j\Phi(z))\HS Z+D^{j+1}\bud_T(Z),\label{ind}\\
+ z&=T(A\sqrt M\,l^{-p}+B F_x).\notag
+\end{align}
+\end{proposition}
+\begin{proof}
+Choose $B$ large compared with all one-step constants and $A$ sufficiently large compared with $B/\eps$. The additive factor $D$ will absorb a fixed number of bounded operations per level. Choose $K$ after $D,C_*$ and choose $K_1$ after $A$. At $j=0$ use \eqref{base} and $d\ge l$. The cap at one is always available by Hilbert contraction.
+
+\paragraph{First step at level $j\ge1$.}
+Assume \eqref{ind} at level $j-1$ for every list. Use the larger excess distance $L=d-vT-2R_{j-1}=l+\Delta_j$ and define
+\[
+ w=T(A\sqrt M\,L^{-p}+B F_x).
+\]
+We prove the stronger estimate with $w$ in place of $z$ whenever $w\le\eps$. Here we allow $BTF_x\le 2\eps/100$, so that each child satisfies the remote restriction.
+
+\newpage
+Let $\theta=w^{1/8}\le 1/16384$, $s=vT/2+R_{j-1}+\theta L$, $P=P_{x+s}$, $P'=P_{x+d-s}$. Insert
+\[
+ I=P+(I-P')+P'(I-P)-(I-P')P
+\]
+between the two half rotations. All second-half starting positions are at least $x+vT/2$, so the advanced marks are admissible and $F$ does not increase. The two possible excess distances are $(1-\theta)L$ and $\theta L$. The first two terms each cost at most $f$, and the third costs at most $n^2$, in the coefficient of $\HS Z$, where
+\[
+ f=\min(1,c_{j-1}\Phi(w_f)),\quad
+ n=\min(1,c_{j-1}\Phi(w_n)),\qquad
+ w_f=\frac{w}{2(1-\theta)^p},\quad w_n=\frac{w}{2\theta^p}.
+\]
+Indeed the third term first crosses the short gap to $I-P$, and starts the second short crossing with $P'$. The bound on errors uses only norms of individual projections and complements, as in \eqref{budget}. For the last term apply \eqref{base} at time zero between $x+s$ and $x+d-s$ with the midpoint marks. The static distance is $(1-2\theta)L$. Its Hilbert coefficient is at most $w/T$ by the choice of $A,B$.
+
+For clarity, $(1-\theta)^{-p}\le1+4\theta$, hence $w_f\le0.51w$ and $w_f^{1/8}\le0.94\theta$. Also $w_n\le\theta^6/4$ since $p\le3/2$. Directly,
+\[
+ 2 f\le c_{j-1} w(1+246\theta),\qquad
+ n\le\theta^6,\qquad n^2\le w\theta .
+\]
+For the first inequality use $(1+4\theta)(1+256\cdot0.94\theta)\le1+246\theta$. The last inequality uses $\theta^{12}\le\theta^9$. Thus
+\begin{equation}\label{scalar}
+ 2 f+n^2+w/T\le c_j \Phi(w)
+\end{equation}
+because $c_j-c_{j-1}=1/T$. No fixed multiple of the remote contribution is lost at each doubling.
+
+\paragraph{Additive constants.}
+The two long crossings, the short pair and the static term cost at most $C D^j\bud_T(Z)$ in total. A first-half error in the product is multiplied by at most one. For example the second short crossing acts on $(I-P)U(t/2)P_x Z$, with its marks advanced by $vT/2$. Formula \eqref{budget} covers the pullback. Reserve a fixed additional factor in $D$ for the next step.
+
+\newpage
+\paragraph{Second step at the same level.}
+Only $w>\eps$, $z<1$ and $BT F_x\le\eps/100$ remain. If $M\le m_j$ then $L\ge\Delta_j$ implies $w\le A/K_1+\eps/100$, impossible for $K_1\ge100A/\eps$. Hence $M>m_j$ and the cap in \eqref{threshold} is inactive for the new mark.
+
+Set $Y=P_x Z$ and $x'=x+l/2$. Discard $Q_{x'}Y$ using \eqref{base} at time zero with the old list. The Hilbert coefficient is at most
+\[
+ C_0(2^p\sqrt M\,l^{-p}+F_x)\le \eps/10
+\]
+by $z<1$ and the choices of constants. The old additive term is bounded by $C_0\bud_T(Z)$. Insert a mark at $x$ with threshold $m_j$. All earlier marks remain in place. At the start $x'$ the new remote sum and its scaled value satisfy
+\[
+ F'_{x'}\le F_x+2^p\sqrt M\,l^{-p},\qquad
+ BT F'_{x'}\le\eps/100+2^p B/A\le2\eps/100 .
+\]
+The excess relative to the two previous radii for the new crossing is $l/2+\Delta_j$. Therefore
+\[
+ w'=T\left(A\sqrt{m_j}(l/2+\Delta_j)^{-p}+B F'_{x'}\right)
+      \le A/K_1+2\eps/100\le 3\eps/100.
+\]
+Apply the first step just proved, directly to $Q_{x+d}U(t)P_{x'}Y$. This does not invoke the full assertion at the same level. Its coefficient is at most $4w'$. The old additive terms are bounded using $\suf_{a_i}(Y)\le C\suf_{a_i}(Z)$. For the new one use $\suf_x(P_x Z)\le C\HS Z$ from \cite[Lemma 2]{fourteen}. Its coefficient is at most
+\[
+ C D^{j+1}\exp[-K(1+j+T\lambda)+C_* T\lambda]\le\eps/10 .
+\]
+This fixes $K$ independently of $j,v$ and the cap. The total Hilbert coefficient is less than $\eps<z$. All old error terms fit in $D^{j+1}\bud_T(Z)$ since the first step used at most $C D^j$ and the extra projection has a fixed norm. This proves the induction.
+\end{proof}
+
+\newpage
+\sect{7. Summing the radii and recovering the probe}
+Set $M_{\max}=M_\circ$. Dividing \eqref{radius} by $T_j$ and summing gives
+\begin{align*}
+ R_j/T_j &\le C\sum_{i\ge1}2^{-iu/p}
+    \left[(1+i)^{1/(2p)}+
+               \min\{M_\circ,2^i\lambda\}^{1/(2p)}\right].
+\end{align*}
+The first sum is finite. Split the second at $2^i=M_\circ/\lambda$. Below the split the summands are $\lambda^{1/(2p)}2^{i b_0/p}$, and above it the series is geometric. Thus for $u<1/2$
+\[
+ R_j/T_j\le C\left(1+M_\circ^{b_0/p}v^{-\vk u/p}\right).
+\]
+Taking $v=v_0 M_\circ^{\bc}$ gives $R_j/T_j\le C v$ since $(p+u\vk)\bc=b_0$. At $u=1/2$, $\vk=1$ and $p=3/2$. The sum below the split is at most $C v^{-1/3}(1+\log(M_\circ v))$. Take $v=v_0(1+\log M_\circ)^{3/4}$ to obtain the same conclusion $R_j/T_j\le C v$. No limit in the depth of a finite-constant induction is needed.
+
+\begin{proof}[Proof of Theorem~\ref{physical}]
+Use only the empty prefix and take $M_\circ=M=K_2\LL$ with $K_2$ large. Let the allowance be the least dyadic number above $c r/W(r)$, where $W$ is defined in \eqref{result}. At distances $d$ bounded below by a fixed positive multiple of $r$, choose $c$ sufficiently small that $l\ge d/2$ for large $r$. Then $F_x=0$, $D^{j+1}\e^{-M}\le C r^{-4}$ and $z\le C T_j\sqrt M\,r^{-p}\le C r^{-u/2}$. In particular
+\[
+ \HS{Q_{x+d}U(t)P_x Z}
+ \le C r^{-u/2}\HS Z+C r^{-4}\suf_{-\infty}(Z).
+\]
+The single-site input $A_x\Omega_H$ has bounded global moment. Insert an entry cut halfway to the desired cut and discard the $O(r^{-p})$ component outside it by \cite[Sec.~7]{four}. This proves the projected assertion. At a middle cut $i$, the filtered exit estimate there bounds the symmetric commutator by
+\[
+ C\e^{-c'L}+C\e^{C L}\big(r^{-p}+\HS{Q_i U(t)(A_x\Omega_H)}\big)
+\]
+for Hermitian contractions and $L\ge1$. Take $L=1+c''\log r$ for small $c''>0$ and split general contractions into Hermitian parts. Bounded distances are covered by increasing the constant.
+\end{proof}
+
+\newpage
+\paragraph{Output samples.}
+Let $L_r=\LL$ and let $B_r$ denote the time divisor in \cite[Secs.~8--10]{fourteen}, equal up to fixed factors to $L_r^{b_0}$ below $5/2$ and $1+\log L_r$ at $5/2$. Put $G_r=B_r/W(r)$. In the notation there, for a fixed sufficiently small $c>0$,
+\begin{equation}\label{sample}
+ Z_j+\mathsf E_j+\langle|R|\rangle_j\le C/G_r
+       \qquad(|j|\le cG_r).
+\end{equation}
+Here $Z_j$ is the cut sample, $\mathsf E_j$ the averaged nonnegative exit probability and $R$ the half-slot correlation. Indeed \cite[Eq.~(24)]{fourteen} bounds each output by the projected leakage over the corresponding real-time interval, with at most a fixed power of the logarithm lost from the register count. On $|w|\le2cG_r$ this is still polynomially small by Theorem~\ref{physical}. The absolute paired correlation is at most twice the output probability by Cauchy--Schwarz. Outside this interval the squared sinc averaging kernel has mass $O(G_r^{-1})$ for the stated indices. The direct cut probability obeys the same estimate. Thus $G_r$ is comparable to $L_r^{u b_0}$ for $u<1/2$ and to $(1+\log L_r)^{1/4}$ at $u=1/2$. The larger range $j=o(B_r)$ is unresolved.
+
+\sect{8. A different sufficient condition for a linear cone}
+The proof of Proposition~\ref{uniform} need not propagate a moment inequality on arbitrary inputs. Consider only the following paths, starting with $P_a Z$. For $T=2^j$, allow a product of at most $10(j+1)$ operations of these two types.
+\begin{enumerate}
+ \item Evolve by $U(t)$ with an allowance $s\ge |t|$. The accumulated allowance $S$ over the path is at most $T$.
+ \item Apply $P_y$ or $Q_y$ at $y\ge a+vS$, where $S$ is the allowance used so far.
+\end{enumerate}
+Take only paths with the moving cut in the interval. Define
+\begin{equation}\label{fresh}
+ H_j(v)=\log^+\sup_{\mathcal W,a,Z\ne0}
+ \frac{\suf_{a+vS}(\mathcal W P_a Z)}{\HS Z}.
+\end{equation}
+The supremum includes the family of systems being studied. Here $\log^+x=\max(0,\log x)$ with value zero at zero.
+
+\newpage
+\begin{proposition}[A restricted criterion]\label{path}
+For one fixed $v\ge v_0$ it suffices for a linear window with polynomial decay that
+\begin{equation}\label{sumcrit}
+ \sum_{j\ge1} 2^{-ju/p}\left(1+j+H_j(v)\right)^{1/(2p)}<\infty .
+\end{equation}
+In particular $H_j(v)=O(2^{\chi j})$ for any $\chi<2u$ suffices.
+\end{proposition}
+\begin{proof}
+Keep the proof of Proposition~\ref{uniform}, with
+$m_j=\min\{M_{\max},K(1+j+H_j(v))\}$. We justify precisely the change in the additive bookkeeping. At a given node of height $j$, keep each old error as $\e^{-M_i}$ times the supremum of its moment after any continuation of at most $10(j+1)$ operations of total allowance at most $T_j$ from its current position and current input. No initial projection is inserted in these continuations. The empty prefix can instead be kept in its original form by invariance and boundedness of projections.
+
+The base case uses the empty continuation. In the first step of the induction, prepend the actual operations that precede each half-scale error. They consist of an initial projection, at most one half rotation, and at most two midpoint projections or complements. Their cut positions satisfy the path rule. A second-half error has used allowance $T_j/2$ before its continuation, and a first-half error uses no earlier allowance. The time-zero term uses only the path to the midpoint. The second step adds at most one initial projection and no elapsed allowance. Thus at most ten operations are consumed per descent, even when the second step calls the first step at the same height. The two static discards also fit this count.
+
+A new mark at $x$ begins on $P_x Z$. Its entire ensuing additive contribution is bounded by
+\[
+ C D^{j+1}\e^{-m_j+H_j(v)}\HS Z
+\]
+by \eqref{fresh}. If it is inserted, the cap is inactive, so this is at most $\eps\HS Z/10$ after choosing $K$. Old errors use the continuation suprema by concatenation. All Hilbert coefficients are unchanged. Equation \eqref{sumcrit} now bounds every $R_j/T_j$ independently of $M_{\max}$. The proof of Theorem~\ref{physical} applies with $W(r)=1$.
+\end{proof}
+
+\newpage
+
+\begin{proposition}[Allowing a Hilbert error]\label{smooth}
+There are fixed $C_4,L_4>0$ with the following property. In the paths defining \eqref{fresh}, suppose each output $Y=\mathcal W P_a Z$ admits a decomposition $Y=Y_0+Y_1$ with
+\begin{equation}\label{approx15}
+ \suf_{a+vS}(Y_0)\le \exp(h_j)\HS Z,\qquad
+ \HS{Y_1}\le C_4^{-1} 2^{-L_4 j}\HS Z .
+\end{equation}
+The linear conclusion of Proposition~\ref{path} holds if \eqref{sumcrit} holds with $h_j\ge0$ in place of $H_j(v)$. The decomposition can be chosen separately at each endpoint of each path.
+\end{proposition}
+\begin{proof}
+Replace each additive summand at a one-step leaf by
+\[
+ \mathcal J_{a,M}(Y)=\inf_{Y=Y_0+Y_1}
+       \left(\e^{-M}\suf_a(Y_0)+\HS{Y_1}\right).
+\]
+Here is why \eqref{base} holds with this change. In the free-input estimate for a single sender group split each centered column at its own spectral threshold $C\sqrt M(\sum_j |c_{jh}|^2)^{1/2}$. Use the full vector on the low part. For the high part use the original thermal tail on $Y_0$ and the operator bound $2\sum_j|c_{jh}|$ on $Y_1$, applied after the same linear entry, transport and rotation maps. These maps have bounded Hilbert norm by \cite[Secs.~4--6,14]{four} and \cite[Lemmas 2,4]{fourteen}. In particular the free rotations here have Hilbert norm one. Sum the high-part Hilbert error by the absolute bond sum over the group. It is bounded by the total crossing sum, uniformly finite since $\alpha>2$. Both multiplication orders obey this estimate. The remaining comparisons use the full vector. Taking each infimum separately proves the new leaf bound.
+
+At older marks use the continuation suprema of $\mathcal J$ in the proof of Proposition~\ref{path}. Subadditivity and homogeneity hold by adding decompositions. With $m_j=\min\{M_{\max},K(1+j+h_j)\}$, the new-mark error is at most
+\[
+ C D^{j+1}\big(\e^{-m_j+h_j}+C_4^{-1}2^{-L_4 j}\big)\HS Z.
+\]
+Take $2^{L_4}>D$ and then $C_4,K$ large. As before an inserted mark has inactive cap. The empty prefix can always use the decomposition with $Y_1=0$. The scalar and radius arguments are unchanged.
+\end{proof}
+\newpage
+\paragraph{A case where the restriction changes the answer.}
+For Hamiltonians diagonal in a product basis, $H_j(v)\le C(1+j)$ uniformly. To see this, let $\mathcal D_a$ consist of matrices diagonal on the suffix after $a$, with arbitrary prefix entries. In the definition of $P_a$ the transport for diagonal $H$ is diagonal and the inserted right Gibbs vector is diagonal. Thus $\ran P_a\subset\mathcal D_a$. For $y\ge a$, both $P_y,Q_y$ preserve $\mathcal D_a$. In fact the range of $P_y$ is spanned by mutually orthogonal vectors, one for each prefix matrix unit through $y$, tensored with a diagonal right factor depending on that unit. Matrix units disagreeing on $(a,y]$ have zero coefficient on $\mathcal D_a$.
+
+On $\mathcal D_a$, $U(t)$ is isometric for $\suf_a$ at all times. The row Gram matrix is diagonal with entries equal to squared Hilbert norms of the corresponding prefix blocks, and each block is rotated by diagonal phases. Each projection or complement has bounded cost by \cite[Lemma 2]{fourteen}. The entry satisfies $\suf_a(P_aZ)\le C\HS Z$ and the final change to $\suf_{a+vS}$ costs a constant by monotonicity of $\Mtil$. This proves the claim. Thus precisely the model giving the lower bound of Section 4 has small growth on these paths.
+
+\sect{9. Why even an equilibrium marginal can be insufficient}
+For $0<u<1/2$ use \eqref{example} again, changing only the input and time. On each right group pair every computational string $z$ with its complement $\bar z$, ordering the pair so the magnetization $m(z)\ge0$ on $z$. Use either order in a tie. Choose a pair uniformly and an independent fair sign $s$. Put the left group in the aligned state $s$ and the right group in
+\[
+       (|z\rangle+\ii s|\bar z\rangle)/\sqrt 2 .
+\]
+Use this classical mixture independently in all groups and the maximally mixed middle, and write $Z=\sqrt{\sigma}$ as before. The right marginal is exactly maximally mixed. In particular $\suf_{a,q}(Z)=1$ for every $0<q<1/2$.
+
+At $T=(3r)^\alpha/(4J L^{3/2})$ the conditional phase is $s\,m(z)/(4\sqrt L)$. After averaging the sign, each normalized pair block on the right has eigenvalues
+\[
+             \frac{1\pm\sin(m(z)/(2\sqrt L))}{2}.
+\]
+
+\newpage
+For a uniform string, $\mathbb E m^2=L$ and $\mathbb E m^4\le3L^2$. By the second-moment inequality and Markov,
+\[
+ \Prob\{\sqrt L/2\le m\le4\sqrt L\}
+       \ge (3/4)^2/3-1/16=1/8 .
+\]
+On this event the sine is at least $\sin(1/4)$. For $h=1/(1-2q)>1$ the normalized $h$-power trace per group is the pair average of
+\[
+ \frac{(1+x)^h+(1-x)^h}{2},\qquad
+ x=\sin(m/(2\sqrt L)).
+\]
+It is at least $1+c_q$ by strict convexity. Therefore the outgoing log moment is at least $N\log(1+c_q)/(2h)$ for $vT\le r$. For fixed $v$, take $r$ the least multiple of $N$ at least $C_v N^{3/(1-2u)}$ with $C_v$ large. Then $vT\le r$, $T\asymp_v r$ and
+\begin{equation}\label{mixed}
+ \log\suf_{a+vT,q}(U(T)Z)\ge c_{q,v} T^{(1-2u)/3}.
+\end{equation}
+If one wishes to use dyadic allowances one can increase $C_v$ so $2vT\le r$ and round the allowance upwards. For $u\le1/8$ the exponent is at least $2u$. Replacing the projected start in \eqref{fresh} by the condition of an equilibrium right marginal would therefore prevent \eqref{sumcrit} in this range. The correlations in the initial state are decisive. Neither example disproves a physical light cone.
+
+\sect{10. Scope and checks}
+The missing step for the alternative route is a bound such as \eqref{sumcrit} for general noncommuting interactions. In particular diagonal invariance fails for a uniform nonzero transverse field. The results here do not settle the full registered theorem. The Lean audit checks 430 named auxiliary results, including the new order, scalar composition, radius and exponent calculations. The operator estimates and asymptotic induction are analytical. Finite checks cover both counterexamples, the signed order bounds and the radius arithmetic. OpenAI Codex assisted with analysis, writing, formalization and tests.
+
+\begin{thebibliography}{9}\small
+\bibitem{four} Z. Zhang, \emph{Thermal light cones from dressed cuts in long-range quantum spin chains}, research note 4, Sections 4--7, 10 and 12--14.
+\bibitem{fourteen} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f81a766ac3bf6c7457a46aa292608c150c7fef7b/research/v14/output/pdf/suffix-moments-v14.pdf}{\emph{Thermal moments on subintervals and propagation in a spin chain}}, research note 14, Sections 2--10.
+\end{thebibliography}
+\end{document}
