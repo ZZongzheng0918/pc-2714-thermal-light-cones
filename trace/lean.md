@@ -24,3 +24,11 @@ This is a retrospective summary. OpenAI Codex assisted with the analysis, implem
 2. [Strip](../formal/src/Strip.lean.inc), [FluxTree](../formal/src/FluxTree.lean.inc) and [Window](../formal/src/Window.lean.inc) record finite splitting and averaging statements. A uniform budget on physical descendants remains a hypothesis.
 3. [Note 7](../research/v7/output/pdf/thermal-current-v7.pdf) gives analytical estimates and a limit of moment-only arguments. The [matrix diagnostics](../research/v7/records/flux.txt) test the thermal projections and the selected-cell formula at finite sizes.
 4. The audit now covers 278 theorems. The signed rate for general physical orbits at and below the critical exponent remains unresolved.
+
+## Signed currents and frequency cancellation, 18 December 2026
+
+This retrospective summary records the additional research assisted by OpenAI Codex.
+
+1. [Net](../formal/src/Net.lean.inc) keeps the signed integral and allows one additive error. [Balance](../formal/src/Balance.lean.inc) verifies a sufficient estimate on pairs of frequencies.
+2. A separate discrete extrapolation argument uses conjugate phases. Its application to the cumulative spectral measure is analytical. A nearest-neighbor transfer example limits the scope of the sign-change test.
+3. The [finite diagnostics](../research/v8/records/signed.txt) test spectral reconstruction, phase cancellation and endpoint transfer. The [combined audit](../formal/records/lean.txt) covers 306 theorems. The general linear window remains open here.

@@ -26,6 +26,8 @@ Zongzheng Zhang · Tsinghua University · 2026-12-18
 
 ## 核验和复现
 
+此处的实验仍使用 v7 数据。脚本核对仓库当前共享的 306 条 Lean 定理。[历史版本的 278 条记录](https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/da45f3e4019b2140f03398540a9ba25b0efdbc47/formal/records/lean.txt)保留在原提交中。
+
 - Lean 4.35.0 与 Mathlib v4.35.0 已编译检查 278 条定理，较公开的 257 条增加 21 条。具体范围见 [ProofGuide.md](ProofGuide.md)。
 - Python 数值检查依赖 NumPy 和 SciPy。运行 `python -I -B reproduce.py` 会核对摘要、公理清单并重做小链实验。只检查摘要与清单可加 `--skip-numeric`。使用 `--tex` 可在临时目录重建研究稿，需有 pdflatex。
 - 在获授权的环境中使用 `python -I -B reproduce.py --challenge PATH/Challenge.lean` 可生成本地合并文件并比对记录中的摘要。额外加 `--lean` 可使用匹配的 Lean 与 LEAN_PATH 重新编译。公开仓库不含受限题面、带题面定义的合并文件或服务器配置。

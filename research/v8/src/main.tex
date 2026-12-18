@@ -1,0 +1,283 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Signed thermal currents and frequency cancellation in spin chains},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{12pt}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 18 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Signed thermal currents}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+
+\newcommand{\wt}[1]{\langle #1\rangle}
+\newcommand{\h}[1]{\lVert #1\rVert_\rho}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sg}{\sigma}
+
+\newcommand{\Cs}{\mathcal C}
+\newcommand{\Ls}{\mathcal D}
+\newcommand{\pol}{\mathrm{pol}}
+\newcommand{\plus}{\boldsymbol{+}}
+\newcommand{\minus}{\boldsymbol{-}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Nq}{\mathcal N}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Frob}{\mathrm{HS}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}\color{ink}
+\noindent{\fontsize{22}{25}\selectfont\bfseries Signed thermal currents and frequency\\[2pt]cancellation in long-range spin chains}\par
+\smallskip\noindent{\sffamily Zongzheng Zhang\enspace $\cdot$\enspace Tsinghua University\enspace $\cdot$\enspace Research note 8}\par
+\medskip\noindent\textbf{Abstract.}
+We study the signed current on actual single-site thermal orbits in PC-2714. First, a volume-independent error suffices to replace the nonlinear current by a weighted integral of signed prefix currents, despite the lack of nested projections. Second, a uniform bound on the distance-weighted cost of pairing nearby frequencies of opposite sign would give a strictly linear window. Only frequencies between order $1/|t|$ and a logarithmic factor times $1/r$ can witness a violation. Third, a separate extrapolation result gives a linear window for responses with few sign changes in a cumulative low-frequency measure. The latter test allows arbitrarily many distinct frequencies. We give an explicit nearest-neighbor example showing why this last test cannot be universal. The general conjecture for $2<\alpha\le5/2$ remains open here.
+
+\sect{1. Setup and inputs}
+Let $H$ be a static spin Hamiltonian on a finite interval with on-site dimension $d$, on-site norms bounded by $J$ and two-site norms bounded by $J|i-j|^{-\alpha}$. Take $2<\alpha\le5/2$ and $0<\beta<\infty$. Write $\rho=\e^{-\beta H}/\tr\e^{-\beta H}$ and $\Omega=\sqrt\rho$. Orient the chain from $x$ to $y$ at distance $r$ and use offsets from $x$ to index cuts. For a Hermitian single-site contraction $A_x$ set
+\[
+ z(t)=\tau^H_t(A_x)\Omega,\quad
+ \tau^H_t(A)=\e^{\ii t H}A\e^{-\ii t H},\qquad
+ q_i(t)=\norm{Q_i z(t)}_2^2,\quad Q_i=1-P_i .
+\]
+Here $\norm{\cdot}_2$ is Hilbert--Schmidt norm. The orthogonal projection $P_i$ is the straight Gibbs transport projection of \cite[Sec.~4]{four}. In brief, delete all crossing terms to obtain $D$, set $K=H-D$, and solve
+\[
+ S'(u)=-\tfrac\beta4\int f_{\beta/2}(t)\tau_t^{D+uK}(K)\dd t\, S(u),\qquad
+ S(0)=1,\quad\widehat f_b(w)=\tanh(bw/2)/(bw/2).
+\]
+The zero-frequency value is one. Project onto the matrices $S(1)(Y_L\otimes\Omega_R)S(1)^*$ with arbitrary left factor and the normalized right Gibbs vector. Use $m=\lfloor r/4\rfloor$ and $I=\{m,\ldots,2m-1\}$. Put
+\[
+ s=\alpha-3/2,\qquad p=\alpha-1,\qquad
+ V(r)=\begin{cases}
+ [\log(\e+r)]^{1-s}&s<1,\\
+ 1+\log\log(\e+r)&s=1.
+ \end{cases}
+\]
+We take $r$ large enough that $m>0$. Constants are uniform in the chain and probes and can depend on the fixed physical parameters. All claims using earlier analytical estimates have the following dependencies.
+
+\begin{enumerate}
+\item By \cite[Secs.~6--7,14]{four}, $\norm{Q_jP_i}\le C(j-i)^{-s}$ for $j>i$. For offsets comparable to $r$ and separated from the output by a comparable distance, the initial leakage amplitude is $O(r^{-p})$. The filtered output bound gives, for every fixed $R\ge1$ and Hermitian one-site contraction $B_y$,
+\begin{equation}\label{read}
+ \norm{\rho^{1/4}[\tau_t^H(A_x),B_y]\rho^{1/4}}_2
+ \le C/R+C_R(r^{-p}+\sqrt{q_i(t)}).
+\end{equation}
+\item For some fixed $a>0$ put $h=ar/V(r)$. Decrease $a$ to cover offsets and buffers of size at least $r/32$. For $|u|\le 3h$ and $j-i\ge r/32$,
+\begin{equation}\label{step}
+ \norm{Q_j \exp(u\cL_H)P_i z(t)}_2\le C r^{-\sigma},
+ \qquad \cL_H=\ii[H,\cdot],\qquad \sigma=(\alpha-2)/2.
+\end{equation}
+Indeed the physical transfer estimate in \cite[Sec.~14]{four} bounds this by $C(1+|u|)\sqrt{\log(\e+r)}r^{-p}+Cr^{-4}$ using the thermal moment of the true orbit. For unit or shorter times use its one-step version. In particular, choosing a cut halfway from $x$ and using initial leakage gives $q_j(u)\le C r^{-2\sigma}$ for $j\ge r/8$ on the route and $|u|\le 3h$. These estimates hold in either time direction.
+\item The instantaneous estimate in \cite[Sec.~6]{seven} gives $\sum_{i\in S}|\dot q_i(t)|\le C V(k)$ for \emph{any} set of $k\ge1$ cuts. Section 2 and the narrow-band estimates in Section 4 use this result. The extrapolation argument in Section 5 uses the first two inputs only.
+\end{enumerate}
+
+\sect{2. A uniform error for the signed current}
+Let $f$ be $C^2$ on $[0,1]$ with $f'(0)=0$, in particular the smooth threshold with plateaux at $\delta^2,4\delta^2$ in \cite[Sec.~8]{seven}. At a fixed time put
+\[
+ M_i=\max_{j\in I,\,j\ge i}q_j,\quad
+ J_f=\sum_{i\in I} f'(q_i)\dot q_i,\qquad
+ B(u)=\sum_{i\in I:M_i\ge u}\dot q_i .
+\]
+The sets defining $B(u)$ are prefixes of $I$. No temporal differentiation of $M_i$ is used.
+\begin{theorem}\label{prefix}
+Uniformly in all chain sizes and real times,
+\[
+ \left|J_f-\int_0^1 f''(u) B(u)\dd u\right|\le C\norm{f''}_\infty.
+\]
+When $f'(1)=0$, one may subtract any common scalar from $B(u)$ inside the integral. Thus it suffices to bound signed sums over intervals between threshold levels. The variation outside the transition region need not be controlled by that test.
+\end{theorem}
+\begin{proof}
+Since $\norm{z(t)}_2\le1$, the first input gives $\sqrt{q_j}\le\sqrt{q_i}+C(j-i)^{-s}$, hence $q_j-q_i\le 2C(j-i)^{-s}$. For $0<v<1$ let $S_v=\{i:M_i-q_i>v\}$. Put a grid of spacing $v/3$ on the probability interval. For each such $i$, some grid level $w$ has $q_i\le w$ and $M_i\ge w+v/3$. At this level take the last index $j_w$ with $q_{j_w}\ge w+v/3$. Every corresponding $i$ lies to its left within $C'v^{-1/s}$. Consequently $\# S_v\le C''v^{-1-1/s}$. By the third input,
+\[
+ \sum_i (M_i-q_i)|\dot q_i|
+ =\int_0^1\sum_{i\in S_v}|\dot q_i|\dd v
+ \le C\int_0^1 V(C' v^{-1-1/s})\dd v<\infty .
+\]
+The mean value theorem and the representation $f'(M_i)=\int_0^{M_i} f''(u)\dd u$ prove the assertion. In the last statement take the common scalar to be a prefix current at one end of the support of $f''$.
+\end{proof}
+
+\sect{3. An integrated test with one additive error}
+Let $F(t)=\sum_{i\in I}q_i(t)$, $J(t)=\sum_{i\in I}\dot q_i(t)$, and
+\[
+ E(t)=\frac{F(t)+F(-t)}{2m}\in[0,1].
+\]
+Since $F$ is nonnegative, $F(t)\le 2m E(t)$.
+\begin{proposition}\label{net}
+The required tolerance window follows if for every $\eta>0$ there is a uniform $C_\eta$ such that for every physical orbit and $|t|\le r$,
+\begin{equation}\label{nettest}
+ \int_0^t J(u)\dd u \le m\eta+C_\eta(1+|t|).
+\end{equation}
+An oriented integral is used for negative $t$.
+\end{proposition}
+\begin{proof}
+The integral equals $F(t)-F(0)$ and $F(0)\le Cmr^{-2p}$. Some middle cut satisfies $q_i(t)\le F(t)/m$. First choose $R$ in \eqref{read}, then $\eta$ small and $r$ large. For $|t|\le c r$ decrease $c$ for the desired tolerance. The remaining bounded distances follow by $\norm{[H,A_x]}\le 2J+4J\sum_{l\ge1}l^{-\alpha}$. The proof in \texttt{Net.lean.inc} only needs sufficiently small initial leakage at large distances.
+\end{proof}
+
+A direct sufficient condition on the unnormalized even mass $mE$ is the following upper bound, for each $\eta>0$,
+\begin{align}
+ mE(t)&\le m\eta+C_\eta+
+ \sum_j a_j\big(\cos(u_j t)-\cos(v_j t)\big)
+ +\sum_j b_j\big(\cos(w_jt)-1\big),\label{pairs}\\
+ b_j&\ge0,\qquad \sum_j |a_j|\,|u_j-v_j|\le C_\eta.\nonumber
+\end{align}
+All lists are finite and may vary with the model and probe. The second sum is nonpositive. The first costs at most $C_\eta |t|$ by the mean value theorem. Rescale $\eta$ in \eqref{nettest}. The Lean theorem \texttt{upper\_of\_balance} checks this implication. In the next section we specify a list computed from the Hamiltonian itself.
+
+\sect{4. Which frequencies can matter?}
+Write $z(t)=\sum_\lambda \e^{\ii\lambda t} z_\lambda$ by grouping all matrix entries of equal energy difference in an energy eigenbasis. The vectors $z_\lambda$ are orthogonal. Write $E(t)=\sum_{\xi\ge0} A_\xi\cos(\xi t)$. For $\xi>0$ its exact coefficient is
+\[
+ A_\xi=\frac2m\sum_{i\in I}\ \sum_{\mu-\lambda=\xi}
+         \Re\langle Q_i z_\lambda,Q_i z_\mu\rangle .
+\]
+Crucially one must sum terms at the same frequency before testing signs.
+
+Choose a smooth even function $\phi$ with $0\le\phi\le1$, nonincreasing on $[0,\infty)$, equal to one on $[-1,1]$ and zero outside $[-2,2]$. Let $E_D$ multiply these coefficients by $\phi(\xi/D)$, or equivalently convolve $E$ by $D k(Dt)$ with $\widehat k=\phi$ for $\widehat k(\xi)=\int k(t)\e^{-\ii t\xi}\dd t$. In particular $\int k=1$. We will use
+\begin{equation}\label{twofreq}
+ \norm{E-E_D}_\infty\le \frac{C V(r)}{rD},\qquad
+ \norm{E_D'}_\infty\le C D .
+\end{equation}
+The first follows by integrating the Lipschitz bound from input 3 against the absolute first moment of $k$. The second uses $\norm E_\infty\le1$ and $k'\in L^1$. Neither bound uses the number of levels or the total variation of the coefficients.
+
+\begin{theorem}\label{band}
+If a single-site commutator as in \eqref{read} reaches $\varepsilon$ at time $\pm T$, $0<T\le r$ and $r$ large, then for fixed $b_\varepsilon>0$ sufficiently small and $K_\varepsilon$ sufficiently large, letting $L=b_\varepsilon/T$ and $D=K_\varepsilon V(r)/r$, one has $L<D$ and
+\begin{equation}\label{necessary}
+ \sum_{L<\xi<2D} (\phi(\xi/D)-\phi(\xi/L)) A_\xi
+                 \big(\cos(\xi T)-1\big)\ge c_\varepsilon>0.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Choose $R$ in \eqref{read}, then take $r$ large. Every middle cut has $q_i(\pm T)\ge c>0$ and $E(0)=o(1)$. Thus $E(T)-E(0)\ge c'>0$. The Lipschitz bound first forces $T\ge c''r/V(r)$, so we can ensure $L<D$. Replacing $E$ by $E_D$ in the increment costs at most $2C/K_\varepsilon$. Subtracting the increment of $E_L$ costs at most $Cb_\varepsilon$. The remaining increment is precisely the displayed sum.
+\end{proof}
+
+In particular any sequence violating the linear window needs a positive signed contribution from frequencies with $r\xi\to\infty$ but $r\xi\le C_\varepsilon V(r)$. This interval of possible rescaled frequencies can grow very slowly. The theorem concerns an increment over an actual trip. It imposes no restriction on high-frequency instantaneous oscillations with small primitives.
+
+\paragraph{A check using cumulative coefficients.}
+For $D=K V(r)/r$ put $a_\xi=\phi(\xi/D)A_\xi$ and $S(u)=\sum_{\xi\ge u} a_\xi$ for $u>0$. Denote by $x_1<\cdots<x_n$ the positive retained frequencies, with $x_0=0$. Then
+\[
+ E_D(t)-E_D(0)=\sum_{j=1}^n S(x_j)
+       \big(\cos(x_jt)-\cos(x_{j-1}t)\big).
+\]
+Hence a sufficient condition is, for every sufficiently large fixed $K$,
+\begin{equation}\label{cost}
+ \sup_{r,H,x,y,A_x} r\int_0^{2D}|S(u)|\dd u <\infty .
+\end{equation}
+Indeed multiplying by $m$ gives the first list in \eqref{pairs}, with cost $m\int |S|$, while \eqref{twofreq} and $E(0)=o(1)$ pay for the constant. The finitely many short distances can use the additive constant. One can further allow positive coefficients to be discarded in the increment or discard negative coefficients of total magnitude at most an arbitrarily small tolerance before forming $S$. The elementary estimate for the latter loss is twice that magnitude. Formula \eqref{cost} keeps cancellation between distinct frequencies. It is an additional spectral hypothesis.
+
+\sect{5. A sign-change test that allows a dense spectrum}
+Here we prove an independent sufficient criterion that does not require the magnitude bound \eqref{cost}. For simplicity assume $r$ is large. Use a preceding cut $j=\lfloor r/8\rfloor$ and the even probability $e(t)=(q_j(t)+q_j(-t))/2=\sum_{\xi\ge0}d_\xi\cos(\xi t)$. The cut is separated by at least $r/32$ from all middle cuts. We use a different kernel because a power-small tail is needed. Set
+\[
+ n=\lceil 10\log(\e+r)\rceil,\quad B=4n/h,\qquad
+ W(u)=c_n h^{-1}\left(\frac{\sin(2u/h)}{2u/h}\right)^{2n},
+ \qquad\int W=1.
+\]
+Then $W\ge0$, $\widehat W\ge0$ and $\supp\widehat W\subset[-B,B]$ by convolution of $2n$ interval indicators. Also $c_n\le C\sqrt n$ by integrating on $|u|\le h/(4\sqrt n)$. For $|u|\ge h$ integrate $(h/(2|u|))^{2n}$ to obtain $\int_{|u|\ge h} W(u)\dd u\le C r^{-8}$. Define
+\[
+ g(t)=(W*e)(t)=\sum_{0\le\xi\le B}b_\xi\cos(\xi t),
+ \quad b_\xi=\widehat W(\xi)d_\xi,\quad
+ P(y)=\sum_{y\le\xi\le B} b_\xi\quad(0<y\le B).
+\]
+By input 2, $0\le g(t)\le C r^{-2\sigma}$ for $|t|\le h$. Conversely for every $t$ and every $i\in I$,
+\begin{equation}\label{persistence}
+ q_i(t)\le 4g(t)+C r^{-2\sigma}.
+\end{equation}
+Indeed for $|u|\le h$, insert $P_j+Q_j$ in $z(t-u)$ and evolve by $u$. Input 2 and contractivity give $\sqrt{q_i(t)}\le \sqrt{q_j(t-u)}+C r^{-\sigma}$. Square, integrate against $W$, and use $q_j\le2e$ and the kernel tail. This step exploits a true local preparation over time.
+
+\begin{theorem}\label{turns}
+Let $k$ denote the number of changes of sign after omitting zero plateaux of $P$, computed after grouping equal frequencies. There is a constant $c_*>0$ depending only on the fixed parameters such that
+\begin{equation}\label{few}
+ k\le c_*\,\frac{\log(\e+r)}{\log(\e+V(r))}
+ \quad\Longrightarrow\quad
+ \sup_{|t|\le r+1}\ \max_{i\in I} q_i(t)\le C r^{-\sigma}.
+\end{equation}
+It suffices that a real integrable function with at most this number of sign changes approximates $P$ within $r^{-2\sigma}$ in $L^1((0,B),\dd y/B)$. Thus an arbitrarily large number of small fluctuations is allowed. In any family satisfying this test uniformly at large distances the smooth threshold current is uniformly bounded at every fixed positive threshold for $|t|\le r+1$. In fact it vanishes there for all sufficiently large $r$.
+\end{theorem}
+
+\paragraph{A finite difference lemma.}
+Let $\nu$ be a real finite measure on $[-1,1]$ with at most $k$ sign changes, in the sense that for some $u_1,\ldots,u_k\in[-1,1]$ the measure $\prod_j(x-u_j)\dd\nu$ has one sign. Put $b_l^*=\int T_l(x)\dd\nu(x)$, where $T_l(\cos\theta)=\cos(l\theta)$. If $|b_l^*|\le\epsilon$ for $0\le l\le k$, then for $0\le l\le N$,
+\begin{equation}\label{extrapolate}
+ |b_l^*|\le 3^{2k}\binom{N+3k}{2k}\epsilon .
+\end{equation}
+To see this, extend $b^*$ evenly to negative indices and use $f_n=b_{n-k}^*$ for $n\ge0$. For the forward shift $U$ take
+\[
+ D=\prod_{j=1}^k (U-\e^{\ii\theta_j})(U-\e^{-\ii\theta_j}),
+ \qquad \cos\theta_j=u_j.
+\]
+On a mode $z^n$ with $|z|=1$, the paired symbol equals $2z(\Re z-u_j)$. Consequently $(Df)_n=\int T_n(x)\prod_j 2(x-u_j)\dd\nu(x)$ and $|(Df)_n|\le |(Df)_0|\le 2^{2k}\epsilon$.
+
+For any $d$ unit-modulus first-order factors, bounds $|f_j|\le\epsilon$ through $j=d$ and $|(Df)_j|\le2^d\epsilon$ for all $j$ imply
+$|f_N|\le 3^d\binom{N+d}{d}\epsilon$. For $d=0$ this is immediate. Apply induction to $(U-z)f$ with error $2\epsilon$, then telescope from time zero using $|z|=1$ and $\sum_{j<N}\binom{j+d-1}{d-1}=\binom{N+d-1}{d}$. This proves the bound and hence \eqref{extrapolate}. No lower bound on frequency separation is involved.
+
+\begin{proof}[Proof of Theorem~\ref{turns}]
+Fix $0<t\le r+1$, choose $N=\lceil 4B(r+1)\rceil$ and let $\tau=t/N$. Then $B\tau\le1/4$, $N\asymp V(r)\log(\e+r)$ and $(k+1)\tau\le h$ for $c_*$ sufficiently small. Define a function on $[-1,1]$ by
+\[
+ P_\tau(x)=P(\arccos(x)/\tau)\quad(\cos(B\tau)<x<1),\qquad
+ P_\tau(x)=0\quad\text{elsewhere}.
+\]
+The change of variable is monotone and endpoint values are irrelevant. Integrating the derivative of $T_l$ from $\cos(\xi\tau)$ to 1 gives, for $l\ge1$,
+\[
+ a_l=\frac{g(0)-g(l\tau)}{l}=\int_{-1}^1 U_{l-1}(x)P_\tau(x)\dd x ,
+\]
+where $U_j(\cos\theta)=\sin((j+1)\theta)/\sin\theta$ is the Chebyshev polynomial of the second kind. Set $a_0=0$. Since $U_l-U_{l-2}=2T_l$ for $l\ge1$ with $U_{-1}=0$, the cosine moments of $P_\tau(x)\dd x$ are $a_1$ at zero and $(a_{l+1}-a_{l-1})/2$ at $l\ge1$. Their magnitudes up to $k$ are bounded by $C r^{-2\sigma}$.
+
+In the approximate case change $P$ to its approximant in the definition of $P_\tau$. The $L^1(\dd x)$ error is at most $\tau B r^{-2\sigma}$ by the Jacobian bound. Thus each moment, including those of large order, changes by at most $r^{-2\sigma}$. Apply \eqref{extrapolate} to the approximant and return to $P_\tau$. Using the same recurrence to recover $a_N$ gives
+\[
+ |g(t)-g(0)|\le C N^2\left(1+3^{2k}\binom{N+3k}{2k}\right) r^{-2\sigma}.
+\]
+For $k\ge1$ the logarithm of the binomial factor times $3^{2k}$ is at most $2k\log(3\e(N+3k)/(2k))$. This expression increases with $k$. At the bound in \eqref{few} it is at most $C c_*(1+|\log c_*|)\log(\e+r)$, using $\log(\e+V)\ge1$. Choose $c_*$ small enough to make it at most $(\sigma/2)\log r$ for large $r$. The factor $N^2$ is at most $C r^{\sigma/2}$. The case $k=0$ is immediate. Evenness and \eqref{persistence} prove \eqref{few}.
+
+For a smooth threshold whose derivative vanishes on $[0,\delta^2)$, all currents there vanish once $C r^{-\sigma}<\delta^2$. For bounded $r$, the single-cut estimate $|\dot q_i|\le 2\norm{[H,A_x]}$ follows by differentiating and using the Hilbert norm of the physical velocity. This gives the uniform bound. Equation \eqref{read} yields the target tolerance window for such a family.
+\end{proof}
+
+\sect{6. Why the sign test cannot finish the proof}
+The conclusion in \eqref{few} is stronger than what the problem asks. A nearest-neighbor chain can already move a single-site observable to the opposite endpoint at time $r$. This tests the distinction between fast propagation and ordinary ballistic transport.
+
+Use the engineered couplings of \cite{pst} in the following normalization, on qubits $0,\ldots,r$ with $r\ge1$,
+\[
+ H=\sum_{j=1}^r \frac{g_j}{2}(X_{j-1} X_j+Y_{j-1}Y_j),\qquad
+ g_j=\frac{\pi}{2r}\sqrt{j(r+1-j)}.
+\]
+Each bond has norm $g_j\le\pi/2$. Take $A=Z_0$ and $B=X_r$. The Jordan--Wigner operators $c_j=(\prod_{a<j} Z_a)(X_j+\ii Y_j)/2$ obey the canonical anticommutation relations, $Z_j=1-2c_j^*c_j$, and $H=\sum g_j(c_{j-1}^*c_j+c_j^*c_{j-1})$. Thus $\dot c=-\ii M c$ for the tridiagonal matrix with off-diagonals $g_j$. In the symmetric subspace of $r$ auxiliary spins the matrix of $(\pi/(2r))\sum_{a=1}^r X_a$ in the normalized excitation-count basis is exactly $M$, by counting the ways to add or remove an excitation. At time $r$ each auxiliary spin flips up to a phase. Hence $\tau_r^H(Z_0)=Z_r$ as a full operator identity.
+
+For the Hermitian unitary $Y_r$, Jensen's inequality applied in the energy basis gives
+\[
+ \norm{\rho^{1/4}Y_r\rho^{1/4}}_2^2
+ =\sum_{a,b}\rho_a |(Y_r)_{ba}|^2 \e^{-\beta(E_b-E_a)/2}
+ \ge \exp(-\beta\norm{Y_r H Y_r-H}/2)\ge \e^{-\beta\pi/2}.
+\]
+The desired commutator at time $r$ has symmetric norm at least $2\e^{-\beta\pi/4}$. Therefore the cumulative spectrum of the preceding cut in this example must fail even the approximate test in Theorem~\ref{turns} for all large $r$. This family obeys the usual linear window, for example by applying \cite{four} with an exponent strictly above $5/2$. It cannot disprove PC-2714. The signed pairing test \eqref{pairs}, which allows a contribution growing proportionally to time, avoids demanding small leakage all the way to time $r$.
+
+\sect{7. Scope and reproduction}
+The new finite Lean arguments cover the oriented current identity, the implication of \eqref{nettest}, the sufficient finite pairing estimate \eqref{pairs}, the discrete extrapolation bound and the unit-circle sign certificate for finite sums. They are parts of the accompanying audit of 306 named theorems, including 28 new declarations. The passage through the thermal estimates, the continuum integral and the asymptotic argument above remain on paper. In particular the uniform pairing cost or an alternative general cancellation law in the difficult exponent interval has not been proved.
+
+The accompanying checks compare a true four-spin signed rate with the derivative of its exact cosine expansion, test the cumulative moment identities numerically, and verify the endpoint transfer independently in small matrices. For the four-spin example the maximum absolute spectral reconstruction error in the three runs was $1.1\cdot10^{-13}$. The calculation uses the even response averaged over its three cuts and rounds frequencies to twelve decimal places only for grouping. For distances 3, 4 and 5 the largest error in the full-operator transfer identity was less than $5\cdot10^{-14}$. These checks concern finite examples. OpenAI Codex assisted with analysis, formalization, numerical work and writing.
+
+\begin{thebibliography}{9}\small
+\bibitem{four} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/da45f3e4019b2140f03398540a9ba25b0efdbc47/submission/thermal-cuts-v4.pdf}{\emph{Thermal light cones from dressed cuts in long-range quantum spin chains}}, research note 4.
+\bibitem{seven} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/da45f3e4019b2140f03398540a9ba25b0efdbc47/research/v7/output/pdf/thermal-current-v7.pdf}{\emph{Instantaneous flow across thermal cuts in quantum spin chains}}, research note 7.
+\bibitem{pst} M. Christandl, N. Datta, A. Ekert and A. J. Landahl, \href{https://arxiv.org/abs/quant-ph/0309131}{\emph{Perfect state transfer in quantum spin networks}}, arXiv:quant-ph/0309131.
+\end{thebibliography}
+\end{document}

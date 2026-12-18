@@ -1,0 +1,8 @@
+four spins, beta 0.41, max spectral error 4.94e-14, paired cost 0.146748
+r=3, beta 0.41, transfer error 6.04e-15, thermal norm 1.98321 >= 1.44938
+four spins, beta 1.70, max spectral error 2.71e-14, paired cost 0.172899
+r=4, beta 1.70, transfer error 2.33e-14, thermal norm 1.83588 >= 0.526223
+four spins, beta 4.00, max spectral error 1.1e-13, paired cost 0.121345
+r=5, beta 4.00, transfer error 4.44e-14, thermal norm 1.57133 >= 0.0864278
+50 cumulative and phase-cancellation checks, max error 4.52e-15
+Signed-current diagnostics passed.

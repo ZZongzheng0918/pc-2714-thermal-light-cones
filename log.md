@@ -21,3 +21,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## Instantaneous flow, 18 December 2026
 
 [Note 7](research/v7/output/pdf/thermal-current-v7.pdf) treats derivatives of dressed cut probabilities. The [verification map](research/v7/ProofGuide.md) separates analytical estimates from the 21 new formal theorems. The [combined audit](formal/records/lean.txt) covers 278 theorems. The original three submission files and the full-task checker output are unchanged.
+
+## Signed thermal currents, 18 December 2026
+
+[Research note 8](research/v8/output/pdf/signed-thermal-current-v8.pdf) studies the signed rate on physical orbits. The [verification map](research/v8/ProofGuide.md) covers the 28 new Lean theorems. The uniform bound in Section 4, Eq. (7), is a sufficient condition still to be established in general. The new material is supplementary.
