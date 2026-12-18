@@ -1,0 +1,570 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Signed thermal currents and moving spatial averages},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{12pt}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 19 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Signed thermal currents}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom\linespread{1.12}
+
+\newcommand{\wt}[1]{\langle #1\rangle}
+\newcommand{\h}[1]{\lVert #1\rVert_\rho}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sg}{\sigma}
+
+\newcommand{\Cs}{\mathcal C}
+\newcommand{\Ls}{\mathcal D}
+\newcommand{\pol}{\mathrm{pol}}
+\newcommand{\plus}{\boldsymbol{+}}
+\newcommand{\minus}{\boldsymbol{-}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Nq}{\mathcal N}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Frob}{\mathrm{HS}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SC}{\mathcal C}
+\newcommand{\Ncal}{\mathcal N}
+\newcommand{\var}{\vartheta}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\cut}{\mathsf{P}}
+\newcommand{\pa}{\mathsf Z}
+\newcommand{\px}{\mathsf X}
+\newcommand{\bR}{\mathcal R}
+\newcommand{\bD}{\mathcal D}
+\newcommand{\xH}{\mathsf H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\hh}[1]{\lvert #1\rvert_2}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ddotX}{\mathcal X''}
+\newcommand{\J}{\mathcal J}
+\newcommand{\bbE}{\mathbb E}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\LL}{\log(\e+r)}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\suf}{\mathcal M}
+\newcommand{\bud}{\mathcal E}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\ecrit}{b_*}
+\newcommand{\Mix}{\mathcal F}
+\newcommand{\avI}{\mathop{\mathrm{av}}}
+
+\newcommand{\de}{d_q}
+\newcommand{\Ralg}{\mathfrak R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Mtil}{\widetilde{\mathcal M}}
+\newcommand{\vk}{\kappa}
+\newcommand{\bc}{b_{\rm c}}
+
+\newcommand{\py}{\mathsf Y}
+\newcommand{\Ent}{\mathsf D}
+\newcommand{\vv}{\mathsf V}
+\newcommand{\qlo}{q_{\rm min}}
+\newcommand{\qhi}{q_{\rm max}}
+\newcommand{\muq}{\mathfrak m}
+\newcommand{\lam}{\lambda}
+
+\newcommand{\Dband}{\mathfrak D}
+\newcommand{\med}{\mathfrak m}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\begin{document}\color{ink}
+\noindent{\fontsize{22}{25}\selectfont\bfseries Signed thermal currents\\[2pt]and moving spatial averages}\par
+\smallskip\noindent{\sffamily Zongzheng Zhang\enspace $\cdot$\enspace Tsinghua University\enspace $\cdot$\enspace Research note 17}\par
+\medskip\noindent\textbf{Abstract.}
+We study the signed integral in \cite[Eq.~(25)]{sixteen} for an Ising chain with a fixed transverse field. For the fully saturated chain we bound the integral by a constant along an unprojected single-site trajectory. On projected paths we quantify the dependence on the incoming thermal moment and the surviving norm. These bounds do not by themselves close the induction. We then average over a moving interval. Its translation pays for part of the current through the spatial decrease of a dual norm. At exponent $5/2$ the remaining test involves a power of a logarithm in the time allowance. We also prove a linear time window for spatially varying, strictly positive interactions with asymptotically full saturation density for every exponent above two in the range studied here. The exactly homogeneous light-cone problem remains open.
+
+\sect{1. The setting}
+On a finite interval of positive integers take
+\begin{equation}\label{model}
+ H=h\sum_i\px_i+\sum_{i<k}J_{ik}\pa_i\pa_k,\quad
+ 0<h\le J,\quad 0<J_{ik}\le J(k-i)^{-\alpha}.
+\end{equation}
+Here $\px,\pa$ are Pauli matrices. We keep $J,h,\beta>0$ fixed and write
+\[
+ u=\alpha-2\in(0,1/2],\qquad p=1+u,\quad s=p-1/2,
+ \quad \rho=\e^{-\beta H}/\tr\e^{-\beta H}.
+\]
+The fully saturated chain has equality in the upper bound for every pair. Put $\Omega=\rho^{1/2}$ and $U(t)Y=\e^{\ii tH}Y\e^{-\ii tH}$. All trace norms here use ordinary trace. A sufficient conclusion for \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-2714}{PC-2714} is
+\begin{equation}\label{goal}
+ \HS{\rho^{1/4}[U(t)A_x,B_y]\rho^{1/4}}\le C r^{-\nu},
+ \qquad r=|x-y|\ge 1,\quad |t|\le c r
+\end{equation}
+for single-site contractions with $c,C,\nu>0$ uniform in volume. The general question also allows non-Ising interactions.
+
+\newpage
+\sect{2. What is measured}
+For a cut $c$ use its integer part. Write $\rho_R$ for the isolated Gibbs state after it. Write $V=\sum_i e_i\otimes V_i$ using a Hilbert--Schmidt orthonormal basis on the prefix, with row $\rr_c V=[V_1\ V_2\ \cdots]$. Use the weights of \cite[Sec.~2]{sixteen} and set
+\begin{align}
+ k^{-1}&=1/2-q,\quad f_c(V,q)=\log\norm{\rho_R^{-q}\rr_c V}_k,\notag\\
+ F_c(Y,q)&=\log\suf_{c,q}(Y)=\max_{V=Y,Y^*} f_c(V,q).
+ \label{moment}
+\end{align}
+A maximizing choice is called active. At the empty prefix use the subscript $*$, with reference $\rho$. Take $0<\qlo\le q\le\qhi<q_+$ in the common small-weight range. The current $\mathcal I_c(V,q;K)$ is the derivative of $f_c(\e^{\ii tK}V\e^{-\ii tK},q)$ at zero. It is real and linear in the generator $K$. The receiver entropy and its role are
+\begin{align}
+ W&=\rho_R^{-q}\rr_c V,\qquad
+ \sigma=(WW^*)^{k/2}/\tr(WW^*)^{k/2},\notag\\
+ D_c&=\partial_q f_c(V,q)=\tr\sigma(\log\sigma-\log\rho_R)\ge0.
+ \label{entropy}
+\end{align}
+For the dressed Hilbert projection $P_a$ onto the transported prefix times the isolated suffix square root see \cite[Sec.~2]{sixteen}. Set $Q_a=1-P_a$. The estimates we use from \cite{fourteen,fifteen,sixteen} are
+\begin{align}
+ \HS Y&\le \suf_{c,q}(Y),\qquad
+ \suf_{c,q}(P_cY)\le C\HS Y,\notag\\
+ \suf_{c,q}(P_aY)+\suf_{c,q}(Q_aY)&\le C\suf_{c,q}(Y),\qquad
+ |\widetilde F_c-F_c|\le C. \label{comparison}
+\end{align}
+Here $\widetilde F_c$ is the log of the global dual from \cite[Sec.~2]{fifteen}. It is nonincreasing in $c$, since one takes a supremum over positive tests supported to the right with a fixed global denominator. The error in \eqref{comparison} is uniform in $c,q,Y$. We never differentiate this estimate in time.
+
+\newpage
+Take $T=2^j$, $j\ge1$. A path starts at $Z$ or $P_x Z$ and consists of at most $10(j+1)$ rotations and projections $P_a,Q_a$. Rotations use allowance at least the magnitude of the actual time. Thus at allowance $\tau$ the signed speed $\xi$ obeys $|\xi|\le1$. The total allowance is $S\le T$. On each arc take a common continuous nonincreasing affine schedule $q(\tau)$ with $\lambda=-q'$. For the crossing sum $K(c)$,
+\begin{equation}\label{identity}
+ \frac{\dd}{\dd\tau}F_c(Y(\tau),q(\tau))
+  =\xi\mathcal I_c(V,q;K(c))-\lambda D_c
+\end{equation}
+almost everywhere on nonzero arcs. The separated Hamiltonian has zero current. Either active choice works almost everywhere, including at ties. Jumps are excluded from the integrals. A path reaching zero stays zero.
+
+\sect{3. The original integral with a norm-dependent bound}
+Write $K_R(c)$ for the crossing bonds with $c-R<i\le c<k\le c+R$ at an integer cut $c$. For an allowance interval $I$ define
+\begin{equation}\label{test}
+ C_I(c,R)=\int_I \xi\,\mathcal I_c(V,q;K_R(c))\,\dd\tau.
+\end{equation}
+The full Hamiltonian acts even when $R$ is small. The next result holds for every stationary cut, with no separation assumption on its position.
+\begin{theorem}\label{signed}
+For full saturation, take a nonzero path up to the end of $I$. Put $a_I$ equal to its Hilbert norm there and $n_I$ equal to the number of arcs meeting $I$ in positive length. For $R\ge1$,
+\begin{equation}\label{cap}
+ |C_I(c,R)|\le C(n_I+1+T R^{-p})
+ \left(1+j+\log\frac{\suf_{*,q_+}(Z)}{a_I}\right).
+\end{equation}
+For $Z=A_x\Omega\ne0$ and a single rotation without any projections, the parenthesis can be replaced by a constant. In particular for $R\ge T^{1/p}$ the absolute value of the signed integral is uniformly bounded on these physical paths.
+\end{theorem}
+
+\newpage
+\begin{proof}
+Write $L_*=1+j+\log(\suf_{*,q_+}(Z)/a_I)$. Every arc up to the end of $I$ has Hilbert norm at least $a_I$. At the empty prefix rotations preserve the moment exactly and every projection costs at most a fixed factor. By \eqref{comparison}, simultaneously for all cuts,
+\begin{equation}\label{range}
+ \log a_I\le F_c(Y,q)\le F_c(Y,q_+)\le \log a_I+C L_* .
+\end{equation}
+For fixed $V$ the function $f_c(V,q)$ is convex in $q$. Indeed between any two weights interpolate the analytic family $\rho_R^{-q(z)}\rr_c V$ on the strip, with $q(z)$ affine. The imaginary part contributes a unitary on each boundary and the reciprocal Schatten exponents are affine. Schatten interpolation gives the stated log convexity. For an active row the tangent bound and \eqref{range} give
+\[
+ 0\le D_c\le
+ \frac{f_c(V,q_+)-f_c(V,q)}{q_+-q}\le C L_* .
+\]
+The choice at $q_+$ need not be active. For the two rectangles outside $K_R$ apply \cite[Eq.~(23)]{sixteen} with the empty prefix, $N=a_I$ and $M=C L_*$. Thus
+\[
+ |\mathcal I_c(V,q;K(c)-K_R(c))|\le C R^{-p}L_*.
+\]
+On each arc the signed integral is the endpoint difference of $F_c$ plus the integrated entropy charge minus this far integral with speed $\xi$. The total drop in $q$ is bounded and the sum of the absolute endpoint differences is at most $C n_I L_*$. This proves \eqref{cap} without estimating negative projection jumps individually.
+
+For a single rotation omit $j$ from $L_*$. In the empty-prefix moment of $A_x\Omega$, commute $A_x$ past $\rho^{-q_+}$ using the uniform short imaginary-time bound of \cite[Sec.~10]{four}. The remaining factor $\rho^{1/2-q_+}$ has Schatten norm one at the indicated exponent. The adjoint term has the same bound by direct multiplication. Hence $\suf_{*,q_+}(A_x\Omega)\le C\norm{A_x}$.
+
+\newpage
+For completeness, $\HS{A_x\Omega}\ge c\norm{A_x}$. Write $H=G+V$ where $G$ omits the site and $\norm V\le C$. For any unit vector at the site, sum the scalar Jensen lower bound on the diagonal of $\e^{-\beta H}$ over an eigenbasis of the remaining $G$. This gives at least $\e^{-\beta C}\tr_{\ne x}\e^{-\beta G}$. The full partition function is at most $2\e^{\beta C}\tr_{\ne x}\e^{-\beta G}$ by eigenvalue comparison. This gives a uniform minimum eigenvalue of the one-site marginal and finishes the proof.
+\end{proof}
+
+\paragraph{Branches.}
+For $Z=A_x\Omega$ set $r_I=a_I/\HS Z\le1$. With $R\ge T^{1/p}$, we have
+\begin{equation}\label{weighted}
+ |C_I|\le C(j+1)(j+1+\log r_I^{-1}),\qquad
+ r_I|C_I|\le C(j+1)^2
+\end{equation}
+since $r\log(1/r)\le1-r$. The second bound extends by zero to a terminated branch. For $r_I\ge T^{-b}$ with fixed $b$ the first bound is also $O_b((1+j)^2)$. Thus on these paths the original exponent requirement of \cite[Thm.~7]{sixteen} holds for every $\chi>0$. The same conclusion holds for other inputs when both the incoming global moment ratio and $r_I^{-1}$ are polynomial in $T$.
+
+
+\newpage
+\paragraph{A bound without a lower cutoff on the branch norm.}
+Fix a comparison level $N>0$ and put
+\[
+ L_N=1+j+\pos{\log(\suf_{*,q_+}(Z)/N)} .
+\]
+For every fixed cut, all the portions above the comparison level satisfy the single estimate
+\begin{equation*}
+ \left|\int_I {\bf1}_{\{F_c>\log N\}}\,\xi\mathcal I_c(V,q;K_R(c))\dd\tau\right|
+ \le C(n_I+1+T R^{-p}) L_N .
+\end{equation*}
+After a path terminates use integrand zero. In particular, for $N\ge\HS Z$, $Z=A_x\Omega$ and $R\ge T^{1/p}$ the bound is $C(1+j)^2$ on every branch, however small its surviving norm.
+
+To prove this, integrate the derivative of $\pos{F_c-\log N}$ on each full arc portion in $I$. It is equal almost everywhere to the indicator in the display times the right side of \eqref{identity}. On this set the lower bound $\log N$ replaces $\log a_I$ in the secant argument and in the estimate of the far rectangles. The upper bound is $\log N+C L_N$. The positive part costs at most $C L_N$ per endpoint difference. This argument pays once per arc even if the set consists of arbitrarily many disjoint intervals. It uses no ordering of the projections relative to the tested cut.
+
+A useful variant is to start the positive part at $\log N+H$ for any $H>0$. Once $H>\log(\suf_{*,q_+}(Z)/N)+C(1+j)$ the measured set is empty, by the global projection estimates. The analysis below allows a positive $H$ even when this last inequality is unavailable.
+
+\paragraph{Why the proof cannot stop here.}
+The induction for \eqref{goal} uses $P_x Z$ for inputs that include earlier evolution. At a small node the global moment can be polynomial in the \emph{root} allowance while the surviving norm is polynomially small in that same larger variable. Replacing $j$ by the root height at all nodes would destroy uniform summability. Even the scalar implication from $r_I |C_I|$ to a uniform unweighted estimate is invalid. We next give a bound which uses the spatial distribution of moments at the node.
+
+\newpage
+\sect{4. A moving interval}
+We first handle full saturation. Section 9 permits certain spatially varying couplings. Put $b=x+v\tau$ and choose a grid of integer cuts with spacing $B\ge1$ and fixed offset. Let $c(t)$ be the last grid point at or before $t$. Use
+\begin{equation}\label{average}
+ a=b+B,\quad w(y)=k_0 y^{k_0-1}/L^{k_0}\ (0<y<L),\qquad
+ \avg{X}=\int_0^L w(y) X_{c(a+y)}\,\dd y .
+\end{equation}
+
+Here $k_0>2p$ is an integer, $L\ge B$ and all sampled cuts are inside the chain. At a fixed normalization $N>0$ define
+\begin{align}
+ g_c&=\pos{F_c-\log N},\qquad G_c=\pos{\widetilde F_c-\log N},\notag\\
+ \Dband&=\sum_{a<c<a+L,\ c\ {\rm on\ grid}}w(c-a)(G_{c-B}-G_c)\ \ge0 .\label{drops}
+\end{align}
+The value of $\Dband$ at isolated endpoint crossings is immaterial. We work with $v>0$. Denote by $\mathbf 1_c$ the indicator of $F_c>\log N$. References to $F_c,G_c,D_c$ use $Y(\tau),q(\tau)$. From \eqref{identity} and the motion of the window,
+\begin{equation}\label{transport}
+ \frac{\dd}{\dd\tau}\avg g
+ \le \avg{\mathbf 1_c(\xi\mathcal I_c(K(c))-\lambda D_c)}
+       -v\Dband+C v k_0/L
+\end{equation}
+almost everywhere on an arc. The arguments $V,q$ are suppressed. To see this, the transport term is the sum of $v w(c-a)(g_c-g_{c-B})$ at grid points inside the interval. Replacing $g$ by $G$ costs at most $2C v w(L)$ by summation by parts, since $w$ increases. There is no factor proportional to the number of cuts. The positive part has the indicated derivative almost everywhere, including on its zero set.
+
+\paragraph{Earlier positions.}
+Assume at the present time that there are positions
+\[
+ d_0=*,\quad d_1\le\ldots\le d_m\le b,\quad
+ M_0\ge\ldots\ge M_m=M\ge1,\quad
+ \suf_{d_i,q}(Y)\le C N\e^{M_i}.
+\]
+When $m=0$ only the empty prefix is used. Define
+\begin{equation}\label{cost}
+ F_{\rm old}=\sum_{i<m}\frac{\sqrt{M_i}}{(1+b-d_{i+1})^p},
+ \qquad P=F_{\rm old}+\sqrt M L^{-p}.
+\end{equation}
+By monotonicity $G_b\le C M$. In applications $TP\le C$.
+
+\newpage
+\sect{5. The cost of the omitted bonds}
+For $R\ge1$ put $H_R=R+B$, $E=\avg{\mathbf 1_c D_c}$ and
+\[
+ \mathcal J_R=\avg{\mathbf 1_c|\mathcal I_c(K(c)-K_R(c))|}.
+\]
+Here $H_R$ denotes a length. Assume
+\begin{equation}\label{edge}
+ (B/L)^{k_0}\le C (R/L)^{2p}.
+\end{equation}
+This is automatic for $B\le R$. The next estimate holds separately at each time. It uses no cancellation in the omitted current.
+\begin{theorem}\label{omit}
+Subject to \eqref{cost}--\eqref{edge} and the preceding moment assumptions,
+\begin{align}
+ \mathcal J_R&\le C\sqrt{1+E}
+ \left(P+R^{-p}\big(1+\sqrt{H_R\Dband}\big)\right),\label{first}\\
+ \mathcal J_R&\le C P\sqrt{1+E}
+       +C R^{-s}\big(1+\sqrt{H_R\Dband}\big).\label{second}
+\end{align}
+The constants may depend on the fixed taper order $k_0$. Both inequalities remain valid when the omitted bonds are restricted to the difference of two concentric squares of radii $R$ and $R'\ge R$.
+\end{theorem}
+
+\begin{proof}
+Here are the two versions of the rectangle estimate we need. For a rectangle with senders in $(d,c]$ and receivers after $c$, with distance at least $r\ge1$ and both side lengths at most $C r$, its rate at an active row is bounded by
+\begin{equation}\label{rectangle}
+ C r^{-p}\sqrt{1+G_d-G_c}\min\{\sqrt{1+D_c},\sqrt r\}
+ \quad\text{when } F_c>\log N .
+\end{equation}
+Indeed, choose the normalization $\exp(F_c)$ in \cite[Lemma~6]{sixteen}. The sending cost there is bounded using
+$\pos{F_d-F_c}\le G_d-G_c+C$ by \eqref{comparison}. The first receiver estimate is \cite[Eq.~(23)]{sixteen}. For the second, a sum of one-site terms with coefficient vector $z$ on the receiver interval has imaginary-time conjugate of operator norm at most $C\sqrt r\,\norm z_2$ by the one-site estimate and Cauchy--Schwarz.
+
+\newpage
+Apply the product current bound \cite[Lemma~2]{sixteen} to the Laplace representation of $(k-i)^{-\alpha}$. The two Euclidean norms multiply to at most $\e^{-rt}/(1-\e^{-2t})$ at Laplace parameter $t$, giving $C r^{-p}$ after integration. Without an upper bound on side lengths we can always use the first receiver estimate. The isolated one-site means vanish by simultaneous spin flip.
+
+First take senders up through $b$. Split them at the $d_i$ as in \cite[Sec.~11]{sixteen}. For $i<m$ use the first receiver estimate with $1+G_{d_i}-G_c\le C M_i$ and separation at least a constant times $1+b-d_{i+1}$. For the last group use $M$ and separation comparable from below to $1+y$, since $c(a+y)\ge b+y$. Excluding a square leaves at most two rectangles in each group. The weighted mean square of the coefficient multiplying $\sqrt{1+D_c}$ is at most
+\[
+ C F_{\rm old}^2+C M\int_0^L w(y)(1+y)^{-2p}\dd y\le C P^2 .
+\]
+Cauchy--Schwarz gives the first term common to both bounds.
+
+For senders after $b$, use the differences of successive crossing squares with radii $r,2r$, $r=2^nR$, splitting each difference into two rectangles. All senders lie after $d=\max(b,c-2r)$ and the separation is at least $r$. Clip rectangles at the chain ends and at the final radius, if any. Put $h_r=2r+B$. We claim
+\begin{equation}\label{smear}
+ \avg{G_d-G_c}\le C h_r\Dband+
+         C M\min\{1,(h_r/L)^{k_0}\}.
+\end{equation}
+For $y<h_r$ the second term suffices. For $y\ge h_r$ we can replace the earlier cut by $c(a+y-h_r)\le c(a+y)-2r$. Thus the difference is bounded by a sum of grid drops in the window. A drop at offset $z$ from $a$ is counted for $z\le y\le z+h_r$ and costs at most
+\[
+ \int_z^{\min(z+h_r,L)} w(y)\dd y
+ \le C h_r w(z)+C(h_r/L)^{k_0}.
+\]
+The drops sum to at most $C M$ by monotonicity. This proves \eqref{smear}.
+
+\newpage
+By Cauchy--Schwarz, at scale $r$ the averaged rate costs at most
+\begin{multline}\label{shell}
+ C r^{-p}\min\{\sqrt{1+E},\sqrt r\}\\
+ {}\times\left(1+\sqrt{h_r\Dband}
+       +\sqrt M\min\{1,(h_r/L)^{k_0/2}\}\right).
+\end{multline}
+For the last summand always take $\sqrt{1+E}$. The geometric series obeys
+\[
+ \sum_{r=2^nR,\ n\ge0}r^{-p}\min\{1,(h_r/L)^{k_0/2}\}
+ \le C\left(L^{-p}+R^{-p}(B/L)^{k_0/2}\right)
+ \le C L^{-p}.
+\]
+Indeed the part with $r/L$ turns at $L$ and $k_0/2>p$. For the first two summands of \eqref{shell} use either receiver bound at all scales. Since both $p$ and $s$ exceed $1/2$, the geometric sums give \eqref{first} and \eqref{second}.
+\end{proof}
+
+\sect{6. The remaining signed estimate}
+Fix $v>0$. For $S>0$ take $\lambda=\delta_j/S$, where
+\begin{equation}\label{logs}
+ n=1+j,\quad \delta_j=\eta n^{-1-\epsilon_0},\quad
+ \med_j=T^{2u} n^{-\beta_0},\qquad \beta_0>2p,\quad\epsilon_0>0.
+\end{equation}
+Take $\eta>0$ small so all weights fit. Suppose $T P\le C$, $L\ge c_0 T n^{-\beta_0/(2p)}$ and $S\le T$. Define the signed quantity
+\begin{equation}\label{remaining}
+ \mathcal A_R=\int_0^S\left[
+   \avg{\mathbf 1_c\,\xi\mathcal I_c(K_R(c))}
+     -\tfrac{\lambda}{2}E-\tfrac v2\Dband\right]\dd\tau.
+\end{equation}
+One may keep the actual changes of $\avg g$ at projection jumps in this expression, including negative changes. All factors in the average are evaluated on the same trajectory. Neither $\mathbf 1_c$ nor the active row needs to be constant over a grid cell in time.
+
+\newpage
+\begin{proposition}\label{mainbound}
+Assume the hypotheses of Section 6 and Theorem~\ref{omit} along the path, with fixed $N$ and uniform constants. If $\avg{g}(0)\le C$, then
+\begin{equation}\label{finalest}
+ \avg{g}(S)\le \mathcal A_R+
+  C\left(n+n^{1+\epsilon_0}+T/L+\mathcal R\right).
+\end{equation}
+One can take either row in the following table, with $c_1$ sufficiently small depending only on the fixed parameters and $v$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\hline
+Bound & Condition & $\mathcal R$\\\hline
+\eqref{first} & $T\delta_j^{-1} H_R R^{-2p}\le c_1$
+       & $T^2\delta_j^{-1}R^{-2p}$\\
+\eqref{second} & none & $T(R^{-s}+H_R R^{-2s})$\\\hline
+\end{tabular}
+\end{center}
+\end{proposition}
+\begin{proof}
+In \eqref{transport} reserve $\lambda E/2+v\Dband/2$ for \eqref{remaining}. By $A\sqrt{1+E}\le\lambda(1+E)/2+A^2/(2\lambda)$, the first row costs, before integration,
+\[
+ C\lambda+C\lambda^{-1}(P^2+R^{-2p}+H_R R^{-2p}\Dband).
+\]
+The last term fits the available drift by the condition in that row. In the second row apply the same estimate to $CP\sqrt{1+E}$ and use
+\[
+ C R^{-s}\sqrt{H_R\Dband}
+ \le v\Dband/2+C_v H_R R^{-2s}.
+\]
+Integrating gives the table since $S^2P^2/\delta_j\le C n^{1+\epsilon_0}$. The transport discrepancy costs $O_v(T/L)$, and positive jumps total $O(n)$ by \eqref{comparison}. When jumps are included in $\mathcal A_R$ the same estimate holds. All integrated charges apply on nonzero paths. If a path vanishes there is no terminal moment to estimate.
+\end{proof}
+
+\paragraph{Interpretation.}
+The bounds in the table pay for the entire region outside the small square, including any part of the larger square used in \cite[Eq.~(25)]{sixteen} that lies outside the new one. Only the observable entering the current is split. The evolution and the state in its derivative are unchanged.
+
+\newpage
+\sect{7. How small can the test region be?}
+Take $B=1$. Set
+\begin{align}
+ R_1&=\left\lceil C_1(T n^{1+\epsilon_0})^{1/(1+2u)}\right\rceil,\notag\\
+ R_2&=\left\lceil T^{(1-2u)/(2u)} n^{\beta_0/(2u)}\right\rceil,
+ \qquad R=\min(R_1,R_2).
+ \label{rchoice}
+\end{align}
+With $C_1$ large, $\mathcal R\le C\med_j$ in either case. For $R_1$ the power of $T$ in its remainder is
+\[
+ 2-\frac{2p}{2p-1}=\frac{2u}{1+2u}<2u.
+\]
+For $R_2$ use $s\ge2u$ and $1-2s=-2u$, so both terms are bounded by $C T R_2^{-2u}$. The power for $R_2$ is smaller when $4u^2+2u>1$.
+
+\begin{center}\small
+\begin{tabular}{@{}cccc@{}}
+\hline
+ $\alpha$ & Note 16, strict lower threshold & New power & Power in $\med_j$\\\hline
+ $17/8$ & $8/9$ & $4/5$ & $1/4$\\
+ $9/4$ & $4/5$ & $2/3$ & $1/2$\\
+ $7/3$ & $3/4$ & $1/2$ & $2/3$\\
+ $12/5$ & $5/7$ & $1/4$ & $4/5$\\
+ $5/2$ & $2/3$ & $0$ & $1$\\\hline
+\end{tabular}
+\end{center}
+The new powers include the explicit factors of $n$ in \eqref{logs} and \eqref{rchoice}. The functional has changed from a fixed cut to \eqref{remaining}. At $5/2$ one may take $R=\lceil n^{3+\epsilon}\rceil$ with $\med_j=T/n^{3+\epsilon}$ for every fixed $\epsilon>0$.
+
+\begin{theorem}[A sufficient condition]\label{conditional}
+In the fully saturated model it suffices for \eqref{goal} that for some fixed large $v$ the moving averages in \eqref{remaining} satisfy
+\begin{equation}\label{open}
+                        \mathcal A_R\le C\med_j
+\end{equation}
+on the continuations and schedules specified in Section 8. One may use either the version with jumps or the version without. This hypothesis is open for arbitrary incoming data at the nodes.
+\end{theorem}
+
+\newpage
+\sect{8. Passing the estimate through the induction}
+We give the details since the size of an old mark can greatly exceed $\med_j$. We use the scalar induction in \cite[Prop.~6]{fifteen} with the continuation errors and the displacement of the new mark in \cite[Sec.~11]{sixteen}. We require \eqref{open} only where a new mark is used. The same implication holds for another choice of grid and radius satisfying \eqref{edge}, Proposition~\ref{mainbound} with $\mathcal R\le C\med_j$, and $B\le L$.
+
+\paragraph{Schedule.}
+Let $q_0=\qlo$, $q_{j+1}-q_j=\delta_j$ with the same formula at $j=0$, and $\sup q_j<\qhi$. The weight of a mark is the $q_j$ of its insertion height. The empty prefix uses $\qhi$. For a common cap $M_{\max}$ set
+\begin{align}
+ m_j&=\min(M_{\max},K\med_j),&
+ \Delta_j&=(K_1 T\sqrt{m_j})^{1/p},\notag\\
+ R^{\rm ind}_0&=0,& R^{\rm ind}_j&=2R^{\rm ind}_{j-1}+\Delta_j\quad(j\ge1).
+ \label{rec}
+\end{align}
+Only the value at the current height is needed. Alternatively replace $\med_j$ by $\max_{0\le i\le j}\med_i$, comparable to $\med_j$. The insertion rule below guarantees ordering along every branch.
+
+At start $x$ let the old marks be $a_0=*,a_1,\ldots,a_m\le x$ in position order. Their thresholds decrease weakly to $M$. All advance at speed $v$ except the empty prefix. Write $d_i=a_i+v\tau$ for $i>0$. Then $F_{\rm old}$ in \eqref{cost} is independent of $\tau$. A node tests a crossing by distance $vT+R^{\rm ind}_j+l$ with $l>0$. Its scalar variable is
+\[
+ z=T(A\sqrt M\,l^{-p}+A' F_{\rm old}),\qquad A\gg A'\gg1 .
+\]
+Here $A'$ is the constant called $B$ in \cite{fifteen}. With $\eps=2^{-112}$ one assumes $A'T F_{\rm old}\le\eps/100$.
+
+\newpage
+\paragraph{The only additional estimate required.}
+If $z\ge1$ use Hilbert contraction. If replacing $l$ by $l+\Delta_j$ gives a value at most $\eps$, the two half calls and the static error of \cite[Sec.~6]{fifteen} close the estimate directly. Otherwise $z>\eps$ and $M>m_j=K\med_j$, provided $K_1\ge100A/\eps$. In particular
+\begin{equation}\label{needed}
+ T(\sqrt M\,l^{-p}+F_{\rm old})\le C,\qquad
+ l>(A\sqrt K)^{1/p} T n^{-\beta_0/(2p)}.
+\end{equation}
+Use $Y(0)=P_x Z$, shift the next start to $x+l/2$ and insert a mark at $x+l/4$. The static discard has Hilbert coefficient at most $C_0(2^p\sqrt M l^{-p}+F_{\rm old})$. The remote sum at the shifted start increases by at most $4^p\sqrt M l^{-p}$. The same choice of large $A/A'$ as in \cite[Sec.~11]{sixteen} handles both terms.
+
+Take any continuation actually needed at this insertion, with allowance $S\le T$. It comprises the midpoint operations and a child continuation, with at most $10(j+1)$ operations including $P_x$. Projections after the start occur no earlier in space than the advanced new mark. For old mark $i$, let $E_i(Z)$ be the supremum of its moment over continuations admissible for that mark from $Z$ with this operation budget and allowance $T$, at its own weight. For the empty prefix allow all positions. Set
+\begin{equation}\label{N}
+ \bud(Z)=\sum_i\e^{-M_i} E_i(Z),\qquad N=\HS Z+\bud(Z).
+\end{equation}
+The path with $P_x$ and every prefix fits the old budgets by the concatenation argument in \cite[Sec.~11]{sixteen}. In particular at $q(\tau)=q_{j+1}-\delta_j\tau/S$ the bounds in \eqref{cost} hold, since all inherited weights are at least $q_{j+1}$. Zero allowance uses just the projection bounds.
+
+\newpage
+\paragraph{Terminal comparison.}
+Choose $L=l/8$ and $B\le L$, so all sampled cuts are between $x+v\tau$ and $x+v\tau+l/4$. Equation \eqref{comparison} gives $\avg g(0)\le C$. At the terminal time the new mark is at least as far right as every sample. By \eqref{comparison} again,
+\[
+ F_{x+vS+l/4}(Y(S),q_j)-\log N
+ \le C+\avg g(S)\le C'\med_j.
+\]
+Here we used \eqref{finalest}, \eqref{open}, \eqref{needed} and the fact that every fixed power of $n$ is $O(\med_j)$. The same argument works on either orientation by reflecting the chain and the grid. Bounds for $S=0$ follow from $O(n)$ total cost.
+
+For clarity, the old errors still cost $C D_0^j\bud(Z)$ in a doubling. Each is pulled back by concatenation. A child inherits at most a fixed number of additional operations and at most one half rotation on the way to its start, and the static term obeys the same budget. The new error costs at most
+\[
+ C D_0^{j+1}\exp[-(K-C')\med_j]\big(\HS Z+\bud(Z)\big).
+\]
+Fix $D_0$ large enough for the old factors, then choose $K$ so the displayed coefficient is at most $\eps/10$. All constants used for the terminal estimate can be fixed with the lower bound in \eqref{needed} taken at $K=1$. The part involving $\HS Z$ fits the scalar slack since $z>\eps$. This is the only change to the second step of the cited induction. Finally
+\[
+ \sup_j R^{\rm ind}_j/2^j\le C\sum_{j\ge1}(1+j)^{-\beta_0/(2p)}<\infty.
+\]
+The empty prefix with $M_{\max}$ a sufficiently large multiple of $\log(\e+r)$ and the entry and exit argument of \cite[Sec.~7]{fifteen} give \eqref{goal}. This proves Theorem~\ref{conditional}.
+
+\newpage
+
+\paragraph{A higher threshold and a stopping rule.}
+One can tighten the set of paths on which \eqref{open} needs to be tested. In Sections 4--7 only, replace $N$ by $N\exp(\med_j)$ with $N$ given by \eqref{N}. All incoming estimates improve and the terminal log bound increases by at most $\med_j$. In particular the signed term now samples only
+\[
+                   F_c>\log N+\med_j.
+\]
+Any fixed polynomial bound in $T$ on $\suf_{*,q_+}(Z)/N$ makes this set empty for all large $j$, even if the output norm is arbitrarily small. This does not assume such a bound at every node.
+
+One can also stop at the first time $\avg{g}\ge H\med_j$ for a large fixed $H$. More precisely, let $C_*$ bound all terms other than $\mathcal A_R$ in \eqref{finalest} divided by $\med_j$, uniformly in the node. Such a bound exists by the choice of the radius. Suppose that for a fixed $H>2C_*$ the integral \eqref{remaining} up to any time before or at this first crossing is at most $H\med_j/2$. If there is no crossing, no estimate is needed. Keep the slope $\delta_j/S$ of the full path when stopping. All error estimates in Proposition~\ref{mainbound} remain valid on a prefix since its length is at most $S$. Including a possible final projection in the jump bound, the first crossing would imply
+\[
+      H\med_j\le (H/2+C_*)\med_j ,
+\]
+which is impossible. The argument applies also at a left limit by continuity on each arc. $H$ is fixed before the large insertion constant $K$.
+
+This identifies a restricted form of the outstanding estimate. It concerns a positive excess of the moment already much larger than any fixed polynomial factor in $T$. The cut can move and the criterion retains a negative term for the spatial decrease. The global bound of Section 3 does not eliminate these events when the input has been selected at a much larger scale.
+
+\newpage
+\sect{9. A family where the estimate closes}
+We change the spatial construction in \cite[Sec.~8]{sixteen} to allow a uniform decomposition into rectangles. Fix $1/p<\gamma<1$. For each level $m\ge1$ take the positive multiples $c$ of $2^m$ and put $D_m=\lfloor 2^{\gamma m}\rfloor$.
+
+A pair $i<k$ qualifies at level $m$ if for some such $c$,
+\[
+                  c-D_m<i\le c<k\le c+D_m .
+\]
+Write $\ell(i,k)$ for the largest qualifying level, or zero if there is none. There are finitely many possible levels for each pair. Set
+\begin{equation}\label{family}
+                   J_{ik}=J(k-i)^{-\alpha}2^{-2\ell(i,k)}.
+\end{equation}
+\begin{theorem}\label{positive}
+For every $2<\alpha\le5/2$ and fixed $0<h\le J$ the restrictions of \eqref{family} to all finite intervals obey \eqref{goal}. All pairs have positive coupling. At distance $r$ the upper density of weakened bonds among their starting sites is $O(r^{1-1/\gamma})$.
+\end{theorem}
+\begin{proof}
+First consider two intervals of senders and receivers with separation at least $d\ge1$ and combined span at most $C d$. A qualifying centre must be at a level with $2D_m\ge d$. These centres lie in one common grid of spacing at least $(d/2)^{1/\gamma}$ up to a fixed factor. Thus there are at most a fixed number in the span. For each centre keep only its highest available level. The associated square contains all its lower squares and its coefficient is the smallest. Subdivide both intervals at all square edges and all centres. On each resulting rectangle the multiplier of the pure power kernel is constant and at most one. The number of pieces is uniformly bounded. This proves \eqref{rectangle} with a changed constant. For two intervals at separation $d$ of arbitrary span, partition around their facing ends by successive squares of sizes $d,2d,4d,\ldots$. Each difference is at most two rectangles of span $O(2^t d)$ and separation at least a constant times $2^t d$ at step $t$. Sum the geometric series to get the first receiver bound used in Section 5. The isolated means still vanish. Reflection preserves these facts.
+
+Choose $0<\zeta<1$ sufficiently close to one that
+\begin{equation}\label{spacing}
+                1+\zeta<2p\gamma\zeta .
+\end{equation}
+At height $j$ set $m=\max(1,\lfloor\zeta j\rfloor)$, $B=2^m$ and $R=D_m$. Take precisely the level-$m$ grid. For reflected paths use the reflected grid, translating integer cut positions accordingly.
+
+\newpage
+By \eqref{needed}, $B\le L$ for large $j$, and we can ensure it at all levels by increasing $A$. Take the integer $k_0$ so large that $k_0(1-\zeta)>2p$. Then \eqref{edge} holds since $B^{k_0}L^{2p-k_0}$ is bounded and $R\ge1$. By \eqref{spacing},
+\[
+ T\delta_j^{-1}H_R R^{-2p}
+ \le C n^{1+\epsilon_0} T^{1+\zeta-2p\gamma\zeta}\longrightarrow0 .
+\]
+The first row of Proposition~\ref{mainbound} applies for large $j$ and gives $\mathcal R=O(\med_j)$, because
+\[
+ 2-2p\gamma\zeta<1-\zeta<2u.
+\]
+For the last inequality use $\zeta>1/(2p-1)=1/(1+2u)>1-2u$.
+
+For every sampled cut each bond in the tested square is weakened by at least the factor $B^{-2}$, in the sense that its strength is bounded above by $J B^{-2}(k-i)^{-\alpha}$. The single-site operator bound used in \eqref{rectangle} and $\sum_{r\ge1}r^{1-\alpha}<\infty$ give
+\[
+ |\mathcal I_c(V,q;K_R(c))|\le C B^{-2}.
+\]
+As $\zeta>1/2$, $T B^{-2}$ is bounded. Hence \eqref{open} holds even after taking absolute values of the currents and omitting the two negative terms. At the finitely many small heights use the uniform single-bond estimate for the full crossing and enlarge the terminal constant. Section 8 proves \eqref{goal}.
+
+Finally, a weakened bond of length $r$ must cross a multiple of $2^{m_0}$ where $m_0$ is the least positive level with $2D_{m_0}\ge r$. At most $r$ starts per period can do so. This proves the density bound and completes the argument.
+\end{proof}
+
+\paragraph{One example below the earlier threshold.}
+Take $\alpha=17/8$, $\gamma=\zeta=17/18$. Then $2p\gamma\zeta-1-\zeta=1/16$. The exponent in the density estimate is $-1/17$. The sparse weak regions are essential in this proof. Saturation density approaching one does not imply translation invariance.
+
+\newpage
+\sect{10. Scope, diagnostics and open question}
+In the exactly saturated model Theorem~\ref{signed} gives a volume-independent estimate for \eqref{test} when the incoming global moment and the loss of Hilbert norm are controlled. Theorem~\ref{omit} and Proposition~\ref{mainbound} bound the contribution of the outer region without such a global restriction, using inherited local information. What remains is \eqref{open} for the inner region on arbitrary continuations in Section 8. At $\alpha=5/2$ the inner radius grows only as a power of $\log T$. Bounding the instantaneous current by a constant still costs $T$, which misses the required $T/(1+j)^{3+\epsilon}$. Thus the remaining loss matters even at that endpoint.
+
+\paragraph{Numerical checks.}
+The script \texttt{checks/bands.py} uses five spins with $J=1$, $h=0.65$, $\beta=0.77$, $\alpha=9/4$ and all couplings saturated. For a dressed projected input it integrates a moving average of the log moment with $q=0.094-0.014\tau$, no positive-part truncation and unit grid. It uses the actual isolated log moments in the transport term. The integrated change and its components were
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\hline
+Direct change & $-1.92069063\,10^{-4}$\\
+Translation & $-1.55291337\,10^{-4}$\\
+Nearest crossing & $+2.05587685\,10^{-6}$\\
+Other crossings & $+1.48457898\,10^{-5}$\\
+Weight change & $-5.36793922\,10^{-5}$\\\hline
+\end{tabular}
+\end{center}
+The balance residual before rounding was below $3\,10^{-12}$. At fixed weight a forward path retraced in reverse gives zero signed integral by construction. This tests the clock convention. Separate tests cover \eqref{smear} for finite drop profiles and the counting argument for \eqref{family}. None of the finite checks establishes the required time asymptotics.
+
+\paragraph{Verification status.}
+The Lean audit includes 490 auxiliary results. The 25 additions concern scalar bounds, finite sums, the taper, the two budget estimates and the choice of powers. They take their analytical input as hypotheses. The operator proof, the induction and the full task statement have not been verified in Lean. Independent review of the analytical arguments is needed. OpenAI Codex assisted with the analysis, exposition, formalization and computations.
+\newpage
+\begin{thebibliography}{9}\small
+\bibitem{four} Z. Zhang, \emph{Thermal light cones from dressed cuts in long-range quantum spin chains}, research note 4, especially Sections 4--7, 10, 12--14.
+\bibitem{fourteen} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f81a766ac3bf6c7457a46aa292608c150c7fef7b/research/v14/output/pdf/suffix-moments-v14.pdf}{\emph{Thermal moments on subintervals and propagation in a spin chain}}, research note 14.
+\bibitem{fifteen} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/34995c8cbf43ea9acb771ccdf990696eb901c502/research/v15/output/pdf/moving-cuts-v15.pdf}{\emph{Optimal growth of thermal moments at a moving cut}}, research note 15.
+\bibitem{sixteen} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/1eb2bac5a27e5c7c5d11cb157ece12fae8d5599b/research/v16/output/pdf/projected-entropy-v16.pdf}{\emph{Entropy transfer and resonance on projected Gibbs paths}}, research note 16.
+\end{thebibliography}
+\sect{Dependency map}
+\begin{itemize}
+\item Theorem~\ref{signed} uses the uniform suffix comparison, the entropy derivative and the separated rectangle estimate. Its unprojected single-site case does not require the moving spatial average.
+\item Theorem~\ref{omit} uses the sending estimate of note 16 with normalization given by the current row norm. The decrease in the global dual is summed in space before integrating in time.
+\item Proposition~\ref{mainbound} uses the translation of the weighted average and Theorem~\ref{omit}. It does not assume a bound on the small square.
+\item Theorem~\ref{conditional} imports the short-time and physical estimates of notes 4 and 14 and the scalar induction of notes 15 and 16. Equation \eqref{open} is its additional hypothesis.
+\item Theorem~\ref{positive} verifies the extra hypothesis for the indicated spatially varying family by a direct estimate on its grid. It does not use \eqref{cap}.
+\end{itemize}
+\end{document}

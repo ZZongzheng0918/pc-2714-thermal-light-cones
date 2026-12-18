@@ -1,0 +1,8 @@
+moving band, full field and all bonds, 5 sites
+change -0.000192069063 transport -0.000155291337 near 2.05587685e-06 far 1.48457898e-05 entropy -5.36793922e-05 unsigned 9.21266199e-06 error 2.01e-13
+reversal signed -5.421e-20 absolute 0.000519514
+240 ramp inequalities, maximum ratio 0.214547
+u 0.125 gamma 0.94444 zeta 0.94444 entropy slack 0.0625
+u 0.25 gamma 0.9 zeta 0.9 entropy slack 0.125
+u 0.5 gamma 0.83333 zeta 0.83333 entropy slack 0.25
+18 density checks passed

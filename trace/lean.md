@@ -72,3 +72,7 @@ The new fragments cover [signed cells](../formal/src/Gates.lean.inc), [endpoint 
 ## Research note 16
 
 [Entropy](../formal/src/Entropy.lean.inc), [Corridor](../formal/src/Corridor.lean.inc), [Resonance](../formal/src/Resonance.lean.inc) and [Protected](../formal/src/Protected.lean.inc) check scalar entropy budgets, cutoff conditions, resonance bounds and iteration steps. The [numerical checks](../research/v16/records/entropy.txt) include projected paths and their signed rate balance. The combined record contains 465 named results. The operator analysis remains a paper proof.
+
+## Research note 17
+
+[Excursion](../formal/src/Excursion.lean.inc) and [Ramp](../formal/src/Ramp.lean.inc) check scalar branch losses, finite weighted sums, the current budgets and parameter choices. The [finite diagnostics](../research/v17/records/bands.txt) include a moving log moment, a reversal and spatial checks. The combined record contains 490 named results. The operator analysis remains a paper proof.

@@ -57,3 +57,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## Entropy transfer and resonance on projected Gibbs paths, 19 December 2026
 
 [Note 16](research/v16/output/pdf/projected-entropy-v16.pdf) shows that projected block inputs can resonate while physical probes obey a linear cone. The [proof guide](research/v16/ProofGuide.md) explains the positive-bond family and the unresolved signed estimate in the homogeneous case.
+
+## Signed thermal currents and moving spatial averages, 19 December 2026
+
+[Note 17](research/v17/output/pdf/signed-bands-v17.pdf) distinguishes a signed bound for physical paths from the remaining test for projected inputs. The [proof guide](research/v17/ProofGuide.md) describes the moving average and the spatially varying family.
