@@ -1,0 +1,18 @@
+four spins beta 0.41, 20 phase sweeps, max error 8.47e-13
+four spins beta 1.70, 20 phase sweeps, max error 6.13e-13
+four spins beta 4.00, 20 phase sweeps, max error 2.57e-13
+sampling weight ratios 0.369912 to 2.37564, two-scale multiplier 0.731032 to 1.32917
+pulse V=  16, TV/sqrt(V)=0.294563, selected phase=0.177196
+pulse V=  64, TV/sqrt(V)=0.420361, selected phase=0.173633
+pulse V= 256, TV/sqrt(V)=0.414582, selected phase=0.171119
+pulse V=1024, TV/sqrt(V)=0.426769, selected phase=0.1711
+pulse V=4096, TV/sqrt(V)=0.429489, selected phase=0.171082
+alpha 2.18, R=  8, short spectral diagnostic 2.98669, scaled far test 0.326621
+alpha 2.18, R= 32, short spectral diagnostic 4.53933, scaled far test 0.287238
+alpha 2.18, R=128, short spectral diagnostic 5.74549, scaled far test 0.278279
+alpha 2.18, R=512, short spectral diagnostic 6.68637, scaled far test 0.276092
+alpha 2.50, R=  8, short spectral diagnostic 2.3852, scaled far test 0.286837
+alpha 2.50, R= 32, short spectral diagnostic 3.0603, scaled far test 0.246805
+alpha 2.50, R=128, short spectral diagnostic 3.39295, scaled far test 0.237797
+alpha 2.50, R=512, short spectral diagnostic 3.55904, scaled far test 0.235605
+Sliding spectral-window checks passed.

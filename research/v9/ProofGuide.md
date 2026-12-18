@@ -10,7 +10,7 @@ The assembled Lean 4.35.0 run with Mathlib v4.35.0 covers 332 named theorems. Th
 | [Cover](../../formal/src/Cover.lean.inc) | 7 | A finite list of upper bounds on time bands implies the balance condition and the thermal target |
 | [Detrend](../../formal/src/Detrend.lean.inc) | 4 | Exact removal of a constant in the dual test, estimate for a filter vanishing at the last node, and constancy of the tail shift on a flat prefix |
 
-Use [the audit log](../../formal/records/lean.txt) to inspect dependencies. The assembler checks the task revision, input hash, declaration list and permitted axioms. It rejects unexpected diagnostics. The local reproduction command checks the stored record unless a fresh Lean build is requested.
+Use [the audit log](https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/08f15ea9ddaf2168cc68413457310fdb2287b2eb/formal/records/lean.txt) to inspect dependencies. The assembler checks the task revision, input hash, declaration list and permitted axioms. It rejects unexpected diagnostics. The local reproduction command checks the stored record unless a fresh Lean build is requested.
 
 ## How to apply the conditional theorems
 

@@ -1,0 +1,453 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Total variation of projected spectral windows in thermal spin dynamics},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{12pt}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 18 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Projected spectral windows}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+
+\newcommand{\wt}[1]{\langle #1\rangle}
+\newcommand{\h}[1]{\lVert #1\rVert_\rho}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sg}{\sigma}
+
+\newcommand{\Cs}{\mathcal C}
+\newcommand{\Ls}{\mathcal D}
+\newcommand{\pol}{\mathrm{pol}}
+\newcommand{\plus}{\boldsymbol{+}}
+\newcommand{\minus}{\boldsymbol{-}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Nq}{\mathcal N}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Frob}{\mathrm{HS}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SC}{\mathcal C}
+\newcommand{\Ncal}{\mathcal N}
+\newcommand{\var}{\vartheta}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\cut}{\mathsf{P}}
+\begin{document}\color{ink}
+\noindent{\fontsize{22}{25}\selectfont\bfseries Total variation of projected spectral\\[2pt]windows in thermal spin dynamics}\par
+\smallskip\noindent{\sffamily Zongzheng Zhang\enspace $\cdot$\enspace Tsinghua University\enspace $\cdot$\enspace Research note 10}\par
+
+\medskip\noindent\textbf{Abstract.}
+We prove a uniform bound on the variation in Theorem~2 of \cite{nine} for a class of inhomogeneous spin chains at every fixed positive temperature. Our condition tests only bonds shorter than a power of the logarithm of the probe distance. Longer bonds may all have the same sign. We give a deterministic example on the integer line. For general chains a two-scale average removes the affine ambiguity in the variation test. A separate one-sided criterion uses one spectral width and a discrete set of phases. These results leave the unrestricted problem open for $2<\alpha\le5/2$.
+
+\sect{1. The target and the window}
+Let $H$ be a static Hamiltonian on a finite interval of spins of fixed local dimension. The on-site and two-site terms have norms at most $J$ and $J|i-j|^{-\alpha}$ respectively. Fix $2<\alpha\le5/2$, $\beta>0$ and $J>0$. Orient offsets from $x$ toward $y$ with $r=|x-y|$. For Hermitian single-site contractions $A_x,B_y$ put
+\[
+ \rho=\e^{-\beta H}/\tr(\e^{-\beta H}),\quad
+ \tau_t X=\e^{\ii tH}X\e^{-\ii tH},\quad z(t)=\tau_t(A_x)\sqrt\rho .
+\]
+PC-2714 asks for $\norm{\rho^{1/4}[\tau_t(A_x),B_y]\rho^{1/4}}_2\le\varepsilon$ for $|t|\le c_\varepsilon r$, uniformly in the chain and probes. The subscript $2$ denotes Hilbert--Schmidt norm. We treat large $r$ throughout. Set $m=\lfloor r/4\rfloor$ and $I=[m,2m)\cap\zz$.
+
+Write $P_i$ for the orthogonal projection of \cite[Sec.~4]{four} at offset $i$, and $Q_i=1-P_i$. More explicitly, delete the crossing terms $K$ to obtain $F=H-K$. Use the straight transport
+\[
+ S'(v)=-\tfrac\beta4\int_{\mathbb R}g_{\beta/2}(t)\tau_t^{F+vK}(K)\dd t\, S(v),
+ \qquad S(0)=1,\quad\widehat g_b(w)=\tanh(bw/2)/(bw/2).
+\]
+The value at zero is one. Project onto $S(1)(Y_L\otimes\sqrt{\rho_R})S(1)^*$ over all left matrices, with the decoupled right Gibbs density $\rho_R$. In scaled time put
+\[
+ q_i(t)=\norm{Q_i z(t)}_2^2,\quad
+ f(\tau)=\frac1{2m}\sum_{i\in I}\big(q_i(r\tau)+q_i(-r\tau)\big)
+ =a_0+\sum_{j=1}^n a_j\cos(x_j\tau).
+\]
+The $x_j$ are the distinct positive differences of the scaled gaps of $H$, arranged in increasing order. The bound $0\le f\le1$ holds on the entire real line.
+
+\newpage
+Let $\mathsf E$ denote the spectral resolution of $r[H,\cdot]$. The sliding window and its deviation from the endpoint line are
+\begin{align}
+ W(u)&=\frac1m\sum_{i\in I}\int_{\mathbb R}\norm{Q_i\mathsf E((v,v+u])z(0)}_2^2\dd v,\label{window}\\
+ D(B)&=\sup_{0\le u\le B}|W(u)-u W(B)/B|,\qquad
+ \Delta(B)=\TV_{[0,B]}(W(u)-u W(B)/B).\label{delta}
+\end{align}
+Throughout, $\TV$ denotes total variation. The elementary identities of \cite[Sec.~3]{nine} give, with $S_*(u)=\sum_{x_j\ge u}a_j$,
+\begin{align}
+ W(u)&=a_0u+\sum_j a_j(u-x_j)_+
+       =\frac2\pi\int_0^\infty f(t)\frac{1-\cos(ut)}{t^2}\dd t,\label{fej}\\
+ W'(u)&=f(0)-S_*(u)\ \text{a.e.},\qquad
+ \Delta(B)=\int_0^B|S_*-\bar S_B|\dd u,\quad
+ \bar S_B=B^{-1}\int_0^B S_*(u)\dd u .\label{bar}
+\end{align}
+The first equality follows by integrating window overlap. For the second use the cosine product formula and the Dirichlet integral. In particular $0\le W(u)\le u$.
+
+Put $p=\alpha-1$, $s=\alpha-3/2$ and
+\[
+ V=\begin{cases}
+ [\log(\e+r)]^{1-s},&s<1,\\
+ 1+\log\log(\e+r),&s=1 .
+ \end{cases}
+\]
+The target of \cite[Thm.~2]{nine} is $\Delta(KV)=O_K(1)$ for every sufficiently large fixed $K$. By the comparison there, this is equivalent to Eq.~(7) of \cite{eight}. The constants below may depend on the fixed physical parameters and on the constants in stated hypotheses.
+
+\sect{2. The endpoint line cannot hide a large signed moment}
+Use the following estimates for the actual orbit from \cite[Secs.~4--5]{nine} and \cite[Sec.~1]{seven}. For some fixed $a>0$ and $b=a/V$,
+\begin{equation}\label{small}
+ \norm{f'}_\infty\le C V,\quad f(0)\le C r^{-2p},\qquad
+ f(t)\le C(1+r|t|)^2r^{-2p}\log(\e+r)\quad (|t|\le b).
+\end{equation}
+Define $A=(2/\pi)\int_b^\infty f(t)t^{-2}\dd t$. By \cite[Eq.~(13)]{nine},
+$A=-\sum_j x_j a_j+o(1)$. In particular the moment retains signs.
+\begin{theorem}\label{remove}
+For $B=KV$ with $Ka\ge10$, let $e_B=(B^2/\pi)\int_0^b f(t)\dd t=o(1)$. Then
+\[
+ D(B)\le e_B+2A,\qquad A\le6D(B)+2e_B,\qquad
+ \TV_{[0,B]}W\le 7\Delta(B)+5e_B .
+\]
+Conversely $\Delta(B)\le2\TV_{[0,B]}W$.
+\end{theorem}
+
+\newpage
+\begin{proof}
+By \eqref{small}, $e_B\le C_K r^{-2(p-1)}\log(\e+r)=o(1)$. Splitting \eqref{fej} at $b$ gives $0\le W(u)\le e_B+2A$ throughout the interval, proving the first inequality by nonnegativity. Let $U(d)=d^{-1}\int_0^d W(u)\dd u$. For an affine line through zero, $2U(B/2)-U(B)=0$. Therefore
+\[
+ |2U(B/2)-U(B)|\le3D(B).
+\]
+The multiplier for this difference in \eqref{fej} is
+$1-2\sinc(Bt/2)+\sinc(Bt)$, with $\sinc(v)=\sin(v)/v$. For $Bt\ge10$ it is at least $1-5/(Bt)\ge1/2$. Below $b$ only the negative average needs bounding, at cost $e_B$. This gives $A/2-e_B\le3D(B)$. Both endpoints of the deviation vanish, so $2D(B)\le\Delta(B)$. The line has variation $W(B)\le e_B+2A\le 6\Delta(B)+5e_B$. The reverse estimate follows from $W(0)=0$ and the triangle inequality.
+\end{proof}
+
+Consequently the uniform estimate for any such fixed $K$ is equivalent to
+$\int_0^{KV}|S_*(u)|\dd u=O_K(1)$, since $Bf(0)=o(1)$. The theorem also separates the uniform height problem from the uniform variation problem. Height alone is equivalent to bounding $A$. Section 5 shows why that distinction matters.
+
+\sect{3. A one-sided test with a single spectral width}
+For $B=KV$ with any fixed $K>0$, use the nonnegative samples
+\begin{equation}\label{phase}
+ Z_j=\frac1B\left[a_0 B+
+      \sum_{x_l<B}a_l(B-x_l)\cos(j x_l/B)\right],\qquad j\in\zz .
+\end{equation}
+These can be computed by replacing $z(0)$ in \eqref{window} with $z(\pm rj/B)$, averaging the two results at width $B$, and dividing by $B$. Equivalently
+\[
+ Z_j=\int_{\mathbb R} f(x/B) k(x-j)\dd x,\qquad
+ k(x)=\frac{1-\cos x}{\pi x^2},\quad k(0)=\frac1{2\pi}.
+\]
+Indeed $k$ has integral one and Fourier transform $(1-|u|)_+$ by the Dirichlet integral. Thus $Z_j=Z_{-j}\in[0,1]$. One list of samples suffices. No limit in $K$ is needed.
+
+\begin{theorem}\label{samples}
+For the physical orbits the following conditions are equivalent.
+\begin{enumerate}
+\item For every $\epsilon>0$ there are $c>0$ and $r_0$ such that $f(t)\le\epsilon$ for $|t|\le c$ and $r\ge r_0$, uniformly over the specified family.
+\item $Z_j\to0$ along every sequence $r\to\infty$, $0\le j=o(B)$.
+\item For every $\eta>0$ there is $C_\eta$ such that $Z_j\le\eta+C_\eta j/B$ for all $0\le j\le B$ and sufficiently large $r$.
+\end{enumerate}
+Each condition implies the desired local commutator estimate.
+\end{theorem}
+
+\newpage
+\begin{proof}
+Condition 1 implies 2 by splitting the positive kernel integral into $|x|\le cB$ and its complement. The latter is $O(1/(cB))$ once $j\le cB/2$. If 2 holds then, for each $\eta$, there is a fixed $\delta>0$ such that $Z_j\le\eta$ for $0\le j\le\delta B$ at all large distances. Otherwise choose successive violations with $\delta=1/n$ and $r\ge n$. For larger $j$ use $Z_j\le1\le j/(\delta B)$.
+
+For $0\le t\le1$ set $j=\lfloor Bt\rfloor$. By \eqref{small}, $x\mapsto f(x/B)$ is Lipschitz with constant at most $C/K$. On an interval centered at $Bt$ of radius $c_K f(t)$, with $0<c_K\le1$ sufficiently small, the integrand has $f(x/B)\ge f(t)/2$ and $|x-j|\le2$. The minimum of $k$ there is positive. Consequently
+\begin{equation}\label{positive}
+ f(t)^2\le C_K Z_{\lfloor Bt\rfloor}.
+\end{equation}
+Condition 3 gives 1 by first fixing $\eta$ and then $c$. For the local readout use $q_i(\pm rt)\le2 f(t)$ for at least one cut at either sign. By \cite[Sec.~7]{four} the thermal commutator is at most $C/L+C_L(r^{-p}+\sqrt{q_i})$ for any sufficiently large fixed $L$. Take $L$ first and then choose the tolerance in 1. At bounded distances integrate the uniformly bounded local derivative starting from the commuting probes.
+\end{proof}
+
+This is an equivalence for the averaged front. We claim only the implication from that front to the two-probe problem. For the one-sided cover of \cite[Sec.~9]{nine}, condition 1 is equivalent to boundedness of
+$\sum_{l\ge0}2^l\sup_{|t|\le2^{-l}}(f(t)-f(0)-\eta)_+$
+for each $\eta>0$. In one direction only a bounded number of terms survive. In the other, each nonnegative summand is bounded and $f(0)=o(1)$.
+
+\sect{4. How much cancellation does a phase test require?}
+Two bounds compare these samples with the full variation and the signed moment.
+\begin{proposition}\label{weighted}
+For $B=KV$ as in Theorem~\ref{remove},
+\begin{align}
+ |Z_j-Z_0|&\le (2+|j|)\Delta(B)/B,\qquad Z_0=W(B)/B,\label{diff}\\
+ c A&\le B\sum_{j\in\zz}\frac{Z_j}{1+j^2}\le C(A+e_B).\label{averaged}
+\end{align}
+\end{proposition}
+\begin{proof}
+Set $g(u)=(1-u/B)(\cos(ju/B)-1)$ for $0\le u\le B$. Since $g$ vanishes at both ends, summation by parts gives $Z_j-Z_0=\int_0^B(S_*-\bar S_B)g'\dd u$. This proves \eqref{diff}.
+
+\newpage
+For the other estimate,
+\[
+ \frac{c}{1+x^2}\le\sum_{j\in\zz}\frac{k(x-j)}{1+j^2}
+ \le\frac{C}{1+x^2}.
+\]
+The nearest integer gives the lower bound. For the upper bound use $k(y)\le C/(1+y^2)$, split according to $|j|\ge |x|/2$ or $|x-j|\ge |x|/2$, and sum the other factor. The positive kernel formula thus compares the middle term of \eqref{averaged} to
+$B^2\int_{\mathbb R} f(t)/(1+B^2t^2)\dd t$. Split at $|t|=b$ and use $Bb\ge10$.
+\end{proof}
+If the front reaches $\epsilon>0$ at $t\in[0,1]$, let $j=\lfloor Bt\rfloor$. Then \eqref{positive} and Proposition~\ref{weighted} imply
+\[
+ A+e_B\ge c_{\epsilon,K}\frac B{1+j^2},\qquad
+ \Delta(B)+e_B\ge c_{\epsilon,K}\frac B{1+j}.
+\]
+Indeed $W(B)\le 5e_B+6\Delta(B)$ by Theorem~\ref{remove}. The second bound is more sensitive to an isolated late peak.
+
+\sect{5. Sharpness of the distinction for scalar signals}
+The difference between the two estimates persists for finite unitary orbits. Here we construct an abstract orbit with a projection. It does not supply a spin-chain counterexample.
+
+\begin{proposition}\label{peak}
+There are such orbits with bounded physical generators, obeying \eqref{small}, with $A=O(1)$, a peak of height at least $1/2$ at $t_0=V^{-1/2}$ and $\Delta(KV)\asymp_K\sqrt V$ for fixed $Ka\ge10$.
+\end{proposition}
+\begin{proof}
+Take an even, smooth bump $0\le\psi\le1$ supported in $[-1,1]$ with $\psi(0)=1$. Periodize
+$\psi(V(t-t_0))+\psi(V(t+t_0))$ with period $2\pi$ and call it $h$. For large $V$ the supports are disjoint. Convolve with the probability kernel $J_r$ proportional to $|\sum_{l=0}^{r-1}\e^{\ii lt}|^{12}$ using normalized circle measure. As in \cite[Sec.~8]{nine}, its normalizing integral is comparable to $r^{11}$, its first absolute moment is $O(1/r)$, and $J_r(t)\le C r^{-11}|t|^{-12}$ on $0<|t|\le\pi$.
+
+Thus $f=J_r*h$ has the peak since $\norm{f-h}_\infty\le CV/r$. Its derivative is $O(V)$, and on $[-b,b]$ the bound $C r^{-11} V^6$ follows from the distance to the support. These imply \eqref{small}. On $[b,\infty)$ replacing $f$ by $h$ costs $O(V^2/r)$ in $A$. The first peak contributes $O(1/(Vt_0^2))$, and later periods contribute a bounded sum. The phase bound therefore gives $\Delta(B)\gtrsim_K\sqrt V$.
+
+\newpage
+For the upper bound use the sine Plancherel identity in \cite[Thm.~1]{nine},
+\begin{equation}\label{planch}
+ \int_0^\infty S_*(u)^2\dd u=
+ \frac2\pi\int_0^\infty |f(t)-f(0)|^2 t^{-2}\dd t .
+\end{equation}
+On $[b,\infty)$ this is bounded by $C(A+V f(0)^2)$. On $[0,b]$ use the minimum of the Lipschitz and small-amplitude bounds for the increment. This gives $o(1)$. By Cauchy--Schwarz and subtraction of the mean, $\Delta(B)\le\sqrt B\,\norm{S_*}_2$.
+
+For completeness, take $v$ to be the normalized coefficient vector of $(1+z+\dots+z^{r-1})^6$, let $D_0$ be the diagonal degree matrix and let $T$ be compression of multiplication by $h$ to those modes. Then $0\le T\le1$ and its expectation on $\e^{\ii tD_0}v$ is $f(t)$. The block matrix with diagonal blocks $T,1-T$ and both off-diagonal blocks $\sqrt{T(1-T)}$ is a projection. Use the vector $(v,0)$ and physical generator $(D_0\oplus D_0)/r$, which has norm below six.
+\end{proof}
+
+\sect{6. A sufficient spatial condition for uniform total variation}
+Return to the physical chain. Use a fixed real product basis of Hermitian one-site contractions containing the identity, and absorb one-site pieces into fields. Let $c_{ij}^{\mu\nu}$ denote genuine two-site coefficients. For a small or large fixed $\lambda>0$ put
+\begin{equation}\label{range}
+ R=\max(2,\lceil\lambda[\log(\e+r)]^{1/(2(p-1))}\rceil).
+\end{equation}
+Choose a set $G$ of cuts and common numbers $d_L\ge0$ for dyadic integers $L\ge1$. For each cut $i\in G$ require, for all genuine label pairs,
+\begin{equation}\label{test}
+ \sup_{|v_l|\le1}
+ \left(\sum_{L\le j-i<2L}
+   \left|\sum_{l\le i,\ j-l<R}c_{lj}^{\mu\nu}v_l\right|^2\right)^{1/2}
+ \le d_L,\qquad \sum_{L<R} Ld_L\le C_0.
+\end{equation}
+Take $d_L=0$ for $L\ge R$. This is a directional test. There is no cancellation requirement on bonds of length at least $R$. The scale in \eqref{range} ensures $\sqrt{\log(\e+r)}\,R^{1-p}=O(1)$ including at equality of the exponents. The set and profile may vary with the chain and the chosen pair. The constants must be uniform.
+
+Assume first that at least $c_0r$ cuts of $G$ lie between offsets $0$ and $m-1$. Call this the entry condition. For the variation estimate also use the distribution condition
+\begin{equation}\label{distribution}
+ \#(G\cap J')\ge c_1 r\left(\frac{|J'|}{r}\right)^\kappa
+ \quad\text{for every consecutive }J'\subset I,\quad |J'|\ge\delta r ,
+\end{equation}
+where $1\le\kappa<2$, $r^{-1/8}\le\delta=o(1)$. Integer sizes use the indicated inequalities without rounding down the threshold.
+
+\newpage
+\begin{theorem}\label{spatial}
+Assume \eqref{test} and the entry condition. At every fixed positive temperature there are $c,\nu>0$ such that
+\begin{equation}\label{delay}
+ \sup_{|t|\le c}f(t)\le C r^{-\nu}.
+\end{equation}
+In particular the one-sided criterion holds. For every $B=KV$ with $K>0$ fixed, $\Delta(B)\le C_K\sqrt V$. With \eqref{distribution} one has the stronger bounds
+\begin{equation}\label{main}
+ \boxed{\displaystyle
+ \Delta(KV)\le C_K(1+\delta\sqrt V),\qquad
+ \int_0^\infty |S_*(u)|\dd u\le C(1+\sqrt{\delta V}).}
+\end{equation}
+Thus $\delta=V^{-1/2}$ suffices for the uniform estimate in note 9. With $\delta=V^{-1}$ even the entire unfiltered cost stays bounded.
+\end{theorem}
+
+For $\kappa>1$ the fraction required in short subintervals can decrease with distance. For example, a block of length below $\delta r/2$ in the middle can have no tested cuts if all remaining cuts there are tested. A macroscopic entry region alone already gives the linear time window for the local probes.
+
+\sect{7. Transfer in the order of the tested cuts}
+We give the proof of Theorem~\ref{spatial}, identifying the analytical inputs from the earlier manuscripts. Use $U(t)Z=\tau_t Z$ on the Hilbert--Schmidt space and put
+\[
+ N(Z)=\max\{\norm{\rho^{-b_0}Z}_q,\norm{Z\rho^{-b_0}}_q\},\qquad
+ 1/q=1/2-b_0
+\]
+for sufficiently small fixed $b_0>0$. By \cite[Sec.~14]{four}, $N$ dominates Hilbert norm, is invariant under $U$, and $P_i,Q_i$ are uniformly bounded on it. Also $N(z(t))\le C$ for all physical times.
+
+\begin{lemma}\label{rank}
+If two physical cuts $i<j$ enclose at least $n$ tested cuts with $r^{1/2}\le n\le r$, then uniformly in $t$ and $|h|\le c n$,
+\[
+ \norm{Q_j U(h)P_i z(t)}_2\le C r^{-\nu}
+\]
+with a fixed $\nu>0$. The same result holds for any vector with Hilbert norm at most one and $N$ norm at most a fixed constant.
+\end{lemma}
+
+\paragraph{One-step input.}
+We first take both endpoints among the tested cuts. Use consecutive pieces $A,C_{\rm mid},C$ with cuts $i,j$ and gap $d=j-i$. Set $M=D\log(\e+r)$ for a sufficiently large fixed $D$. We claim
+\begin{equation}\label{step}
+ \norm{Q_j U(t)P_i Z}_2\le H(d)\norm Z_2+C\e^{-M}N(Z),\qquad |t|\le1 ,
+\end{equation}
+where, after increasing $C$,
+\[
+ H(d)=C\left[(1+d)^{-p}+\sqrt M(R+d)^{-p}
+       +\sum_{L<R}d_L\min(1,(2L/d)^p)\right].
+\]
+
+\newpage
+Here is the modification of the one-step proof of \cite[Secs.~13--14]{four}. In its decoupled coordinates, center both ends of the direct $AC$ bonds in their respective Gibbs states. Retain the two resulting fields and assign the scalar to the left. The two families adjoining $C_{\rm mid}$ are kept intact. For the removed product terms separate the masks $j'-l<R$ and $j'-l\ge R$ for $l\in A,j'\in C$.
+\begin{enumerate}
+\item For the short mask and a fixed label pair, diagonalize the commuting sending factors on $A$. After centering their joint eigenvalues have modulus at most two. The receiver coefficients on each shell have Euclidean norm at most $2d_L$ by \eqref{test}, since restricting receiver columns to $C$ can only decrease this norm. Only $2L>d$ contributes. The receiver fluctuation bound of \cite[Secs.~12--13]{four} bounds either multiplication on $Y_A\otimes\Omega_{\rm mid}\otimes\Omega_C$ by $C\sum_{2L>d}d_L\norm{Y_A}_2$. The same estimate holds after summing the fixed number of label pairs. Here $\Omega$ with a subscript denotes the normalized Gibbs vector on that piece.
+\item For the long mask the squared coefficient sum is at most
+\[
+ C\sum_{l\ge\max(R,d)} l^{1-2\alpha}\le C'(R+d)^{-2p}
+\]
+by counting pairs. Apply the weighted sending fluctuation bound and receiver covariance estimate of \cite[Sec.~14]{four}. They depend here on the sum of the squared column Euclidean norms. This gives $C(R+d)^{-p}(\sqrt M\,\norm{Y_A}_2+\e^{-M}N_A(Y_A))$. To obtain the additive form from the logarithmic estimate, split the norm ratio at $\exp(2M)$ and use $\sqrt{1+\log v}/v\le C\e^{-M}$ for $v\ge \exp(2M)$.
+\end{enumerate}
+For both masks every incident norm sum of the removed interaction is $O((1+d)^{-p})$ and the total is bounded. These are precisely the commutation error hypotheses of the restricted-input product argument of \cite[Secs.~5--6,14]{four}. The retained fields obey the same two incident envelopes as in Section 13 there. Commuting a removed factor through the bounded products therefore costs $O((1+d)^{-p})$ in operator norm after integrating the time polynomials. On reaching the input it has one of the two bounds above. In the separated products the right transports take the initial right Gibbs line to the same final Gibbs line, which right evolution preserves. Thus the comparison lands in $\operatorname{ran}P_j$ up to these errors. The coordinate map taking $P_i Z$ to $Y_A$ is bounded on the respective Hilbert and weighted norms by \cite[Sec.~14]{four}. This proves \eqref{step}. The masks enter only the direct interaction, so this argument makes no regularity assumption inside the buffer.
+
+\paragraph{Why the range is sufficient.}
+The profile is positive, decreasing and satisfies $H(cx)\le c^{-2}H(x)$ for $0<c\le1$, since $1<p\le3/2$. The last sum integrates to at most $C\sum Ld_L$. Therefore
+\[
+ \int_0^\infty H(x)\dd x\le C(1+\sqrt M R^{1-p}+C_0)\le C'.
+\]
+For $d\ge 2R$, the same sum is at most $C d^{-p}R^{p-1}\sum Ld_L$, whence $H(d)\le C\sqrt M\,d^{-p}$.
+
+\newpage
+\paragraph{Composition and proof of Lemma~\ref{rank}.}
+Enumerate the tested cuts in order and use the integer part of the rank for intermediate real cuts as in \cite[Sec.~9]{six}. A rank gap $d\ge2$ gives physical separation at least $d/2$. For smaller gaps use contraction. Increasing the prefactor in $H$ therefore supplies \eqref{step} in rank coordinates, including at time zero.
+
+For clarity, the composition procedure of \cite[Secs.~10,14]{four} works as follows. At a time doubling, insert
+$P+(1-P')+P'(1-P)-(1-P')P$
+between the half evolutions, where the two intermediate projections are at distance $l$ from the endpoints in rank, $0<2l<d$. The Hilbert coefficients at level $j+1$ are bounded by
+\[
+ 2F_j(d-l)+F_j(l)^2+H(d-2l).
+\]
+Here $F_j$ is the level-$j$ upper profile capped at one. The last term is the static inclusion error. The additive weighted error at level $j$ is bounded by $C K_0^j\e^{-M}N(Z)$ with a fixed $K_0$. Indeed the four terms multiply the previous error by at most $K_1,1,1+K_1^2,K_1$ respectively, with $K_1$ bounding projections on $N$. This uses $F_j\le1$ in the product term and invariance of $N$.
+
+The adaptive lemma of \cite[Sec.~10]{four} applies because of the scaling and integral bounds just proved. Its radius at level $j$ is at most $C 2^j\int\min(1,H)$, and outside twice this radius its coefficient is bounded by $C 2^j H(d)$ using the cap. Take the first $j\ge0$ with $2^j\ge |h|$. For a rank separation comparable to $n$ and $|h|\le c n$ this gives
+\[
+ C(1+|h|)\sqrt M\, n^{-p}\norm Z_2+C r^{-4}N(Z).
+\]
+Choose $D$ to dominate $K_0^j$ for $2^j\le2r$, then choose $c$ small. If there are more tested cuts than needed, use $n\le r$ of them. The displayed estimate is $O(r^{-\nu})$ on the specified inputs for $n\ge r^{1/2}$.
+
+To remove the requirement that the outer cuts themselves be tested, choose the tested cuts of ranks near $n/4,3n/4$. The first is at least $c'n$ from the left endpoint and the second at least $c'n$ from the right endpoint. Insert their projections at the input and output. The two errors cost $C n^{-s}$ by the static bound $\norm{Q_jP_i}\le C(j-i)^{-s}$ of \cite{four}. The input $P_i Z$ still has bounded $N$ norm. This proves the lemma. \hfill$\square$
+
+\sect{8. From spatial transfer to frequency variation}
+For \eqref{delay}, choose the quarter and three-quarter ranks of the tested entry cuts. The first is macroscopically far from $x$, so the initial leakage amplitude is $O(r^{-p})$ by \cite[Sec.~7]{four}. Transfer to the second rank for $|h|\le cr$ and use static inclusion up to each middle cut. This proves \eqref{delay}.
+
+\newpage
+The early part of \eqref{planch} is now $O(V r^{-\nu})$ by
+$|f(t)-f(0)|\le\min(CV|t|,C r^{-\nu})$ for $|t|\le c$. Beyond $c$ the integral is bounded. This already proves $\Delta(KV)\le C_K\sqrt V$ by Cauchy--Schwarz without any assumption on the distribution inside $I$.
+
+\paragraph{Time translations on the physical orbit.}
+Under \eqref{distribution}, set $\theta=1/\kappa>1/2$. We claim for all $\tau$ and $|h|\le1$,
+\begin{equation}\label{translate}
+ |f(\tau+h)-f(\tau)|\le C\big(|h|^\theta+\delta+r^{-\nu}\big).
+\end{equation}
+For $h$ sufficiently small take $l=\lceil C_2r(|h|^\theta+\delta)\rceil$, with $C_2$ a sufficiently large fixed constant. If $l\ge m$ the bound follows by increasing $C$. Otherwise a subinterval from $i$ to $i+l$ inside $I$ contains at least $c_3r(l/r)^\kappa$ tested cuts. This exceeds $r^{1/2}$ for large $r$ because $\delta\ge r^{-1/8}$, and allows physical time $r|h|$ by the choice of $C_2$. Applying Lemma~\ref{rank} to $z(r\tau)$ and splitting it by $P_i+Q_i$ gives
+\[
+ \sqrt{q_{i+l}(r(\tau+h))}\le\sqrt{q_i(r\tau)}+C r^{-\nu}.
+\]
+Both square roots are at most one. Sum the resulting inequality for the squares over the common indices. The omitted prefix costs at most $l$ before division by $m$. Exchange the two times for the reverse inequality, then evenize. This proves \eqref{translate} on the entire line. Constants absorb the case of larger $|h|$.
+
+\paragraph{A Fourier estimate.}
+Put $F(t)=(f(t)-f(0))/t$, extended by zero at zero. Its Fourier transform in $L^2$ is an imaginary constant times the odd extension of $S_*$ by \cite[Thm.~1]{nine}. Choose a smooth even $\chi$ equal to zero on $[-c/2,c/2]$ and one outside $[-c,c]$. Then
+\[
+ \norm{(1-\chi)F}_{L^2}\le C\sqrt{V r^{-\nu}},\qquad
+ \norm{(\chi F)(\cdot+h)-\chi F}_{L^2}
+ \le C\big(|h|^\theta+\delta+r^{-\nu}\big).
+\]
+For the second inequality use \eqref{translate} and the facts that $\chi(t)/t$ and its derivative lie in $L^2$. By taking $h=1/L$ and using $|\e^{\ii uh}-1|\ge 2\sin(1/2)$ for $L\le u\le2L$, Plancherel and Cauchy--Schwarz yield
+\begin{equation}\label{dyad}
+ \int_L^{2L}|S_*(u)|\dd u
+ \le C\left(L^{1/2-\theta}+\sqrt L\,(\delta+r^{-\nu'})\right)
+ \qquad(L\ge1)
+\end{equation}
+for some $\nu'>0$. The term $L^{1/2-\theta}$ sums geometrically over dyadic $L$.
+
+\newpage
+Below one the cost is bounded by \eqref{planch}. Summing \eqref{dyad} up to $B=KV$ gives the first estimate in \eqref{main} by \eqref{bar}. For the second, sum instead to $L_*=V/\delta$. The polynomial error remains negligible if $\delta$ is at least a negative power of $V$. In general use $\delta'=\max(\delta,V^{-1})$ throughout this last summation with $L_*=V/\delta'$. The distribution assumption persists. This costs $C(1+\sqrt{\delta V})$.
+
+For the remaining dyadic intervals use
+\begin{equation}\label{late}
+ \int_L^{2L}|S_*(u)|\dd u\le C V/\sqrt L .
+\end{equation}
+The following argument handles zero time. By \cite[Thm.~3]{nine}, $\int_0^{a/V}|f'(t)|^2t^{-2}\dd t=o(1)$. On $[a/V,c/2]$, the amplitude bound \eqref{delay} alone need not control the derivative. We therefore use a second estimate for the original cuts. Choose $j$ as the three-quarter rank of the tested entry cuts. It is at least $c'r$ from every cut in $I$, and the proof of \eqref{delay} gives $q_j(rt)\le C r^{-\nu}$ for $|t|\le c$ after reducing $c$.
+
+The compression estimate of \cite[Eq.~(10)]{nine} applies with this $j$ since its proof uses only the macroscopic gap from $j$ to $I$ and the moment bounds on $P_j,Q_j$. In particular, with $\lambda_r=r^{-p}\sqrt{\log(\e+r)}$ it gives
+\[
+ |f'(t)|\le C\big(r\lambda_r^2+r\lambda_r r^{-\nu/2}
+                 +V r^{-\nu}+r^{-6}\big)
+ \qquad (|t|\le c).
+\]
+Apply this on $[a/V,c]$ and the global $CV$ bound on $[c,\infty)$. Together these yield $\int_0^\infty |f'(t)|^2t^{-2}\dd t\le C V^2$. By \cite[Thm.~1]{nine} this controls $\int_0^\infty u^2 S_*^2\dd u$ up to an absolute constant. Cauchy--Schwarz proves \eqref{late}. Its geometric tail from $L_*$ costs $C V/\sqrt{L_*}$ as required. This finishes the proof of Theorem~\ref{spatial}. \hfill$\square$
+
+\paragraph{The borderline in the argument.}
+For $\kappa=2$ the same reasoning gives a logarithmic loss from the first term in \eqref{dyad}. In particular it suffices to replace the quadratic spatial density at short relative lengths $s=|J'|/r$ by $c_1s^2\log(\e/s)^{2+\epsilon}$ for any fixed $\epsilon>0$. Indeed take the relative shift comparable to $|h|^{1/2}/\log(\e/|h|)^{1+\epsilon/2}+\delta$. For small $h$, inserting the first term in the new density pays a constant times $|h|$, and the density is increasing near zero. The resulting dyadic series is summable. A fixed lower bound on the density at macroscopic relative lengths is understood.
+
+\newpage
+\sect{9. A noncommuting example on the entire integer line}
+This example uses one fixed interaction. It does not change when the probe distance changes. Let $X_i,Z_i$ be Pauli matrices and take arbitrary bounded fields $h_i X_i$ with $|h_i|\le J$. For $i<j$ put
+\begin{align}
+ H_{ij}&=J(j-i)^{-\alpha}\sigma_{ij}Z_iZ_j,\qquad
+ R_{ij}=\left\lceil[\log(\e+\max(|i|,|j|))]^\omega\right\rceil,
+ \qquad \omega=\frac{1}{2(\alpha-2)},\label{model}\\
+ \sigma_{ij}&=\begin{cases}\epsilon_{j-i},&j-i<R_{ij},\\+1,&j-i\ge R_{ij}.\end{cases}
+\end{align}
+Here $\epsilon_l=(-1)^{a(l)}$, where $a(l)$ counts adjacent pairs of ones in the binary expansion, including overlaps. These are the Rudin--Shapiro signs.
+
+\begin{theorem}\label{example}
+For every finite interval restriction of \eqref{model} with the indicated fields, every pair of sites in either orientation and arbitrary fixed $\beta>0$, the unfiltered cost and the variation in \eqref{delta} are uniformly bounded. The requested linear thermal window holds for this family.
+\end{theorem}
+\begin{proof}
+For a given $r$ take $\lambda=4^{-\omega}$ in \eqref{range}. Discard cuts with a neighboring site of absolute coordinate below $\sqrt r+2$. There are $O(\sqrt r)$ such cuts. At any remaining cut, every crossing pair has $\max(|i|,|j|)\ge\sqrt r$ and thus $R_{ij}\ge R$ for large $r$. In particular the restricted matrix in \eqref{test} uses exactly the translation-invariant short mask with coefficients $J\epsilon_l l^{-\alpha}\id_{l<R}$. The entry and distribution requirements hold with $\kappa=1$ and $\delta=1/V$. This argument uses the physical location of the cut only to verify the mask.
+
+For clarity we prove the needed sign bound. On $[0,2^k)$ the signs are the coefficients of $P_k$ from $P_0=Q_0=1$ and
+\[
+ P_{k+1}=P_k+z^{2^k}Q_k,\qquad Q_{k+1}=P_k-z^{2^k}Q_k .
+\]
+Indeed $Q_k$ changes the sign exactly when the highest of the $k$ low bits is one, as follows by separating the leading bit. On a dyadically aligned interval of length $2^k$ the higher bits give an overall sign and, through the adjacent bit at the boundary, at most this same flip. Thus every aligned block has polynomial supremum at most $\sqrt{2\cdot2^k}$ on the unit circle by the squared-modulus identity for the recursion. Any interval of length at most $N$ is a union of maximal aligned blocks with at most two of each size. Summing their square roots bounds the supremum by $C\sqrt N$. This is the usual dyadic argument for these signs, also used in \cite[Sec.~9]{four}.
+
+\newpage
+Fix a receiver shell of depth $[L,2L)$ and split the sending sites by their depth $l$ behind the cut into $0\le l<L$ and $D\le l<2D$ for $D=L,2L,\ldots$. In the first block use scale $D=L$. In every block bond distances are comparable to $D$ in an interval of length $O(D)$. Partial summation with the monotone weights, allowing truncation at $R$, bounds the convolution multiplier by $C D^{1/2-\alpha}$. Fourier Plancherel on the integer line gives the same operator norm on $\ell^2$, including after restriction to the two blocks. The sender has Euclidean norm at most $C\sqrt D$. Sum $C D^{1-\alpha}$ over the blocks to get $d_L=C L^{1-\alpha}$. Thus $\sum Ld_L$ is bounded because $\alpha>2$. Theorem~\ref{spatial} finishes the proof, using \eqref{bar} for any interval length $B$. Bounded $r$ present no difficulty because the number of middle cuts for fixed $r$ is bounded and derivatives in scaled time through order two are bounded by the incident norm argument of \cite[Sec.~4]{nine}. Use \cite[Thm.~1]{nine} for $m>0$. The commutator for the remaining distances follows by continuity with a uniform derivative bound.
+\end{proof}
+
+\paragraph{Why testing all distances would lose this family.}
+In the interval $[0,r]$ take a middle cut and a dyadic $L$ comparable to $r/32$. A block of $L$ senders immediately before the cut and receivers at depths $[L,2L)$ have only positive bonds when $r$ is large. Testing the all-ones vector on these rows yields at least $cL^{3/2-\alpha}$ on that shell for fixed $J>0$. A bound of the form $C L^{1-\alpha}$ as in \cite[Sec.~9]{six} fails there. Even a summable weighted common profile on all shells fails: for $2<\alpha<5/2$ the last scale alone diverges after multiplication by $L$, and for $\alpha=5/2$ add the comparable lower bounds on the dyadic scales from $2\lceil\log(\e+r)^\omega\rceil$ to $r/32$.
+
+\paragraph{The remaining coherent case.}
+If instead all pair signs are $+1$, the same lower bound holds on every dyadic shell $1\le L<R/4$ far from the boundaries. Thus the short test also fails on this allowed model. With nonzero transverse fields it need not be commuting. No conclusion against the linear cone follows from failure of the test. Equations \eqref{phase} and \eqref{positive} still apply. In particular a failure of the front condition requires nonvanishing $Z_j$ along some $j=o(V)$. Proving or excluding this for unrestricted physical orbits remains a concrete open step.
+
+\newpage
+\sect{10. Verification map}
+The accompanying Lean 4.35.0 audit has 349 named theorems including 17 additions. The 50 source fragments of the previous 332-theorem build are retained. The following table identifies the new code.
+\begin{center}\small
+\begin{tabular}{@{}p{.17\linewidth}p{.76\linewidth}@{}}
+\hline
+\textbf{Fragment}&\textbf{Scope}\\\hline
+\texttt{Nodes}&Window-node differences and variation, the two discrete filter comparisons, and removal of the endpoint line.\\[4pt]
+\texttt{Band}&Scalar multiplier bounds and the algebra of the two averages, transport of squared amplitudes, shifted sums of probabilities and geometric shell summation.\\[4pt]
+\texttt{Phase}&The scalar majorization and the implication from a sampled upper certificate to the registered bound via signed net growth.\\\hline
+\end{tabular}
+\end{center}
+To use \texttt{upper\_of\_phase} take $G=B$ and multiply the samples by the constant of \eqref{positive}. For $|t|\le r$ in physical units choose $j=\lfloor B |t|/r\rfloor$. Then $m j\le B|t|$ and the square of the unnormalized even mass is bounded by $m^2$ times the scaled sample. Condition 3 in Theorem~\ref{samples} gives the required upper estimate after adjusting the tolerance. The finitely many short distances can use the additive constant. These implications do not automatically supply the estimates assumed in the formal statements.
+
+\paragraph{Numerical checks.}
+The independent finite diagnostics in \texttt{checks/windows.py} start from diagonalization of a four-spin Hamiltonian and average its three cuts to test the algebra. For each of three inputs they rotate the vectors before projecting and compare a direct window sweep against \eqref{phase} for four widths and five phases. The largest absolute discrepancy, including the other spectral tests, was $8.47\cdot10^{-13}$. They also check the multiplier on a grid, illustrate the pulse using a sampled bump, and test finite blocks of the short sign mask together with an all-positive distant shell. These are diagnostics. The proofs use no extrapolation from them.
+
+\paragraph{Scope.}
+The continuous transforms, thermal transport, adaptive composition, spatial criterion and deterministic chain example are paper arguments. The estimates depend on the earlier analytical lemmas cited in Sections 6--8. The unrestricted uniform variation bound and full PC-2714 have not been established here. OpenAI Codex assisted with the mathematical analysis, formalization, numerical checks and writing.
+
+\begin{thebibliography}{9}\small
+\bibitem{four} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/08f15ea9ddaf2168cc68413457310fdb2287b2eb/submission/thermal-cuts-v4.pdf}{\emph{Thermal light cones from dressed cuts in long-range quantum spin chains}}, research note 4.
+\bibitem{six} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/08f15ea9ddaf2168cc68413457310fdb2287b2eb/submission/thermal-resonance-v6.pdf}{\emph{Thermal spin chains with disordered bonds and rare resonant transitions}}, research note 6.
+\bibitem{seven} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/08f15ea9ddaf2168cc68413457310fdb2287b2eb/research/v7/output/pdf/thermal-current-v7.pdf}{\emph{Instantaneous flow across thermal cuts in quantum spin chains}}, research note 7.
+\bibitem{eight} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/08f15ea9ddaf2168cc68413457310fdb2287b2eb/research/v8/output/pdf/signed-thermal-current-v8.pdf}{\emph{Signed thermal currents and frequency cancellation in long-range spin chains}}, research note 8.
+\bibitem{nine} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/08f15ea9ddaf2168cc68413457310fdb2287b2eb/research/v9/output/pdf/frequency-cancellation-v9.pdf}{\emph{Frequency cancellation and the onset of thermal operator spreading}}, research note 9.
+\end{thebibliography}
+\end{document}

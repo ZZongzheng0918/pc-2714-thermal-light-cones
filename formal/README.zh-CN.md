@@ -4,7 +4,9 @@
 
 Zongzheng Zhang，Tsinghua University。由 OpenAI Codex 协助推导、形式化和检验。
 
-**本次公开的补充材料共 332 条定理，较第 7 稿新增 26 条。** 已消除原先一般长程模型中关于 Gibbs 输运存在性的假设。一般非对易模型的线性时间窗仍有待证明。本版作为部分解的补充材料公开，原题的完整解检查器尚未通过。
+**本次公开的补充材料共 349 条定理，较第 9 稿新增 17 条。** 已消除原先一般长程模型中关于 Gibbs 输运存在性的假设。一般非对易模型的线性时间窗仍有待证明。本版作为部分解的补充材料公开，原题的完整解检查器尚未通过。
+
+第 10 稿核验了[谱窗总变差](src/Nodes.lean.inc)、[平移求和](src/Band.lean.inc)和[相位判据](src/Phase.lean.inc)。见[核验说明](../research/v10/ProofGuide.md)。
 
 第 9 稿核验了[累计系数](src/Tails.lean.inc)、[平方和界](src/TailBound.lean.inc)、[滤波估计](src/Detrend.lean.inc)与[单侧覆盖](src/Cover.lean.inc)。见[第 9 稿的核验范围](../research/v9/ProofGuide.md)。
 
@@ -43,7 +45,7 @@ $$
 
 ## 复现
 
-使用 Lean 4.35.0 和 Mathlib v4.35.0，需要具备原题包访问权。授权题包及含题面定义的合并文件均未收入仓库。脚本先核对题包 SHA-256，再取出原始定义、合并源码并逐条打印公理依赖。生成的文件位于本地 tmp/TailAudit.lean，请只在授权环境内使用。
+使用 Lean 4.35.0 和 Mathlib v4.35.0，需要具备原题包访问权。授权题包及含题面定义的合并文件均未收入仓库。脚本先核对题包 SHA-256，再取出原始定义、合并源码并逐条打印公理依赖。生成的文件位于本地 tmp/WindowAudit.lean，请只在授权环境内使用。
 
 ```sh
 python -I -B assemble.py /path/to/Challenge.lean --record

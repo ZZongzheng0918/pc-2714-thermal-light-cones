@@ -40,3 +40,11 @@ OpenAI Codex assisted with the following supplementary work.
 1. [Tails](../formal/src/Tails.lean.inc) and [TailBound](../formal/src/TailBound.lean.inc) estimate an absolute cumulative cost using two quadratic forms. [Grid](../formal/src/Grid.lean.inc) and [Cover](../formal/src/Cover.lean.inc) formalize conditional implications.
 2. [Detrend](../formal/src/Detrend.lean.inc) checks the finite filter estimates. The projection formula and passage to continuous variables are on paper.
 3. [Finite diagnostics](../research/v9/records/tails.txt) compare a direct spectral-window sweep with the coefficient expansion. The [audit](../formal/records/lean.txt) now covers 332 theorems. The universal variation bound is still open.
+
+## Total variation, 18 December 2026
+
+OpenAI Codex assisted with the following supplementary work.
+
+1. [Nodes](../formal/src/Nodes.lean.inc) compares variations on a discrete grid. [Band](../formal/src/Band.lean.inc) includes the scalar estimates and shifted front sums.
+2. [Phase](../formal/src/Phase.lean.inc) gives a conditional implication for the thermal target. The unrestricted phase estimate remains open.
+3. [Finite diagnostics](../research/v10/records/windows.txt) compare phase rotations of projected vectors with the spectral formula. The [audit](../formal/records/lean.txt) covers 349 theorems.

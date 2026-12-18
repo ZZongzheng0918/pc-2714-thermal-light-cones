@@ -2,7 +2,7 @@
 
 Zongzheng Zhang · Tsinghua University · 2026-12-18
 
-[研究稿 9](output/pdf/frequency-cancellation-v9.pdf) · [核验说明](ProofGuide.md) · [Lean 记录](../../formal/records/lean.txt) · [矩阵与频谱复算](records/tails.txt) · [GitHub v8](https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/tree/c95681904014abdaac67898bfc134d4d321d9efd/research/v8)
+[研究稿 9](output/pdf/frequency-cancellation-v9.pdf) · [核验说明](ProofGuide.md) · [Lean 记录](https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/08f15ea9ddaf2168cc68413457310fdb2287b2eb/formal/records/lean.txt) · [矩阵与频谱复算](records/tails.txt) · [GitHub v8](https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/tree/c95681904014abdaac67898bfc134d4d321d9efd/research/v8)
 
 这是公开的部分解补充稿。一般情形的证明仍未完成。OpenAI Codex 协助分析、形式化、数值检验和写作。
 
@@ -14,6 +14,8 @@ Zongzheng Zhang · Tsinghua University · 2026-12-18
 4. **原判据可能太强。** 第 8 节的抽象有限维轨道可以在初期保持安静，晚时的振荡仍令绝对代价发散。它没有给出符合原题的自旋链反例。第 9 节给出只盖住增量的余弦上界，并精确估计这种上界的最小代价。
 
 ## 复算
+
+本页保留第 9 稿的实验，复算脚本现核对仓库共享的 349 条 Lean 定理。
 
 运行 `python -I -B reproduce.py` 检查文件摘要、Lean 公理清单和矩阵算例。数值部分需要 NumPy 与 SciPy。加 `--skip-numeric` 跳过矩阵测试，或加 `--tex` 用本机 pdflatex 重新生成论文。持有授权题包时可运行 `python -I -B reproduce.py --challenge PATH/Challenge.lean` 比对组装源码摘要。配置 Lean 4.35.0 与 Mathlib v4.35.0 后再加 `--lean` 可以完整重编译。仓库未附受限题面、拼接生成的完整输入或连接配置。
 

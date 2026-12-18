@@ -29,3 +29,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## Projected spectral windows, 18 December 2026
 
 [Research note 9](research/v9/output/pdf/frequency-cancellation-v9.pdf) gives a two-sided comparison for the filtered cost, an early-time estimate and a one-sided alternative. The [proof guide](research/v9/ProofGuide.md) distinguishes the 26 new formal results from the analytical arguments and open hypotheses.
+
+## Total variation and phase samples, 18 December 2026
+
+[Research note 10](research/v10/output/pdf/projected-variation-v10.pdf) proves a uniform bound under a short-bond and spatial hypothesis and develops a separate one-sided test. The [proof guide](research/v10/ProofGuide.md) specifies the analytical and formal results.

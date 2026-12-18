@@ -17,7 +17,7 @@ Zongzheng Zhang · Tsinghua University · 2026-12-18
 
 ## 复现
 
-本页保留第 8 稿的实验。复现脚本现核对仓库共享的 332 条 Lean 定理。
+本页保留第 8 稿的实验。复现脚本现核对仓库共享的 349 条 Lean 定理。
 
 运行 `python -I -B reproduce.py`，需要 NumPy 与 SciPy。加 `--skip-numeric` 可只核对摘要和公理清单。加 `--tex` 可在临时目录重建 PDF。已有授权题包时，使用 `--challenge PATH/Challenge.lean` 可核对本地生成文件的 SHA-256，在匹配 Lean 4.35.0 与 Mathlib v4.35.0 的环境中加 `--lean` 可重新编译。仓库不含受限题面、完整拼接输入、连接配置或用户消息。
 
