@@ -1,0 +1,469 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Instantaneous flow across thermal cuts in quantum spin chains},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{12pt}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 18 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Instantaneous flow across thermal cuts}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+
+\newcommand{\wt}[1]{\langle #1\rangle}
+\newcommand{\h}[1]{\lVert #1\rVert_\rho}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sg}{\sigma}
+
+\newcommand{\Cs}{\mathcal C}
+\newcommand{\Ls}{\mathcal D}
+\newcommand{\pol}{\mathrm{pol}}
+\newcommand{\plus}{\boldsymbol{+}}
+\newcommand{\minus}{\boldsymbol{-}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Nq}{\mathcal N}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Frob}{\mathrm{HS}}
+\newcommand{\e}{\mathrm e}
+\begin{document}\color{ink}
+\noindent{\fontsize{22}{25}\selectfont\bfseries Instantaneous flow across thermal cuts\\[2pt]in quantum spin chains}\par
+\smallskip\noindent{\sffamily Zongzheng Zhang\enspace $\cdot$\enspace Tsinghua University\enspace $\cdot$\enspace Research note 7}\par
+\medskip\noindent\textbf{Abstract.}
+We bound the sum of absolute time derivatives of the probabilities of crossing a family of Gibbs-dressed cuts. The projections need not be nested. At every fixed positive temperature this sum stays bounded for arbitrary two-body interactions with power-law exponent above $5/2$. Below that threshold the bound grows as a power of the logarithm of the number of cuts. We prove a strict linear window throughout $2<\alpha<3$ for a class allowing dense noncommuting interactions in widely spaced regions. An explicit commuting example with an extended insertion shows why a bounded thermal moment alone cannot give a uniform speed even for the signed, smoothed observable on the middle of the route. The general single-site problem at $2<\alpha\le5/2$ stays open.
+
+\sect{1. What is bounded}
+Work on a finite interval of integers with on-site dimension $d$, Hermitian terms $h_i,h_{ij}$, bounds $\norm{h_i}\le J$, $\norm{h_{ij}}\le J|j-i|^{-\alpha}$, $2<\alpha<3$, and $H=\sum h_i+\sum_{i<j}h_{ij}$. Constants may depend on $d,\alpha,J$ and $0<\beta<\infty$. Write $\rho=\e^{-\beta H}/\tr\e^{-\beta H}$, $\Omega=\sqrt\rho$, $\cL_H=\ii[H,\cdot]$ and $U(t)=\exp(t\cL_H)$ on Hilbert--Schmidt space. Use unnormalized Schatten norms, with no subscript for the operator norm. At a cut $i$ after site $i$ use the orthogonal projection $P_i$ of \cite[Sec.~4]{four}, recalled below, and put $Q_i=1-P_i$. Set
+\[
+ z(t)=U(t)(A_x\Omega),\qquad q_i(t)=\norm{Q_i z(t)}_2^2,\qquad
+ D_i=[\cL_H,P_i]=D_i^* .
+\]
+Here $A_x$ is a single-site contraction. Skew adjointness gives $\dot q_i(t)=\langle z(t),D_i z(t)\rangle$. Put
+\[
+ s=\alpha-\tfrac32,\qquad p=\alpha-1,\qquad
+ W_s(u)=
+ \begin{cases}
+ u^{1-s},&s<1,\\
+ 1+\log u,&s=1,\\
+ 1,&s>1 ,
+ \end{cases}\quad u\ge1.
+\]
+\begin{theorem}\label{speed}
+For every interval $I$ of $n\ge1$ consecutive cuts and all real $t$,
+\begin{equation}\label{main}
+ \sum_{i\in I}|\dot q_i(t)|\ \le\ C W_s(\log(\e+n)).
+\end{equation}
+For any $s>1$ in our range the stronger bound $C\norm{z}_2^2$ holds for $\sum_{i\in I}|\langle z,D_i z\rangle|$ on every Hilbert--Schmidt vector. For all $s$ the bound in \eqref{main} also holds for $\norm z_2\le1$ and a uniformly bounded two-sided thermal moment \eqref{moment}, with constants depending on that bound.
+\end{theorem}
+
+The derivative of any score $\sum_i f_i(q_i)$ with $|f_i'|\le B$ is bounded by $B$ times \eqref{main}. In particular this applies to the smooth transition in the Lean reduction \cite{formal}. A fixed time-step estimate by itself does not justify taking this derivative. One needs a bound that survives division by the time step.
+
+\sect{2. Summing local estimates without nesting}
+Here is the geometric part of the argument. Write $|v|$ for Hilbert norm from here on. A norm $\Nq\ge|\cdot|$ can be present as well. Assume $P_i,Q_i,D_i$ are bounded uniformly on both norms. Each $D_i$ is self-adjoint. Suppose for $i<j$, $u=j-i$,
+\begin{align}
+ \norm{Q_jP_i}&\le C u^{-s},\label{incl}\\
+ |Q_jP_i v|+|Q_j D_i v|+|D_j P_i v|
+ &\le C g(u)|v| + C a\Nq(v),\label{tails}
+\end{align}
+where $0\le a\le1$ and $g$ is decreasing with $g(y)\le (x/y)^\sigma g(x)$ for $1\le x\le y$ and some fixed $\sigma>0$. The estimate is unchanged if some $D_i$ are set to zero, with the static bound still required on every pair.
+
+\begin{lemma}\label{summation}
+With \eqref{incl}--\eqref{tails}, writing $I_*$ for the counted cuts,
+\begin{equation}\label{sum}
+ \sum_{i\in I_*}|\langle v,D_i v\rangle|
+ \le C\left(1+\sum_{l=1}^n g(l)\right)|v|^2
+      + C a n^C |v|\Nq(v).
+\end{equation}
+In this lemma the static term of \eqref{tails} is assumed for every pair of cuts. The case $a=0$ needs only Hilbert norm.
+\end{lemma}
+\begin{proof}
+Use a uniformly sampled integer separator $j$ in the middle third of an interval of length $N\ge 24$. Assign an equal index to the left with $l=1$. On the left replace $v$ by $P_jv$ and on the right by $Q_jv$. The squared norms of these two vectors add up to $|v|^2$.
+
+Take $i\le j$, $l=\max(1,j-i)$, $h=\lceil\sqrt{lN}\rceil$ and $k=j+h$. Use this choice for $l\le N/36$, so that the extra cut lies inside the interval. At larger distances direct use of \eqref{tails} bounds the error by $Cg(l)|v|^2+Ca|v|\Nq(v)$. Expand the difference of quadratic forms as the sum of two pairings between $Q_j v$ and $D_i w$, $w=v,P_jv$, taking real parts. In each use
+\[
+ Q_jv=Q_jP_kv+Q_kv-P_jQ_kv .
+\]
+For the first term use $Q_jD_i w$ against $Q_jP_kv$. For the other terms test $Q_kD_i w$ and $Q_kP_j D_i w$ against $v$. Thus the absolute error is at most
+\begin{equation}\label{radius}
+ C g(l)|v|\,|Q_jP_kv| + C g(h)|v|^2 + C a|v|\Nq(v).
+\end{equation}
+We take $g(1)\ge1$ by increasing its value at one. On the right, $i>j$, set $l=i-j$, take $k=j-h$, and use
+\[
+ P_jv=P_jQ_kv+P_kv-Q_jP_kv .
+\]
+Apply $D_i P_j$ to the vector $P_jQ_kv$, using its Hilbert norm in the leading term, and use $D_i P_k$ and $Q_jP_k$ on $v$ for the others. This gives \eqref{radius} with $|P_j Q_kv|$. Only the forward orientation of the thermal estimate is used. An adjoint bound in the thermal norm is unnecessary.
+
+For a fixed $l$, the average of either window norm squared is at most $C(h/N+h^{-s})|v|^2$. Indeed
+\[
+ |Q_jP_{j+h}v|^2
+ \le |P_{j+h}v|^2-|P_jv|^2 + 2 |v|\,|P_j Q_{j+h}v|.
+\]
+Use \eqref{incl} by adjunction in Hilbert space, then telescope the difference of the sums. Interchange $P,Q$ and reverse the indices for the other window. A restriction on $i$ can be dropped before this average since the summands are nonnegative.
+
+Cauchy--Schwarz now shows that the mean cost at this split is at most
+\[
+ C |v|^2 \sum_{l\le N} g(l)(l/N)^\gamma + C N a |v|\Nq(v),
+ \qquad \gamma=\min(1/4,s/4,\sigma/2)>0.
+\]
+In fact $(h/N)^{1/2}\le C(l/N)^{1/4}$ and $h^{-s/2}\le C(l/N)^{s/4}$. The decay of $g$ gives the third exponent. For $l>N/36$ the ratio $l/N$ is bounded below.
+
+Choose a separator with cost at most the average. Recurse on the two shorter intervals and their respective vectors, stopping below 24. Both child lengths are at most $3N/4$. For each fixed $l$, the sum of $(l/N)^\gamma$ over ancestors of a leaf with $N\ge l$ is bounded by a geometric series. Weight leaves by their squared norms. The sum below each node equals the squared norm at that node, so the total of the first costs is at most the first term in \eqref{sum}. Leaves have bounded cost. The tree has depth $O(\log(2+n))$ and $O(n)$ nodes. Each child increases $\Nq$ by at most a fixed factor, giving the last term.
+\end{proof}
+
+\sect{3. Thermal changes of variables and an extra fluctuation estimate}
+We use the auxiliary results of the accompanying note \cite{four}. We give details of the derivative step, since differentiating an error estimate for the finite-time propagator would be invalid.
+
+For a decoupled Hamiltonian $F$ and a bounded change along a path $H(u)=D+uK$, write $G$ for the congruence $X\mapsto S(1)XS(1)^*$, where
+\[
+ S'(u)=-\frac\beta4 \int f_{\beta/2}(t)\,\tau^{H(u)}_t(K)\dd t\ S(u),
+ \quad S(0)=1,\qquad
+ \widehat f_b(\omega)=\frac{\tanh(b\omega/2)}{b\omega/2}.
+\]
+Here $\tau^D_t=\exp(t\cL_D)$, and the nonnegative unit-mass kernel has all polynomial moments. The identity in \cite[Sec.~4]{four} takes $\Omega_D$ to a scalar times $\Omega_{D+K}$. At a cut, let $F=H_L+H_R$ be obtained by deleting the crossing terms. For its straight transport $G$ to $H$, let $E$ project onto $\cH_L^{\Frob}\otimes\mathbb C\Omega_R$. Then $P_i$ projects orthogonally onto $G\ran E$. All changes here involve bounded sums of one-site and two-site term norms by $\sum l^{1-\alpha}<\infty$.
+
+The two-sided thermal moment for a normalized density $\sigma$ is
+\begin{equation}\label{moment}
+ \Nq_\sigma(v)=\max\big\{\norm{\sigma^{-q}v}_{p_q},\norm{v\sigma^{-q}}_{p_q}\big\},
+ \qquad p_q=(1/2-q)^{-1}.
+\end{equation}
+By \cite[Sec.~14]{four}, for a fixed sufficiently small $q>0$, the following estimates hold uniformly. The norm dominates Hilbert norm. Changes from $\rho$ to the decoupled Gibbs densities (at one or two cuts) cost a constant. Tensoring with a normalized Gibbs vector of an independent factor preserves the norm. The maps $G,G^{-1},P_i,Q_i$ are bounded in both norms and $\Nq_\rho(U(t) A_x\Omega)\le C$. For $P_i$ the proof uses $GE(EG^*GE+1-E)^{-1}EG^*$ and interpolation of the inverse near Schatten 2. For $G$ it uses small imaginary rotations of a bounded number of sites and real evolution at the matching density. We write $\Nq$ for the applicable norm.
+
+We need fluctuations of a time derivative as well as those of the original spin. Here $F$ is any Hamiltonian in the same class, with Gibbs density $\sigma$. Take $X=\sum x_i U_i$ for real $x_i$ and Hermitian one-site contractions $U_i$. Put $Y=\ii[F,X]$.
+\begin{lemma}\label{force}
+There are uniform positive $C,c$ such that
+\[
+ \tr\sigma\,\e^{tY}\le \exp(C t^2\norm{x}_2^2)
+ \qquad (|t|\norm{x}_\infty\le c).
+\]
+In particular $\tr\sigma Y^2\le C\norm{x}_2^2$. For every $M\ge1$,
+\begin{equation}\label{weighted}
+ |Yv|+|vY|
+ \le C \norm{x}_2\big(\sqrt M |v|+\e^{-M}\Nq_\sigma(v)\big).
+\end{equation}
+The same estimates hold for $X-\tr(\sigma X)$ by \cite[Sec.~12]{four}.
+\end{lemma}
+\begin{proof}
+The mean of $Y$ is zero. Taylor expansion of $\e^{\ii tX/\beta}F\e^{-\ii tX/\beta}$ gives $F-tY/\beta$ with an operator norm error at most $Ct^2\norm{x}_2^2$, by bounding the double commutator bond by bond. The Gibbs variational principle gives $\log\tr\exp(\log\sigma+tY)\le Ct^2\norm{x}_2^2$. The tilt comparison in \cite[Sec.~3]{four}, valid for any Hermitian observable by its spectral decomposition, adds at most
+\[
+ \beta\norm{F-(\e^{tY/2}F\e^{-tY/2}+\e^{-tY/2}F\e^{tY/2})/2}
+\]
+to pass to $\log\tr\sigma\e^{tY}$. Here the noncommutativity of terms in $Y$ matters.
+
+Write $F=\sum_e F_e$ on sites and pairs. Put $w_e=\norm{F_e}$ and $u_e=2w_e\sum_{i\in e}|x_i|$. The terms of $Y$ have norms bounded by $u_e$. The incident sums $a_i=\sum_{e\ni i}u_e$ obey $\norm a_2\le C\norm x_2$, $\norm a_\infty\le C\norm x_\infty$ by bounded row and column sums. For two commutators the sum of the norms of the expanded terms is at most
+\[
+ C\sum_f w_f\!\left(\sum_{i\in f}a_i\right)^2+
+ C\sum_e u_e\!\left(\sum_{f:f\cap e\ne\varnothing} w_f\right)
+                  \left(\sum_{i\in e}a_i\right)
+ \le C\norm x_2^2 .
+\]
+These terms allow the second commutator to hit the original support or the first added edge. Thereafter each commutator adds at most one site and costs at most twice the current support size times $\norm a_\infty$. The even Taylor series thus costs at most $Ct^2\norm x_2^2$ under the stated smallness condition. Expansion at zero gives the variance estimate.
+
+For \eqref{weighted} normalize $\norm x_2=1$. The part with $|x_i|>1/\sqrt M$ costs $C\sqrt M$ in operator norm by the incident sum for $F$. For the remainder $Y_0$, take $t=\pm c\sqrt M$ above. At $u\ge K\sqrt M$ the spectral tail probability of $|Y_0|$ is at most $2\exp(Cc^2M-c\sqrt M\,u)$. A spectral projection $R$ satisfies
+\[
+ |Rv|,\ |vR|\le(\tr R\sigma)^q\Nq_\sigma(v)
+\]
+by Schatten H\"older and scalar Jensen on the compression of $\sigma^{2q}$, as in \cite[Sec.~14]{four}. Integrate $2u$ times the squared vector tail, using $|v|$ up to $K\sqrt M$ and choosing $K$ large enough depending on $q$ above it. This proves \eqref{weighted}. The large coefficients were removed before measuring the remainder, without requiring those parts to commute.
+\end{proof}
+
+\sect{4. The infinitesimal transfer estimate}
+For cuts $i<j$ write $A,B,C$ for the consecutive pieces with $m=j-i$ sites in $B$. Write $F=H_A+H_B+H_C$, and let $X,Y,Z$ denote the full $AB,BC,AC$ interactions. Write $G_1$ for the change from $F$ adding $Y$, $G_2$ from $F+Y$ adding $X+Z$, and $G_3$ from $F+X$ adding $Y+Z$. Set
+\[
+ \iota v=v\otimes\Omega_B\otimes\Omega_C,\quad B_0=G_2G_1,\quad C_0=G_3,\quad
+ \mathcal S=\cH_{AB}^{\Frob}\otimes\mathbb C\Omega_C .
+\]
+Thus $\ran P_i=\ran B_0\iota$ and $\ran P_j=C_0\mathcal S$.
+For $W=B_0,C_0$ set
+\[
+ T_W=\cL_H W-W\cL_F=[\cL_F,W]+\cL_{X+Y+Z}W .
+\]
+\begin{proposition}\label{instant}
+The operators $D_i$ are bounded on both norms. Equations \eqref{incl} and \eqref{tails} hold with
+\[
+ g(m)=\min(m^{-s},\sqrt M\,m^{-p}),\qquad a=\e^{-M},\quad M\ge1.
+\]
+For Hilbert norm alone one can take $g(m)=m^{-s}$ and $a=0$.
+\end{proposition}
+
+\paragraph{Bounded derivatives.}
+Write $\partial W=[\cL_F,W]$. This derivation applied to left or right multiplication inserts $\ii[F,\cdot]$. When it hits a rotated bond sum $K$ at a path Hamiltonian $D$ one uses
+\begin{equation}\label{marked}
+ \ii[F,\tau_t^D K]=\tau_t^D(\ii[F,K]+\ii[D-F,K])-\ii[D-F,\tau_t^D K].
+\end{equation}
+Both $K$ and $D-F$ are bounded sums. The expanded $[F,K]$ has bounded sum of norms and supports of size at most three, by the incident norm bound. Real rotations at their own density are isometries. For the thermal weights use the small imaginary-time bounds of \cite[Secs.~10,14]{four} on at most three sites, changing density before and after each rotation. Left and right multiplication by every marked sum in \eqref{marked} is uniformly bounded on both norms. Differentiating the transport equation by $\partial$ inserts a single differentiated generator between partial transports. Inverting uses $\partial(G^{-1})=-G^{-1}(\partial G)G^{-1}$. This bounds $T_W$ and the analogous expression at a single cut. At one cut $[\cL_F,E]=0$, so applying $\partial$ to the orthogonal projection formula in Section 3 gives bounded $\partial P_i$. For adjoint factors use $\partial(G^*)=(\partial G)^*$ and the adjoint multiplication formula, with the same weighted bounds. The inverse is bounded on both norms by the inverse estimate there. Adding the bounded crossing commutator gives the claim for $D_i$.
+
+\paragraph{Removing the centered direct interaction.}
+The following argument treats $m$ large. Bounded distances follow by increasing constants. Split $Z=Z_L+Z_R+E_0$ by centering both factors of each product term in their respective decoupled Gibbs states. Assign the scalar to $Z_L$. The two fields act on $A,C$ respectively. For a fixed Hermitian basis pair,
+\[
+ E_0=\sum_{a\in A,c\in C} M_{ac}
+   (U_a-\wt{U_a}_A)(V_c-\wt{V_c}_C),\qquad
+ |M_{ac}|\le C|a-c|^{-\alpha}.
+\]
+There are boundedly many basis pairs. For either left or right multiplication by $E_0$ or $\ii[F,E_0]$, acting on $\iota v$, the Hilbert norm is at most
+\begin{equation}\label{small}
+ C\min\left\{m^{-s}|v|,\ %
+      m^{-p}\big(\sqrt M |v|+\e^{-M}\Nq(v)\big)\right\}.
+\end{equation}
+Indeed the covariance form of the $C$ factors, either centered spins or their derivatives, is bounded on $\ell^2$ by Lemma~\ref{force}. For complex coefficients split real and imaginary parts before estimating norms, then extend the Gram bound to vector coefficients. The derivative hits just one side at a time. The squared norms of the column coefficient vectors sum to at most $C\sum_{l>m}l^{1-2\alpha}\le Cm^{-2p}$. Apply \eqref{weighted} on $A$ and sum in squares. Alternatively the sum of squared column $\ell^1$ norms is at most $C\sum_{k\ge m} k^{2-2\alpha}\le Cm^{-2s}$ and each differentiated spin has bounded norm. This proves \eqref{small}.
+
+Both removed operators have bounded total term norms and incident norm at each site $O(m^{-p})$. For the derivative, summing over the extra edge of $F$ at an old site costs a constant. At a new site use convolution with the summable incident kernel. Scalar pieces have zero commutator.
+
+\paragraph{Why the replacement works inside a product.}
+We give the details for the three words
+\begin{equation}\label{words}
+ C_0^{-1}B_0\iota,\qquad C_0^{-1}T_{B_0}\iota,\qquad
+ C_0^{-1}T_{C_0} C_0^{-1}B_0\iota .
+\end{equation}
+Let $\mathfrak e(v)=g(m)|v|+a\Nq(v)$. Replacing $Z$ by $Z_L+Z_R$ everywhere in any word changes its value on $v$ by at most $C\mathfrak e(v)$. To see this, expand each marked generator by \eqref{marked}. Multiplication by a removed sum, commuted past a rotated bounded sum of terms on at most three sites, costs $C(1+|t|)^k m^{-p}$ in ordinary norm by the polynomial real-time locality estimate of \cite[Secs.~4--5]{four}. The support-size extension follows by expanding a three-site term in a fixed product basis and applying the product rule. The same argument applies after finitely many successive rotations. The bound uses the largest incident weight of the removed sum and the bounded total weight of the tested sum.
+
+Commute a removed multiplication through partial transports by integrating this commutator against the kernel and along the path. A marked insertion is a finite sum of products or integrals of the bounded multiplications just described. For a rotated removed sum, move its free real rotations to the right by factoring each evolution as a bounded perturbation of the free evolution. Commuting through that perturbation costs at most a further polynomial in the duration, by Duhamel with unitary partial propagators. The last free rotation preserves both norms of the input on $\ran\iota$. Thus \eqref{small} holds inside these words with an extra $Cm^{-p}|v|$ and polynomial factors in the finitely many integration times. This is the restricted-input argument of \cite[Sec.~5]{four}, now including a single mark.
+
+More explicitly, varying the transport uses variation of constants. Changing the Hamiltonian in a rotation of a bounded term sum costs $O((1+|t|)^k m^{-p})$ by the same commutator estimate. Changing its argument in \eqref{marked} inserts $[F,E_0]$, $E_0$, or commutators of $E_0$ with bounded sums. The last term of \eqref{marked} can also be expanded as two products. In each case either the commutator estimate applies or one removed multiplication is inserted. All polynomial factors are integrable. This argument uses no time derivative of the finite-step inequality.
+
+\paragraph{Separating the remaining terms.}
+Let $L_b,R_b$ denote the left and right parts of the transport $B_0$ after replacement and separation. Use $L_c,R_c$ for $C_0$. The left changes, written as additions to $F$, are
+\[
+ L_b:\ 0\to X+Z_L,\qquad L_c:\ X\to X+Z_L .
+\]
+The right changes are
+\[
+ R_b:\ 0\to Y\to Y+Z_R,\qquad R_c:\ 0\to Y+Z_R .
+\]
+Thus $L_b,L_c$ act on $AB$ and $R_b,R_c$ on $BC$. The left incident sums are at most $C k(u-i)$ at site $u$, and the right ones at most $C k(u-j)$, where $k(x)=(1+|x|)^{-p}$. A mark $[F,\cdot]$ preserves these envelopes by convolution, since $k*k\le Ck$. Therefore a commutator of a left and a right term sum, each possibly rotated and one possibly marked, costs $O(m^{-p})$ times a polynomial in the rotation times. This follows by summing the same locality bound against the two envelopes as in \cite[Sec.~13]{four}.
+
+In a left rotation omit the right change by Duhamel, and conversely. In \eqref{marked} also omit the opposite change in $D-F$ by this commutator bound. Integrating commutators between the two partial transports separates each into a product with the left factor first, up to $O(m^{-p})$ in operator norm. For $\partial G$ use its single-insertion formula and move the inserted left or right generator to its respective group. This proves the same comparison for the differentiated products by explicit insertion, including inverse factors. In particular, writing $K_L=X+Z_L$ and $K_R=Y+Z_R$, the separated form of $T_W$ is
+\[
+ (\partial L_w+\cL_{K_L} L_w)R_w+
+ L_w(\partial R_w+\cL_{K_R}R_w),\qquad w=b,c .
+\]
+
+All three words in \eqref{words} now land in $\mathcal S$ up to $C\mathfrak e(v)$. To check this, move left factors ahead of right factors. Both $R_b$ and $R_c$ take the Gibbs line of $H_B+H_C$ to the Gibbs line of $H_B+H_C+K_R$. Hence $R_c^{-1}R_b$ preserves the initial line. Moreover $\partial R_w+\cL_{K_R}R_w$ kills that line, by stationarity before and after the change. In the third word its input on the right is already on the line after $R_c^{-1}R_b$. The other factors act on $AB$ alone. This reasoning uses coincidence on one line only.
+
+\paragraph{Returning to the orthogonal projections.}
+The representation $P_i u=B_0\iota v$ obeys $|v|\le C|u|$, $\Nq(v)\le C\Nq(u)$ by the bounded inverses and product property. The first word gives the required bound on $Q_j P_i$. For the second word use
+\[
+ Q_jD_i P_i u=Q_j Q_i T_{B_0}\iota v .
+\]
+Indeed $\cL_F$ preserves $\ran\iota$. The contribution of $Q_j T_{B_0}\iota$ is bounded by the second word, and that of $Q_jP_i T_{B_0}\iota$ by the first estimate. Also $Q_jD_iQ_i=Q_jP_iD_iQ_i$ because $D_i$ is off diagonal at $P_i$.
+
+Finally $D_jQ_jP_i u$ is small by the first bound. Since $\cL_F$ preserves $\mathcal S$,
+\[
+ D_j P_j P_i u=Q_j T_{C_0}C_0^{-1}P_jP_i u .
+\]
+Remove $P_j$ on the right at the cost already estimated and apply the third word. This proves Proposition~\ref{instant} in both norms as specified by \eqref{tails}. In particular the small output is estimated in Hilbert norm.
+
+\sect{5. From the derivative to a fixed tolerance}
+For $s>1$ take the pure power estimate in Lemma~\ref{summation}. For general $s$, take $M=K\log(\e+n)$ with $K$ larger than the fixed polynomial exponent in \eqref{sum}. The error stays bounded on the physical orbit. Moreover
+\[
+ \sum_{l\ge1}\min(l^{-s},\sqrt M\,l^{-p})
+ \le \sum_{l\le M}l^{-s}+C\sqrt M\,M^{1-p}
+ \le C W_s(M) .
+\]
+This proves Theorem~\ref{speed}. The use of the larger radius in Section 2 saves a second logarithm at $s=1$.
+
+For Hermitian probes at distance $r$, orient the chain from $x$ to $y$ and take the cuts with offsets $m,\ldots,2m-1$, $m=\lfloor r/4\rfloor$. For large $r$, suppose a subset $I_*$ of at least $\eta r$ of those cuts satisfies $\sum_{i\in I_*}|\dot q_i|\le V$ throughout the time interval in use. By the entry estimate of \cite[Sec.~7]{four}, $q_i(0)\le Cr^{-2p}$. Thus at any given $t$ some such cut satisfies
+\[
+ q_i(t)\le Cr^{-2p}+V|t|/(\eta r).
+\]
+The filtered single-site probe estimate of the same section gives, at a fixed frequency cutoff $R_0$,
+\[
+ \norm{\rho^{1/4}[\tau_t^H(A_x),B_y]\rho^{1/4}}_2
+ \le C/R_0+C(R_0)\big(r^{-p}+\sqrt{q_i(t)}\big).
+\]
+One first fixes $R_0$ for the tolerance, then takes $r$ large and $V|t|/r$ small. Bounded distances follow by the incident norm bound on $[H,A_x]$. Consequently \eqref{main} gives the window $c_\varepsilon r/W_s(\log(\e+r))$. This recovers the time order of \cite[Sec.~14]{four} by a stronger instantaneous assertion. The power decay there uses an additional argument. The high-temperature estimate in \cite{five} for a different projection gives a smaller loss at equality.
+
+
+\sect{6. Estimates independent of the chain length}
+There are two ways to retain information on the actual input. One counts the cuts that contribute. The other uses the distance a local preparation can have reached by time $t$.
+
+\begin{proposition}\label{participation}
+Let $F_i=|\dot q_i(t)|$ at a fixed time.
+For every set $S$ of $k\ge1$ cuts, consecutive or otherwise,
+\begin{equation}\label{rank}
+ \sum_{i\in S} F_i\le C W_s(\log(\e+k)).
+\end{equation}
+For each fixed $b>1$ one has $\sum_i F_i^b\le C_b$ simultaneously for all times and chain lengths. More precisely, if $V=\sum_{i\in S}F_i>0$, $\pi_i=F_i/V$ and $\mathsf H=-\sum_{\pi_i>0}\pi_i\log\pi_i$, then
+\begin{equation}\label{entropy}
+ V\le C W_s(1+\mathsf H).
+\end{equation}
+For a single-site preparation and all cuts ahead of the site,
+\begin{equation}\label{time}
+ \sum_{i\ge x} F_i\le C W_s(\log(\e+|t|)).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Enumerate $S$ in spatial order and apply Lemma~\ref{summation} to this new list with $M=K\log(\e+k)$. Physical separations dominate the differences of the new indices. All hypotheses hold with the same constants, including \eqref{incl}. This gives \eqref{rank}. The $k$th largest term is at most $CW_s(\log(\e+k))/k$ and its $b$th power is summable. For the entropy bound at least half the mass has $\log(1/\pi_i)\le 2\mathsf H$ by Markov's inequality, with the case $\mathsf H=0$ immediate. There are at most $\e^{2\mathsf H}$ such indices. Apply \eqref{rank} to them.
+
+For \eqref{time} take $T=2+|t|$, and $D=\lceil C_0 T^a\rceil$ with $a>\max(1,1/(p-1))$. Sum up to $D$ by \eqref{rank}. At larger distance $l=i-x$, use a cut halfway from the site to $i$. The entry estimate and the physical transfer estimate in \cite[Secs.~7,14]{four} give
+\[
+ |Q_i z(t)|\le C T\sqrt{\log(\e+l)}\,l^{-p}+Cl^{-4}.
+\]
+For $|t|\le1$ use the mixed single-step estimate of that reference. Otherwise the condition $l\ge C |t| W_s(\log(\e+l))$ holds by increasing $C_0$. The derivative vector satisfies $|\dot z(t)|=|[H,A_x]\Omega|\le C$. Thus $F_i\le 2 |Q_i z(t)|\,|\dot z(t)|$, and the tail costs at most $C(1+T D^{1-p}\sqrt{\log(\e+D)})\le C$.
+\end{proof}
+
+For the smoothed score one can remove the volume dependence without invoking finite-time propagation. With a fixed $\delta>0$, let $k$ count the cuts ahead of $x$ with $q_i(t)\ge\delta^2$. Freeze this set at time $t$, integrate \eqref{rank} for that very set, and use the summable initial probabilities. Then $k\delta^2\le C+C|t|W_s(\log(\e+k))$. The elementary bound $W_s(\log(\e+k))\le C\sqrt{1+k}$ first gives $k\le C_\delta(1+|t|)^2$. Substitution improves this to $k\le C_\delta(1+|t|)W_s(\log(\e+|t|))$. Applying \eqref{rank} once more bounds the score derivative by the right side of \eqref{time} times a threshold-dependent constant. This improves the dependence on volume at fixed time. A time growing proportionally to $r$ still leaves the same loss.
+
+\sect{7. Strict linear propagation with spatially separated dense interactions}
+A useful consequence distinguishes a long, dense set of bonds near a cut from one elsewhere. Assume the Hamiltonian is a sum of a background with exponent $\lambda>5/2$ and an additional family with exponent $\alpha>2$. Both envelopes have fixed constants. Use this decomposition throughout the cut construction, and replace $\alpha$ in auxiliary estimates by $\min(\alpha,\lambda)$ if necessary.
+\begin{theorem}\label{intermittent}
+Fix $\eta>0$ and $\kappa>1/(2(\alpha-2))$ for $2<\alpha\le5/2$. Suppose for every sufficiently large probe separation $r$ at least $\eta r$ middle cuts are crossed by no additional bond of length less than
+\[
+ R=(\log(\e+r))^\kappa .
+\]
+Then the sum of absolute currents over those cuts is uniformly bounded for all real times on the physical orbit. In particular the strict linear window of PC-2714 holds for this family at every fixed positive temperature.
+\end{theorem}
+\begin{proof}
+Take $M=K\log(\e+r)$ as above. If either endpoint of a buffer of length $l$ is a counted cut, every additional direct bond from $A$ to $C$ has length at least $\max(l,R)$. In \eqref{small} use the pure estimate for the background and the moment estimate for the additional part. The column square sum of the latter is at most $C\max(l,R)^{-2p}$ by counting crossing bonds. The incident and separation errors remain $O(l^{-p})$. Thus \eqref{tails} for these pairs holds with
+\[
+ g_*(l)=l^{3/2-\lambda}+l^{-p}+\sqrt M\,\max(l,R)^{-p}
+ \le C l^{-1-\nu}
+\]
+for some fixed $\nu>0$. Indeed one can choose $1+\nu<\min(\lambda-3/2,p-1/(2\kappa))$. There is no such assumption for two uncounted cuts.
+
+Here is a summation argument that avoids testing those pairs. At length $N$ choose $b=\lfloor\sqrt N\rfloor$ and pack $k\ge c\sqrt N$ disjoint strips of radius $b$ in the middle third, for $N$ above a fixed threshold. One strip contains at most a $1/k$ fraction of the actual sum of absolute currents. Discard it for this split. Use its center $j$ to compress the two remaining parts as in Section 2. For the left use $Q_jD_i$ paired with the original or compressed vector and for the right use $D_iP_j$. Both test a counted $i$. Summing the errors for distances at least $b$ costs
+\[
+ C N^{-\nu/2}|v|^2+C N\e^{-M}|v|\Nq(v).
+\]
+To bound the parent, multiply the two child bounds and this error by $(1-1/k)^{-1}$. Along every branch the product of these factors stays bounded since the lengths decrease geometrically and $\sum N^{-1/2}$ stays bounded above the stopping scale. The same holds for the sum of $N^{-\nu/2}$. Squared norms add at each split. The final exponential error is controlled as in Lemma~\ref{summation}. Section 5 concludes the proof.
+\end{proof}
+
+\paragraph{An example with arbitrarily large coherent blocks.}
+For each dyadic $L\ge L_0$, permit arbitrary extra bonds of lengths $[L,2L)$ inside intervals of length $4L$ with starting sites separated by at least $L^{1+\xi}$ at that scale, $\xi>0$. Allow arbitrary overlap between scales. In any route of length $r$ the removed cuts for $L<R$ number at most
+\[
+ C r\sum_{L\ge L_0\ {\rm dyadic}} L^{-\xi}+C R .
+\]
+Choose $L_0$ large. The hypothesis follows since $R=o(r)$. In one such interval a rectangular subfamily of order $L$ senders and $L$ receivers can have equal positive coefficients of order $L^{-\alpha}$. Its $\ell^\infty$ to $\ell^2$ norm has order $L^{3/2-\alpha}$, precluding any uniform faster power for the worst cut at that scale. The background may include noncommuting fields and interactions between every pair. The criterion imposes no local conservation law.
+
+\sect{8. The signed threshold current can diverge on extended inputs}
+Use the exact transition of the formal reduction,
+\[
+ f_\delta(u)=\delta\,\psi\big((u-\delta^2)/(3\delta^2)\big),
+ \qquad
+ \psi(w)=\frac{b(w)}{b(w)+b(1-w)},\quad
+ b(w)=\begin{cases}\e^{-1/w}&w>0,\\0&w\le0.\end{cases}
+\]
+Its derivative is strictly positive in the open transition interval.
+\begin{theorem}\label{lower}
+Let $2<\alpha\le5/2$, $J=1$, $\beta>0$, and $\delta=1/3$. There are commuting Ising chains with probe separation $r\to\infty$ and trace-zero Hermitian unitaries $X$ such that $\Nq_\rho(X\Omega)$ is uniformly bounded, yet for $z(t)=U(t)(X\Omega)$ and the middle cuts $I$ of Section 5,
+\[
+ \frac{\dd}{\dd t}\sum_{i\in I} f_\delta(q_i(t))\ \ge\
+ \begin{cases}
+ c(\log r)^{5/2-\alpha}, & \alpha<5/2,\\
+ c\sqrt{\log\log r},&\alpha=5/2 .
+ \end{cases}
+\]
+This holds from $t=0$ up to a time tending to infinity. The $X$ here are extended initial observables. For the same interactions, true single-site inputs have uniformly bounded total variation speed.
+\end{theorem}
+\begin{proof}
+We adapt the first-selected-cell construction of \cite[Sec.~5]{five}. The projection and the nonlinear threshold require a separate computation. Let $u$ be large, $L=\lceil\sqrt u\rceil$ and $K=4\cdot 2^u$. Put $m=2uK$, $r=4m$, $x=0$, $y=r$. Fill the $m$ sites starting at $m$ with $K$ consecutive independent cells of length $2u$. All other sites are free. In each cell number the senders $A_i$ leftwards from the interface and receivers $C_j$ rightwards. Use Pauli matrices and set
+\[
+ H_{\rm cell}=\sum_{i=1}^u\sum_{j=L}^u(i+j-1)^{-\alpha} Z_{A_i}Z_{C_j},\quad
+ b_j=\mathbf 1_{j\ge L}\sum_{i=1}^u (i+j-1)^{-\alpha},\quad
+ D^2=\sum_{j=1}^u j^2 b_j^2,\quad \theta_j=\eta j b_j/D .
+\]
+The small constant $\eta>0$ will be fixed independently of $u$. A cell qualifies when all sender signs agree. Its Gibbs probability $p_0=(1+o(1))2^{1-u}$ since $\sum b_j=O(L^{2-\alpha})=o(1)$. Let $E_h$ project onto the event that $h$ is the first qualifying cell, and $E_*$ onto no qualification. In cell $h$ put $V_h$ equal to the simultaneous sender flip times $\exp(-\ii Z_{A_1}\sum_j\theta_j Z_{C_j})$ on its right. Set
+\[
+ X=\sigma_x^x\left(E_*+\sum_{h=1}^K E_h V_h\right)
+\]
+where the first factor flips the free tag at $x$. Each flip preserves the selection and reverses its phase, so $X$ is a Hermitian unitary. Its trace vanishes. It permutes basis vectors up to phases and changes energy by at most $2\sum b_j$, so $\norm{\rho^{-q}X\rho^q}\le C$. This and Schatten H\"older give the asserted moment bound.
+
+For a diagonal Hamiltonian the straight transport is multiplication on both sides by $\exp(-\beta K_i/4)$ where $K_i$ is the crossing sum. Its range at a cut decomposes into orthogonal matrix-entry sectors indexed by the flipped sites, since only diagonal entries on the omitted suffix occur. A flip on an omitted site gives zero projection. When all of the selected cell is retained the corresponding component already lies in the range. The no-selection component has only the tag flip and is stationary.
+
+Consider the cut after all senders and the first $k$ receivers of cell $h$, $0\le k<u$. Fix retained row and column indices in the selected sector. All crossing energies cancel between the two indices in the congruence since the sender signs reverse. The line in the omitted receivers is therefore the normalized identity, tensored with the future Gibbs vector. The original vector in a single omitted receiver has entries proportional to
+\[
+ \exp\!\big(-\beta s_0 b_j z/2-\ii s_0(\theta_j+2t b_j)z\big),
+ \qquad z=\pm1,\quad s_0=\pm1 .
+\]
+Its normalized squared projection on that line is exactly
+\begin{equation}\label{factor}
+ R_j(t)=\frac{\cosh(\beta b_j)+\cos(2\theta_j+4t b_j)}
+                    {2\cosh(\beta b_j)} .
+\end{equation}
+The weight of this branch is $w_h=p_0(1-p_0)^{h-1}$. Its contribution to $q_i$ is $w_h(1-\prod_{j>k}R_j(t))$. All other contributions at this cut are stationary. Cuts elsewhere within the sender portions have stationary contributions from every branch.
+
+For $0\le t\le c_0 L^{\alpha-3/2}$, $\sum_j(\theta_j+2tb_j)^2\le 2\eta^2+C c_0^2$. Since $\sum b_j^2=o(1)$, taking both constants small makes every product at least $3/4$ for large $u$, by bounding the sum of $1-R_j$. Also $-R'_j(t)\ge c b_j\theta_j$. All derivatives of the $q_i$ are nonnegative.
+
+It remains to keep the nonlinear weight positive. The stationary future branches contribute exactly $(1-p_0)^h-(1-p_0)^K$. The stationary no-selection component contributes between zero and $(1-p_0)^K$. Thus throughout the receiver part,
+\[
+ (1-p_0)^h-(1-p_0)^K\le q_i(t)\le (1-p_0)^h+w_h .
+\]
+Take all $h$ for which $(1-p_0)^h\in[1/4,3/10]$. Their total $w_h$ is bounded below, since adjacent terms differ by $w_h\le p_0\to0$ and $(1-p_0)^K\to\e^{-8}$. For these cells $q_i(t)$ stays in $[0.24,0.31]$, a compact subinterval of $(1/9,4/9)$. Hence the smoothed derivative summed over the middle cuts is at least
+\[
+ c\sum_{j=1}^u j b_j\theta_j=c\eta D,\qquad
+ D^2\asymp\sum_{j=L}^u j^{4-2\alpha}.
+\]
+Now $\log r\asymp u$, proving the two claims. In particular the power in Theorem~\ref{speed} for $s<1$ is sharp in the extended class.
+
+For a true single-site input and mutually commuting terms, at each cut split the incident terms at $x$ into a retained sum and a crossing sum. All nonincident terms drop out of the Heisenberg action on $A_x$. Evolution by the retained sum preserves $\Omega$ and commutes with the crossing transport, so it preserves $\ran P_i$ and the complementary space. Only the incident crossing sum affects $q_i(t)$ for cuts on the route. Its norm bounds $|\dot q_i|$ up to a factor four for unit inputs. Summation costs at most $4J\sum_{l\ge1} l^{1-\alpha}$. This also explains why the constructed large derivative does not answer the original single-site question.
+\end{proof}
+
+\sect{9. How distributed would a violation have to be?}
+For actual single-site preparations, put $B_x=\norm{[H,A_x]}$. For any cut, even one defined by an arbitrary fixed orthogonal projection, the two complementary squared norms sum to a constant along the orbit. Differentiating each and taking the smaller bound gives
+\[
+ |\dot q_i|\le 2 B_x\min(|P_i z|,|Q_i z|),\qquad
+ B_x\le 2J+4J\sum_{l\ge1}l^{-\alpha}.
+\]
+The Lean theorem \texttt{physical\_flux\_bound} checks this estimate independently of the thermal tail argument.
+
+Suppose a single-site pair of Hermitian unit probes at distance $r$ reaches symmetric commutator norm at least $\varepsilon$ at time $\zeta T$, where $\zeta=\pm1$ and $T>0$. Fix the cutoff of Section 5, then choose $\delta>0$ sufficiently small. For all sufficiently large $r$, every middle cut has $q_i(0)\le\delta^2$ and $q_i(\zeta T)\ge4\delta^2$ by the entry and readout estimates. Define
+\[
+ a_i(u)=\max\{0,\zeta f_\delta'(q_i(\zeta u))\dot q_i(\zeta u)\},\qquad
+ A(u)=\sum_{i\in I}a_i(u),\quad 0\le u\le T .
+\]
+Integration gives $\int_0^T A(u)\dd u\ge\delta\lfloor r/4\rfloor$. By \eqref{rank}, $A(u)\le C_\delta W_s(\log(\e+r))$. Consequently a set of times of measure at least $c_\varepsilon r/W_s(\log(\e+r))$ has $A(u)\ge c_\varepsilon r/T$. At each such time let $k$ be the least number of indices carrying half of $A(u)$. Another application of \eqref{rank} gives, whenever $r/T$ is large enough,
+\[
+ k\ge
+ \begin{cases}
+ \exp\big(c_\varepsilon(r/T)^{1/(1-s)}\big),&s<1,\\
+ \exp\big(\exp(c_\varepsilon r/T)\big),&s=1.
+ \end{cases}
+\]
+This necessary condition excludes a mechanism that obtains a macroscopic violation from occasional large rates at a few cuts. It does not exclude simultaneous small currents on many cuts.
+
+\sect{10. Scope and verification}
+For \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-2714}{PC-2714}, the remaining general case is $2<\alpha\le5/2$. The upper estimate controls absolute derivatives, without cancellations. The example shows that a proof of a uniform signed bound using only the two-sided moment, the spectrum of the insertion and the choice of middle cuts would fail. A bound using the actual local preparation, or one integrated along the trip, could still suffice.
+
+The Lean supplement checks the derivative-to-score estimate, a disjoint-strip recursion with a supplied error budget, the implication from that recursion on the physical orbit to the requested time window, the window-energy average and a two-radius inequality. The thermal estimates, construction of the budgets, asymptotic summations and example here are analytical arguments. The supplement does not certify the full conjecture.
+The finite checks integrate the transport matrix equation on four noncommuting spins and form the orthogonal projections by QR factorization. A separate calculation projects the selected flip in a cell of four senders and four receivers onto transported matrix units. The entries are absolute errors, except for the inclusion defect $\max_{i<j}\norm{Q_j P_i}_{\Frob}$, which shows that these test projections are genuinely nonnested.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\hline
+$\beta$ & Inclusion defect & Flux derivative & Factor \eqref{factor} product & Cell derivative\\
+\hline
+0.41 & 0.00292 & $2.92\cdot10^{-13}$ & $3.33\cdot10^{-16}$ & $4.44\cdot10^{-11}$\\
+1.70 & 0.04106 & $4.36\cdot10^{-12}$ & $4.44\cdot10^{-16}$ & $1.63\cdot10^{-11}$\\
+4.00 & 0.2006 & $1.91\cdot10^{-12}$ & $3.33\cdot10^{-16}$ & $1.33\cdot10^{-11}$\\
+\hline
+\end{tabular}
+\end{center}
+Both derivative tests use centered differences with step $10^{-5}$. They check identities at finite sizes only. OpenAI Codex assisted with the derivations, formalization, writing and verification.
+
+\begin{thebibliography}{9}\small
+\bibitem{four} Z. Zhang, \emph{Thermal light cones from dressed cuts in long-range quantum spin chains}, research note 4, accompanying manuscript. Sections 3--7, 10, 12--14.
+\bibitem{five} Z. Zhang, \emph{Motion of an operator front in a thermal spin chain with long-range interactions}, research note 5, accompanying manuscript. Sections 1, 4 and 5.
+\bibitem{formal} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/tree/4f7312ed306e13bb0433d8456fd247779546adb6}{PC-2714 Lean supplement}, in particular \texttt{Current.lean.inc} and \texttt{Drift.lean.inc}. See also \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/935}{Physics Commons issue 935}.
+\end{thebibliography}
+\end{document}

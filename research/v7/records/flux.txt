@@ -1,0 +1,7 @@
+dense beta 0.41, Gibbs 3.74e-15, derivative 2.92e-13, off-diagonal 3.98e-15, inclusion defect 0.002919
+cell u 4, beta 0.41, factor 3.33e-16, derivative 4.44e-11
+dense beta 1.70, Gibbs 3.66e-14, derivative 4.36e-12, off-diagonal 4.79e-15, inclusion defect 0.04106
+cell u 4, beta 1.70, factor 4.44e-16, derivative 1.63e-11
+dense beta 4.00, Gibbs 2.15e-13, derivative 1.91e-12, off-diagonal 2.67e-15, inclusion defect 0.2006
+cell u 4, beta 4.00, factor 3.33e-16, derivative 1.33e-11
+Finite checks passed.

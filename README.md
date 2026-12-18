@@ -1,8 +1,16 @@
 # PC-2714 · Thermal propagation in one-dimensional spin chains
 
-Zongzheng Zhang · Tsinghua University · 14 December 2026
+Zongzheng Zhang · Tsinghua University · 18 December 2026
 
 **Partial analytical result.** For arbitrary interactions the unrestricted linear window at 2 < α ≤ 5/2 remains open here. There is no completed proof of the registered Lean theorem. The [local checker](check_output.txt) reports valid=false because Solution.lean is absent. It did not inspect the mathematics in the PDFs. Independent mathematical review is requested.
+
+## Instantaneous flow across thermal cuts · 18 December
+
+[Research note 7](research/v7/output/pdf/thermal-current-v7.pdf) · [Verification map](research/v7/ProofGuide.md) · [Matrix checks](research/v7/checks/flux.py) · [中文摘要](research/v7/README.md)
+
+For the dressed crossing probabilities $q_i$ at fixed positive temperature, note 7 estimates $\sum_{i\in S}|\dot q_i(t)|$ for any $k$ cuts. The bound is constant for $\alpha>5/2$, of order $1+\log\log(e+k)$ at equality, and of order $[\log(e+k)]^{5/2-\alpha}$ below it. In particular $\sum_i|\dot q_i(t)|^b$ is uniformly bounded for each fixed $b>1$. Section 7 gives a strict linear window under a spatial sparsity condition. The obstruction in Section 8 uses an extended initial observable. It leaves the single-site problem open.
+
+These analytical results supplement the [AI-checked partial submission](https://github.com/OpenRSI-Foundation/physics-commons/issues/935). They have not been independently reviewed. The three files in the accepted submission directory remain unchanged.
 
 ## Lean supplement
 
@@ -14,7 +22,7 @@ The [Gibbs transport theorem](formal/src/Gibbs.lean.inc) now constructs the same
 
 For $\alpha>2$ there are two sufficient routes to a linear window. The [short-time estimate](formal/src/Step.lean.inc) tests every input in a dressed cut subspace. The [single-site criterion](formal/src/Drift.lean.inc) instead tracks physical one-site orbits. Its [signed derivative formula](formal/src/Current.lean.inc) is proved. A size-independent bound on the required growth remains open for arbitrary noncommuting interactions. See [Sections 5 and 6](formal/ProofNotes.md) for the hypotheses and a limitation of the all-input test.
 
-The [audit](formal/records/lean.txt) covers 257 named theorems checked with Lean 4.35.0 and Mathlib v4.35.0, including 65 added since the [first formal release](https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/tree/86c6eaf0c7026fb0b563f2df49ac67cc31b68a1c/formal). The three PDFs in `submission/` are unchanged.
+The [audit](formal/records/lean.txt) covers 278 named theorems checked with Lean 4.35.0 and Mathlib v4.35.0. The 21 additions include an unconditional [one-cut speed bound](formal/src/Orbit.lean.inc), [window estimates](formal/src/Window.lean.inc), and a [conditional reduction](formal/src/FluxTree.lean.inc) that requires a uniform bound on the costs of a recursive splitting procedure.
 
 ## Results for arbitrary allowed couplings
 
@@ -36,7 +44,7 @@ The comparison uses the bound stated in that issue. Neither priority nor accepta
 
 ## Checks and development
 
-Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the 15 diagnostics from the three research snapshots and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Each snapshot includes its original supplementary Lean files, recorded results and reproduction instructions. These modules prove individual lemmas under explicit hypotheses.
+Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the diagnostics from all four research snapshots and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Note 7 uses the shared formal directory. The earlier snapshots preserve their original supplements. These modules prove individual lemmas under explicit hypotheses.
 
 [Work log](log.md) · [Selected redacted development record](trace/README.md) · [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2714)
 

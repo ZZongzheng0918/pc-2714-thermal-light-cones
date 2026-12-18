@@ -17,3 +17,7 @@ The [new formalization](formal/README.md) proves a polynomial window for general
 ## Gibbs transport and the single-site criterion, 14 December 2026
 
 The [second Lean supplement](formal/README.md) adds 65 named theorems. It constructs the Gibbs transport for all positive inverse temperatures and gives a [conditional reduction](formal/src/Drift.lean.inc) using only physical single-site trajectories. The [current formula](formal/src/Current.lean.inc) identifies the signed quantity to estimate. A uniform bound in general noncommuting chains remains unproved. The [257-theorem audit](formal/records/lean.txt) and [finite tests](formal/records/transport.txt) are separate from the official full-solution checker. No change was made to the submission directory.
+
+## Instantaneous flow, 18 December 2026
+
+[Note 7](research/v7/output/pdf/thermal-current-v7.pdf) treats derivatives of dressed cut probabilities. The [verification map](research/v7/ProofGuide.md) separates analytical estimates from the 21 new formal theorems. The [combined audit](formal/records/lean.txt) covers 278 theorems. The original three submission files and the full-task checker output are unchanged.

@@ -1,13 +1,18 @@
 # PC-2714 · Lean supplement
 
-Zongzheng Zhang · Tsinghua University · 14 December 2026
+Zongzheng Zhang · Tsinghua University · 18 December 2026
 
 [Proof guide](ProofNotes.md) · [中文说明](README.zh-CN.md) · [Axiom audit](records/lean.txt) · [Finite checks](records/examples.txt) · [Transport checks](records/transport.txt) · [Issue #935](https://github.com/OpenRSI-Foundation/physics-commons/issues/935)
 
-This supplement checks 257 named theorems in Lean 4.35.0 with Mathlib v4.35.0. The registered linear-window problem remains open in this formalization. See the [development record](../trace/lean.md) for scope and limitations.
+This supplement checks 278 named theorems in Lean 4.35.0 with Mathlib v4.35.0. The registered linear-window problem remains open in this formalization. See the [development record](../trace/lean.md) for scope and limitations.
+
+The [new verification map](../research/v7/ProofGuide.md) identifies each of the 21 additions and the remaining hypotheses.
 
 | Result | Where to read it |
 |---|---|
+| Single-site velocity and complementary cut probabilities | [Orbit](src/Orbit.lean.inc) |
+| Splitting and two-radius estimates | [Strip](src/Strip.lean.inc) and [Window](src/Window.lean.inc) |
+| A sufficient tree estimate for a uniform current | [FluxTree](src/FluxTree.lean.inc) |
 | A polynomial window for arbitrary allowed interactions at fixed tolerance | [power_window](src/Power.lean.inc) and [thermal_mesh](src/Mesh.lean.inc) |
 | Uniform locality for cut generators integrated against a fixed integrable kernel | [averaged_locality](src/Average.lean.inc) |
 | Exact modular filter and output identity | [smear_pass](src/Gaussian.lean.inc) and [chart_kill](src/Probe.lean.inc) |

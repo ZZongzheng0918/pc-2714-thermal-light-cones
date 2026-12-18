@@ -15,3 +15,12 @@ This is a retrospective technical summary of work on 14 December 2026. It supple
 8. The [time-averaged test](../formal/src/TimeAverage.lean.inc) recovers a uniform short-time bound by splitting the unitary evolution. As [the block example](../formal/ProofNotes.md) illustrates, averaging still permits highly polarized inputs that obstruct the desired exponent for the natural decomposition. A separate [signed score](../formal/src/Drift.lean.inc) uses only actual one-site trajectories. The [instantaneous rate](../formal/src/Current.lean.inc) has a checked formula. A bound independent of chain length has yet to be proved in general.
 9. In the numerical sector test the dressed matrix unit and the physical single-site probe initially shared a Gibbs weight. Correcting the initial data separately recovered the analytical sector formula. A noncommuting example checked the transport sign and a nine-site example checked the rate against centered differences at positive and negative times. See the [test code](../formal/transport_checks.py) and [record](../formal/records/transport.txt).
 10. The [combined audit](../formal/records/lean.txt) now covers 257 theorems. The registered theorem is still open in Lean. The original checker verdict applies to the three unchanged manuscripts.
+
+## Supplement of 18 December 2026
+
+This is a retrospective summary. OpenAI Codex assisted with the analysis, implementation and checks.
+
+1. The velocity estimate for the physical one-site orbit and a bound using both complementary projections were checked in [Orbit](../formal/src/Orbit.lean.inc).
+2. [Strip](../formal/src/Strip.lean.inc), [FluxTree](../formal/src/FluxTree.lean.inc) and [Window](../formal/src/Window.lean.inc) record finite splitting and averaging statements. A uniform budget on physical descendants remains a hypothesis.
+3. [Note 7](../research/v7/output/pdf/thermal-current-v7.pdf) gives analytical estimates and a limit of moment-only arguments. The [matrix diagnostics](../research/v7/records/flux.txt) test the thermal projections and the selected-cell formula at finite sizes.
+4. The audit now covers 278 theorems. The signed rate for general physical orbits at and below the critical exponent remains unresolved.
