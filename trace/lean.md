@@ -52,3 +52,7 @@ OpenAI Codex assisted with the following supplementary work.
 ## Research note 11
 
 The [thermal derivative](../formal/src/Tangent.lean.inc) removes the stationary component. The [channel estimates](../formal/src/Channels.lean.inc) use orthogonality. The [finite dephasing estimates](../formal/src/Dephase.lean.inc) accompany the continuous argument. [Five-spin checks](../research/v11/records/ising.txt) compare independent evaluations of the same samples. The shared audit now includes 361 named results.
+
+## Research note 12
+
+The [norm comparison and score estimate](../formal/src/Remainder.lean.inc) accompany the resonance calculation. [Switches](../formal/src/Switches.lean.inc) treats finite averaging and rank estimates. [Diagnostics](../research/v12/records/response.txt) include padded cuts and an independent quadrature of the signed remainder. The combined audit includes 370 named results.

@@ -4,6 +4,12 @@ Zongzheng Zhang · Tsinghua University · 18 December 2026
 
 **Partial analytical result.** For arbitrary interactions the unrestricted linear window at 2 < α ≤ 5/2 remains open here. There is no completed proof of the registered Lean theorem. The [local checker](check_output.txt) reports valid=false because Solution.lean is absent. It did not inspect the mathematics in the PDFs. Independent mathematical review is requested.
 
+## Field response and sparse barriers · 18 December
+
+[Research note 12](research/v12/output/pdf/field-response-v12.pdf) · [Proof guide](research/v12/ProofGuide.md) · [Numerical checks](research/v12/checks/response.py) · [中文摘要](research/v12/README.md)
+
+Theorem 1 identifies a divergent vector Taylor remainder at small decay exponents. Theorem 3 combines multiple short conserved intervals and permits weak perturbations on those intervals. Section 9 gives a fixed all-positive chain with nonzero fields everywhere and one common strength at a lower density arbitrarily close to one. The propagation estimate holds for all probe pairs. Theorem 4 treats independent interval switches up to a shrinking neighborhood of complete activation. The fixed homogeneous nonzero field case is open.
+
 ## Dense transverse-field Ising chains · 18 December
 
 [Research note 11](research/v11/output/pdf/ising-phase-v11.pdf) · [Proof guide](research/v11/ProofGuide.md) · [Orbit checks](research/v11/checks/ising.py) · [中文摘要](research/v11/README.md)
@@ -48,7 +54,7 @@ The [Gibbs transport theorem](formal/src/Gibbs.lean.inc) now constructs the same
 
 For $\alpha>2$ there are two sufficient routes to a linear window. The [short-time estimate](formal/src/Step.lean.inc) tests every input in a dressed cut subspace. The [single-site criterion](formal/src/Drift.lean.inc) instead tracks physical one-site orbits. Its [signed derivative formula](formal/src/Current.lean.inc) is proved. A size-independent bound on the required growth remains open for arbitrary noncommuting interactions. See [Sections 5 and 6](formal/ProofNotes.md) for the hypotheses and a limitation of the all-input test.
 
-The [audit](formal/records/lean.txt) covers 361 named theorems checked with Lean 4.35.0 and Mathlib v4.35.0. The [12 additions for note 11](research/v11/ProofGuide.md) cover equilibrium cancellation, flip sums and finite dephasing estimates. The [17 additions for note 10](research/v10/ProofGuide.md) treat discrete variation, shifted sums and a conditional phase criterion. The [26 additions for note 9](research/v9/ProofGuide.md) cover discrete tail and filter estimates, a one-sided cover and conditional implications. The 28 theorems added in note 8 cover [signed growth](formal/src/Net.lean.inc), [frequency pairing](formal/src/Balance.lean.inc) and [finite extrapolation](formal/src/Cosine.lean.inc). These implications retain explicit hypotheses. The previous 21 additions include an unconditional [one-cut speed bound](formal/src/Orbit.lean.inc), [window estimates](formal/src/Window.lean.inc), and a [conditional reduction](formal/src/FluxTree.lean.inc) that requires a uniform bound on the costs of a recursive splitting procedure.
+The [audit](formal/records/lean.txt) covers 370 named theorems checked with Lean 4.35.0 and Mathlib v4.35.0. The [9 additions for note 12](research/v12/ProofGuide.md) cover finite norm, variance, switch and rank estimates. The [12 additions for note 11](research/v11/ProofGuide.md) cover equilibrium cancellation, flip sums and finite dephasing estimates. The [17 additions for note 10](research/v10/ProofGuide.md) treat discrete variation, shifted sums and a conditional phase criterion. The [26 additions for note 9](research/v9/ProofGuide.md) cover discrete tail and filter estimates, a one-sided cover and conditional implications. The 28 theorems added in note 8 cover [signed growth](formal/src/Net.lean.inc), [frequency pairing](formal/src/Balance.lean.inc) and [finite extrapolation](formal/src/Cosine.lean.inc). These implications retain explicit hypotheses. The previous 21 additions include an unconditional [one-cut speed bound](formal/src/Orbit.lean.inc), [window estimates](formal/src/Window.lean.inc), and a [conditional reduction](formal/src/FluxTree.lean.inc) that requires a uniform bound on the costs of a recursive splitting procedure.
 
 ## Results for arbitrary allowed couplings
 
@@ -70,7 +76,7 @@ The comparison uses the bound stated in that issue. Neither priority nor accepta
 
 ## Checks and development
 
-Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the diagnostics from all eight research snapshots and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Notes 7 through 11 use the shared formal directory. The earlier snapshots preserve their original supplements. These modules prove individual lemmas under explicit hypotheses.
+Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the diagnostics from all nine research snapshots and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Notes 7 through 12 use the shared formal directory. The earlier snapshots preserve their original supplements. These modules prove individual lemmas under explicit hypotheses.
 
 [Work log](log.md) · [Selected redacted development record](trace/README.md) · [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2714)
 

@@ -4,9 +4,9 @@ Zongzheng Zhang · Tsinghua University · 18 December 2026
 
 [Proof guide](ProofNotes.md) · [中文说明](README.zh-CN.md) · [Axiom audit](records/lean.txt) · [Finite checks](records/examples.txt) · [Transport checks](records/transport.txt) · [Issue #935](https://github.com/OpenRSI-Foundation/physics-commons/issues/935)
 
-This supplement checks 361 named theorems in Lean 4.35.0 with Mathlib v4.35.0. The registered linear-window problem remains open in this formalization. See the [development record](../trace/lean.md) for scope and limitations.
+This supplement checks 370 named theorems in Lean 4.35.0 with Mathlib v4.35.0. The registered linear-window problem remains open in this formalization. See the [development record](../trace/lean.md) for scope and limitations.
 
-See the [12 additions for note 11](../research/v11/ProofGuide.md), [17 additions for note 10](../research/v10/ProofGuide.md), [26 additions for note 9](../research/v9/ProofGuide.md), [28 theorems for note 8](../research/v8/ProofGuide.md) and [21 earlier additions for note 7](../research/v7/ProofGuide.md) for the hypotheses and scope.
+See the [9 additions for note 12](../research/v12/ProofGuide.md), [12 additions for note 11](../research/v11/ProofGuide.md), [17 additions for note 10](../research/v10/ProofGuide.md), [26 additions for note 9](../research/v9/ProofGuide.md), [28 theorems for note 8](../research/v8/ProofGuide.md) and [21 earlier additions for note 7](../research/v7/ProofGuide.md) for the hypotheses and scope.
 
 | Result | Where to read it |
 |---|---|

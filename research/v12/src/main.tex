@@ -1,0 +1,487 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Field response and sparse barriers in thermal spin chains},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{12pt}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 18 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Field response and sparse barriers}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom\linespread{1.13}
+
+\newcommand{\wt}[1]{\langle #1\rangle}
+\newcommand{\h}[1]{\lVert #1\rVert_\rho}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sg}{\sigma}
+
+\newcommand{\Cs}{\mathcal C}
+\newcommand{\Ls}{\mathcal D}
+\newcommand{\pol}{\mathrm{pol}}
+\newcommand{\plus}{\boldsymbol{+}}
+\newcommand{\minus}{\boldsymbol{-}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Nq}{\mathcal N}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Frob}{\mathrm{HS}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SC}{\mathcal C}
+\newcommand{\Ncal}{\mathcal N}
+\newcommand{\var}{\vartheta}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\cut}{\mathsf{P}}
+\newcommand{\pa}{\mathsf Z}
+\newcommand{\px}{\mathsf X}
+\newcommand{\bR}{\mathcal R}
+\newcommand{\bD}{\mathcal D}
+\newcommand{\xH}{\mathsf H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\hh}[1]{\lvert #1\rvert_2}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ddotX}{\mathcal X''}
+\newcommand{\J}{\mathcal J}
+\newcommand{\bbE}{\mathbb E}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\begin{document}\color{ink}
+\noindent{\fontsize{22}{25}\selectfont\bfseries Field response and sparse barriers\\[2pt]in thermal spin chains}\par
+\smallskip\noindent{\sffamily Zongzheng Zhang\enspace $\cdot$\enspace Tsinghua University\enspace $\cdot$\enspace Research note 12}\par
+
+\medskip\noindent\textbf{Abstract.}
+For a dense one-dimensional Ising chain with uniform transverse field we give matching upper and lower bounds on the zero-field derivative of the projected orbit used in the positive phase test. Below $\alpha=1+\sqrt{3/2}$ the signed second-order vector remainder at any fixed nonzero field diverges in norm. A resonant shell near the input is responsible. The sample itself stays bounded. We remove this obstruction by taking the difference of responses to two spatially separated field changes. Independently, we combine several short intervals of conserved spins in a propagation estimate. This gives a fixed chain with positive power-law bonds, nonzero transverse fields everywhere, the same strength at a fraction arbitrarily close to one, and a uniform bound for every probe pair. The case of an exactly constant nonzero field remains open.
+
+\sect{1. Physical setting}
+The target of PC-2714 concerns Hermitian single-site contractions $A_x,B_y$ at distance $r$ in a finite spin chain with bounded local dimension. The individual on-site and pair norms are bounded by $J$ and $J|a-b|^{-\alpha}$. Fix $2<\alpha\le5/2$ and $\beta,J>0$. Put
+\[
+ p=\alpha-1,\quad s=p-\tfrac12,\qquad
+ \rho_H=\e^{-\beta H}/\tr\e^{-\beta H},\quad
+ \Omega_H=\sqrt{\rho_H},\quad
+ \tau_t^H A=\e^{\ii tH}A\e^{-\ii tH}.
+\]
+For every $\epsilon>0$ one seeks $c_\epsilon>0$, independent of the chain and probes, such that
+\[
+ \hh{\rho_H^{1/4}[\tau_t^H A_x,B_y]\rho_H^{1/4}}\le\epsilon
+        \qquad (|t|\le c_\epsilon r).
+\]
+Here $\hh{\cdot}$ denotes Hilbert--Schmidt norm. Our results use the cut method of \cite{four}. Sections 2--5 treat the field derivative, Sections 6--9 give propagation estimates, and Sections 10--11 connect the two approaches. The conclusions for special families require the hypotheses stated below.
+
+\newpage
+Orient offsets from $x$ toward $y$. For a cut after site $i$ remove its crossing interaction $D$ to get $F=H-D$. Let $S$ be the final transport along $F+vD$, defined by
+\[
+ S'(v)=-\frac\beta4\int_{\mathbb R}g_{\beta/2}(u)\tau_u^{F+vD}(D)\dd u\,S(v),
+ \quad S(0)=1,\quad \widehat g_b(w)=\frac{\tanh(bw/2)}{bw/2}.
+\]
+The multiplier equals one at zero. The orthogonal projection $P_i^H$ in Hilbert--Schmidt space has range $S(Y_L\otimes\Omega_R)S^*$ over arbitrary left matrices $Y_L$, where $\Omega_R$ is the isolated right Gibbs vector. Write $Q_i^H=1-P_i^H$. For $m=\lfloor r/4\rfloor$, $I=[m,2m)\cap\zz$ define
+\[
+ \Psi_i(H,t)=Q_i^H\big((\tau_t^H A_x)\Omega_H\big),\qquad
+ f_H(v)=\frac1{2m}\sum_{i\in I,\,\pm}\hh{\Psi_i(H,\pm rv)}^2 .
+\]
+Put $B=K_0 V$, with $K_0>0$ fixed, $L_r=\log(\e+r)$ and
+\[
+ V=\begin{cases} L_r^{3/2-p},&p<3/2,\\1+\log L_r,&p=3/2.\end{cases}
+ \qquad k(w)=\frac{1-\cos w}{\pi w^2},\quad k(0)=1/(2\pi).
+\]
+The positive test of \cite[Sec.~3]{ten} uses
+\begin{equation}\label{Z}
+ Z_j(H)=\int_{\mathbb R} f_H(w/B) k(w-j)\dd w,\qquad j\in\zz .
+\end{equation}
+Its decay along all $j=o(B)$ implies the target estimate. Fix $c_2>0$. Use the vector $\X_j(H)$ with components $\Psi_i(H,\pm rw/B)$, in the direct sum with normalized counting measure over cuts and signs, and measure $k(w-j)\dd w$ on $|w|\le c_2B$. This common space is independent of $H$. By $0\le f_H\le1$,
+\begin{equation}\label{truncate}
+ 0\le Z_j(H)-\norm{\X_j(H)}^2\le C/B \qquad (|j|\le c_2B/2).
+\end{equation}
+All differentiations below concern this finite-window vector. In a finite chain it depends smoothly on the field by the transport equation and the inverse Gram formula. We do not interchange derivatives with the infinite-time integral in \eqref{Z}.
+
+\newpage
+\sect{2. Sharp order of the signed remainder}
+For now take the sites $0,\ldots,r$, $x=0$, $A_x=\px_0$, with Pauli matrices $\px,\pa$, and
+\[
+ H(h)=K+h\sum_{a=0}^r\px_a,\qquad
+ K=\sum_{a<b} J_{ab}\pa_a\pa_b,\qquad J_{ab}=J|a-b|^{-\alpha}.
+\]
+Use the argument $h$ in place of $H(h)$ and a dot for the derivative at zero. Set
+\[
+ \xi=2-\alpha+\frac1{2\alpha},\qquad \lambda=3+\frac1\alpha,\qquad
+ E_j=r^\xi\left[\left(\frac{1+|j|}{B}\right)^{\lambda/2}+B^{-1/2}\right].
+\]
+\begin{theorem}\label{response}
+Uniformly for integers $|j|\le c_2B/2$, as $r\to\infty$,
+\begin{equation}\label{sharp}
+ c E_j\le\norm{\dot\X_j}\le C E_j .
+\end{equation}
+The signed second-order remainder of \cite[Sec.~15]{eleven} satisfies
+\begin{align}
+ \bR_j(h)&=h^2\int_0^1(1-v)\ddotX_j(vh)\dd v
+       =\X_j(h)-\X_j(0)-h\dot\X_j,\label{rem}\\
+ \left|\,\norm{\bR_j(h)}-|h|\norm{\dot\X_j}\,\right|
+     &\le 1+C r^{1/2-p}.\label{err}
+\end{align}
+If $2<\alpha<1+\sqrt{3/2}$ and $h\ne0$ is fixed, then
+$\norm{\bR_j(h)}/(|h|\norm{\dot\X_j})\to1$ uniformly on this range, and even $\norm{\bR_0(h)}\to\infty$.
+\end{theorem}
+
+The inequality \eqref{err} follows from the reverse triangle inequality, \eqref{truncate} and $\norm{\X_j(0)}\lesssim r^{1/2-p}$ from \cite[Sec.~14]{eleven}. The upper bound in \eqref{sharp} is the estimate of Section 15 there, since $r^{1-p}=o(r^\xi/\sqrt B)$. The lower bound occupies the next three sections. It concerns the physical vector with a specified choice of phase and cut. The scalar truncated sample is even in $h$ by conjugation with $\prod_b\pa_b$. Its first derivative vanishes. A diverging vector response does not imply rapid propagation at fixed field.
+
+\newpage
+\sect{3. A lower bound for local resonances}
+Fix $i\in I$. The classical Gibbs laws of the isolated left and right segments of $K$ will be denoted by $\mu_L,\mu_R$. Spins $\sigma_a$ take values $\pm1$. We use
+\[
+ D_a^L=\sum_{k\le i,\,k\ne a}J_{ak}\sigma_k,\qquad
+ D_a^R=\sum_{k>i}J_{ak}\sigma_k\quad(a\le i).
+\]
+Take $r/B\le t\le c_2 r$ and fix a sufficiently small number $\epsilon_0>0$. There are $\asymp t^{1/\alpha}$ sites $b$ with
+\begin{equation}\label{shell}
+ |4tJ_{0b}-\pi|\le\epsilon_0 .
+\end{equation}
+At large $r$ they all satisfy $2b<i$. Constants below can depend on $\epsilon_0$.
+\begin{lemma}\label{res}
+For every such $b$,
+\[
+ \mu_L\{\sigma_0=\sigma_b=1,\ |t D_b^L|\le\epsilon_0\}\ge c/t.
+\]
+\end{lemma}
+\begin{proof}
+Cut the left segment into $\{0\}$, $[1,b-1]$, $\{b\}$, $[b+1,2b-1]$ and the rest. Removing these four boundaries costs a bounded sum of bond norms, uniformly in $b,i$, since $\sum_{n\ge1} n^{1-\alpha}<\infty$. Hence the joint law is bounded above and below by constant multiples of the product of the five isolated laws. In the product measure fix the two single spins to $+1$ and condition on the rest outside the two equal intervals. Then
+\[
+ D_b^L=Y_1+Y_2+d,\qquad
+ Y\ \stackrel{\rm law}{=}\ \sum_{l=1}^{b-1}J l^{-\alpha}\sigma_l,\qquad
+ |d|\lesssim b^{1-\alpha},
+\]
+where the $Y_i$ are independent copies of $Y$ by reflection. Its characteristic function $\phi_b(w)$ is real by global sign symmetry, and $\phi_b(0)=1$. In particular $\phi_b(w)^2\ge0$ and it is uniformly bounded below on a small fixed neighborhood of zero since $|Y|$ is bounded.
+
+For each fixed $C_*>0$, the following estimate holds with constants allowed to depend on $C_*$,
+\begin{equation}\label{char}
+ |\phi_b(w)|\le C\e^{-c|w|^{1/\alpha}}\qquad(|w|\le C_*t).
+\end{equation}
+Here the intervals have length only of order $t^{1/\alpha}$, so it is important to check the available frequencies.
+
+\newpage
+Choose an integer $n_0$ so large that for $1\ll |w|\le C_*t$ the shell
+\[
+ n_0\pi+\pi/4\le |w|J l^{-\alpha}\le n_0\pi+\pi/2
+\]
+lies below $b-1$. This follows from $b\asymp t^{1/\alpha}$ in \eqref{shell}. Its length is a positive constant times $|w|^{1/\alpha}$. Take every $D_*$-th site in the shell and condition on all other spins. After removing the internal edges of these $N$ selected sites the spins are independent with both probabilities bounded below. Thus each single-site characteristic factor has modulus at most $q<1$, with $q>0$.
+
+Expand the product of the restored edge weights $\prod_{a<c}(1+f_{ac})$, $|f_{ac}|\le C|J_{ac}|$. A term on $k$ edges has at least $(N-2k)_+$ untouched factors. Its contribution is at most $q^N$ times the product of $Cq^{-2}|J_{ac}|$ over the chosen edges. Summation and the lower bound on the normalizing denominator cost at most $\exp(C' N D_*^{-\alpha})$. Choose $D_*$ large. Enlarging the constant for bounded frequencies proves \eqref{char}.
+
+To obtain a lower probability bound with no density assumption, use the integrable minorant
+\[
+ g(x)=\big(1-x^2/\epsilon_0^2\big)\left(\frac{\sin(Ax)}{Ax}\right)^4
+ \le \id_{\{|x|\le\epsilon_0\}} .
+\]
+For large fixed $A$ its integral is positive by scaling, since the two terms have orders $A^{-1}$ and $A^{-3}$. Its continuous Fourier transform, with exponent $-\ii wx$, is supported on $[-4A,4A]$ by convolution of four interval indicators and two distributional derivatives. Fourier inversion gives
+\[
+ \bbE\,g(t(Y_1+Y_2+d))
+  =\frac1{2\pi t}\int_{|w|\le4At}\widehat g(w/t)\phi_b(w)^2\cos(wd)\dd w .
+\]
+The multiplier of $\phi_b^2$ is positive and bounded below on any fixed compact interval for sufficiently large $t$, uniformly in $d$ above. First choose a fixed interval so large that the absolute tail from \eqref{char}, with $C_*=4A$, costs less than half the fixed positive contribution near zero. Then take $t$ large. This proves a lower bound $c/t$, and comparison to the original law proves the lemma.
+\end{proof}
+
+\newpage
+\sect{4. Projecting a single resonant flip}
+In a configuration $\sigma$, the coefficient of $\tau_t^K\px_a$ flipping $a$ is $\exp(-2\ii t\sigma_a D_a)$ with $D_a=\sum_{k\ne a}J_{ak}\sigma_k$. Put $A_t=\tau_t^K\px_0$. Duhamel differentiation of the physical operator gives
+\[
+ \dot A_t=\sum_b C_b,\qquad
+ C_b=\ii\left[\int_0^t\tau_u^K\px_b\dd u,A_t\right].
+\]
+For $b$ as in \eqref{shell}, restrict the left configuration to the event in Lemma~\ref{res}. The coefficient of $C_b$ at input $\sigma$, flipping $\{0,b\}$, is
+\begin{equation}\label{coef}
+ c_b=\ii t\e^{-2\ii t D_0}
+ \int_0^1\e^{-2\ii t v D_b}
+       (\e^{\ii v\omega}-\e^{\ii\omega})\dd v,\qquad
+ \omega=4tJ_{0b}.
+\end{equation}
+At zero field $S=\e^{-\beta D/4}$ for the diagonal crossing energy $D$. In this flip pattern an element of $\ran P_i^K$, expressed as a coefficient multiplying the full $\Omega_K$, is exactly
+\[
+ a(\sigma_L)\,R_b,\qquad R_b=\exp\big(\tfrac\beta2(D_0^R+D_b^R)\big)
+\]
+on the event, with arbitrary $a$. Indeed compare $S(Y_L\otimes\Omega_R)S$ to the full Gibbs vector at the input configuration. The ratio of the two diagonal transport factors is $\exp(-\frac\beta4(D(\sigma^{0b})-D(\sigma)))$, giving the formula. Remaining factors depend only on the left. The range splits orthogonally by left flip pattern with no right flips. The full Gibbs law is comparable to $\mu_L\otimes\mu_R$, and $R_b$ and $R_b^{-1}$ are bounded.
+
+We lower bound the squared distance of $c_b/R_b$ to constants on the right for each fixed good left configuration. Multiply by the unit phase $\exp(2\ii t D_0^L)$ and take the real part, calling the result $F$. Extend the right coordinates $\tau_c$ to $[-1,1]$ by the same field formulas. For every $c>i$,
+\begin{equation}\label{influence}
+ \partial_{\tau_c}F\ge c_0 t^2 r^{-\alpha}.
+\end{equation}
+To check this, note $t(|D_0^R|+|D_b^R|)\lesssim t r^{-p}=o(1)$ uniformly on the cube.
+
+\newpage
+The derivative from the two time phases is $2t^2/R_b$ times
+\[
+ \int_0^1 (J_{0c}+vJ_{bc})
+  \Re\left[\e^{-2\ii t(D_0^R+vD_b)}
+      (\e^{\ii v\omega}-\e^{\ii\omega})\right]\dd v .
+\]
+The bracket differs in real part from $1+\cos(\pi v)$ by at most $C\epsilon_0+o(1)$. The two coefficients $J_{0c},J_{bc}$ are comparable to $r^{-\alpha}$. The derivative of $R_b^{-1}$ costs $O(t r^{-\alpha})$. This proves \eqref{influence} after choosing $\epsilon_0$ small.
+
+\paragraph{Conditional variance without independent spins.}
+On the right let
+\[
+ U_c=\tau_c-\bbE_{\mu_R}[\tau_c\mid\tau_{d},\,d\ne c],
+ \qquad U=\sum_{c>i}U_c .
+\]
+Each has mean zero. Conditional on the other spins, the probabilities of $\pm1$ are bounded below. Thus
+$\bbE_{\mu_R}F U_c\ge c_1 t^2r^{-\alpha}$ by taking the difference of $F$ at the two endpoints in \eqref{influence}. Also $\bbE_{\mu_R}U^2\le Cr$. Indeed for $c\ne d$, $\bbE U_c\tau_d=0$ and the conditional mean of $\tau_d$ is a hyperbolic tangent of its local field with a minus sign. Reversing $\tau_c$ changes that mean by at most $2\beta |J_{cd}|$. Conditional centering then gives $|\bbE U_cU_d|\lesssim |J_{cd}|$ and the row sums are bounded. Cauchy--Schwarz against $U$ now yields
+\[
+ \inf_a\bbE_{\mu_R}|F-a|^2\ \ge\
+ \frac{(\bbE_{\mu_R}FU)^2}{\bbE_{\mu_R}U^2}
+ \ \gtrsim\ t^4r^{1-2\alpha}.
+\]
+Multiplying by the probability from Lemma~\ref{res} and using the measure and transport comparisons proves
+\begin{equation}\label{flip}
+ \hh{Q_i^K(C_b\Omega_K)}^2\gtrsim t^3 r^{1-2\alpha}.
+\end{equation}
+This calculation takes the infimum over the full cut range. A bound before projection would not give \eqref{flip}.
+
+\newpage
+\sect{5. Completing the lower bound and subtracting the axes}
+Distinct $b$ in the derivative have distinct flip patterns, which remain orthogonal after $Q_i^K$. Summing \eqref{flip} over \eqref{shell} yields a lower bound $c t^{\lambda/2}r^{1/2-\alpha}$ for the dynamic contribution in Hilbert norm. The derivative from moving $\Omega_H$ and $Q_i^H$ with $A_t$ held fixed costs at most $C r^{1-p}$ by \cite[Sec.~14]{eleven}. This uses the cut transport subtraction there and includes the projection derivative. Since $t\ge r/B$, the ratio of this error to the lower bound is at most $C B^{\lambda/2}r^{-1/(2\alpha)}=o(1)$. Thus
+\[
+ \hh{\dot\Psi_i(t)}\ge c t^{\lambda/2} r^{1/2-\alpha}
+       \qquad (r/B\le t\le c_2r).
+\]
+In the squared norm of $\dot\X_j$ keep only the positive physical time on $1\le w\le c_2 B$. It suffices to treat $j\ge0$ by symmetry of the two signs. For $1\le j\le c_2B/2$ integrate on $[j,j+1]$ where $k(w-j)$ is bounded below. For $j=0$ use $[1,2]$. This gives $c r^{2\xi}((1+j)/B)^\lambda$. On $[3c_2B/4,c_2 B]$ the kernel has integral at least $c/B$ uniformly in $j$ by integrating $1-\cos(w-j)$ explicitly. This gives $c r^{2\xi}/B$. Combining the bounds proves \eqref{sharp} and Theorem~\ref{response}. \hfill$\square$
+
+\paragraph{Which response is left?}
+The large derivative has a simple interpretation in the remainder identity. Put separate field parameters $u,v$ on two disjoint sets covering all sites and write $Y(u,v)=\X_j(H(u,v))$. Write $\bR^1,\bR^2$ for the one-dimensional remainders along the two axes from $(0,0)$ to $(h,0)$ and $(0,h)$. The chain rule gives
+\begin{align}
+ \bR_j(h)-\bR^1(h)-\bR^2(h)
+   &=Y(h,h)-Y(h,0)-Y(0,h)+Y(0,0)\label{mixed}\\
+   &=\int_0^h\!\!\int_0^h\partial_u\partial_vY(u,v)\dd v\dd u .\notag
+\end{align}
+There is no first derivative left. The integration is of vectors in the common space, before taking norms.
+
+\newpage
+For example split at $r/10$. Each axis then leaves a macroscopic frozen interval inside $[r/32,r/6]$. Theorem 4 of \cite{eleven} bounds the three terms other than $Y(h,h)$ on the right of \eqref{mixed} by $O(r^{-\nu})$ for some $\nu>0$, uniformly for bounded $h$. Thus for $|j|\le c_2B/2$ the mixed integral is bounded by $1+O(r^{-\nu})$ throughout the exponent range. Moreover its squared norm differs from $Z_j(H(h))$ by $O(B^{-1}+r^{-\nu})$. The vanishing of this integral along $j=o(B)$ is sufficient and necessary for this phase test. Section 11 gives a version using changes on only a vanishing fraction of sites.
+
+\sect{6. Multiple short intervals of conserved spins}
+We now return to arbitrary finite chain lengths, fixed local dimension, both orientations and general Hermitian one-site probes. Use the power-law hypotheses of Section 1. Suppose $n$ disjoint intervals of $L$ sites each lie between offsets $r/32$ and $r/6$. At every site in their union $D_0$, assume a local basis in which every incident term is diagonal in that site's index. The terms may act arbitrarily on the other sites subject to the norm bounds. In particular the model of Section 2 with the fields off on $D_0$ is allowed.
+\begin{theorem}\label{many}
+Suppose fixed $\gamma,\zeta>0$ satisfy $L\ge c r^\gamma$ and $n\ge c r^\zeta$. If
+\[
+ 0\le\eta<\zeta+p\gamma-1,
+\]
+then for some $\nu>0$,
+\begin{align}
+ \sup_{|v|\le r^\eta} f_H(v)&\le C r^{-\nu},\qquad
+ \sup_{|j|\le Br^\eta/2}Z_j(H)\le C(r^{-\nu}+1/(Br^\eta)),\label{early}\\
+ \sup_{D'>0}\Delta(D')+\int_0^\infty|S_*(u)|\dd u&\le C r^{-\nu}.
+ \label{untapered}
+\end{align}
+For the last line take $\eta>0$, possible by the strict inequality. In particular the thermal linear window holds. The same conclusions hold after adding arbitrary one-site terms of norm at most $C r^{-\lambda_0}$ on the selected sites, provided
+\begin{equation}\label{smallfields}
+ r^{1+\eta}\sqrt{n L}\,r^{-\lambda_0}\le C r^{-\epsilon_*}
+\end{equation}
+for some $\epsilon_*>0$.
+\end{theorem}
+In \eqref{untapered} write $f_H(v)=a_0+\sum_l a_l\cos(x_l v)$ with distinct $x_l>0$. As in \cite{nine,ten}, $S_*(u)=\sum_{x_l\ge u}a_l$ and $\Delta(D')=\int_0^{D'}|S_*-\bar S_{*,D'}|\dd u$ with the interval mean subtracted. This is the total variation after removing the chord of the sliding spectral window.
+
+\newpage
+\sect{7. The time gained from each interval}
+Condition on a configuration $\sigma$ of all conserved sites. On the remaining sites the Hamiltonian $H_\sigma$ has the original two-site terms and modified on-site terms plus a scalar. Its one-site bound is at most $C_{\alpha}J$ by summing incident couplings. Distances are always the original ones. Deleting the scalar has no effect on the conditional state or dynamics. The full vector is block diagonal with blocks
+\[
+ w_\sigma\,(\tau_t^{H_\sigma}A_x)\Omega_{H_\sigma},
+          \qquad \sum_\sigma w_\sigma^2=1.
+\]
+This step uses $x$ outside the selected sites. There is no lower bound required on any one weight.
+
+\paragraph{One projection per empty interval.}
+Regard the deleted sites as padded with completely isolated spins. Embed an active vector by tensoring with the normalized identity on each of those spins. The isolated factors remain unchanged under evolution. For a cut through an empty interval the crossing operator and its transport are independent of the padded sites. The orthogonal projection in the enlarged space acts on the embedding as the active projection tensored with the normalized identities. Indeed the range has arbitrary left padded factors and the fixed right identity line. This factorization remains true for any number of isolated sites elsewhere.
+
+It follows that one active projection $P_a$ may be represented either just before or just after the $a$-th interval. Even when the two indices coincide we may take both representations in the same transfer inequality. If two ordered ranks have index difference $k\ge0$, the separation of these representatives is at least $(k+1)L$. This observation avoids a cost of order one for rank gaps below one.
+
+\paragraph{The quantitative one-step bound.}
+Use the thermal moment norm of \cite[Sec.~14]{four}
+\[
+ \Nq(v)=\max\{\norm{\rho^{-q}v}_{p_q},\norm{v\rho^{-q}}_{p_q}\},\qquad
+ 1/p_q=1/2-q
+\]
+for fixed sufficiently small $q>0$ and the conditional density. Padding preserves it since $p_q(1/2-q)=1$. The norm is invariant under conditional evolution and uniformly bounded on a single-site insertion. The projections and complements are bounded on it. For physical distance $d>0$, $M\ge1$, $|t|\le1$, the same reference gives
+\[
+ \hh{Q_{\rm out}U(t)P_{\rm in}v}
+ \le C\sqrt M(1+d)^{-p}\hh v+C\e^{-M}\Nq(v).
+\]
+Here $U(t)$ denotes Heisenberg evolution in the conditional space. This is the mixed one-step estimate with the moment ratio split at $\exp M$.
+
+\newpage
+Assign the projection with index $\lfloor u\rfloor$ to a real rank $u\in[1,n]$. For rank gap $a>0$ the physical distance is at least $L\max(1,a)$ by using the two representatives above. Thus the one-step bound and the static bound at zero time hold with profile
+\begin{equation}\label{rankprofile}
+ H_1(a)=C_1\sqrt M\,L^{-p}(1+a)^{-p},\qquad
+ \int_0^\infty H_1(a)\dd a\lesssim\sqrt M L^{-p}.
+\end{equation}
+All intermediate ranks lie between the original ranks. The argument needs no projections outside this range.
+
+\paragraph{Composition.}
+For clarity, the adaptive composition of \cite[Secs.~10,14]{four} uses the profile integral including its prefactor. At each time doubling insert $P+(1-P')+P'(1-P)-(1-P')P$ between the half evolutions. The two intermediate ranks lie a distance $l$ from the ends, $0<2l<a$. At level $j+1$ the Hilbert coefficient is bounded by
+\[
+ 2F_j(a-l)+F_j(l)^2+H_1(a-2l),
+\]
+where $F_j$ is the preceding bound capped by one. The last term is the static inclusion error. The additive weighted cost is at most $C K_1^{j+1}\e^{-M}\Nq(v)$ for fixed $K_1$ by boundedness of the projection maps and $F_j\le1$. Since $H_1(ca)\le c^{-2}H_1(a)$ for $0<c\le1$, the adaptive lemma bounds the level-$j$ radius by $C 2^j\sqrt M L^{-p}$, and the coefficient outside twice the radius by $C 2^j H_1(a)$.
+
+Take $M=D_1 L_r$ with $D_1$ sufficiently large to suppress all weighted errors through the first doubling covering $r^{1+\eta}$. From the first to last interval the rank gap is $n-1$. The hypotheses imply
+\[
+ r^{1+\eta}\sqrt M L^{-p}=o(n),\qquad
+ r^{1+\eta}\sqrt M L^{-p} n^{-p}=O(r^{-\nu_0})
+\]
+for some $\nu_0>0$. Hence the radius is small compared to the available gap. Initial leakage at the first conditional cut costs $O(r^{-p})$ by \cite[Sec.~7]{four}, using the padded system. Transfer to the last cut and use static inclusion, with error $O(r^{-s})$, up to offset $k=\lfloor r/5\rfloor$ and every cut in $I$. These conditional leakage amplitudes are polynomially small uniformly in $\sigma$ and $|t|\le r^{1+\eta}$.
+
+\newpage
+\sect{8. Lifting the estimate and restoring small fields}
+The cut projection for the full system at $k$ or $i\in I$ requires a comparison. All frozen sites are on the left. The transport paths are diagonal in their joint configuration, so the full cut range separates into orthogonal matrix blocks of pairs of configurations. On a diagonal block $\sigma$ its coordinate is an arbitrary active left matrix. Compared to the conditional cut, the only difference in the crossing path is the field on the right induced by bonds from $D_0$ to the right. Its total norm is bounded by
+\[
+ C \sum_{a\in D_0,\,c>k}|a-c|^{-\alpha}\lesssim r^{1-p}.
+\]
+The conditional path includes the field in the isolated right Hamiltonian. The restriction of the full path turns it on with the crossing. The two transported right lines and their coordinate maps differ by $O(r^{1-p})$. Indeed Duhamel comparison of rotated generators gives a factor at most $C(1+|u|)$ times this difference, integrable against the filter. Gibbs transport bounds the normalized right-vector change by the same order. The lower singular value of each coordinate map is bounded away from zero, so the orthogonal projections differ by this order as in \cite[Lem.~2]{eleven}. Summing the blockwise squared errors uses only $\sum_\sigma w_\sigma^2=1$.
+
+\paragraph{Small transverse or other on-site fields.}
+Write $H_0$ for the conserved model, $W$ for a perturbation as in \eqref{smallfields}, and $w=\sqrt{nL}\,C r^{-\lambda_0}$. The full Gibbs vector changes by $O(w)$ by differentiating along $H_0+uW$, centering $W$ at its current mean, and applying the one-site variance bound of \cite[Sec.~12]{four}. The same holds for the cut projections by the local commutator argument of \cite[Lem.~2]{eleven}. More explicitly the change of the transported crossing generator is $O(\max_b\norm{W_b})$, by summing the local commutator envelope against the bounded crossing norm. This comparison uses no commutativity along the perturbed path.
+
+The initial vector therefore changes by $O(w)$. Compare evolutions using Duhamel on the unperturbed orbit $Y(t)=\tau_t^{H_0}(A_x)\Omega_{H_0}$. The centered fluctuation estimate of \cite[Secs.~12,14]{four} with parameter one gives
+\[
+ \hh{[W,Y(t)]}\le C w\big(\hh{Y(t)}+\Nq_{H_0}(Y(t))\big)\le C' w .
+\]
+Centering does not change the commutator. Thus the additional amplitude is $O((1+|t|)w)$, polynomially small on the required time interval. This proves the first part of \eqref{early}. The second follows by splitting the kernel integral at $|v|=r^\eta$ in scaled time.
+
+\newpage
+\paragraph{Spectral variation.}
+Choose a positive admissible $\eta$, decreasing it if needed. The bound on the earlier cut $k$ persists for the perturbed model. The Fourier argument of \cite[Thm.~4]{eleven} now gives \eqref{untapered}. In detail, the squared $L^2$ norm of $(f_H(v)-f_H(0))/v$ is at most $C(Vr^{-\nu_1}+r^{-\eta})$ for some $\nu_1>0$, by the minimum of the polynomial smallness and $CV|v|$ inside and boundedness outside. The derivative bound comes from \cite{seven}. By \cite[Thm.~1]{nine}, $\norm{S_*}_2$ is polynomially small. The derivative argument in \cite[Sec.~8]{ten} gives $\norm{uS_*}_2\lesssim V$ using cut $k$ macroscopically before $I$ with small leakage through unit scaled time. Thus splitting at a sufficiently small power of $r$ in
+\[
+ \norm{S_*}_1\le \sqrt R\norm{S_*}_2+R^{-1/2}\norm{uS_*}_2
+\]
+gives the claim, since $\Delta(D')\le2\norm{S_*}_1$. The readout of \cite[Sec.~7]{four} applies to the polynomially small middle leakage. This finishes Theorem~\ref{many}. \hfill$\square$
+
+\sect{9. A fixed chain for every pair of probes}
+Let $0<\gamma<1/p$ and choose $\gamma<d<p\gamma$. For any $\epsilon>0$ we construct a single chain on $\zz$ with all couplings $J_{ab}=J|a-b|^{-\alpha}$ and fields $0<h_b\le h_0\le J$. The set where $h_b=h_0$ has lower density at least $1-\epsilon$ on the symmetric intervals about zero. All finite restrictions and all probe pairs obey Theorem~\ref{many}, with any fixed $0<\eta<p\gamma-d$.
+
+For each integer $a\ge a_0$ define
+\[
+ R_a=2^a,\qquad D_a=\lceil R_a^d\rceil,\qquad L_a=\lfloor R_a^\gamma\rfloor .
+\]
+Mark the $L_a$ consecutive sites starting at $\lfloor D_a/2\rfloor$ in each period of length $D_a$. Choose $a_0$ large enough that $L_a<D_a/8$. At each site $b$ set
+\[
+ h_b=h_0\min\big(\{1\}\cup\{R_a^{-3}: b\text{ is marked at scale }a\}\big).
+\]
+Every fixed site is marked at only finitely many scales, since the nearest interval to zero has distance at least $D_a/4$. Thus every field is strictly positive.
+
+\newpage
+If $[-R,R]$ meets a marked interval at scale $a$, then $D_a\le4R$ and this scale costs at most $C R L_a/D_a$ sites. The exceptional fraction is bounded by $C\sum_{a\ge a_0}2^{-a(d-\gamma)}$, smaller than $\epsilon$ for large $a_0$.
+
+For an arbitrary ordered pair choose $R_a\le r<2R_a$. There are $\gtrsim r^{1-d}$ complete marked intervals between offsets $r/32$ and $r/6$, in either orientation. Their common length is comparable to $r^\gamma$. Turning their fields off gives the conserved model. Restoring them satisfies \eqref{smallfields} with $\lambda_0=3$ because $nL\le r$ and $\eta<p\gamma-d<1$. Use $\zeta=1-d$ to finish the claim. Bounded distances are absorbed by the uniform local derivative estimate. Constants can depend on $\epsilon$ and the chosen parameters.
+
+For instance if $\alpha=9/4$, one may choose $\gamma=2/3$, $d=3/4$ and $\eta=1/24$. The length exponent is below $1/p=4/5$, so a single such interval would not meet the length requirement of \cite[Thm.~4]{eleven}. The combined estimate holds through physical time $r^{25/24}$. The density assertion is anchored at zero. Arbitrarily long weak intervals preclude a uniform bound on the exceptional fraction in every translated interval.
+
+\sect{10. Switch probabilities near complete activation}
+In the chain of Section 2 place $k_0\asymp r^{1-\gamma}$ disjoint candidate intervals of length $L=\lfloor r^\gamma\rfloor$ inside $[r/32,r/6]$, where $0<\gamma<1/p$. Elsewhere keep a fixed bounded field $h$. Each interval is independently at field $h$ with probability $q$ and off otherwise. Each configuration uses its own Hamiltonian, Gibbs state and cut spaces. Define
+\[
+ P_j(q)=\bbE_q Z_j,\qquad
+ \mathcal V(q)=\bbE_q\left[\sup_{D'>0}\Delta(D')+\int_0^\infty|S_*|\right].
+\]
+\begin{theorem}\label{prob}
+Fix $0<\sigma<\gamma(p-1)$, $0<\eta<\gamma(p-1)-\sigma$. Uniformly for $0\le q\le 1-r^{-\sigma}$ and $|j|\le Br^\eta/2$, there exists $\nu>0$ such that
+\begin{equation}\label{probability}
+ P_j(q)+\mathcal V(q)\le C r^{-\nu}.
+\end{equation}
+For every fixed integer $a\ge1$, $|P_j^{(a)}(q)|/(k_0)_a\le C_a r^{-\nu}$ with $(k_0)_a=k_0(k_0-1)\cdots(k_0-a+1)$.
+\end{theorem}
+
+\newpage
+\begin{proof}
+The number of off intervals has mean $\mu=k_0(1-q)\gtrsim r^\zeta$ where $\zeta=1-\gamma-\sigma>0$. The probability of fewer than $\mu/2$ is at most $\e^{-\mu/8}$ by applying Markov's inequality to $2^{-N_{\rm off}}$ and using $(1-(1-q)/2)^{k_0}\le\e^{-\mu/2}$. With at least $\mu/2$ off, Theorem~\ref{many} applies since $\zeta+p\gamma-1=\gamma(p-1)-\sigma$. For the other masks use $Z_j\le1$. For variation, a crude polynomial bound suffices. In this finite chain all scaled gap differences are $O(r^2)$ by the sum of term norms. The global derivative bound $CV$ and $0\le f_H\le1$ give $\norm{S_*}_2\lesssim\sqrt V$ by \cite[Thm.~1]{nine}. Thus $\norm{S_*}_1\lesssim r\sqrt V$. This proves \eqref{probability}.
+
+For the derivative, first keep activation probabilities separate. Their product expectation is affine in each coordinate. On the common diagonal its $a$-th derivative is the sum over ordered tuples of distinct coordinates of expected $a$-fold finite differences with those coordinates fixed. The remaining switches alone supply $\gtrsim r^\zeta$ off intervals except with exponentially small probability. Each of the $2^a$ terms on this event is bounded by the same theorem. Divide by the number of ordered tuples.
+\end{proof}
+
+\paragraph{A necessary response to activation.}
+If $Z_j(H(h))\ge\epsilon>0$ along a sequence with $j=o(B)$, then for every fixed admissible $\sigma$ somewhere in the shrinking interval $1-r^{-\sigma}<q<1$,
+\[
+ P_j'(q)\ge \tfrac12\epsilon r^\sigma .
+\]
+This follows by the mean value theorem. The remaining quantity is precisely the signed integral
+\begin{equation}\label{layer}
+ Z_j(H(h))=O(r^{-\nu})+\int_{1-r^{-\sigma}}^1 P_j'(q)\dd q .
+\end{equation}
+No monotonicity of the samples is used. Unlike the one-long-interval test of \cite[Sec.~10]{eleven}, individual off intervals here can be too short to suppress propagation alone.
+
+\sect{11. A mixed derivative supported on few sites}
+We return to the fully active, deterministic chain. Choose $\gamma<1/p$ and $0<\sigma<\gamma(p-1)$. Select two disjoint families of $n\asymp r^{1-\gamma-\sigma}$ intervals each, of length $\lfloor r^\gamma\rfloor$, between offsets $r/32$ and $r/6$. They can be placed a macroscopic distance apart. Together they occupy only $O(r^{1-\sigma})$ sites.
+
+\newpage
+Use constant transverse parameters $u$ and $v$ on the respective families, keeping the field $h>0$ everywhere else. Write $Y(u,v)$ for the corresponding $\X_j$ and $a_r=r^{-2}$. Whenever either parameter lies in $[0,a_r]$, for any value of the other in $[0,h]$, Theorem~\ref{many} gives
+$\norm{Y(u,v)}\le C r^{-\nu}$ with some $\nu>0$. Indeed for the small family \eqref{smallfields} holds with $\lambda_0=2$ and a sufficiently small positive $\eta$. One may choose $\eta<\min(1/4,\gamma(p-1)-\sigma)$. This estimate is uniform in $j$ since the window is truncated at fixed scaled time.
+
+Consequently
+\begin{equation}\label{localized}
+ \boxed{\displaystyle
+ \left\|\X_j(H(h))-\int_{a_r}^h\!\!\int_{a_r}^h
+      \partial_u\partial_v Y(u,v)\dd u\dd v\right\|\le C r^{-\nu}.}
+\end{equation}
+This follows by evaluating the four corners. In particular the integral is bounded in norm by $1+O(r^{-\nu})$. The same calculation on any rectangle having one coordinate interval contained in $[0,a_r]$ bounds that signed integral by $4C r^{-\nu}$. For $h<0$ reverse the parameter directions. All statements use the same finite chain as the original orbit, including variation of the thermal vector and cut. By \eqref{truncate}, for $|j|\le c_2 B/2$ the squared norm in the mixed test determines the sample up to $O(B^{-1}+r^{-\nu})$.
+
+\paragraph{What remains for the fixed field.}
+Theorem~\ref{response} precludes demanding a vanishing norm for the individual Taylor remainder across the whole exponent range. Equations \eqref{layer} and \eqref{localized} give alternatives which already incorporate cancellation of the single-parameter terms. Each would suffice if its integral tended to zero along $j=o(B)$. We have no such estimate on the remaining region. The rare weak fields of Section 9 cannot simply be removed by sending their density to zero because the distance threshold depends on that density. The currently proved families do not resolve PC-2714.
+
+\paragraph{Scope of dependence.}
+The lower bound uses the zero-field setting only and the motion estimate of \cite[Sec.~14]{eleven}. The multiple-interval argument uses the analytical lemmas of \cite{four} with the padded chain and the Fourier estimates of \cite{seven,nine,ten}. The switch and mixed tests then follow by finite averaging and integration. In particular neither the switch model nor the polynomially small weak fields are assumptions in the lower bound for the uniform field.
+
+\newpage
+\sect{12. Verification map}
+The combined Lean 4.35.0 audit contains 370 named results, including nine new ones. The 58 source fragments from note 11 are unchanged.
+\begin{center}\small
+\begin{tabular}{@{}p{.21\linewidth}p{.71\linewidth}@{}}
+\hline
+\textbf{Source}&\textbf{Content}\\\hline
+\texttt{Remainder}&Norm comparison for the remainder, subtraction of the two axis responses, the mixed norm bound and a finite weighted variance estimate using a centered test function.\\[4pt]
+\texttt{Switches}&A good-event expectation estimate, sum of gap lengths, a scalar rank inequality, a conditional squared bound and the pointwise minorant inequality.\\\hline
+\end{tabular}
+\end{center}
+The new results formalize parts of the argument. The resonance probability, analytic estimates on the cut derivative, propagation in the conditioned chain and the main conclusions are paper proofs. The registered unrestricted theorem is still open in this work.
+
+\paragraph{Finite checks.}
+The script \texttt{checks/response.py} uses five spins for the projected-flip and conditional-space tests, four spins for the signed integral and all 1,024 masks in a ten-switch derivative check. The first comparison projects with a directly constructed matrix basis and independently evaluates a weighted conditional variance from the spin coefficients. The second compares the full orbit with its normalized conditional blocks and tests padded cuts before and after the isolated sites.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\hline
+$\beta$&$\alpha$&$t$&Projected squared norm&Maximum projection test error\\\hline
+0.40&2.05&0.80&0.217053&$1.85\cdot10^{-13}$\\
+1.20&2.25&$-1.41$&1.198773&$4.00\cdot10^{-15}$\\
+2.30&2.50&1.61&1.567909&$6.00\cdot10^{-15}$\\\hline
+\end{tabular}
+\end{center}
+The signed remainder check uses 12-point Gauss--Legendre quadrature and a second central difference. At the two tested settings the discrepancy is below $2.1\cdot10^{-8}$. These calculations check finite identities only. OpenAI Codex assisted with the analysis, formalization, numerical checks and writing.
+
+\begin{thebibliography}{9}\small
+\bibitem{four} Z. Zhang, \emph{Thermal light cones from dressed cuts in long-range quantum spin chains}, research note 4, companion manuscript.
+\bibitem{seven} Z. Zhang, \emph{Instantaneous flow across thermal cuts in quantum spin chains}, research note 7, companion manuscript.
+\bibitem{nine} Z. Zhang, \emph{Frequency cancellation and the onset of thermal operator spreading}, research note 9, companion manuscript.
+\bibitem{ten} Z. Zhang, \emph{Total variation of projected spectral windows in thermal spin dynamics}, research note 10, companion manuscript.
+\bibitem{eleven} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/54e23148045860bbe451bd9e8871f2ee7bb451a3/research/v11/output/pdf/ising-phase-v11.pdf}{\emph{Thermal phase samples in dense transverse-field Ising chains}}, research note 11.
+\end{thebibliography}
+\end{document}

@@ -37,3 +37,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## Dense Ising couplings, 18 December 2026
 
 [Research note 11](research/v11/output/pdf/ising-phase-v11.pdf) treats phase samples, variation and the field derivative at zero. The [proof guide](research/v11/ProofGuide.md) specifies hypotheses and formal coverage. The finite nonzero uniform field problem remains open.
+
+## Field response and sparse barriers, 18 December 2026
+
+[Research note 12](research/v12/output/pdf/field-response-v12.pdf) gives a lower bound for the zero-field vector response and combines multiple conserved intervals in the propagation estimate. The [proof guide](research/v12/ProofGuide.md) summarizes the hypotheses and verification scope.

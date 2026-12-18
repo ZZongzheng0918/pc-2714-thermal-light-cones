@@ -1,0 +1,10 @@
+projection beta 0.40  alpha 2.05  t 0.80  residual_sq 0.21705284  error 1.85e-13
+sector lift and padded cuts  beta 0.40  error 2.88e-15
+projection beta 1.20  alpha 2.25  t -1.41  residual_sq 1.19877327  error 4e-15
+sector lift and padded cuts  beta 1.20  error 4.2e-15
+projection beta 2.30  alpha 2.50  t 1.61  residual_sq 1.56790858  error 6e-15
+sector lift and padded cuts  beta 2.30  error 5.43e-15
+signed integral  t 0.93  h 0.43  norm 0.1901067  quadrature_error 2.01e-08  mixed_error 1.19e-08
+signed integral  t -0.73  h 0.61  norm 0.1853058  quadrature_error 1.4e-08  mixed_error 8.19e-09
+Bernoulli derivative over 1024 masks  error 5.55e-16
+Finite diagnostics passed. These do not establish asymptotic scaling.

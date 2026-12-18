@@ -1,4 +1,4 @@
-f2dfe8cb91772f22dd141308e551e82beb301e880ea41d969869b1172f22aeb8  IsingAudit.lean
+a07dcff71cbb86e0695a3b1434c2626b503be054cd67a2b9e4417516b5ad374a  ResponseAudit.lean
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 'ThermalCut.split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThermalCut.scalar_step' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -361,3 +361,12 @@ Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d
 'SpinCut.dephase_sum11' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SpinCut.oscillation_bound11' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SpinCut.shell_cost11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.remainder_norm12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.signed_split12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.mixed_norm12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.score_lower12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.switch_average12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.gap_sum12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.rank_scale12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.conditional_lift12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCut.resonance_minorant12' depends on axioms: [propext, Classical.choice, Quot.sound]
