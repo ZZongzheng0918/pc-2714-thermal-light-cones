@@ -1,0 +1,13 @@
+buffer beta 0.35 alpha 2.05 h 0.21 t 0.81  max_identity_error 4.98e-14  flip_rms 1.590532
+response beta 0.35 alpha 2.05 t 0.81 sites 0..4  derivative_norm 0.587259  max_error 1.2e-09
+response beta 0.35 alpha 2.05 t 0.81 sites 2..4  derivative_norm 0.293679  max_error 2.02e-10
+orbit beta 0.35 alpha 2.05 h 0.21 B 11.0  Z[0:6] 0.1819596 0.2001568 0.2512939 0.3263245 0.4138382 0.5034963 Delta 2.2544776  max_identity_error 5.27e-15
+buffer beta 1.60 alpha 2.25 h 0.58 t -1.71  max_identity_error 3.04e-15  flip_rms 0.927681
+response beta 1.60 alpha 2.25 t -1.71 sites 0..4  derivative_norm 1.669423  max_error 6.87e-09
+response beta 1.60 alpha 2.25 t -1.71 sites 2..4  derivative_norm 0.568982  max_error 1.04e-09
+orbit beta 1.60 alpha 2.25 h 0.58 B 11.0  Z[0:6] 0.1508661 0.1663565 0.2107488 0.2783370 0.3611942 0.4509681 Delta 2.1595586  max_identity_error 6.63e-15
+buffer beta 3.00 alpha 2.50 h 1.00 t 2.40  max_identity_error 3.83e-15  flip_rms 0.464129
+response beta 3.00 alpha 2.50 t 2.40 sites 0..4  derivative_norm 1.630541  max_error 1.28e-08
+response beta 3.00 alpha 2.50 t 2.40 sites 2..4  derivative_norm 0.318409  max_error 2.72e-09
+orbit beta 3.00 alpha 2.50 h 1.00 B 11.0  Z[0:6] 0.1997994 0.2205810 0.2801181 0.3703666 0.4792501 0.5927377 Delta 2.4811220  max_identity_error 7.16e-15
+All finite identities passed. Fixed nonzero h tested only at n=5.

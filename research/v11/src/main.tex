@@ -1,0 +1,636 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Thermal phase samples in dense transverse-field Ising chains},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{12pt}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 18 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Ising phase samples}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom\linespread{1.13}
+
+\newcommand{\wt}[1]{\langle #1\rangle}
+\newcommand{\h}[1]{\lVert #1\rVert_\rho}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sg}{\sigma}
+
+\newcommand{\Cs}{\mathcal C}
+\newcommand{\Ls}{\mathcal D}
+\newcommand{\pol}{\mathrm{pol}}
+\newcommand{\plus}{\boldsymbol{+}}
+\newcommand{\minus}{\boldsymbol{-}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Nq}{\mathcal N}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Frob}{\mathrm{HS}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SC}{\mathcal C}
+\newcommand{\Ncal}{\mathcal N}
+\newcommand{\var}{\vartheta}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\cut}{\mathsf{P}}
+\newcommand{\pa}{\mathsf Z}
+\newcommand{\px}{\mathsf X}
+\newcommand{\bR}{\mathcal R}
+\newcommand{\bD}{\mathcal D}
+\newcommand{\xH}{\mathsf H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\hh}[1]{\lvert #1\rvert_2}
+\begin{document}\color{ink}
+\noindent{\fontsize{22}{25}\selectfont\bfseries Thermal phase samples in dense\\[2pt]transverse-field Ising chains}\par
+\smallskip\noindent{\sffamily Zongzheng Zhang\enspace $\cdot$\enspace Tsinghua University\enspace $\cdot$\enspace Research note 11}\par
+
+\medskip\noindent\textbf{Abstract.}
+We prove a linear thermal light cone under a local condition on transverse fields. Every bond may have the same sign and saturate the power law at every distance. The proof subtracts the Gibbs response of a frozen interval before summing orthogonal spin flips. For pairs with one endpoint fixed we construct a chain with the same nonzero field on a set of density one and weaker nonzero fields elsewhere. We control the nonnegative phase samples of the physical orbit and, with spatial distribution, the total variation of the sliding spectral window. We also study a uniform transverse field at zero strength. Thermal averaging of the signed time integral gives a square-root gain in the first variation. We quantify why taking absolute values before integration loses this gain. Extending the bounds to fixed homogeneous nonzero fields remains open.
+
+\sect{1. Physical orbit and spectral tests}
+On a finite interval of qubits let
+\begin{equation}\label{chain}
+ H=\sum_b h_b\px_b+\sum_{a<b}J_{ab}\pa_a\pa_b,\qquad
+ |h_b|\le J,\qquad |J_{ab}|\le J|a-b|^{-\alpha}.
+\end{equation}
+The letters in sans serif denote Pauli matrices. All coefficients are real. Fix $2<\alpha\le5/2$, $\beta,J>0$. For one-site Hermitian contractions $A_x,B_y$ set
+\[
+ \Omega_H=\frac{\e^{-\beta H/2}}{\norm{\e^{-\beta H/2}}_2},\qquad
+ \rho_H=\Omega_H^2,\qquad
+ U_H(t)Y=\tau_t^H Y=\e^{\ii tH}Y\e^{-\ii tH},\quad z(t)=U_H(t)(A_x\Omega_H).
+\]
+Write $\hh{Y}=\norm{Y}_2$ for Hilbert--Schmidt norm. Orient the offsets from $x$ toward $y$, put $r=|y-x|$, $m=\lfloor r/4\rfloor$, $I=[m,2m)\cap\zz$, and work at large $r$. A cut at offset $i$ includes site $i$ on the left. The target is
+\begin{equation}\label{target}
+ \norm{\rho_H^{1/4}[\tau_t^H A_x,B_y]\rho_H^{1/4}}_2\le\epsilon
+ \qquad (|t|\le c_\epsilon r).
+\end{equation}
+All constants must be uniform in the volume, sites and allowed coefficients. PC-2714 allows general two-site terms and fixed local dimension. Equation~\eqref{chain} is a subclass.
+
+\newpage
+For a cut remove its crossing interaction $D$ to obtain $F=H-D$. Define the straight quantum belief propagation transport by
+\[
+ S'(v)=-\tfrac\beta4\Phi_{F+vD}(D)S(v),\qquad S(0)=1,\qquad
+ \Phi_K(D)=\int_\mathbb R g_{\beta/2}(u)\tau_u^K(D)\dd u .
+\]
+Here $\widehat g_b(w)=\tanh(bw/2)/(bw/2)$ with value one at zero. This probability kernel has finite moments of all orders \cite[Sec.~4]{four}. Write $P_i^H$ for the Hilbert--Schmidt orthogonal projection onto
+$S(1)(Y_L\otimes\Omega_R)S(1)^*$ over all left matrices $Y_L$, using the isolated right Gibbs vector. Put $Q_i^H=1-P_i^H$ and suppress $H$ by default. Define
+\begin{align*}
+ q_i(t)&=\hh{Q_i z(t)}^2,\qquad
+ f(u)=\tfrac1{2m}\sum_{i\in I}\big(q_i(ru)+q_i(-ru)\big)
+       =a_0+\sum_{l\ge1}a_l\cos(x_l u),\\
+ p&=\alpha-1,\quad s=p-\tfrac12,\quad L_r=\log(\e+r),\qquad
+ V=\begin{cases} L_r^{3/2-p},&p<3/2,\\ 1+\log L_r,&p=3/2.\end{cases}
+\end{align*}
+The sum uses the distinct positive differences of scaled energy gaps. In particular $0\le f\le1$ without any positivity assumption on the coefficients. Use $B=K_0 V$ with $K_0>0$ fixed. The test from \cite[Sec.~3]{ten} is
+\begin{equation}\label{samples}
+ Z_j=a_0+\sum_{0<x_l<B}(1-x_l/B)a_l\cos(jx_l/B)
+     =\int_{\mathbb R} f(u/B)\frac{1-\cos(u-j)}{\pi(u-j)^2}\dd u .
+\end{equation}
+The kernel has unit mass. Decay along all $j=o(B)$ suffices for \eqref{target}. We also use the sliding spectral window of \cite{nine}, with resolution $\mathsf E$ of $r[H,\cdot]$,
+\begin{align*}
+ W(v)&=\tfrac1m\sum_{i\in I}\int_\mathbb R
+ \hh{Q_i\mathsf E((u,u+v])z(0)}^2\dd u=a_0v+\sum_l a_l(v-x_l)_+,\\
+ S_*(v)&=\sum_{x_l\ge v}a_l,\qquad
+ \Delta(B)=\TV_{[0,B]}\big(W(v)-v W(B)/B\big)
+ =\int_0^B|S_*-\bar S_{*,B}|\dd v .
+\end{align*}
+The bar denotes the interval mean. These identities follow by interval overlap and integration of the slope.
+
+\newpage
+\sect{2. A condition on the transverse field}
+Set
+\[
+ T=L_r^{1/(2(p-1))},\quad N=\lceil TV\rceil,\quad
+ a_*=\min\{1/p,p/(p+1/2)\},
+\]
+\[
+ g_l=l^{-p}+\min\{1,T l^{-p},T^p l^{-p-1/2}\}.
+\]
+A cut $i$ qualifies if the following $N$ sites exist in the chosen orientation and
+\begin{equation}\label{field}
+ \sum_{l=1}^N |h_{i+l}|^2\le\frac{C_0}{TV},
+ \qquad \sum_{l=1}^N g_l^2 |h_{i+l}|^2\le\frac{C_0}{(TV)^2}.
+\end{equation}
+Let $G$ be any set of qualifying cuts. The entry hypothesis requires $\#(G\cap[0,m))\ge c_0r$. For the stronger frequency estimates assume also
+\begin{equation}\label{density}
+ \#(G\cap I')\ge c_1 r (|I'|/r)^\kappa\quad
+ (I'\subset I\text{ consecutive},\ |I'|\ge\delta r)
+\end{equation}
+with $1\le\kappa<2$ and $r^{-1/8}\le\delta=o(1)$. All $c_i,C_i$ in the assumptions are fixed positive constants.
+\begin{theorem}\label{main}
+Under the entry hypothesis there exist $c,\nu>0$ such that
+\begin{equation}\label{mainphase}
+ \sup_{|t|\le c}f(t)\le Cr^{-\nu},\qquad
+ \sup_{|j|\le cB/2} Z_j\le C(r^{-\nu}+B^{-1}),\qquad
+ \Delta(B)\le C_{K_0}\sqrt V .
+\end{equation}
+In particular \eqref{target} holds. Under \eqref{density}, put $\theta=1/\kappa$ and
+$\mathcal A=(2/\pi)\int_{a/V}^\infty f(u)u^{-2}\dd u$ for any fixed $a>0$. Then $\mathcal A=O(1)$ and, reducing $c,\nu$ if needed,
+\begin{align}
+ B Z_j&=\mathcal A+O_{K_0}\big((j/B)^2+B^{-\theta}+\delta+V r^{-\nu}\big)
+                    &&(|j|\le cB/2),\label{plateau}\\
+ \Delta(B)&\le C_{K_0}(1+\delta\sqrt V),\qquad
+ \int_0^\infty|S_*(u)|\dd u\le C(1+\sqrt{\delta V}).\label{tv}
+\end{align}
+\end{theorem}
+The leading value may vary with the chain and with $r$. The estimate controls all sublinear phase indices at once.
+
+\newpage
+\sect{3. Examples and analytic inputs}
+A convenient sufficient condition for \eqref{field} is
+\begin{equation}\label{envelope}
+ \max_{1\le l\le N}|h_{i+l}|\le C_2 H_*(r),\qquad
+ H_*(r)=T^{-1-a_*/2} V^{-1}.
+\end{equation}
+Indeed $\sum_{l\ge1}g_l^2\le C T^{a_*}$. For each power use $\sum_{l\ge1}\min(1,A l^{-q})^2\le C_q A^{1/q}$ for $A\ge1,q>1/2$, then take the better bound. This proves both tests.
+
+\paragraph{One fixed chain.}
+Set $J_{ab}=J|a-b|^{-\alpha}$ on $\zz$ and $h_i=h_0 H_*(|i|)$ with $0<h_0\le J$, using the same formulas at zero. Every distance is present, every field is nonzero, and none of the fields commutes with its incident bonds. One may even change the fields arbitrarily within their cap on $\{\pm2^k:k\ge0\}$. For every finite restriction and either orientation, an interval of length $O(r)$ contains $O(\log(\e+r))$ exceptional sites. Excluding cuts whose next $N$ sites meet those sites or $[-\sqrt r,\sqrt r]$ costs $O(\sqrt r+N\log(\e+r))$ cuts. All other relevant cuts satisfy \eqref{envelope} by comparability of the logs at $\sqrt r$ and $r$ and monotonicity. Thus \eqref{density} holds with $\kappa=1,\delta=r^{-1/8}$, giving both uniform variation bounds. In contrast, the directional bond test of \cite[Sec.~6]{ten} fails at bulk cuts. Taking all sending signs positive on dyadic shells $1\ll L\ll T$ gives $Ld_L\gtrsim L^{3/2-p}$.
+
+\paragraph{A prescribed pair.}
+On $[0,r]$ take the end sites and alternate weak and strong blocks of length $4N$. On weak blocks impose \eqref{envelope}. Strong blocks may have field $J$. Each complete weak block supplies at least $3N$ cuts. This again gives $\kappa=1,\delta=r^{-1/8}$. The claim concerns this pair. A pair lying wholly inside a strong block need not meet the hypothesis.
+
+\paragraph{Analytic inputs.}
+We use the estimates of \cite[Secs.~4,7,10,12,14]{four}. For sufficiently small fixed $q>0$ put
+\[
+ \Nq_H(Y)=\max\{\norm{\rho_H^{-q}Y}_{p_q},\norm{Y\rho_H^{-q}}_{p_q}\},
+ \qquad 1/p_q=1/2-q .
+\]
+
+\newpage
+This norm dominates $\hh{\cdot}$, is invariant under $U_H$, and is bounded on $z(t)$ for all real times. The projection maps and transport maps including inverse transports are bounded in both norms. Weighted norms for Hamiltonians differing by a bounded sum of one- and two-site term norms are uniformly equivalent. Tensoring with an isolated normalized Gibbs vector preserves the matching weighted norm. We also use
+\begin{equation}\label{input}
+ \norm{Q_j P_i}_{2\to2}\le C(j-i)^{-s},\qquad
+ \hh{Q_i z(0)}\le C r^{-p}\quad(i\asymp r).
+\end{equation}
+For an isolated segment $A$ of \eqref{chain}, the mean of each $\pa_a$ vanishes by simultaneous spin reversal. If $D=\sum_{a\in A}d_a\pa_a$ with real $d_a$, then for $M\ge1$,
+\begin{equation}\label{fluct}
+ \hh{D Y}+\hh{Y D}\le C\norm d_{\ell^2}
+  \left(\sqrt M\,\hh Y+\e^{-M}\Nq_A(Y)\right).
+\end{equation}
+Indeed the exponential moment estimate in \cite[Sec.~12]{four} and the weighted projection inequality of Section 14 there bound either squared tail beyond $u\norm d_{\ell^2}$ by $C\e^{-c u^2}\Nq_A(Y)^2$. Split at $C'\sqrt M$ and integrate. Complex coefficients follow by taking real and imaginary parts.
+
+\sect{4. Comparing cut spaces}
+Fix a qualifying cut $i$, a second cut $j>i$, $d=j-i$, and assume for now $T\le d\le C_3 TV$ with fixed $C_3$. Choose $\ell=\min(\lfloor d/2\rfloor,N)$ so that $\ell\asymp d$. Split into the left segment $A$, the next $\ell$ sites $D_0$, and the remainder $C$. Write
+\[
+ W_0=\sum_{b\in D_0} h_b\px_b,\qquad
+ E=\sum_{a\in A,c\in C}J_{ac}\pa_a\pa_c,\qquad K=H-W_0-E.
+\]
+For $w=(\sum_{D_0}h_b^2)^{1/2}$ we have
+\[
+ w\lesssim(TV)^{-1/2},\quad
+ \sum_{D_0}|h_b|\le\sqrt\ell\,w\lesssim1,\quad
+ \sum_{a,c}|J_{ac}|\lesssim\ell^{1-p},\quad
+ \sum_{a,c}|J_{ac}|^2\lesssim\ell^{-2p}.
+\]
+The last two inequalities count pairs at each length. Also $V\lesssim T^{p-1}$ and $V\lesssim T^{1/8}$ by the definitions, including the endpoint.
+
+\newpage
+\begin{lemma}\label{move}
+At either cut $k=i,i+\ell$, $\norm{P_k^H-P_k^K}_{2\to2}\lesssim\ell^{1-p}+w\lesssim V^{-1}$.
+\end{lemma}
+\begin{proof}
+Deletion of $E$ costs $O(\ell^{1-p})$ by the Duhamel estimate for the rotated crossing generator and the finite first moment of the kernel. In detail the crossing term changes by this amount and the Hamiltonian on its path changes by at most this amount. The latter contributes a factor at most $2|t|$ times the crossing norm. The path equation has uniformly bounded coefficients. An isolated Gibbs line under such a change has the same bound by the transport equation and normalization.
+
+For $W_0$ the crossing operator stays fixed. Differentiate its rotations along the field interpolation. For a crossing term on $\{u,v\}$, the local commutator estimate of \cite[Sec.~4]{four} bounds the derivative in operator norm, divided by the term norm, by
+\[
+ C(1+|t|)^{k_0+1}\sum_{b\in D_0}|h_b|
+  \big[(1+|b-u|)^{-\alpha}+(1+|b-v|)^{-\alpha}\big].
+\]
+This follows by integrating the commutator with the perturbation for time at most $|t|$. Sum the crossing norms and use $\norm h_\infty\le w$ on the interval. After integration against the kernel, $S(1)$ changes by $O(w)$.
+
+For the normalized isolated right Gibbs vector $\Omega$ along this interpolation, let $D'$ be the perturbation on the right, centered at its current Gibbs mean. Its derivative is
+$-\frac\beta4\{\Phi(D'),\Omega\}$, with $\{U,V\}=UV+VU$. Hence its norm is at most $\frac\beta2\hh{D'\Omega}$ by stationarity. The variance bound of \cite[Sec.~12]{four}, applied to the transverse Pauli matrices along the interpolation, gives $O(w)$.
+
+The maps $Y_L\mapsto S(1)(Y_L\otimes\Omega_R)S(1)^*$ thus differ by $O(\ell^{1-p}+w)$ in Hilbert operator norm. Their lower singular values are uniformly positive by the bounded inverses of $S$. Approximate a unit vector of either range with the same coordinate in the other, then use $P-P'=P(1-P')-(1-P)P'$. This proves the assertion.
+\end{proof}
+
+\sect{5. Frozen sectors}
+For input $v$ write $v_2=\hh v$, $v_q=\Nq_H(v)$ and $Y(t)=U_K(t)P_i^K v$. All spins in $D_0$ are conserved under $K$. In a configuration $\sigma$ of these spins,
+\[
+ K_\sigma=A^\sigma+C^\sigma+e_\sigma,\qquad
+ A^\sigma=H_A+\sum_{a,b}J_{ab}\sigma_b\pa_a ,
+\]
+with the analogous definition on $C$ and scalar energy $e_\sigma$ on $D_0$.
+
+\newpage
+At cut $i$ the crossing transport is block diagonal and acts on $A$ alone within each block, since $C^\sigma$ commutes with every left rotation. Consequently $Y(t)$ is diagonal in the buffer with blocks
+\begin{equation}\label{blocks}
+ Y_\sigma(t)=F_\sigma(t)\otimes R_\sigma,\quad
+ F_\sigma(t)=\tau_t^{A^\sigma}(S_A^\sigma Y_A S_A^{\sigma *}),\quad
+ R_\sigma=w_\sigma\Omega_{C^\sigma}.
+\end{equation}
+Here $S_A^\sigma$ transports from $H_A$ to $A^\sigma$ and $R_\sigma$ is the corresponding block of the isolated $D_0 C$ Gibbs vector, so $\sum_\sigma w_\sigma^2=1$. The left coordinate $Y_A$ is common. The inverse transport and tensor identity give $\hh{Y_A}\lesssim v_2$ and $\Nq_A(Y_A)\lesssim v_q$. The conditional fields have bounded total norm by summability across a cut, whence
+\[
+ \hh{F_\sigma(t)}\lesssim v_2,\qquad \Nq_A(F_\sigma(t))\lesssim v_q
+\]
+uniformly by equivalence to the conditional weighted norm and invariance there. At the second cut the transport on $C$ takes its isolated Gibbs line to $\mathbb C\Omega_{C^\sigma}$ in each sector. The left coordinate there may depend on $\sigma$, so $Q_{i+\ell}^K Y(t)=0$ exactly.
+
+\paragraph{Direct interaction.}
+Set $M=D_1 L_r$ for a sufficiently large fixed $D_1$. With $\mathcal L_D=i[D,\cdot]$ one has
+\begin{equation}\label{direct}
+ \hh{\mathcal L_E Y(t)}\lesssim \ell^{-p}\big(\sqrt M\,v_2+\e^{-M}v_q\big).
+\end{equation}
+To see this, $\pa_c\Omega_{C^\sigma}$ have a uniformly bounded Gram matrix in operator norm. Apply \eqref{fluct} on the free segment $C$ with $M=1$ and $Y=\Omega_{C^\sigma}$, whose weighted norm is bounded by equivalence. The statement for right multiplication is identical. Apply this Gram bound in \eqref{blocks}, then \eqref{fluct} to each column $\sum_a J_{ac}\pa_a$ on $A$. Sum the squared column norms and use the squared coefficient bound in Section 4.
+
+\sect{6. Cancellation of the equilibrium response}
+Define
+\[
+ B_b=-\tfrac\beta4\Phi_K(\px_b),\quad
+ \bD_b Y=\{B_b,Y\},\quad
+ \bD=\sum_{b\in D_0}h_b\bD_b,\quad
+ \bR_b=\mathcal L_{\px_b}+[\mathcal L_K,\bD_b].
+\]
+
+\newpage
+Since $\bD_b\e^{-\beta K/2}$ is the derivative of the unnormalized Gibbs vector in direction $\px_b$, differentiation of stationarity yields
+\begin{equation}\label{cancel}
+ \bR_b Y=\ii\big([\px_b,Y]+\{[K,B_b],Y\}\big),\qquad \bR_b\Omega_K=0 .
+\end{equation}
+Both $B_b$ and $[K,B_b]$ have bounded norm. For the latter rotate $[K,\px_b]$ inside the integral. Each changes precisely spin $b$ of the buffer. Thus different $b$ produce orthogonal outputs on buffer-diagonal inputs.
+
+\begin{lemma}\label{single}
+At depth $l=b-i$ and $|t|\le T$,
+\[
+ \hh{\bR_b Y(t)}\le C g_l v_2+C T\e^{-M}v_q .
+\]
+\end{lemma}
+\begin{proof}
+Delete the links from $A$ to this $b$ alone, obtaining $K^{(b)}$. Their total norm is $O(l^{-p})$. Denote the resulting residual by $\bR_b^0$. Duhamel comparison of both rotated inputs $\px_b$ and $[K,\px_b]$ gives $\norm{\bR_b-\bR_b^0}_{2\to2}\lesssim l^{-p}$. The rotations of $\px_b$ for $K^{(b)}$ act on $D_0 C$ alone. Indeed all remaining $A D_0$ bonds commute with the isolated $D_0 C$ dynamics and with $\px_b$. Thus \eqref{cancel} on that isolated segment annihilates its Gibbs vector.
+
+Write $\sigma'=\sigma^b$ for the single reversal. With $L,R$ the $(\sigma',\sigma)$ blocks of $\px_b\pm[K^{(b)},B_b^0]$ on $D_0 C$, this annihilation says $L R_\sigma=R_{\sigma'}R$. The corresponding block of $\bR_b^0Y(t)/\ii$ is therefore
+\[
+ F_\sigma(t)\otimes L R_\sigma-F_{\sigma'}(t)\otimes R_{\sigma'} R
+   =(F_\sigma(t)-F_{\sigma'}(t))\otimes L R_\sigma.
+\]
+The transport factors on $A$ differ by $O(l^{-p})$ as in Lemma~\ref{move}. Comparing the two real rotations by Duhamel inserts $2\sigma_b\sum_a J_{ab}\pa_a$. Its norm is $O(l^{-p})$ and the coefficient Euclidean norm is $O(l^{-p-1/2})$. Use either the operator bound or \eqref{fluct} with the uniform conditional moment bounds of Section 5. Together with the trivial bound $C v_2$ for the difference this gives
+\[
+ C\big(l^{-p}+\min(1,T l^{-p},T\sqrt M\,l^{-p-1/2})\big)v_2
+   +CT\e^{-M}v_q.
+\]
+Now $T\sqrt M=\sqrt{D_1}T^p$. Sum squares with weights $w_\sigma^2$ to conclude.
+\end{proof}
+
+\newpage
+\sect{7. The two remainders and the mesoscopic step}
+Compare $U_H(t)P_i^K v$ with $(1+\bD)Y(t)$. The endpoint corrections have norm $O(w v_2)$ by single-flip orthogonality. The difference between the full generator applied to the comparison vector and its derivative is exactly
+\begin{equation}\label{defect}
+ \sum_b h_b\bR_bY+\mathcal L_EY+
+        \mathcal L_{W_0}\bD Y+\mathcal L_E\bD Y .
+\end{equation}
+Unitarity lets us integrate these norms for time at most $T$. Lemma~\ref{single}, orthogonality and \eqref{field} bound the integrated first term by $C V^{-1}v_2+C T^2 w\e^{-M}v_q$. Equation~\eqref{direct} bounds the second by $C(T/d)^p v_2+C T\e^{-M}v_q$.
+
+\paragraph{Two flips.}
+Terms with identical indices in $\mathcal L_{W_0}\bD Y$ cost $C\sum_b h_b^2 v_2$ by the triangle inequality. For each unordered pair $b\ne c$ combine the two orders. Their total costs at most $C|h_b h_c|v_2$. Distinct pairs have disjoint flip patterns and hence orthogonal outputs. Taking the square root of the sum of squares bounds their contribution by $C w^2 v_2$. The integrated cost is at most $C T w^2 v_2\le C V^{-1}v_2$.
+
+\paragraph{One flip and a long bond.}
+Write $\mathcal L_E\bD Y=\bD\mathcal L_EY+[\mathcal L_E,\bD]Y$. The first gains a factor $Cw$ on \eqref{direct} since $\mathcal L_EY$ is buffer diagonal. The second contains anticommutators with $\ii[E,B_b]$. Every incident norm sum of $E$ is $O(\ell^{-p})$. The local commutator bound of \cite[Sec.~4]{four} and summation over the two endpoints give
+\[
+ \norm{[E,\tau_u^K(\px_b)]}\le C(1+|u|)^{k_0}\ell^{-p}.
+\]
+After integrating against the kernel we may sum absolute field strengths, at most $C$. Thus the integrated cost of this last commutator is $O(T\ell^{-p})v_2\lesssim V^{-1}v_2$.
+
+Combining the endpoint and integral errors, use $Q_{i+\ell}^K Y(t)=0$, Lemma~\ref{move} and the static inclusion \eqref{input} between $i+\ell$ and $j$. Since $j-i-\ell\ge d/2$ and $T^{-s}\lesssim V^{-1}$, we obtain
+\begin{equation}\label{local}
+ \hh{Q_j U_H(t)P_i v}
+ \le C\big((T/d)^p+V^{-1}\big)v_2+C\e^{-M/2}v_q\qquad(|t|\le T).
+\end{equation}
+Here powers of $T$ were absorbed into the exponential for large $r$.
+
+\newpage
+\sect{8. Composition and the phase asymptotic}
+At large separations use the weighted composition estimate in \cite[Sec.~14]{four} with the same $M$. Its initial profile is
+$C\min((1+d)^{-s},\sqrt M(1+d)^{-p})$. Splitting its integral at $d=M$ gives $O_{D_1}(V)$, also when $s=1$. At the first doubling level covering $T$ the radius is $O_{D_1}(TV)$. Thus for $d>C_3TV$ with $C_3$ chosen sufficiently large,
+\[
+ \hh{Q_j U_H(t)P_i v}\lesssim
+ T\sqrt M\,d^{-p}v_2+C K_1^{\lceil\log_2 T\rceil}\e^{-M}v_q
+ \qquad (|t|\le T).
+\]
+The fixed growth constant $K_1$ depends on weighted projection norms. This gives the first power of \eqref{local} with no $V^{-1}$ term.
+
+Order the qualifying cuts. Use units $T$ for both time and rank, rounding continuous rank $u$ down to the cut of index $\lfloor Tu\rfloor$. A difference $u$ with $Tu\ge2$ gives at least $Tu/2$ physical separation. Together with contraction for short gaps the two estimates above imply a one-step Hilbert coefficient
+\[
+ H_1(u)=C\left[(1+u)^{-p}+V^{-1}(1+u/V)^{-p}\right]
+\]
+and an additive error $C\e^{-M/2}v_q$. This also bounds transfer at zero time. The profile is decreasing, has bounded integral independent of $r$, and $H_1(cu)\le c^{-2}H_1(u)$ for $0<c\le1$.
+
+We detail the use of \cite[Secs.~10,14]{four}. In a time doubling, with intermediate projections $P,P'$ at equal rank distances $l$ from the two ends, insert
+$P+(1-P')+P'(1-P)-(1-P')P$. The four contributions to the Hilbert coefficient are bounded by
+\[
+ 2F_k(u-l)+F_k(l)^2+H_1(u-2l),
+\]
+where $F_k$ is the preceding capped profile. The weighted error grows by at most a fixed factor at each doubling by boundedness of the projections and invariance of the moment norm, using $F_k\le1$. The adaptive lemma of Section 10 there bounds the radius by $C2^k\int\min(1,H_1)$ and the coefficient outside twice the radius by $C2^k H_1(u)$.
+
+For $r^{1/2}\le n\le r$ qualifying cuts, take two ranks separated by a fixed fraction of $n$ and physical time $|t|\le cn$ with $c$ small. At the first level covering $|t|/T$, the rank separation in scaled units exceeds twice that level's radius. Its Hilbert coefficient is bounded by
+$C(1+|t|/T)H_1(c'n/T)\lesssim (TV/n)^{p-1}$.
+
+\newpage
+Choose $D_1$ first to dominate the growth constants through at most $\lceil\log_2 r\rceil+1$ doublings in the second composition. These constants depend on projection bounds alone. The weighted error is then $O(r^{-4})v_q$. If the endpoints are arbitrary cuts enclosing $n$ qualifying cuts, insert the projections at quarter and three-quarter ranks. Both static errors are $O(n^{-s})v_2$ by \eqref{input}. Hence for some $\nu>0$
+\begin{equation}\label{rank}
+ \hh{Q_j U_H(t)P_i v}\le C r^{-\nu}(v_2+v_q)
+ \quad (|t|\le cn).
+\end{equation}
+
+\paragraph{Application to the real orbit.}
+Use the quarter and three-quarter entry ranks. The initial leakage at the former is $O(r^{-p})$. Transfer to the latter by \eqref{rank} and then to any middle cut by static inclusion. This proves the bound on $f$ in \eqref{mainphase}. The readout of \cite[Sec.~7]{four} costs at most $C/L+C_L(r^{-p}+\sqrt{q_i})$ for fixed sufficiently large $L$. Choose $L$ first. At bounded $r$ the uniformly bounded local derivative suffices. The kernel tail in \eqref{samples} costs at most $C/B$ when $|j|\le cB/2$, proving the sample estimate.
+
+With \eqref{density}, summing \eqref{rank} on shifted cuts gives
+\begin{equation}\label{trans}
+ \norm{f(\cdot+h)-f}_{\infty}\le C(|h|^\theta+\delta+r^{-\nu})\qquad(|h|\le1).
+\end{equation}
+Indeed choose $l=\lceil C' r(|h|^\theta+\delta)\rceil$. If $l<m$, the number of qualifying cuts between $i$ and $i+l$ inside $I$ pays for time $r|h|$ and exceeds $\sqrt r$ at large $r$. Apply \eqref{rank} to $z(r u)$ obtaining
+$\sqrt{q_{i+l}(r(u+h))}\le\sqrt{q_i(ru)}+C r^{-\nu}$. Square, sum, exchange the times and evenize. Omitted ends cost $O(l/m)$. The result for $l\ge m$ follows directly from boundedness.
+
+\paragraph{Phase dependence.}
+Let $\chi$ be smooth and even, zero for $|u|\le3c/4$ and one for $|u|\ge c$. Put $y=j/B$, $|y|\le c/2$. The discarded part of $B Z_j$ is $O(B r^{-\nu})$ by positivity and mass. The rest equals
+\[
+ \frac1\pi\int_{\mathbb R} \frac{\chi(u)f(u)}{(u-y)^2}
+             (1-\cos(Bu-j))\dd u .
+\]
+The smooth weight $\chi(u)/(u-y)^2$ has uniformly bounded $W^{1,1}$ norm. Shift by $\pi/B$ and subtract. By \eqref{trans} the oscillatory contribution is $O(B^{-\theta}+\delta+r^{-\nu})$.
+
+\newpage
+In the remaining integral average the denominators at $y$ and $-y$ using evenness. Taylor's formula gives a difference from $u^{-2}$ of at most $C y^2 |u|^{-4}$ on the support. Finally replacing $\chi$ by the indicator of $|u|\ge a/V$ costs $O(V r^{-\nu})$ by the early bound. This proves \eqref{plateau}, including boundedness of $\mathcal A$.
+
+\paragraph{Variation.}
+We record the details to isolate exactly what is inherited. The Fourier transform of $(f(t)-f(0))/t$ is proportional to the odd extension of $S_*$ \cite[Thm.~1]{nine}. On $|t|\le c$ the squared $L^2$ cost is $O(V r^{-\nu})$ by the minimum of $CV|t|$ and $Cr^{-\nu}$ for the numerator, using \cite[Sec.~1]{seven}. Outside it is bounded. Thus $\Delta(B)\le2\sqrt B\norm{S_*}_2$ proves the remaining part of \eqref{mainphase}.
+
+For the tail with \eqref{density}, translate the part multiplied by $\chi$ by $1/L$. Since $\chi(t)/t$ belongs to $H^1$, \eqref{trans} and Plancherel yield
+\[
+ \int_L^{2L}|S_*(u)|\dd u\le C\big(L^{1/2-\theta}+\sqrt L(\delta+r^{-\nu'})\big),
+ \qquad L\ge1
+\]
+with $\nu'>0$. Here $|\e^{\ii u/L}-1|$ is bounded below on the band. Sum to $B$ for the first bound in \eqref{tv}. For the second use $\delta'=\max(\delta,V^{-1})$ and sum instead to $V/\delta'$. For larger bands the bound $CV/\sqrt L$ of \cite[Sec.~8]{ten} applies. Its inputs are the derivative estimate of \cite[Thm.~3]{nine} near zero, a cut macroscopically before $I$ with polynomially small leakage for $|t|\le c$ and the global derivative bound $CV$. The three-quarter entry rank above supplies exactly that cut. Thus the tail costs $O(\sqrt{V\delta'})$. Since $\theta>1/2$, this completes the proof of Theorem~\ref{main}. \hfill$\square$
+
+\newpage
+\sect{9. One sublinear interval and fields of density one}
+A separate use of the argument permits a fixed transverse field on a fraction tending to one of the sites. It yields a stronger conclusion for the spectral variation.
+\begin{theorem}\label{strip}
+Fix $1/p<\gamma<1$, $\lambda>1+1/(2p+1)$, and $\ell=\lfloor r^\gamma\rfloor$. Suppose there is one interval of $\ell$ sites between offsets $r/32$ and $r/6$ on which $|h_b|\le C r^{-\lambda}$. The other fields in \eqref{chain} are arbitrary. For some $\eta,\nu>0$,
+\begin{align}
+ \sup_{|u|\le r^\eta}f(u)&\le C r^{-\nu},\qquad
+ \sup_{|j|\le Br^\eta/2} Z_j\le C r^{-\nu},\label{stripphase}\\
+ \sup_{B'>0}\Delta(B')+\int_0^\infty|S_*(v)|\dd v&\le C r^{-\nu}.\label{striptv}
+\end{align}
+In particular \eqref{target} holds for these pairs.
+\end{theorem}
+\begin{proof}
+Call the cuts bordering the interval $i,k$. Set $T'=r^{1+\eta}$ with
+\[
+ 1+\eta<p\gamma,\qquad
+ (1+\eta)\left(1+\frac{1}{2p+1}\right)<\lambda .
+\]
+Use the construction in Sections 4--7 on this interval, before imposing the choices of length and time in \eqref{local}. The sum of the field magnitudes is $O(\ell r^{-\lambda})=o(1)$, so all weighted comparisons apply. Both projection errors cost $O(\ell^{1-p}+\sqrt\ell\,r^{-\lambda})$. The direct term costs $O(T'\sqrt M\,\ell^{-p})$ on bounded inputs up to the exponentially small part, with $M=D_1L_r$. For the first residual use the proof of Lemma~\ref{single} at time $T'$ with the profile
+\[
+ g_l'=l^{-p}+\min(1,T'\sqrt M\,l^{-p-1/2}),\qquad
+ \sum_{l\ge1}(g_l')^2\lesssim (T'\sqrt M)^{1/(p+1/2)} .
+\]
+The integrated cost is at most $C T'r^{-\lambda}(T'\sqrt M)^{1/(2p+1)}$ plus a polynomial times $\e^{-M}$. The double and mixed terms cost $O(T'\ell r^{-2\lambda})$ and $O(T'\ell^{1-p}r^{-\lambda})$ in addition to a bounded multiple of the direct term. All costs are polynomially small for sufficiently large $D_1$. This uses $\gamma<1$ and both strict inequalities above.
+
+\newpage
+The input $z(0)$ has bounded moment and initial leakage $O(r^{-p})$ at $i$. We have proved $q_k(t)\le C r^{-\nu_1}$ for $|t|\le T'$ and some $\nu_1>0$. Static inclusion across the remaining macroscopic distance proves the first claim in \eqref{stripphase}. The kernel tail in \eqref{samples} contributes $O(1/(Br^\eta))$, proving the second after decreasing the exponent.
+
+For \eqref{striptv} the squared $L^2$ norm of $(f(u)-f(0))/u$ is at most $C(Vr^{-\nu_1'}+r^{-\eta})$ for some $\nu_1'>0$. Use the minimum with $CV|u|$ inside the long window and boundedness outside. Hence $\norm{S_*}_2$ is polynomially small. Moreover $\norm{v S_*}_2\lesssim V$ by the derivative argument of \cite[Sec.~8]{ten}, using the cut $k$ with small leakage at least up to unit scaled time. Splitting at $R'>0$ gives
+\[
+ \norm{S_*}_1\le \sqrt{R'}\norm{S_*}_2+(R')^{-1/2}\norm{v S_*}_2.
+\]
+Take $R'$ a sufficiently small positive power of $r$. Finally $\Delta(B')\le2\norm{S_*}_1$ for every width.
+\end{proof}
+
+\paragraph{Fixed example with no zero fields.}
+Take $J_{ab}=J|a-b|^{-\alpha}$ on the nonnegative integers, and set $h_i=h_0>0$ except in intervals starting at $n=2^k$ of length $\lceil(32n)^\gamma\rceil$ for all sufficiently large $k$. There use $h_i=h_0(1+i)^{-\lambda}$, with $h_0\le J$. The exceptional sites up to $r$ number $O(r^\gamma)$ by geometric summation. For $x=0,y=r$ choose a dyadic $n\in[r/32,r/16]$. Its interval contains the required run and ends before $r/6$ at large $r$. This works for every such anchored pair in finite restrictions. It does not cover pairs in long gaps between the exceptional intervals.
+
+\paragraph{Numerical exponents.}
+At $\alpha=9/4$ one may use $\gamma=9/10$, $\lambda=7/5$ and $\eta=1/20$. The time exponent $21/20$ is below $p\gamma=9/8$, and $(21/20)(1+1/(2p+1))=27/20<7/5$. All bonds still saturate the cap. The inequalities are asymptotic, and implied constants can be large.
+
+\newpage
+\sect{10. A switch test for the fully active chain}
+The preceding theorem gives an exact reduction at an arbitrary fixed nonzero field. Divide part of $[r/32,r/6]$ into $k\asymp r^{1-\gamma}$ disjoint runs of length $\ell$ as in Theorem~\ref{strip}. On each run allow a switch between the given field and zero. The all-active chain is unchanged. For a set $D$ of active switches, use $Z_j(D)$ for the sample in its own Gibbs state with its own cut projections. Uniformly for the indices in \eqref{stripphase},
+\begin{equation}\label{and}
+ 0\le Z_j(D)\le C r^{-\nu}\quad(D\ne[k]).
+\end{equation}
+The same bound holds for $\Delta(B')$ at every width on all these chains. The point of using single intervals is that the error in \eqref{and} is uniform even if exactly one of the $k$ switches is off.
+
+Let $P_j(q)$ be the mean sample when each switch is independently on with probability $q$. This is a polynomial of degree at most $k$. Then
+\[
+ 0\le P_j(q)-q^k Z_j([k])\le C r^{-\nu}\qquad (0\le q\le1).
+\]
+Differentiating the expectation by one coordinate at a time gives the sharper relation
+\begin{equation}\label{switch}
+ \left|k^{-1}P_j'(q)-q^{k-1} Z_j([k])\right|\le C r^{-\nu}.
+\end{equation}
+Indeed the derivative is a sum of $k$ expected differences, with the other switches sampled independently. Subtract the contribution with all the others on. For each switch the remaining error is bounded by \eqref{and}, including the subtraction of the value when that switch is off. Thus control of $P_j'(1-1/k)=o(k)$ would suffice for the homogeneous phase problem along all $j=o(B)$. This is an equivalence, with no such derivative bound assumed here.
+
+A further consequence quantifies the required order of an approximation. If $Z_j([k])\ge\epsilon>0$, a polynomial $P$ which approximates $P_j$ on $[0,1]$ within $\epsilon/8$ has degree $\gtrsim_\epsilon\sqrt k$. Indeed $P_j(1)-P_j(1-1/k)\ge(1-\e^{-1})\epsilon-C r^{-\nu}$. The mean value theorem forces $\norm{P'}_\infty\gtrsim\epsilon k$, whereas the elementary polynomial estimate below gives $\norm{P'}_\infty\le C(\deg P)^2\norm P_\infty$ and $\norm P_\infty\le1+\epsilon/8$. This statement concerns a polynomial in the probability of activation. It makes no identification with the expansion in transverse field strength below.
+
+To verify the estimate, put $d=\deg P\ge1$ and $F(z)=z^dP((2+z+z^{-1})/4)$. This has degree at most $2d$. The maximum principle on the disk, also applied to the reversed polynomial, gives $|F(z)|\le\norm P_\infty\max(1,|z|^{2d})$. Cauchy's estimate at radius $1/d$ about unit points bounds the first two derivatives there by $C d^j\norm P_\infty$ for $j=1,2$. Thus $P((1+\cos t)/2)$ has second derivative bounded by $C d^2\norm P_\infty$. Its first derivative vanishes at $0,\pi$. Divide by $\sin(t)/2$ using the distance to the nearer endpoint.
+
+\newpage
+\sect{11. A homogeneous field and the order of time integration}
+For the rest of the paper take sites $0,\ldots,r$, $x=0$, $A_x=\px_0$, and $J_{ab}=J|a-b|^{-\alpha}>0$. Put
+\[
+ K=\sum_{a<b}J_{ab}\pa_a\pa_b,\qquad
+ H(u)=K+u\sum_b v_b\px_b,\qquad |v_b|\le1 .
+\]
+Here $u$ is a field parameter. We study the derivative at $u=0$, including $v_b=1$ at every site. The time variable below is physical unless explicitly scaled.
+
+\paragraph{An obstruction for absolute estimates.}
+Apply \eqref{cancel} with this diagonal $K$. Let $D_b=\sum_{k\ne b}J_{bk}\pa_k$ and $z_K(t)=\tau_t^K\px_0\,\Omega_K$. The matrix elements of the filter give
+\[
+ G_b=\px_b+[K,B_b]=\big(1-\pa_b\tanh(\beta D_b/2)\big)\px_b,\qquad
+ \bR_b z_K(t)=\ii[G_b,\tau_t^K\px_0]\Omega_K .
+\]
+The last equality follows by subtracting the stationary term. For $b\ne0$ the two orders flip $0,b$ with positive amplitude factors in $[c,C]$, because $D_b$ is bounded. Those factors differ by $O(J_{0b})$. The phase difference is $4tJ_{0b}$ up to sign. For positive $a,d$ the identity $|a\e^{\ii u}-d|^2=(a-d)^2+4ad\sin^2(u/2)$ therefore gives
+\[
+ c|\sin(2tJ_{0b})|\le\hh{\bR_b z_K(t)}
+       \le C\min(1,(1+|t|)J_{0b}).
+\]
+Distinct flip patterns are orthogonal. For $1\ll t\le c r$ a shell of $\asymp t^{1/\alpha}$ sites has $2tJ_{0b}$ in $[\pi/4,\pi/2]$. Summation of squares gives
+\begin{equation}\label{loss}
+ \int_0^t\hh{\sum_{b=1}^r \bR_b z_K(v)}\dd v\asymp t^{1+1/(2\alpha)} .
+\end{equation}
+This is an obstruction to integrating the unprojected residual norm. It gives no lower bound on the propagated front.
+
+\paragraph{Signed first variation.}
+Let $\Psi_i(u,t)=Q_i^{H(u)}(\tau_t^{H(u)}\px_0\,\Omega_{H(u)})$. A dot denotes the derivative in $u$ at zero. The following estimates include motion of the Gibbs state and cut.
+\begin{theorem}\label{tangent}
+For every fixed $c_2>0$, $|t|\le c_2r$ and $i\in I$, writing $R=1+|t|$,
+\begin{align}
+ \hh{\dot\Psi_i(t)}&\le C\big(r^{1-p}+R^{3/2+1/(2\alpha)}r^{-p-1/2}\big).
+ \label{all}\\
+ \intertext{If $v_b=0$ for $b<r/8$, then}
+ \hh{\dot\Psi_i(t)}&\le C r^{1-p}. \label{far}
+\end{align}
+\end{theorem}
+For a uniform field the first bound tends to zero throughout the linear window if $\alpha>1+\sqrt{3/2}$. The second tends to zero for the entire range. Neither estimate controls a remainder uniform in $r$ at fixed nonzero field.
+
+\newpage
+\sect{12. Thermal dephasing in a frozen chain}
+We give the probabilistic estimate underlying Theorem~\ref{tangent}. The Gibbs law for diagonal $K$ on spin configurations $\sigma$ is classical. In an interval of length comparable to $r$, consider a site $b$ and a direction from $b$ with at least $c_3 r$ sites available. In that direction one prescribed site may be omitted. For $1\ll |w|\le C r$ choose a shell where
+\[
+ \pi/4\le 2|w|J_{bk}\le\pi/2 .
+\]
+There are $\asymp |w|^{1/\alpha}$ eligible sites for large $r$. From the shell choose every $L$-th site for a large fixed $L$, obtaining a set $D$ of size $n\gtrsim |w|^{1/\alpha}/L$. Conditional on all other spins, removing interactions inside $D$ gives independent signs with probabilities in $[\eta,1-\eta]$, uniformly for fixed $\beta,J,\alpha$. Their single-site characteristic factors have modulus at most some $q<1$, which we may take positive.
+
+Restoring the internal edges multiplies this product law before normalization by
+$\prod_{k<l\in D}(1+f_{kl})$ with $\norm{f_{kl}}_\infty\le C|J_{kl}|$ from the exponential Boltzmann factor. An edge subset $F$ leaves at least $(n-2|F|)_+$ untouched signs. Taking absolute values after the product expectations bounds the unnormalized characteristic integral by
+\[
+ q^n\prod_{k<l\in D}(1+Cq^{-2}|J_{kl}|)\le q^n\exp(C' n L^{-\alpha}).
+\]
+The denominator is at least $\exp(-C''nL^{-\alpha})$. Choosing $L$ sufficiently large proves the bound $C\e^{-c|w|^{1/\alpha}}$. Small $w$ are covered by increasing $C$.
+
+In particular fix any exterior spins leaving a full interval in the chosen direction free, apart from $b$ and possibly one omitted spin. The same bound holds after averaging further over the non-shell sites. For $D_b'$ the signed field at $b$ with these two spins excluded, arbitrary fixed shifts allowed, and a deterministic amplitude $a$, we have
+\begin{equation}\label{dephase}
+ \left\|\int_0^t a(u)\e^{2\ii u D_b'}\dd u\right\|_{L^2(\mathrm{conditional})}
+       \le C\sqrt R\,\norm a_\infty .
+\end{equation}
+Indeed the squared norm is a double integral. Bound its kernel at $u-v$ by the integrable stretched exponential just proved. The amplitude may depend on the conditioned spins. The shell is chosen separately at each difference of times. This avoids requiring any simultaneous independence at different frequencies.
+
+\newpage
+\sect{13. Differentiation of the physical evolution}
+Write $A_t=\tau_t^K\px_0$. The signed derivative is the exact Duhamel formula
+\[
+ \dot A_t=\sum_b v_b C_b(t),\qquad
+ C_b(t)=\ii\left[\int_0^t\tau_u^K\px_b\dd u,A_t\right].
+\]
+For a spin configuration $\sigma$ let $d_b(\sigma)$ be the value of $D_b$. Then $\tau_u^K\px_b|\sigma\rangle=\exp(-2\ii u\sigma_b d_b(\sigma))|\sigma^b\rangle$. For $b\ne0$ the coefficient in the commutator, up to $\ii$, is
+\begin{equation}\label{osc}
+ \e^{-2\ii t\sigma_0 d_0(\sigma)}
+ \int_0^t\e^{-2\ii u\sigma_b d_b(\sigma)}
+   \left(\e^{4\ii u\sigma_0\sigma_b J_{0b}}-\e^{4\ii t\sigma_0\sigma_b J_{0b}}\right)\dd u.
+\end{equation}
+Put $m_b=\min(1,R J_{0b})$ and $m_0=1$. The integrand amplitude in parentheses is at most $C m_b$. For $b=0$ the two orders give two integrals with phases $\pm2u\sigma_0d_0$, each with a unit phase prefactor. Hence \eqref{dephase}, conditioning on the flipped spins, gives
+\[
+ \hh{C_b(t)\Omega_K}\le C\sqrt R\,m_b.
+\]
+The output flips $\{0,b\}$, or none for $b=0$. Thus all channels are orthogonal. For $b\ge r/8$ the total is bounded by $C R^{3/2}r^{1/2-\alpha}\lesssim r^{1-p}$. This already handles the dynamical term in \eqref{far} by projection contraction.
+
+For $b<r/8$ and large $r$, both flips are on the left of cut $i$. Let $D_a^R$ now denote just the contribution of spins to the right of the cut to the field $D_a$. For $a=0,b$,
+\[
+ \norm{D_a^R}_{L^2(\rho_K)}\lesssim r^{1/2-\alpha}
+\]
+by \eqref{fluct} and symmetry. In \eqref{osc} remove these two contributions to get a left coefficient $C_b^L$. Conditional on the right and the flipped spins, the difference of the phase multipliers costs at most $C R(|D_0^R|+|D_b^R|)$. The small parenthesis is unchanged. Use \eqref{dephase} on the left, which still has a free direction of length comparable to $r$ from $b$. The same argument applies to the two separate integrals when $b=0$.
+
+\newpage
+Write $D$ for the diagonal crossing interaction and $S=\e^{-\beta D/4}$. Let $G$ be the normalized coordinate map $Y\mapsto c_K S(Y\otimes\Omega_R)S$ with $c_K$ chosen so $G(\Omega_L)=\Omega_K$. It has uniform upper and lower singular value bounds as in Section 4. The range contains $(S C_b^L S^{-1})\Omega_K=G(C_b^L\Omega_L)$. The extra diagonal ratio in this conjugation differs from one by at most $C(|D_0^R|+|D_b^R|)$ since only the flipped spins change the crossing energy. The conditional estimate just proved and \eqref{dephase} for $C_b^L$ show that the norm of the approximation error is at most
+\[
+ C R^{3/2}m_b\,r^{-p-1/2}.
+\]
+Indeed a monomial spin flip times $\Omega_K$ has squared Hilbert norm equal to the Gibbs mean of the squared modulus of its coefficient. The errors retain distinct flip patterns. Sum their squares, using $\sum_{b\ge0}m_b^2\lesssim R^{1/\alpha}$ by splitting at $R^{1/\alpha}$. This proves the dynamical part of \eqref{all}.
+
+\sect{14. Differentiation of the state and cut}
+We give details because differentiating only the Heisenberg operator would miss terms of order $\sqrt r$ before cancellation. Use the transport $S_u$ for $H(u)$ at cut $i$ and write
+\[
+ G_u(Y)=c_u S_u(Y\otimes\Omega_{R,u})S_u^*,\qquad
+ M_u=S_u^{-1} A_t S_u,\qquad
+ \Gamma_u=M_u-A_t^L\otimes1 .
+\]
+The operator $A_t$ is held fixed at field zero and $A_t^L=\tau_t^{K_L}\px_0$. Normalize $c_u$ so that $G_u(\Omega_{L,u})=\Omega_{H(u)}$. This is possible by Gibbs transport. All three partition functions have zero derivative at zero field by diagonality, so $\dot c=0$. Subtracting $G_u(A_t^L\Omega_{L,u})$, annihilated by $Q_i^{H(u)}$, gives the identity
+\begin{equation}\label{subtract}
+ Q_i^{H(u)} A_t\Omega_{H(u)}
+   = Q_i^{H(u)} c_u S_u \Gamma_u
+              (\Omega_{L,u}\otimes\Omega_{R,u}) S_u^* .
+\end{equation}
+The coefficient of $\Gamma_0$ is a flip of site zero bounded by $C R |D_0^R|$, by comparing the time phase and diagonal transport ratio. Hence its product with the isolated Gibbs vectors costs $C R r^{-p-1/2}$ in Hilbert norm.
+
+\newpage
+At zero field $\norm{\dot S}\lesssim1$ by the commutator estimate in Lemma~\ref{move}, now using $\norm v_\infty\le1$. Also $\hh{\dot\Omega_{L,R}}\lesssim\sqrt r$ by variance, so $\norm{\dot Q_i}_{2\to2}\lesssim\sqrt r$ by the range comparison there. Differentiability follows from the full-rank coordinate map and the Gram inverse formula. The derivatives of the exterior factors in \eqref{subtract} thus cost $O(R r^{-p})$. For derivatives of the product Gibbs vector the same bound holds. In fact its derivative is a sum of single flips applied to the product vector, each with bounded diagonal multiplier by the matrix entry formula for the heat filter and the bounded single-flip energy difference. After $\Gamma_0$ these remain orthogonal. A single right flip changes $D_0^R$ by at most $C r^{-\alpha}$, so the squared error per flip is $O(R^2 r^{-2p-1})$ under the product law.
+
+\paragraph{Commutator with the transport derivative.}
+The remaining derivative is $S^{-1}[A_t,\dot S S^{-1}]S$. We justify the spatial bound explicitly. Write $K_\lambda=K-D+\lambda D$ along the unperturbed crossing path. In the derivative of its transport generator, each rotation of $D$ contributes
+\[
+ \ii v_b\left[\int_0^u\tau_a^{K_\lambda}\px_b\dd a,D\right].
+\]
+This follows from Duhamel since $D$ commutes with $K_\lambda$. Integrate against the filter and conjugate by the remaining diagonal transport $\e^{-(1-\lambda)\beta D/4}$ in the variation-of-constants formula. Thus $\dot S S^{-1}=\sum_b L_b$ with single flips $L_b$. Their coefficients have magnitude at most $C(1+\operatorname{dist}(b,\mathrm{cut}))^{-p}$ by the crossing energy change. For $b\ne0$ reversing site zero changes that coefficient by at most $C J_{0b}$. Indeed the crossing energy change, its exponential ratio, and the local field at $b$ change by $O(J_{0b})$. The rotating phase adds at most a factor $C|a|$, integrable after both integrations.
+
+For $b<r/8$ sum the first bound to get $O(r^{1-p})$. For $b\ge r/8$ commute with the flip and phase of $A_t$ using the second bound and the phase change $O(|t|J_{0b})$. This costs $O(R r^{-p})$ in total. Hence the derivative in \eqref{subtract} is $O(r^{1-p})$ throughout the stated window. Adding the dynamical term proves Theorem~\ref{tangent}. \hfill$\square$
+
+\newpage
+\sect{15. What the homogeneous calculation says about samples}
+View the sample as a squared vector norm with positive weight. Retain only $|w|\le c_2 B$ in \eqref{samples} and form the direct sum of vectors
+$\Psi_i(u,\pm rw/B)$ over cuts and both signs, with normalized counting measure and kernel measure $k(w-j)\dd w$, $k(z)=(1-\cos z)/(\pi z^2)$. Denote this vector by $\mathcal X_j(u)$. Then, uniformly for $|j|\le c_2 B/2$,
+\[
+ 0\le Z_j(u)-\norm{\mathcal X_j(u)}^2\le C/B,\qquad
+ \norm{\mathcal X_j(0)}\lesssim r^{1/2-p}.
+\]
+Here $Z_j(u)$ uses the physical Hamiltonian $H(u)$. The second estimate is the undifferentiated bound in \eqref{subtract}. For $\lambda=3+1/\alpha$ one has
+\[
+ \int_{|w|\le c_2B} (1+r|w|/B)^\lambda k(w-j)\dd w
+ \le C r^\lambda\big[((1+|j|)/B)^\lambda+B^{-1}\big],
+\]
+by $k(v)\lesssim(1+v^2)^{-1}$ and $B\ll r$. Theorem~\ref{tangent} therefore yields
+\begin{equation}\label{normbound}
+ \norm{\dot{\mathcal X}_j}\le C r^{1-p}
+ +C r^{1-p+1/(2\alpha)}
+     \left[\left(\frac{1+|j|}{B}\right)^{\lambda/2}+B^{-1/2}\right].
+\end{equation}
+At $\alpha=1+\sqrt{3/2}$ this still vanishes for $j=o(B)$. For changes confined to $b\ge r/8$ only the first term is needed at every exponent considered.
+
+This is a bound on the vector response. The scalar truncated sample already has zero first derivative because conjugation by $\prod_b\pa_b$ changes $u$ to $-u$ and $\px_0$ to $-\px_0$ while transporting the cut. No derivative was taken through the infinite-time tails. For fixed $h$ the exact finite-window remainder is
+\[
+ \mathcal X_j(h)-\mathcal X_j(0)-h\dot{\mathcal X}_j
+   =h^2\int_0^1(1-v)\mathcal X_j''(vh)\dd v .
+\]
+We do not have the required small bound for this signed integral as $r\to\infty$. The conditional characteristic-function proof used commuting spins at $u=0$. Its product expansion does not apply along the whole field interpolation. Even a resolution for this uniform chain would leave the other interaction tensors of PC-2714 to address.
+
+\newpage
+\sect{16. Verification and scope}
+The release includes a combined Lean 4.35.0 audit of 361 named theorems. The 349 earlier theorems and their 53 source fragments are unchanged. The 12 additions check the following steps.
+\begin{center}\small
+\begin{tabular}{@{}p{.18\linewidth}p{.74\linewidth}@{}}
+\hline
+\textbf{Fragment}&\textbf{Scope}\\\hline
+\texttt{Tangent}&Heat commutation, derivative of stationarity under the heat-filter hypothesis, the thermal cancellation, mixed commutation and the exact defect.\\[4pt]
+\texttt{Channels}&Orthogonal sums and their norm bounds, the pair estimate and algebra of a cancelling difference.\\[4pt]
+\texttt{Dephase}&Finite Gram expansion, the row-sum bound and the untouched-site power inequality in the shell argument.\\\hline
+\end{tabular}
+\end{center}
+The estimates for the full spin chain, the continuous dephasing integral, the projection comparisons, propagation, and the frequency consequences are mathematical arguments in the text. The audit does not prove the two main theorems end to end or discharge the unrestricted task.
+
+\paragraph{Numerical cross-checks.}
+The script \texttt{checks/ising.py} uses five sites, positive power-law couplings $J=1$, and a spatially constant transverse field for finite tests. It compares the phase sum to an independent sweep of projected energy windows. Here the probe is Pauli $Y$ at zero, $r=4$, $B=11$, and $i=1$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\hline
+$\beta$&$\alpha$&$h$&$Z_0$&$Z_2$&$Z_5$&$\Delta(11)$\\\hline
+0.35&2.05&0.21&0.181960&0.251294&0.503496&2.254478\\
+1.60&2.25&0.58&0.150866&0.210749&0.450968&2.159559\\
+3.00&2.50&1.00&0.199799&0.280118&0.592738&2.481122\\\hline
+\end{tabular}
+\end{center}
+Other tests check frozen transport, the differences of conditional blocks, the mixed defect and the rotating integral with Pauli $X$ at zero. The moving projection is differentiated numerically in the product rule. These small-volume calculations test identities only. OpenAI Codex assisted with the analysis, formalization, numerical checks and writing.
+
+\begin{thebibliography}{9}\small
+\bibitem{four} Z. Zhang, \emph{Thermal light cones from dressed cuts in long-range quantum spin chains}, note 4, companion manuscript.
+\bibitem{seven} Z. Zhang, \emph{Instantaneous flow across thermal cuts in quantum spin chains}, note 7, companion manuscript.
+\bibitem{nine} Z. Zhang, \emph{Frequency cancellation and the onset of thermal operator spreading}, note 9, companion manuscript.
+\bibitem{ten} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/a9dacfa9c1f3a5fa259e324a33f4f2bcf06a3bd5/research/v10/output/pdf/projected-variation-v10.pdf}{\emph{Total variation of projected spectral windows in thermal spin dynamics}}, note 10.
+\end{thebibliography}
+\end{document}

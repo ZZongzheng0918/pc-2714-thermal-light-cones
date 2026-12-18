@@ -33,3 +33,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## Total variation and phase samples, 18 December 2026
 
 [Research note 10](research/v10/output/pdf/projected-variation-v10.pdf) proves a uniform bound under a short-bond and spatial hypothesis and develops a separate one-sided test. The [proof guide](research/v10/ProofGuide.md) specifies the analytical and formal results.
+
+## Dense Ising couplings, 18 December 2026
+
+[Research note 11](research/v11/output/pdf/ising-phase-v11.pdf) treats phase samples, variation and the field derivative at zero. The [proof guide](research/v11/ProofGuide.md) specifies hypotheses and formal coverage. The finite nonzero uniform field problem remains open.
