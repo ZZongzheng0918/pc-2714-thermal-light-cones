@@ -1,0 +1,662 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={A magnetization test at exponent 5/2 and removal of late projections},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{12pt}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 19 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Critical magnetization tests}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom\linespread{1.12}
+
+\newcommand{\wt}[1]{\langle #1\rangle}
+\newcommand{\h}[1]{\lVert #1\rVert_\rho}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sg}{\sigma}
+
+\newcommand{\Cs}{\mathcal C}
+\newcommand{\Ls}{\mathcal D}
+\newcommand{\pol}{\mathrm{pol}}
+\newcommand{\plus}{\boldsymbol{+}}
+\newcommand{\minus}{\boldsymbol{-}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Nq}{\mathcal N}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Frob}{\mathrm{HS}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SC}{\mathcal C}
+\newcommand{\Ncal}{\mathcal N}
+\newcommand{\var}{\vartheta}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\cut}{\mathsf{P}}
+\newcommand{\pa}{\mathsf Z}
+\newcommand{\px}{\mathsf X}
+\newcommand{\bR}{\mathcal R}
+\newcommand{\bD}{\mathcal D}
+\newcommand{\xH}{\mathsf H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\hh}[1]{\lvert #1\rvert_2}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ddotX}{\mathcal X''}
+\newcommand{\J}{\mathcal J}
+\newcommand{\bbE}{\mathbb E}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\LL}{\log(\e+r)}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\suf}{\mathcal M}
+\newcommand{\bud}{\mathcal E}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\ecrit}{b_*}
+\newcommand{\Mix}{\mathcal F}
+\newcommand{\avI}{\mathop{\mathrm{av}}}
+
+\newcommand{\de}{d_q}
+\newcommand{\Ralg}{\mathfrak R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Mtil}{\widetilde{\mathcal M}}
+\newcommand{\vk}{\kappa}
+\newcommand{\bc}{b_{\rm c}}
+
+\newcommand{\py}{\mathsf Y}
+\newcommand{\Ent}{\mathsf D}
+\newcommand{\vv}{\mathsf V}
+\newcommand{\qlo}{q_{\rm min}}
+\newcommand{\qhi}{q_{\rm max}}
+\newcommand{\muq}{\mathfrak m}
+\newcommand{\lam}{\lambda}
+
+\newcommand{\Dband}{\mathfrak D}
+\newcommand{\med}{\mathfrak m}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\avg}[1]{\langle #1\rangle}
+
+\newcommand{\zI}{M_I}
+\newcommand{\tc}{t_*}
+\newcommand{\wth}{\Lambda}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\Lop}{\mathsf L}
+\newcommand{\Rop}{\mathsf R}
+\newcommand{\dsp}{\mathop{\rm dist}}
+\begin{document}\color{ink}
+\noindent{\fontsize{22}{25}\selectfont\bfseries A magnetization test at exponent $5/2$\\[2pt]and removal of late projections}\par
+\smallskip\noindent{\sffamily Zongzheng Zhang\enspace $\cdot$\enspace Tsinghua University\enspace $\cdot$\enspace Research note 18}\par
+\medskip\noindent\textbf{Abstract.}
+For the exactly saturated transverse-field Ising chain we give a sufficient condition for a linear thermal light cone using only the mean square of magnetization in intervals of one prescribed length. The condition is imposed on projected paths with a lower bound on their surviving norm. In a second version we test a positive event and remove every projection from a terminal part of the path. This follows from a bound on the number of sites on which each term in an approximation to a boundary unitary acts. The terms may have arbitrarily distant supports. A comparison with controlled density matrix experiments handles earlier projections at polynomial cost. We prove that the test holds for short paths and for a class of incoming data, and give an obstruction to extending it by a static assumption on the initial magnetization alone. The long-duration bound for general inherited inputs remains open.
+
+\sect{1. Model and target}
+On a finite integer interval take
+\begin{equation}\label{model}
+ H=h\sum_i\px_i+J\sum_{i<k}(k-i)^{-5/2}\pa_i\pa_k,\qquad 0<h\le J .
+\end{equation}
+The letters $\px,\py,\pa$ denote Pauli matrices. The constants $J,h,\beta>0$ are fixed. Put $\rho=\e^{-\beta H}/\tr\e^{-\beta H}$, $\Omega=\rho^{1/2}$, and $U(t)X=\e^{\ii tH} X\e^{-\ii tH}$. Norms without subscripts are operator norms. Schatten norms use ordinary trace. Our target is
+\begin{equation}\label{target}
+ \HS{\rho^{1/4}[U(t)A_x,B_y]\rho^{1/4}}\le C r^{-\nu},
+ \quad r=|x-y|\ge1,\qquad |t|\le c r
+\end{equation}
+for single-site contractions and some uniform $C,c,\nu>0$. Even this special case is open here. The registered \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-2714}{PC-2714} also allows arbitrary two-body interactions under the envelope, general local dimension and $2<\alpha<3$.
+
+\newpage
+\sect{2. A test involving one length}
+All cuts use integer parts. At a cut $a$ write $H=F_a+K_a$ for the separated and crossing terms. Let $P_a^0$ be the Hilbert--Schmidt projection onto matrices $X_L\otimes\Omega_R$ with the isolated suffix Gibbs square root. In the notation of \cite[Sec.~4]{four}, let $S_a$ be the thermal transport along $F_a+uK_a$. The dressed orthogonal projection $P_a$ has range
+\[
+ \{ S_a(X_L\otimes\Omega_R) S_a^*: X_L\ {\rm arbitrary}\},\qquad Q_a=1-P_a .
+\]
+Both $S_a$ and its inverse are uniformly bounded. We recall the transport in Section 8.
+
+At height $j$ set
+\begin{equation}\label{scales}
+ T=2^j,\quad n=1+j,\quad D=\lceil T/n^4\rceil,\quad
+ L=\lceil T n^4\rceil,\quad \wth=D/n^4 .
+\end{equation}
+Only large $j$ matter. Start at $P_a Z$ and perform at most $12n$ rotations and projections $P_y,Q_y$. A rotation costs allowance at least the absolute time. At accumulated allowance $s$ each projection must have $y\ge a+vs$. Take total allowance $S\le 2T$, terminal matrix $Y$ and $b=\lfloor a+v S\rfloor$. Use either orientation. If $b$ is past the end, the tests are vacuous. Starting just after $b$, partition the next $L$ sites inside the chain into consecutive boxes of $D$ sites, discarding a possible final incomplete box. Put
+\[
+ \zI=\sum_{i\in I}\pa_i,\qquad
+ B_I(Y)=\max_{V=Y,Y^*}\frac{\HS{\zI V}^2}{D^2\HS Y^2}\quad(Y\ne0).
+\]
+For a full box, this is a mean of two-point functions maximized over the two sides. For instance the first choice equals
+\begin{equation}\label{twopoint}
+          \frac{1}{D^2}\sum_{i,k\in I}
+                  \frac{\tr(YY^*\pa_i\pa_k)}{\tr(YY^*)}.
+\end{equation}
+No absolute value is taken inside this sum. The test uses the second moment, including any squared mean.
+
+\newpage
+\begin{theorem}[One-length criterion]\label{box}
+Fix a sufficiently large constant $v$. It suffices for \eqref{target} that for each fixed $A>0$ and all sufficiently large $j$, every path in Section 2 with $Z\ne0$ satisfy
+\begin{equation}\label{test}
+  \HS Y\ge T^{-A}\HS Z
+       \quad\Longrightarrow\quad B_I(Y)\le C_A n^{-8}
+       \quad\text{for every full box } I .
+\end{equation}
+Only $S>T/n^{13}$ need be tested. It is enough to verify one sufficiently large $A$ as specified by the induction below.
+\end{theorem}
+
+Theorem~\ref{box} gives an alternative to the signed average of \cite[Eq.~(25)]{seventeen}. It tests one scalar per box, on $O(n^8)$ boxes. It does not assert that the original signed estimate holds.
+
+\paragraph{Input from the earlier notes.}
+Use the suffix moment $\suf_{c,q}$ of \cite[Eq.~(3)]{seventeen} at a fixed sufficiently small $q>0$. We need the following estimates.
+\begin{enumerate}
+\item $\suf_{d,q}(P_c Z)\le C\HS Z$ if $d\ge c$. Projections and complements at any position have uniformly bounded norm for each fixed moment. This includes the empty prefix, denoted by $*$.
+\item For $s\ge1$, $|t|\le s$ and $w\ge v_0$,
+\[
+    \suf_{c+w s,q}(U(t)Z)\le C\e^{C s/w}\suf_{c,q}(Z).
+\]
+This is \cite[Thm.~2]{fifteen} at $5/2$. At a stationary cut the corresponding cost is $C\e^{C|t|}$ by \cite[Sec.~2]{fourteen}. The empty-prefix moment is invariant.
+\item If $I$ lies after $c$, then for $V=Y,Y^*$,
+\begin{equation}\label{concentration}
+ \HS{\mathbf 1_{\{|\zI|>u\}} V}\le
+ C\exp(-c_0 u^2/|I|)\suf_{c,q}(Y).
+\end{equation}
+This follows from \cite[Sec.~12]{four} and \cite[Sec.~2]{fourteen}. Every isolated interval has zero one-site $Z$ means by spin flip.
+\end{enumerate}
+
+\newpage
+\sect{3. Removing short paths and distant senders}
+For $S\le T/n^{13}$ the stationary bound at $a$ gives
+$\suf_{a,q}(Y)\le \exp(C(n+S))\HS Z$. Since $\wth^2/D\ge T/n^{12}$, \eqref{concentration} at threshold $\wth$ beats every fixed power of $T^{-1}$. On the complement the magnetization is at most $\wth$. Thus \eqref{test} holds unconditionally for these durations. The same argument at the empty prefix works for all durations if
+\begin{equation}\label{regular}
+        \log(\suf_{*,q}(Z)/\HS Z)=o(T/n^{12})
+\end{equation}
+uniformly on the inputs under consideration. This includes single-site thermal probes by \cite[Thm.~1]{seventeen}. It need not hold uniformly in the height of the root when $j$ is the height of a descendant.
+
+For the rest of the proof assume \eqref{test}. We claim that for every interval $I$ after $b$, writing $d=|I|$ and $V=Y,Y^*$, we have
+\begin{equation}\label{interval}
+ \HS{\zI V}\le C_A\sqrt{D d}\,\HS Y+C_A d\,T^{-A}\HS Z .
+\end{equation}
+If the survival condition fails, use $\norm{\zI}\le d$. If $d\le D$, use $d\le\sqrt{D d}$. Inside the first $L$ sites for $D<d\le L$, full boxes and the two end pieces give
+\[
+ \HS{\zI V}\le (C_A d/n^4+2D)\HS Y\le C'_A\sqrt{D d}\,\HS Y.
+\]
+Here $L\le 2 D n^8$. This explains the choice of a single length.
+
+For a part beyond $b+L$, pad the allowance of each rotation to at least one. The total padded allowance is at most $3T$ for large $j$. Apply the moving bound in Section 2 on successive arcs, with speed $n^4/4$ and initial position $a$. The marks thus never pass $b+L$ for large $j$. Projections are bounded even if they precede the faster mark. Comparison to the later cut gives
+\begin{equation}\label{outer}
+                \suf_{b+L,q}(Y)\le C\exp(C D)\HS Z .
+\end{equation}
+Use this estimate only when that cut exists.
+
+\newpage
+In \eqref{concentration} take $u=C'\sqrt{D d}$ with $C'$ large. The resulting tail norm is at most $C\e^{-cD}\HS Z$. Multiplying this term by $d$ gives the admissible error in \eqref{interval}. The two parts of an interval straddling $b+L$ combine by Cauchy--Schwarz.
+
+\paragraph{From intervals to the actual sending fields.}
+Consider a column of the interaction with a fixed receiver beyond a contiguous sender group $I$. In order of increasing distance its coefficients are $z_i=J(r+i-1)^{-5/2}$ for $1\le i\le d$ and $r\ge1$. Put $z_{d+1}=0$. Then
+\begin{equation}\label{abel}
+ \sum_{i=1}^d (z_i-z_{i+1})\sqrt i\le C\norm z_2,\qquad
+ \sum_{i=1}^d (z_i-z_{i+1}) i=\norm z_1.
+\end{equation}
+For $d\le r$, bound the first sum by $\sqrt d\,z_1$ and use comparability of all coefficients. Otherwise summation by parts bounds it by
+$C J\sum_{i\ge1}(r+i-1)^{-5/2}i^{-1/2}\le C J r^{-2}$, while the first $r$ terms give the required lower bound on $\norm z_2$. For a reversed group use the same ordering from the nearest site. Hence for the field $X=\sum z_i\pa_i$ supported after $b$,
+\begin{equation}\label{field}
+ \HS{X V}\le C_A\sqrt D\norm z_2\HS Y+
+              C_A T^{-A}\norm z_1\HS Z .
+\end{equation}
+The distinction between the two sequence norms matters. The second coefficient is still summable over every cut.
+
+\sect{4. A terminal rotation in the one-step estimate}
+We explain why \eqref{field} can be tested on the original path even though the one-step argument uses transports and free rotations. Use the three intervals $A_0,B_0,C_0$ of \cite[Sec.~4]{fourteen}, with first cut $u$ and second cut $u+l$. Here $u$ denotes a position. We write $\tau_t^G X=\e^{\ii tG}X\e^{-\ii tG}$ and take $X$ to be a column on $A_0$.
+
+\newpage
+Let $\mathcal T:W\mapsto S_u(W\otimes\Omega_{>u})S_u^*$. The prefix matrix recovered from the projected input $V$ is
+\[
+       W=(\mathcal T^*\mathcal T)^{-1}\mathcal T^* V .
+\]
+The map $\mathcal T$ is bounded and bounded below, uniformly. The further transport between $B_0,C_0$ in \cite[Sec.~6]{four} changes the isolated embedding only by a uniformly bounded scalar in the recovery map.
+
+\begin{lemma}\label{recover}
+For real $w$ and a fixed polynomial $p_0$ with nonnegative coefficients,
+\begin{equation}\label{comm}
+ \HS{X\tau_w^{H_{A_0}} W}
+ \le C\HS{X U(w)V}+p_0(|w|)\norm z_\infty\HS V .
+\end{equation}
+The same inequality holds for right multiplication.
+\end{lemma}
+\begin{proof}
+Set $X'=\tau_{-w}^{H_{A_0}}X$. For the full and prefix actions of left multiplication by $X'$,
+\[
+ \norm{\Lop_{X'}\mathcal T-\mathcal T\Lop_{X'}}
+ \le C\norm{[X',S_u]}\le p_0(|w|)\norm z_\infty .
+\]
+Indeed apply the successive-evolution commutator bound in \cite[Sec.~4]{four} to each site and each thermally rotated crossing bond. The sum of $(1+|i-j|)^{-5/2}$ over $i$ is bounded and the total crossing strength is bounded. Integrate the resulting polynomial in the thermal time against the exponentially decaying kernel. The transport differential equation gives the displayed bound by variation of constants. For right multiplication use $S_u^*$ instead. Taking adjoints gives the corresponding intertwining estimate for $\mathcal T^*$. For the inverse Gram matrix use $[D^{-1},B]=-D^{-1}[D,B]D^{-1}$.
+
+Thus we can move $X'$ through the recovery map at the stated cost. Replacing $X'$ acting on $V$ by $\tau_{-w}^H X$ costs another such polynomial times $\norm z_\infty$ by Duhamel at the first cut and the same summable bound. Unitary invariance of the Hilbert norm gives \eqref{comm}.
+\end{proof}
+
+\newpage
+\sect{5. Closing the scalar induction under the test}
+We give the bookkeeping explicitly. The induction of \cite[Sec.~6]{fifteen} has an empty mark and finitely many nonempty marks, in spatial order. Each nonempty mark was inserted at some height $j_i$, at position $a_i$, on a vector $Z_i$ just before the initial projection $P_{a_i}$. It advances at speed $v$ in allowance time. The thresholds $M_i$ decrease weakly in spatial order. Denote the current positions by $b_i$ and the current starting position by $x$. Write $M$ for the last threshold and put
+\[
+ F_x=\sum_{i<k}\frac{\sqrt{M_i}}{(1+x-b_{i+1})^{3/2}},
+ \qquad B_{\rm err}=\e^{-M_0}\suf_{*,q}(Z_{\rm root})
+       +\sum_{i=1}^k T_i^{-A}\HS{Z_i}.
+\]
+Here $k$ counts nonempty marks and $T_i=2^{j_i}$. In using the first term one may increase $M_0$ by a fixed factor in the concentration estimate to allow the $C^{j_{\rm root}+1}$ projection cost, as detailed below. Unlike a norm on the current input, each summand is kept with its history. Only histories actually reached in the induction are used.
+
+\paragraph{One step.}
+For the component of the direct interaction with senders in $(b_i,b_{i+1}]$, or $(b_k,x]$ for the last group, \cite[Sec.~4]{fourteen} and \cite[Sec.~5]{fifteen} require column bounds on a freely rotated recovered input. Both left and right multiplications occur. Use Lemma~\ref{recover} on the input arriving at the step. The additional full rotation of time $w$ in \eqref{comm} can be appended to mark $i$'s path for $|w|\le T_i$. Earlier allowance is at most $T_i$. Each descent uses at most five operations, including the initial and midpoint projections, with at most one half rotation. Static errors fit the same bound. Thus the extended path fits the $12(1+j_i)$ budget, and all projections along it respect the advancing mark. The appended operation is a rotation.
+
+\newpage
+On extending the path, at most $1+v|w|$ sites of the group now precede or coincide with its terminal cut. Their contribution is bounded by $(1+v|w|)\norm z_\infty$ times the current Hilbert norm. Apply \eqref{field} to the remaining interval with $D=D_i$. For $|w|>T_i$ use the trivial column bound $\norm z_1\HS{Z_i}$. The product integrals of \cite[Secs.~5,13,14]{four} have a fixed number of thermal time variables with exponentially decaying kernels and polynomial factors. The free time $|w|$ is bounded by a fixed multiple of one plus the sum of the absolute integration times. Therefore this last tail costs at most $C_A T_i^{-A}\norm z_1\HS{Z_i}$. For the empty mark use the original empty-prefix concentration and exact invariance under rotations.
+
+More explicitly, with $M_i\ge K D_i$ for nonempty marks, the integrated estimate for a column of group $i$ has a Hilbert coefficient at most $C\sqrt{M_i}\norm z_2$ and an additive term $C_A T_i^{-A}\norm z_1\HS{Z_i}$. The separate commutator errors in Lemma~\ref{recover} use $\norm z_\infty\le\norm z_2$. The isolated receiving covariance has bounded operator norm by \cite[Sec.~3]{four}. Sum the squares of the column bounds in each group before adding groups. The square sum of $\norm z_2$ is bounded by $C(1+l)^{-3}$ for gap $l$, or $C(1+x-b_{i+1})^{-3}$ for an earlier group. Indeed at length $r$ there are at most $r$ crossing pairs. For the additive term even the sum of $\norm z_1$ over columns is uniformly bounded. All means of the $Z$ factors vanish. The other commutators and the two adjacent crossing families are estimated before splitting into groups as in \cite[Sec.~5]{fifteen}.
+
+These are exactly the changes needed for the one-step inequality, including time zero. If $V$ arrives at the step its Hilbert contribution is
+\[
+        C(\sqrt M\,l^{-3/2}+F_x)\HS V .
+\]
+The additive contribution is bounded by $C_A B_{\rm err}$. For the empty mark at each leaf one starts the concentration split at $C\sqrt{M_0}$ so as to gain $\e^{-2M_0}$, and takes $M_0\ge C_0(1+j_{\rm root})$. This pays for all projections on the way to that leaf.
+
+\newpage
+\paragraph{Radius and constants.}
+Write $D(j)=\lceil 2^j/(1+j)^4\rceil$. For cap $M_0$ set
+\begin{align}
+ m_j&=\min(M_0,K D(j)),&
+ \Delta_j&=(K_1 2^j\sqrt{m_j})^{2/3},\notag\\
+ R_0&=0,&R_j&=2R_{j-1}+\Delta_j\qquad(j\ge1).\label{radius}
+\end{align}
+The scalar part of \cite[Prop.~6]{fifteen} is unchanged. To check applicability, at excess $l>0$ its variable is
+\[
+ z=T(A_1\sqrt M\,l^{-3/2}+A_2 F_x).
+\]
+When replacing $l$ by $l+\Delta_j$ gives a value at most $\eps=2^{-112}$, use the two half-scale calls and the static error there. The inherited terms of $B_{\rm err}$ are identical through all descents. If $z\ge1$ use Hilbert contraction. Otherwise the second step is needed only when $z>\eps$ and $M>m_j=K D(j)$, taking $K_1\ge100A_1/\eps$. Insert the mark at the current $x$ on $P_x V$, with recorded input $Z_i=V$. Shift the next start to $x+l/2$ after the static discard. The remote sum increases by at most $2^{3/2}\sqrt M l^{-3/2}$. As in the cited proof take $A_2$ large and $A_1/A_2$ sufficiently large. The threshold ordering follows from the insertion rule, even at small $j$.
+
+There is a numerical $D_0>1$ bounding the branching factor in the additive terms. It is independent of $A$ and the constants in \eqref{test}, since every later Hilbert coefficient is capped at one. For example the first step uses two long calls, two short calls and one static term, and the second step uses the first plus a static discard. One can take $D_0=32$ with a common prefactor $C_A$. A newly inserted term then costs at most
+\[
+             C_A D_0^{j+1} 2^{-j A}\HS V.
+\]
+Choose $A>\log_2 D_0+2$. This cost fits the $\eps/10$ allowance at all large heights.
+
+\newpage
+At any remaining finite set of heights use the stationary moment bound $C\exp(C(T+n))\HS{Z_i}$ for an inserted mark and the original exponential tail split. More precisely choose the finite set after fixing $C_A$ for large heights. On it replace $T_i^{-A}$ in $B_{\rm err}$ by $\exp[-K D(j_i)+C(T_i+1+j_i)]$. This branch uses the original moment argument also for free rotations, so there is no large-$w$ cutoff on those terms. Increasing $K$ now makes their new insertion costs fit as well, with no change in $D_0$. The cap never binds on an inserted mark. This completes the modified induction.
+
+By \eqref{radius},
+\[
+ \sup_j R_j/2^j\le C\sum_{i\ge1}
+       \left(\frac{D(i)}{2^i}\right)^{1/3}<\infty .
+\]
+Start with the empty prefix alone and $M_0$ a sufficiently large multiple of $\log(\e+r)$. The root error is polynomially small. The remaining Hilbert coefficient at a distance comparable to $r$ is $O(\sqrt{\log(\e+r)/r})$ for a sufficiently small fixed linear allowance. The physical entry and symmetric commutator recovery in \cite[Sec.~7]{fifteen} give \eqref{target}. This proves Theorem~\ref{box}.
+
+\sect{6. A probability test with fewer projections}
+We now give a second sufficient condition. Keep the paths and boxes of Section 2, including the survival criterion for the moment. Define
+\begin{equation}\label{strip}
+                 \tc=\sqrt T/n^7 .
+\end{equation}
+Delete every projection in a terminal part of a path for which each deleted projection has subsequent net rotation time of magnitude at most $\tc$. Retain all rotations and the original allowance clock. We can always take the final allowance segment of length $\min(S,\tc)$, splitting an arc when necessary. Denote the resulting vector by $Y^\circ$. The following comparison uses no survival assumption.
+
+\newpage
+For a full box $I$ let $E_I$ be the projection onto $|\zI|>\wth$. Let $E_I^+$ be the union of $|M_{I'}|>\wth/2$ over all subintervals $I'\subset I$. This is one diagonal projection since the measurements commute.
+
+\begin{theorem}[Removing late projections]\label{remove}
+Fix any $P>0$. For all sufficiently large $j$, uniformly in Section 2 paths, one has
+\begin{equation}\label{rem}
+            \HS{E_I V}\le\HS{E_I^+ V^\circ}+C_P T^{-P}\HS Z
+\end{equation}
+for $(V,V^\circ)=(Y,Y^\circ)$ and $(Y^*,(Y^\circ)^*)$. In particular it suffices for \eqref{target} that on the shortened paths
+\begin{equation}\label{prob}
+      \max_{V^\circ=Y^\circ,(Y^\circ)^*}\HS{E_I^+ V^\circ}
+                           \le C_P T^{-P}\HS Z
+\end{equation}
+for one sufficiently large fixed $P$. The estimate \eqref{rem} is unconditional. The estimate \eqref{prob} remains open.
+\end{theorem}
+
+Indeed, take $P>A+1$. On branches satisfying the survival condition,
+\[
+ B_I(Y)\le n^{-8}+ C_P^2 T^{-2(P-A)}
+\]
+after adjustment of the constant. This proves \eqref{test}. One may replace $E_I^+$ on the right by a union over intervals with ends on a mesh of step $\max(1,\lfloor D/n^5\rfloor)$ including the box ends and with threshold $\wth/3$. Rounding can change a sum by at most $2D/n^5$ for large $j$. Only $O(n^{10})$ interval comparisons per box are then needed.
+
+\paragraph{What the deletion means.}
+In a descent of the scalar induction the remaining allowance after passing to height $k$ is at most $2^k$, apart from the possible extra terminal free rotation. For $2^k\le\tc/2$ and a free time at most $\tc/2$, every subsequent projection can be deleted in \eqref{rem}. Free times bigger than this cost less than any fixed power in the product integrals of Section 5. The test after deletion still includes earlier projections and all intervening evolution.
+
+\newpage
+\sect{7. A finite-range estimate at time proportional to the square root of range}
+We prove the locality input to Theorem~\ref{remove}. The next two sections work for all bounded one-site and two-site terms at exponent $5/2$, also piecewise continuous in time. All constants are uniform in the volume. For a set $I$ write $I^{+r}$ for its $r$-neighborhood. We use conjugation by the propagator, allowing either time direction and sign.
+
+\begin{lemma}\label{finite}
+There are an integer $K>1$ and $c>0$ such that for range at most $l=K^m$, time at most $c\sqrt l$, and an operator $X$ supported on an interval $I$, its evolution is a sum $X_s$, $s\ge1$, with
+\begin{equation}\label{fin}
+ \supp X_s\subset I^{+sl},\qquad
+                   \sum_{s\ge1}\e^s\norm{X_s}\le 10\norm X .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We record an elementary growth estimate. Suppose terms of a Hamiltonian are assigned interval supports and, at each of the two boundaries of any interval, the sum of their norms across that boundary weighted by $\exp(\lceil{\rm diam}/l\rceil)$ is at most $b$. Evolution of an interval observable for time $t$ then has a decomposition with indices $s\ge0$ of cost at most $\exp(4 b|t|)\norm X$ in the norm in \eqref{fin}. Indeed, evolve first with the terms internal to the interval. In the Duhamel remainder only terms touching the interval and leaving it contribute. Each commutator costs twice its term norm, and one extends the current interval by its union with the assigned support. Apply the same formula to the remaining evolution of the enlarged observable. Ordered times contribute $|t|^r/r!$ after $r$ exits, and the weighted costs multiply. This proves absolute convergence, including for summable decompositions of terms. The argument treats the internal evolution exactly, so the length of $I$ does not enter. At $l=1$ this proves the base case by moving index zero to one and taking $c$ small.
+
+\newpage
+Assume the result at $l/K$. Split the range-$l$ generator into this shorter part and the remaining bonds. Over time $c\sqrt l$ the short evolution on every subinterval is a composition of at most $\lceil\sqrt K\rceil$ old steps. Its expansion has cost at most $10^{\lceil\sqrt K\rceil}$ at length $l/K$. Its operator norm is unchanged. For any $s\ge1$ the error on applying normalized partial trace onto $I^{+sl}$ and extending by identity is therefore at most
+\[
+           2\cdot 10^{\lceil\sqrt K\rceil}\e^{-sK}\norm X .
+\]
+Telescope these conditional expectations starting with the first one. Choose $K$ fixed sufficiently large. The first term has norm at most $\norm X$, and each term $s\ge2$ has norm at most
+$4\cdot 10^{\lceil\sqrt K\rceil}\e^{-(s-1)K}\norm X$.
+Thus the short evolution has cost less than $4\norm X$ with weight $\e^s$ at length $l$. It also has a bounded cost $C\norm X$ with weight $\e^{10s}$.
+
+Factor the evolution as the short propagator times an interaction-picture propagator. A new bond with length between $l/K$ and $l$ is dressed by the inverse short evolution. Applying the preceding decomposition to its hull gives terms with support enlarged by $sl$ and cost bounded with weight $\e^{10s}$. For a fixed boundary the possible left endpoints at index $s$ number at most $C(s+1)l$. The total new strength from each endpoint is at most $C(l/K)^{-3/2}$. Consequently the crossing cost in the elementary estimate is
+\[
+                 b\le C K^{3/2}l^{-1/2},
+\]
+since the diameter weight is at most $\e^{2s+1}$. The interaction-picture evolution costs at most $2$ by fixing $c$ small after $K$. Compose with the short evolution of cost less than $4$. The enlargement indices add, giving a cost less than $10$. This closes the induction. The choices use only uniform envelopes, so all subinterval and reverse-time applications are valid.
+\end{proof}
+
+The scale induction uses the interaction-picture strategy also used in multiscale Lieb--Robinson bounds, for example \cite{shou}. Here the elementary exit expansion is one-dimensional and the estimate concerns a finite-range operator norm. We do not use a tracial light-cone theorem as a finite-temperature estimate.
+
+\newpage
+\sect{8. Counting sites instead of bounding the diameter}
+For $B\ge1$ and $\theta>0$ put
+\[
+     \mathfrak C_\theta(X)
+       =\inf_{X=\sum X_i}\sum_i \e^{\theta|\supp X_i|/B}\norm{X_i}.
+\]
+This is a submultiplicative norm, since supports of products lie in unions. In the following proof we use a slightly stronger count, the number of cells of size $B$ that a support meets, for a fixed partition of the chain. It dominates the displayed norm. The support sets need not be contiguous.
+
+\begin{lemma}[Boundary unitary]\label{sites}
+Let $T,n,\tc$ be as above and let $U_H^s=\e^{\ii sH}$, $U_F^s=\e^{\ii sF_a}$. For $|s|\le\tc$ and $B\asymp (1+\tc)^2 n^3$ with a sufficiently large fixed factor,
+\begin{equation}\label{W}
+     \mathfrak C_\theta(U_H^s (U_F^s)^*)\le C
+\end{equation}
+at some fixed $\theta>0$. On the same scale the full evolution of any two-site operator, for a total time at most $2\tc$ including switches of the Hamiltonian, has cost at most $C$ times its norm.
+\end{lemma}
+\begin{proof}
+Take the first power $l$ of $K$ above $C_1(1+\tc)^2 n^2$ and $B=\lceil C_2 l n\rceil$, with $C_2$ fixed large and then $C_1$ sufficiently large. Write $H=H_0+V$ with $H_0$ truncated at $l$, and similarly $F=F_0+V_f$. These subscripts are local to this proof. Lemma~\ref{finite} applies throughout. We detail three estimates in the cell-count norm.
+
+\paragraph{Short propagation.}
+For a one-site operator the normalized-trace approximation on its $mB$-neighborhood has error at most $C\e^{-m B/l}$ times its norm for $m\ge1$. For a two-site operator take the union of the two neighborhoods, by expanding the operator in a fixed product basis. Telescoping gives a first term meeting at most $10$ cells and subsequent terms meeting at most $C(m+1)$ cells, of size at most $C\e^{-(m-1)B/l}$ times the input norm. In particular the cell count has a uniform exponential moment.
+
+\newpage
+\paragraph{Long bonds.}
+Fix the final time. The interaction-picture generator in the final frame is the sum of long terms rotated by the short propagator \emph{from the insertion time to the final time}. Write $A(s),A_f(s)$ for these generators on the full and separated chains. For $A$ one has a decomposition into terms $A_X$ assigned sets of cells $X$ such that, for some fixed $a_0>0$,
+\begin{equation}\label{incident}
+ \sup_{\text{cell }i}\sum_{X\ni i}\e^{a_0 |X|}\norm{A_X}
+                       \le C B l^{-3/2}=:\delta .
+\end{equation}
+Indeed, at shell $m$ one endpoint must lie within $C(m+1)B$ of that cell. Each such site has long strength at most $Cl^{-3/2}$. The previous shell sum absorbs the exponential weight.
+
+The difference $\Delta=A-A_f$ satisfies the stronger total bound
+\begin{equation}\label{diff}
+               \sum_X\e^{a_0|X|}\norm{\Delta_X}\le C\delta .
+\end{equation}
+For long bonds crossing the cut this follows by summing $C r^{-3/2}$ over $r>l$, giving $C l^{-1/2}$. For a common long bond $e$, let $d$ be the distance of its nearer endpoint to the cut. If $d>3B$, the difference of the two short rotations on this bond has norm at most
+\[
+     C \tc\,\e^{-d/(3l)}\norm{h_e}.
+\]
+To see this, interpolate by Duhamel at the cut, using the commutator of the separated short rotation with $H_0-F_0$. The latter has bounded norm and support within $l+1$ sites of the cut. Approximate the rotated bond on the union of endpoint neighborhoods of radius $d/2$ by Lemma~\ref{finite}. The approximant commutes exactly. The harmless change from $1/2$ to $1/3$ absorbs rounding. For $d\le3B$ use $2\norm{h_e}$.
+
+\newpage
+To retain both decay and a support count, telescope the difference itself with the same local conditional expectations. Each shell is bounded by twice the norm of the difference, and also by the shell estimate for the two evolutions. Use the geometric mean of the two bounds. The sum of the distance factors over possible nearest endpoints is $O(B)$, since
+\[
+   \sum_{d>3B}\tc^{1/2}\e^{-d/(6l)}\le C l\tc^{1/2}\e^{-B/(2l)}\le C B
+\]
+by the choice of $C_2$. The sum over the other endpoint is $O(l^{-3/2})$ as before. This proves \eqref{diff}.
+
+\paragraph{The initial boundary factor.}
+The short boundary unitary $W_0=U_{H_0}^s(U_{F_0}^s)^*$ has a decomposition with bounded exponential cell cost. In fact it is generated, in the final frame, by the short crossing sum rotated by short dynamics. That sum is supported on an interval of length at most $2l+2$ and has bounded norm. Replacing its rotated generator by its conditional expectation on the $mB$ enlargement costs at most $C\tc\e^{-mB/l}$ in the final unitary by Duhamel and unitarity. Telescope the resulting supported unitaries. The first term has norm one and the tail beats the cell weight.
+
+\paragraph{Combining the estimates.}
+Take $s\ge0$ for notation. With $U(t,r)$ the propagator for $H$, define
+\[
+ D(t)=U_0(s,t) U(t,0) U_0(s,0)^*,\qquad 0\le t\le s .
+\]
+Thus $D(0)=1$, $D'(t)=\ii A(t)D(t)$ and $D(s)=U_H^s(U_{H_0}^s)^*$. Write $D_f$ for the separated version. Then $X(t)=D(t)W_0 D_f(t)^*$ starts at $W_0$, ends at the desired unitary and satisfies
+\begin{equation}\label{two}
+            X'=\ii[A(t),X]+\ii X\Delta(t).
+\end{equation}
+
+\newpage
+Here is a direct bound for the expansion of \eqref{two}. Maintain terms labelled by a cell set $Y$. Commutators with disjoint $X$ vanish. All products get label $X\cup Y$. Use a decreasing weight $a(t)=a_0-C_3\delta t$ and sum the label norms with multiplier $\e^{a(t)|Y|}$. At a term of label $Y$ the commutator contributes at most $2\delta|Y|$ times its weighted norm by \eqref{incident}, and the last term at most $C\delta$ times its weighted norm by \eqref{diff}. The derivative of the weight contributes $-C_3\delta|Y|$. Taking $C_3>2$, the entire cost is bounded by its initial value times $\exp(C\delta t)$. Formally, in finite volume group all terms by their labels and solve the resulting finite linear system, taking upper right derivatives of norms. Summing labels recovers the original equation. As
+$\delta\tc\le C C_2 n\tc/\sqrt l$, choosing $C_1$ large keeps $a(t)\ge a_0/2$.
+
+For the evolution of a two-site operator the initial term is its short evolution and one uses just the commutator in \eqref{two}. The same proof allows piecewise time dependence, and reversing time preserves the bounds. This proves the lemma.
+\end{proof}
+
+\paragraph{Dressed range.}
+Let $K_y$ denote the crossing sum at a cut $y$. The thermal transport is the solution at $u=1$ of
+\[
+ S'(u)=-\frac\beta4 \int f_{\beta/2}(r)
+          \tau_r^{F_y+u K_y}(K_y)\dd r\ S(u),\qquad S(0)=1 ,
+\]
+where the kernel is the probability density with exponentially decreasing tails from \cite[Sec.~4]{four}. For $|s|\le\tc$ put
+\begin{equation}\label{dressing}
+         E_y(s)=U_H^s S_y(U_{F_y}^s)^*.
+\end{equation}
+For every fixed $P>0$ there is an approximation $E'_y(s)$ of operator error $O_P(T^{-P})$ with $\mathfrak C_\theta(E'_y(s))\le C$ for all large $T$. Truncate the thermal integral at $C_P n$. The omitted generator has norm $O_P(T^{-P})$ since $\norm{K_y}\le C$. Conjugating the truncated generator by $U_H^s$ gives two consecutive evolutions of total time at most $2\tc$ for large $T$.
+
+\newpage
+Apply Lemma~\ref{sites} to each crossing bond and sum its norm. Submultiplicativity bounds the truncated transport series in $\mathfrak C_\theta$ by a constant. Multiplication by the boundary unitary in \eqref{W} gives the assertion since $E_y(s)=(U_H^s S_y(U_H^s)^*)U_H^s(U_{F_y}^s)^*$. The true $E_y(s)$ and its inverse have uniformly bounded operator norms by \eqref{dressing}.
+
+\sect{9. From a site count to a measurement}
+We now prove Theorem~\ref{remove}. On the Hilbert space of matrices put $\mathcal T_s V=E_y(s)V E_y(s)^*$. Since free rotations preserve the range of $P_y^0$, the conjugated projection $U(s)P_y U(-s)$ is the orthogonal projection onto $\mathcal T_s\ran P_y^0$. It is exactly
+\begin{equation}\label{proj}
+ \mathcal T_s P_y^0
+       \big(P_y^0\mathcal T_s^*\mathcal T_s P_y^0
+                 +1-P_y^0\big)^{-1}
+                   P_y^0\mathcal T_s^* .
+\end{equation}
+All adjoints here are Hilbert space adjoints. Uniform invertibility gives a common positive spectral interval $[c,C]$ for the parenthesized operator, also after replacing the dressing by $E'_y(s)$ for large $T$. By the inverse identity, this replacement costs at most $O_P(T^{-P})$ in the projection. Approximate the reciprocal by
+\[
+              C^{-1}\sum_{k=0}^{m}(1-x/C)^k,\qquad m=\lceil C'_P n\rceil .
+\]
+Its uniform error on this interval is $O_P(T^{-P})$.
+
+Expand the polynomial version of \eqref{proj} into words in $P_y^0$, identities, and left and right multiplications. Use an explicit decomposition within a factor two of the norm infimum for each $E'_y(s)$. For a word let $d$ be the sum of the support sizes of its multipliers, counting repetitions. The sum of the products of factor norms including coefficients, with multiplier $\exp(\theta d/B)$, is at most $C_4^{m+1}$ for constant $C_4$. This follows by multiplication and the triangle inequality, since a single Gram factor has bounded cost. Each word has at most $C(m+1)$ occurrences of $P_y^0$.
+
+\newpage
+Delete terms with $d>C''_P n B$. Their unweighted norm sum is $O_P(T^{-P})$ by choosing $C''_P$ after $C'_P$. The same approximations work for complements by subtracting from the identity.
+
+\paragraph{The suffix vector.}
+For the box $I$ under test, replace the isolated suffix vector in each $P_y^0$ by its normalized truncation to the event
+\[
+         |M_J|\le C_5\sqrt{D n}
+       \quad\text{for every interval }J\subset I\cap\{i>y\}
+\]
+on both matrix indices. The two commuting truncations use left and right multiplication. The original squared norm of each bad part is bounded by $C\exp(-c C_5^2 n)$ by the Gibbs concentration in \cite[Sec.~12]{four}. There are at most $2D^2$ tests. Increase $C_5$ so that the difference of rank-one projections times $C(m+1) C_4^{m+1}$ is $O_P(T^{-P})$. This is possible since $\log D\le C n$. The modified rank-one projection still has norm one.
+
+\paragraph{Propagation of support in the measurement basis.}
+Consider first the left matrix index. Suppose all nonzero rows have magnetization sums bounded by $H_1$ on every subinterval of $I$. A left multiplier on $d'$ sites increases this bound by at most $2d'$, since the other site labels do not change. A right multiplier leaves the row constraint intact. At a modified free projection the prefix row labels stay unchanged, and for every subinterval the suffix contributes at most $C_5\sqrt{Dn}$. The same reasoning interchanges left and right for columns. It applies to superpositions by linearity of the support constraint.
+
+All deleted projections can be commuted to the end as $U(s)P_y U(-s)$ or its complement, in their original relative order. Here $s$ is the sum of the subsequent signed rotation times. The vector to which this product is applied is exactly $Y^\circ$. Approximate each of its at most $12n$ factors as above with power $P+2$. The exact factors are contractions and approximants have norm at most $1+C_P T^{-P-2}$. Telescoping therefore costs $O_P(T^{-P})$ for the product. The norm bound for the product itself is at most $1+O_P(T^{-P})$.
+
+\newpage
+Each word of the resulting product increases the simultaneous subinterval bound by at most
+\begin{equation}\label{width}
+         C_P n^2\big(B+\sqrt{Dn}\big)=o(\wth).
+\end{equation}
+Indeed $B=O((1+\tc)^2 n^3)$, $n^2\tc^2 n^3=T/n^9$ and $\wth\ge T/n^8$. For large heights the increase is below $\wth/2$. Hence the approximating product maps rows outside $E_I^+$ to rows outside $E_I$. The same is true on columns. Splitting $Y^\circ$ by the input event and using the product norm estimate proves \eqref{rem}, since $\HS{Y^\circ}\le\HS Z$. This proves Theorem~\ref{remove}.
+
+\paragraph{Which times have been removed?}
+If every projection in the entire path has subsequent net rotation at most $\tc$ in magnitude, the same argument can be applied to the initial $P_a$ as well, provided its net time also has this bound and $I$ is after $a$. For this first projection use only the suffix support after its rightmost free projection in each word of \eqref{proj}. Every word of that projection contains such a factor. It resets the whole tested box even if the incoming row is arbitrary. The resulting tail is smaller than any fixed inverse power. This includes paths with many reversals. It does not cover a single rotation of duration comparable to $T$.
+
+\newpage
+\sect{10. Why initial magnetization alone does not suffice}
+Even in \eqref{model} there is no bound propagating a small longitudinal second moment on arbitrary inputs using only that initial moment. On $d$ sites take the product state with each spin in the $+1$ eigenstate of $\py$, and let $V$ be its rank-one density matrix. Its $Z$ measurement law is the uniform product law. Initially $B_I(V)=1/d$ for the whole interval, using $D=d$.
+
+Under $U(t)$ the derivative of the one-site expectation at zero has magnitude $2h$ with the same sign at every site. Indeed the pair terms commute with $\pa_i$ and the first commutator is proportional to $\py_i$. The second derivative is bounded in magnitude by
+\[
+   \norm{[H,[H,\pa_i]]}\le
+      4h\left(h+2J\sum_{r\ge1}r^{-5/2}\right).
+\]
+
+Choose $t_0>0$ small depending only on $J,h$. Taylor's theorem gives an absolute mean of at least $h t_0$ per site, with common sign. Thus $B_I(U(t_0)V)\ge h^2t_0^2$ by positivity of the variance, uniformly in $d$. In particular even the entire initial $Z$ measurement distribution can hide important coherence. This example is outside the projected-start hypothesis. It does not contradict a light cone for a localized probe.
+
+
+\newpage
+\sect{11. A test with ordinary density matrices}
+A different way to treat the remaining projections avoids conditioning on a small surviving norm. We give a comparison to a family of experiments with thermal resets. This is an upper bound on the measurement probability. It need not reproduce the state on a branch.
+
+Fix the shortened schedule of Theorem~\ref{remove}. Keep its original rotations and their order, including the rotations left after deletion. Consider the following allowed controls at the remaining projection positions, including the initial cut $a$.
+\begin{enumerate}
+\item Start with any pure state on the prefix through $a$ and the isolated Gibbs density on the suffix, in product.
+\item At a projection slot of cut $y$, one can reset the suffix by the channel
+\begin{equation}\label{reset}
+        \mathcal R_y(\sigma)=(\tr_{>y}\sigma)\otimes\rho_{>y}.
+\end{equation}
+One can also use a pulse
+\begin{equation}\label{pulse}
+        \tau_r^{F_y+uK_y}(\pa_i\pa_k),\qquad
+                 i\le y<k,\quad 0\le u\le1 ,
+\end{equation}
+acting by conjugation. It consists of a rotation and its inverse with a product of two single-site unitaries between them. The initial slot permits these operations after the product preparation. Allow finite words, including empty words.
+\item Give a reset cost one and a pulse cost $1+2|r|$. The total extra cost is at most $C n$. The terminal box is still determined by the original allowance clock.
+\end{enumerate}
+For a positive projection $E$ let $p_C(E)$ be the supremum of its final probability over these choices. No postselection is used. The controls are auxiliary. In particular their short rotations can use reduced crossing weights at the indicated cut. The original path in Theorem~\ref{box} always uses \eqref{model}.
+
+\begin{theorem}[Comparison with controlled experiments]\label{control}
+There is a constant $b_0$ independent of $P$ such that for each fixed $P>0$ there are $C_P$ and $b(P)\le b_0(1+P)$ for which
+\begin{equation}\label{effect}
+ \max_{V^\circ=Y^\circ,(Y^\circ)^*}\HS{E V^\circ}
+ \le C'_P\HS Z\,\left(T^{b(P)}\sqrt{p_{C_P}(E)}+T^{-P}\right)
+\end{equation}
+for every measurement projection $E$. Consequently a sufficiently high inverse power bound for $p_{C_P}(E_I^+)$ suffices for \eqref{target}.
+\end{theorem}
+
+\newpage
+\begin{proof}
+First consider the bare Hilbert projection. For an arbitrary matrix $V$,
+\begin{equation}\label{order}
+       (P_y^0 V)(P_y^0 V)^*\ \le\ \mathcal R_y(VV^*).
+\end{equation}
+Indeed, write $P_y^0 V=W\otimes\Omega_{>y}$. Contracting each suffix matrix block against the Hilbert unit vector $\Omega_{>y}$ gives the entries of $W$. For a prefix vector $\psi$, the squared norm of $\psi^* W$ is at most the sum of squared Hilbert norms of the blocks in $(\psi^*\otimes1)V$. This is $\psi^*\tr_{>y}(VV^*)\psi$. Tensoring with the suffix density proves \eqref{order}. Left unitaries act on $VV^*$ by conjugation. Right unitaries leave it invariant. Both operations and \eqref{reset} preserve positive order on density matrices. Thus any product of bare projections and left and right unitary multipliers is dominated on its left Gram matrix by the corresponding experiment. After the first bare projection the initial prefix state may be mixed. The supremum of a linear probability over density matrices equals its supremum over pure ones.
+
+We must control coefficients and costs when passing from dressed to bare projections. At a fixed slot take $\mathcal T V=S_y V S_y^*$ and the positive Gram operator $G=P_y^0\mathcal T^*\mathcal T P_y^0+1-P_y^0$ in \eqref{proj}. There are fixed $C$ and $\kappa<1$ with $\norm{1-G/C}\le\kappa$. Expand
+\[
+ P_y=C^{-1}\sum_{k\ge0}\mathcal T P_y^0(1-G/C)^k P_y^0\mathcal T^*.
+\]
+For a complement, add the identity and negate these terms. The $k$-th summand before further expansion has operator norm at most $C'\kappa^k$. For a fixed small $\gamma>0$ with $\e^\gamma\kappa<1$ the sum of these norms weighted by $\e^{\gamma k}$ at each slot is bounded by a constant $C_6$. Therefore in the whole path, including at most $12n+1$ slots, discarding total degree above $m$ costs at most
+\begin{equation}\label{degree}
+               C_6^{12n+1}\e^{-\gamma m}.
+\end{equation}
+A cutoff of order $n$ in the \emph{total} degree is enough.
+
+\newpage
+Expand each retained factor in bare projections and multipliers. The transport equation of Section 8 has an absolutely convergent ordered expansion into products of the unitaries \eqref{pulse}. For some $\lambda>0$ the total absolute coefficient mass of its generator, weighted by the exponential of $\lambda$ times pulse cost, is at most
+\[
+    \frac{\beta}4 \sum_{i\le y<k}J(k-i)^{-5/2}
+       \int f_{\beta/2}(r)\e^{\lambda(1+2|r|)}\dd r\le C_\lambda .
+\]
+The ordered series thus has weighted mass at most $\exp(C_\lambda)$, uniformly in $y$ and volume. The same holds for the adjoint. Count both right and left multipliers, even though only one side is needed. Bare projections have weighted mass $\e^\lambda$. The expansion of a fixed term of degree $k$ at a slot consequently has weighted mass at most $C_7^{1+k}$. The identity choice of a complement fits by enlarging $C_7$. The total weighted mass for all retained terms is at most
+\[
+                    C_8^{12n+1+m},
+\]
+using the elementary count of weak compositions, with the possible identity choices included. This bounds the norm cost of discarding words of extra cost above $C_P n$ by $C_8^{12n+1+m}\exp(-\lambda C_P n)$. Terms are integrated in absolute value, so the same argument applies to continuous pulse parameters.
+
+For clarity, increasing $m$ to gain accuracy also changes the power in front of the experiment probability. We make this dependence explicit. Choose $m=\lceil C_9(1+P)n\rceil$ so \eqref{degree} is $O(T^{-P})$. Then choose $C_P$ so the second error has the same order. The remaining mass is at most $C'_P T^{b(P)}$, with $b(P)\le b_0(1+P)$ for a constant $b_0$. Every initial projection term still contains a bare reset. The action before the first such reset can be absorbed in the arbitrary prefix density after it. Applying \eqref{order} and the triangle inequality gives \eqref{effect}. Dressed projections, complements and rotations preserve adjoints, so the same reasoning applies with initial $Z^*$. This proves the comparison.
+\end{proof}
+
+\newpage
+\paragraph{The remaining positive test.}
+Take $P>A+1$ in Theorems~\ref{remove} and \ref{control}. A sufficient condition, uniformly in the reduced schedules and full boxes, is
+\begin{equation}\label{physicaltest}
+                  p_{C_P}(E_I^+)\le C'_P T^{-2(P+b(P))}.
+\end{equation}
+The exponent and cost are fixed independently of the chain and the height. There is no quantifier over arbitrarily small projection probabilities. In particular if \eqref{target} fails, at arbitrarily large heights one of these controlled experiments must produce a block event of probability at least an inverse power of $T$.
+
+For a fixed schedule and controls the optimization over all prefix inputs is exact. Write $\Phi$ for the quantum channel after product preparation and $\Phi^*$ for its trace adjoint. The largest event probability equals
+\[
+ \lambda_{\max}\left(\tr_{>a}
+   \left[(1\otimes\Omega_{>a})\Phi^*(E)
+                      (1\otimes\Omega_{>a})\right]\right).
+\]
+This follows by pairing with a prefix density matrix. For a reset the backward action takes the corresponding weighted partial trace and tensors the identity back onto the suffix. This expression gives a direct finite-size diagnostic.
+
+\paragraph{A consistency check.}
+If no interventions are required, only the initial product, the full rotations and the final measurement remain in the experiment with empty control words. In the presence of interventions, bounding the empty word alone does not bound the supremum in \eqref{physicaltest}. Likewise the comparison is one-sided. A large probability in the enlarged experiment family need not be attained by a projected path. A proof of \eqref{physicaltest} must use dynamics or another constraint on the prepared suffix. The example of Section 10 shows the limitation of propagating only a longitudinal second moment of arbitrary inputs.
+
+
+\newpage
+\paragraph{A bound uniform over controls for an equilibrium sender.}
+Write $G$ for the positive prefix effect in the last display with $E=E_I^+$, at any fixed allowed schedule. Its norm is at most one. Let $\rho_L$ be the isolated prefix Gibbs density. For every fixed extra cost constant $C$ and all large $j$,
+\begin{equation}\label{gibbsaverage}
+        \tr(\rho_L G)\le \exp(-c T/n^{12})
+\end{equation}
+uniformly over those controls, with no restriction on the duration other than $S\le 2T$. Moreover, for $S\le T/n^{13}$ the same conclusion holds for $\norm G$, with a possible change of $c$.
+
+To check the first bound, use the empty-prefix moment $\suf_{*,q}(\sqrt\sigma)$ for the actual density $\sigma$. It is bounded at the product Gibbs input by the comparison across the initial cut in \cite[Sec.~2]{fourteen} and invariant under the full rotations. Each reset at $y$ costs at most a constant. Indeed first replace the reference by the product Gibbs state across $y$. For the output $\sigma_{\le y}\otimes\rho_{>y}$ the moment is the moment of $\sqrt{\sigma_{\le y}}$ with its isolated prefix reference. For the input, restricting the positive dual tests to the prefix gives exactly that lower bound on its product-reference moment. The dual formula follows from Schatten duality as in \cite[Sec.~2]{fifteen}, and the product comparison costs a constant on each use. The two rows agree on a positive square root.
+
+For a pulse, the auxiliary generator differs from $H$ by a sum of two-site terms of bounded total strength. Its Gibbs weight is therefore uniformly comparable in the small-weight norm. Each of its rotations is an isometry in its own empty-prefix norm. The intermediate Pauli product costs a fixed factor by the same local imaginary-time bound. Thus the moment at the end is at most $\exp(C' n)$. Apply \eqref{concentration} to each of the at most $D^2$ subintervals, noting $\wth^2/D\ge T/n^{12}$. This proves \eqref{gibbsaverage}.
+
+\newpage
+For a short schedule and arbitrary prefix density use instead the stationary moment at $a$ on $\sqrt\sigma$. This starts at one. In a reset at $y\ge a$ the same argument applies inside the suffix after $a$, with the reduced density there. Full rotations cost at most $\exp(C'S)$ in total. The pulse estimate at a stationary cut costs $C'\exp(C'|r|)$ per pulse, by using the stationary bound with the modified Hamiltonian and comparing its suffix reference. The total moment is at most $\exp(C'(n+S))$. This proves the short-schedule assertion, since the control cost constant is fixed.
+
+\paragraph{Which input subspace is left?}
+For any fixed $b>0$, the exceptional spectral projection satisfies
+\begin{equation}\label{rare}
+    \tr\left(\rho_L\,\mathbf 1_{[T^{-b},1]}(G)\right)
+                  \le T^b\exp(-c T/n^{12}).
+\end{equation}
+This is the operator Markov inequality applied to $G$, without a commutation assumption on $\rho_L$. If the prefix has $m$ spins, $\lambda_{\min}(\rho_L)\ge 2^{-m}\exp(-2\beta\norm{H_L})\ge\exp(-C_0 m)$. Consequently \eqref{gibbsaverage} even gives
+\[
+                  \norm G\le\exp(C_0m-cT/n^{12}).
+\]
+The controlled test therefore holds uniformly for $m\le cT/(2 C_0 n^{12})$ in this orientation. For a long prefix the weight bound \eqref{rare} alone cannot exclude an eigenvalue near one. An individual state can concentrate entirely on a subspace of tiny Gibbs weight. The unresolved requirement is a worst-input bound, or a direct estimate on the smaller family of branches in Theorem~\ref{box}.
+
+The effect depends on the controls. Equation \eqref{rare} is uniform in the choice of one experiment. It makes no claim about the weight of the union of all its exceptional subspaces.
+\newpage
+\sect{12. What is still missing}
+Suppose \eqref{target} fails for \eqref{model}. Fix the speed and the large powers in the preceding arguments. Then the following are necessary consequences.
+\begin{enumerate}
+\item At unbounded heights there must be surviving projected paths violating \eqref{test} by unbounded factors, with $T/n^{13}<S\le2T$. By \eqref{regular} we can exclude a uniformly small incoming global log moment. The diagonal $i=k$ terms in \eqref{twopoint} contribute only $1/D$.
+\item For arbitrarily large heights there must also be paths after deletion on which the probability in \eqref{prob}, measured relative to $\HS Z^2$, exceeds $T^{-2P}$ for a fixed large $P$. By \eqref{rem} this can be taken on a violating path from the first assertion. Indeed the second moment on the complement of $E_I$ is bounded by $n^{-8}$ after normalization. A violation by a factor above two implies $\HS{E_I V}\ge n^{-4}T^{-A}\HS Z$ for one side. Choose $P>A+1$.
+\end{enumerate}
+The unknown is the probability of this block polarization created by the earlier, long-duration part of an admissible history. We have no estimate ruling it out uniformly. In particular, the number of sites estimate \eqref{width} grows quadratically in the duration up to logarithms, and substituting $T$ for $\tc$ would exceed the threshold. The arguments do not remove the logarithmic loss for the exactly saturated model.
+
+\paragraph{Status of the proofs.}
+Theorem~\ref{box} is an implication. Theorems~\ref{remove} and \ref{control} prove unconditional comparisons and give sufficient probability tests. The analytical arguments require independent review. This is a partial result.
+
+\newpage
+\sect{13. Finite checks and references}
+The script \texttt{checks/cells.py} uses the full Hamiltonian of \eqref{model}. With five sites, $J=1$, $h=0.65$ and $\beta=0.77$, it checks signed terminal rotations, two successive projections, a transported projection range and the second moment identity. The last diagnostic uses seven sites for the example in Section 10.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\hline
+Test & Largest discrepancy\\\hline
+24 terminal products & $9.89\,10^{-16}$\\
+48 two-point identities & $2.89\,10^{-15}$\\
+Transported range & $3.17\,10^{-15}$\\\hline
+\end{tabular}
+\end{center}
+Forty checks of \eqref{order} gave minimum eigenvalue at least $0.00286$ for the difference. For a separate five-site channel with one reset and one pulse, the largest eigenvalue of the backward effect was $0.318279$. Propagating its maximizing input attained that probability to machine precision. The seven-site example has normalized second moment $1/7$ at time zero and a largest sampled value about $0.304$ on $[0,1]$. The checks also evaluate the scalar scale ratios and thirty columns of the power kernel. These tests do not extrapolate to arbitrary duration or size.
+
+The Lean record contains 514 named auxiliary results including 24 new ones. The additions cover real scalar budgets, interval joins, finite sums, site-count arithmetic and product error bounds. They do not formalize the matrix estimates, the induction or the registered theorem. OpenAI Codex assisted with analysis, writing, formalization and computation.
+
+\begin{thebibliography}{9}\small
+\bibitem{four} Z. Zhang, \emph{Thermal light cones from dressed cuts in long-range quantum spin chains}, research note 4, especially Sections 4--7, 10, 12--14.
+\bibitem{fourteen} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f81a766ac3bf6c7457a46aa292608c150c7fef7b/research/v14/output/pdf/suffix-moments-v14.pdf}{\emph{Thermal moments on subintervals and propagation in a spin chain}}, research note 14.
+\bibitem{fifteen} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/34995c8cbf43ea9acb771ccdf990696eb901c502/research/v15/output/pdf/moving-cuts-v15.pdf}{\emph{Optimal growth of thermal moments at a moving cut}}, research note 15.
+\bibitem{seventeen} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/de1d1b4eb43378dd0471d7053601b4fe0bf821d9/research/v17/output/pdf/signed-bands-v17.pdf}{\emph{Signed thermal currents and moving spatial averages}}, research note 17.
+\bibitem{shou} L. Shou, A. Le, T. Upadhyaya, T. C. Mooney and A. V. Gorshkov, \href{https://arxiv.org/abs/2611.18829}{\emph{Optimal Frobenius light cones for power-law systems in any dimension}}, arXiv:2611.18829 (2026), Sections 3--4.
+\end{thebibliography}
+\end{document}

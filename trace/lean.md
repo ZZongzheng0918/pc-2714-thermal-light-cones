@@ -76,3 +76,7 @@ The new fragments cover [signed cells](../formal/src/Gates.lean.inc), [endpoint 
 ## Research note 17
 
 [Excursion](../formal/src/Excursion.lean.inc) and [Ramp](../formal/src/Ramp.lean.inc) check scalar branch losses, finite weighted sums, the current budgets and parameter choices. The [finite diagnostics](../research/v17/records/bands.txt) include a moving log moment, a reversal and spatial checks. The combined record contains 490 named results. The operator analysis remains a paper proof.
+
+## Research note 18
+
+[CellMass](../formal/src/CellMass.lean.inc) and [BandWidth](../formal/src/BandWidth.lean.inc) check scalar estimates, interval joins, finite sums and site counts. The [finite checks](../research/v18/records/cells.txt) test the ordering of projections, two-point functions, reset comparison and optimization of a channel effect. The combined record contains 514 named results. The operator estimates remain analytical.

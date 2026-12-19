@@ -1,0 +1,11 @@
+terminal product, 24 signed schedules, largest HS defect 9.886e-16
+48 row and adjoint two-point identities, largest defect 2.887e-15
+transported range projection defect 3.164e-15
+40 bare reset comparisons, smallest slack 0.0028691
+controlled event, worst sender 0.31827873, attaining-state defect 0.000e+00
+height 80 strip support / threshold 0.0123457 radius quotient 0.00285334
+height 160 strip support / threshold 0.00621118 radius quotient 0.00114174
+height 320 strip support / threshold 0.00311526 radius quotient 0.000454981
+height 640 strip support / threshold 0.00156006 radius quotient 0.000180935
+30 inverse power columns, largest Abel ratio 1.33158
+arbitrary product state, initial 0.142857 peak 0.303747

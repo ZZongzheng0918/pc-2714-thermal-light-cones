@@ -61,3 +61,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## Signed thermal currents and moving spatial averages, 19 December 2026
 
 [Note 17](research/v17/output/pdf/signed-bands-v17.pdf) distinguishes a signed bound for physical paths from the remaining test for projected inputs. The [proof guide](research/v17/ProofGuide.md) describes the moving average and the spatially varying family.
+
+## A magnetization test at exponent 5/2, 19 December 2026
+
+[Note 18](research/v18/output/pdf/critical-magnetization-v18.pdf) gives a block test and two comparisons for projected paths. The [guide](research/v18/ProofGuide.md) distinguishes the Gibbs average from the outstanding worst-input probability estimate.

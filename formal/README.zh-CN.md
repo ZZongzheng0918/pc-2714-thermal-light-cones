@@ -4,7 +4,9 @@
 
 Zongzheng Zhang，Tsinghua University。由 OpenAI Codex 协助推导、形式化和检验。
 
-**本次公开的补充材料共 490 条定理，较第 16 稿新增 25 条。** 已消除原先一般长程模型中关于 Gibbs 输运存在性的假设。一般非对易模型的线性时间窗仍有待证明。本版作为部分解的补充材料公开，原题的完整解检查器尚未通过。
+**本次公开的补充材料共 514 条定理，较第 17 稿新增 24 条。** 已消除原先一般长程模型中关于 Gibbs 输运存在性的假设。一般非对易模型的线性时间窗仍有待证明。本版作为部分解的补充材料公开，原题的完整解检查器尚未通过。
+
+第 18 稿核验了[区间磁化](src/CellMass.lean.inc)和[支撑计数](src/BandWidth.lean.inc)中的辅助步骤。解析定理及其依赖见[证明说明](../research/v18/ProofGuide.md)。
 
 第 17 稿核验了[分支损失与空间加权](src/Excursion.lean.inc)和[指数条件](src/Ramp.lean.inc)中的辅助步骤。解析定理及其依赖见[证明说明](../research/v17/ProofGuide.md)。
 

@@ -52,7 +52,8 @@ PARTS = ("Propagation.lean", "Ballistic.lean.inc", "Spin.lean.inc",
          "Scale.lean.inc", "Pairing.lean.inc",
          "Order.lean.inc", "Velocity.lean.inc",
          "Entropy.lean.inc", "Corridor.lean.inc", "Resonance.lean.inc", "Protected.lean.inc",
-         "Excursion.lean.inc", "Ramp.lean.inc")
+         "Excursion.lean.inc", "Ramp.lean.inc",
+         "CellMass.lean.inc", "BandWidth.lean.inc")
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -114,7 +115,7 @@ def main():
     p.add_argument("--record", action="store_true", help="Compare input and names with recorded run")
     args = p.parse_args()
     src, names = assemble(args.challenge)
-    target = ROOT / "tmp" / "BandAudit.lean"
+    target = ROOT / "tmp" / "MagnetAudit.lean"
     target.parent.mkdir(parents=True, exist_ok=True)
     data = src.encode("utf-8")
     target.write_bytes(data)
@@ -122,7 +123,7 @@ def main():
     print("Generated locally", target.name, len(data), "bytes", digest, len(names), "theorems", flush=True)
     if args.record:
         record = (ROOT / "records" / "lean.txt").read_text(encoding="utf-8")
-        if digest + "  BandAudit.lean" not in record:
+        if digest + "  MagnetAudit.lean" not in record:
             raise ValueError("Different assembled input")
         audit_log(record, names)
     if args.check:
