@@ -81,3 +81,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## Magnetic order and thermal weights, 19 December 2026
 
 [Note 22](research/v22/output/pdf/energy-detectors-v22.pdf) gives an optimal energy-lowering test and bounds mixed ordered products. The [guide](research/v22/ProofGuide.md) explains why exact stationarity allows a large low-frequency response, how it persists on the sender for a growing time and which decay is missing for the distant receiver.
+
+## Sender energy and thermal return, 19 December 2026
+
+[Note 23](research/v23/output/pdf/return-channels-v23.pdf) studies the unresolved return test of note 22. The [guide](research/v23/ProofGuide.md) separates a near-top input theorem from a thermal energy-transfer estimate and explains why survival alone does not control a local input budget. The [checks](research/v23/checks) include direct tests of pinching, the tilted rotation and the terminal marginal. The registered problem remains open.

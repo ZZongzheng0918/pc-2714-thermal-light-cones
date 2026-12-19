@@ -96,3 +96,7 @@ The new fragments cover [signed cells](../formal/src/Gates.lean.inc), [endpoint 
 ## Magnetic order and energy-lowering tests, 19 December 2026
 
 [Note 22](../research/v22/README.md) adds [19 auxiliary theorems](../formal/src/Detector22.lean.inc) on directed Gibbs weights of matrix powers, swap inequalities, the block trial estimate and a parity gap criterion. The shared Lean 4.35.0 transcript covers 624 declarations. The operator estimates and the thermodynamic limit argument are analytical. The main registered theorem remains open.
+
+## Return probabilities and transferred energy, 19 December 2026
+
+[Sender compression](../formal/src/Return23.lean.inc) and [transfer estimates](../formal/src/Echo23.lean.inc) add 46 auxiliary results. Windows and Linux checks of the same assembled input gave matching axiom dependencies for 670 theorems. [Scope and numerical diagnostics](../research/v23/README.md) describe the remaining analytical work. The full Lean target is open.
