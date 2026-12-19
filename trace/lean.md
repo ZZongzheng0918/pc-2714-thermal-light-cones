@@ -100,3 +100,7 @@ The new fragments cover [signed cells](../formal/src/Gates.lean.inc), [endpoint 
 ## Return probabilities and transferred energy, 19 December 2026
 
 [Sender compression](../formal/src/Return23.lean.inc) and [transfer estimates](../formal/src/Echo23.lean.inc) add 46 auxiliary results. Windows and Linux checks of the same assembled input gave matching axiom dependencies for 670 theorems. [Scope and numerical diagnostics](../research/v23/README.md) describe the remaining analytical work. The full Lean target is open.
+
+## Conditioned histories, 20 December 2026
+
+The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary results. A local Lean 4.35.0 build checked 700 names and the recorded axiom dependencies. The [scope](../research/v24/README.md) distinguishes the finite sums and scalar implications from the analytical current argument and the open registered theorem.

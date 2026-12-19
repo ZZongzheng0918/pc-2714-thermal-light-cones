@@ -1,10 +1,12 @@
 # PC-2714 · 有限温度下的 Gibbs 输运与单站点传播
 
-2026 年 12 月 19 日　[原提交 #935](https://github.com/OpenRSI-Foundation/physics-commons/issues/935)　[早期版本 192 条定理](https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/tree/86c6eaf0c7026fb0b563f2df49ac67cc31b68a1c/formal)　[英文证明说明](ProofNotes.md)　[Lean 核验记录](records/lean.txt)
+2026 年 12 月 20 日　[原提交 #935](https://github.com/OpenRSI-Foundation/physics-commons/issues/935)　[早期版本 192 条定理](https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/tree/86c6eaf0c7026fb0b563f2df49ac67cc31b68a1c/formal)　[英文证明说明](ProofNotes.md)　[Lean 核验记录](records/lean.txt)
 
 Zongzheng Zhang，Tsinghua University。由 OpenAI Codex 协助推导、形式化和检验。
 
-**本次公开的补充材料共 670 条辅助定理，较第 22 稿新增 46 条。** 已消除原先一般长程模型中关于 Gibbs 输运存在性的假设。一般非对易模型的线性时间窗仍有待证明。本版作为部分解的补充材料公开，原题的完整解检查器尚未通过。
+**本次公开的补充材料共 700 条辅助定理，较第 23 稿新增 30 条。** 已消除原先一般长程模型中关于 Gibbs 输运存在性的假设。一般非对易模型的线性时间窗仍有待证明。本版作为部分解的补充材料公开，原题的完整解检查器尚未通过。
+
+第 24 稿增加了[条件谱窗与有符号电流估计](src/History24.lean.inc)所需的辅助推论，见[中文导读](../research/v24/ProofGuide.md)。
 
 第 23 稿补充[返回通道和退移切面](src/Return23.lean.inc)及[能流、热权重和端点消去](src/Echo23.lean.inc)的辅助证明，见[中文导读](../research/v23/ProofGuide.md)。
 

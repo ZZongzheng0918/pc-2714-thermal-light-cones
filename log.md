@@ -85,3 +85,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## Sender energy and thermal return, 19 December 2026
 
 [Note 23](research/v23/output/pdf/return-channels-v23.pdf) studies the unresolved return test of note 22. The [guide](research/v23/ProofGuide.md) separates a near-top input theorem from a thermal energy-transfer estimate and explains why survival alone does not control a local input budget. The [checks](research/v23/checks) include direct tests of pinching, the tilted rotation and the terminal marginal. The registered problem remains open.
+
+## Conditional entropy and the energy distribution, 20 December 2026
+
+[Note 24](research/v24/output/pdf/moving-cuts-v24.pdf) starts from Eq. (79) of note 23. We tested signed window overlaps and kept their interference. A conditional history estimate leads to the sustained current test. The equilibrium heat bound, a remote measurement and a slower internal cut isolate the current inside energy bins. [Finite checks](research/v24/records) include projected paths, passive degrees of freedom and grouped energy measurements. The [guide](research/v24/ProofGuide.md) lists assumptions and the remaining linear estimate. This is a partial update.
