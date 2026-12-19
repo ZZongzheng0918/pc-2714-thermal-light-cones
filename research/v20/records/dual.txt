@@ -1,0 +1,8 @@
+h=0.63 beta=0.71 t=+0.80 advance=0 extra=False [0.0499656772, 0.0499656772] width=1.27e-12
+h=0.25 beta=2.00 t=-1.10 advance=0 extra=False [0.0136339306, 0.0136339306] width=5.21e-11
+h=0.63 beta=0.71 t=+0.80 advance=1 extra=False [0.0084332119, 0.0084332120] width=5.99e-11
+h=0.25 beta=2.00 t=-1.10 advance=1 extra=False [0.0014313621, 0.0014313622] width=9.8e-12
+h=0.63 beta=0.71 t=+0.80 advance=0 extra=True [0.0560791413, 0.0560791413] width=4.42e-12
+h=0.25 beta=2.00 t=-1.10 advance=0 extra=True [0.0161218886, 0.0161218887] width=1.38e-10
+h=0.63 beta=0.71 t=+0.80 advance=1 extra=True [0.0094856183, 0.0094856183] width=4.9e-11
+h=0.25 beta=2.00 t=-1.10 advance=1 extra=True [0.0017173180, 0.0017173180] width=1.34e-11

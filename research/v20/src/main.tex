@@ -1,0 +1,892 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Ordered spin flips and the largest thermal measurement probability},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{12pt}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 19 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Ordered spin flips}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom\linespread{1.12}
+
+\newcommand{\wt}[1]{\langle #1\rangle}
+\newcommand{\h}[1]{\lVert #1\rVert_\rho}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sg}{\sigma}
+
+\newcommand{\Cs}{\mathcal C}
+\newcommand{\Ls}{\mathcal D}
+\newcommand{\pol}{\mathrm{pol}}
+\newcommand{\plus}{\boldsymbol{+}}
+\newcommand{\minus}{\boldsymbol{-}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Nq}{\mathcal N}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Frob}{\mathrm{HS}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SC}{\mathcal C}
+\newcommand{\Ncal}{\mathcal N}
+\newcommand{\var}{\vartheta}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\cut}{\mathsf{P}}
+\newcommand{\pa}{\mathsf Z}
+\newcommand{\px}{\mathsf X}
+\newcommand{\bR}{\mathcal R}
+\newcommand{\bD}{\mathcal D}
+\newcommand{\xH}{\mathsf H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\hh}[1]{\lvert #1\rvert_2}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ddotX}{\mathcal X''}
+\newcommand{\J}{\mathcal J}
+\newcommand{\bbE}{\mathbb E}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\LL}{\log(\e+r)}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\suf}{\mathcal M}
+\newcommand{\bud}{\mathcal E}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\ecrit}{b_*}
+\newcommand{\Mix}{\mathcal F}
+\newcommand{\avI}{\mathop{\mathrm{av}}}
+
+\newcommand{\de}{d_q}
+\newcommand{\Ralg}{\mathfrak R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Mtil}{\widetilde{\mathcal M}}
+\newcommand{\vk}{\kappa}
+\newcommand{\bc}{b_{\rm c}}
+
+\newcommand{\py}{\mathsf Y}
+\newcommand{\Ent}{\mathsf D}
+\newcommand{\vv}{\mathsf V}
+\newcommand{\qlo}{q_{\rm min}}
+\newcommand{\qhi}{q_{\rm max}}
+\newcommand{\muq}{\mathfrak m}
+\newcommand{\lam}{\lambda}
+
+\newcommand{\Dband}{\mathfrak D}
+\newcommand{\med}{\mathfrak m}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\avg}[1]{\langle #1\rangle}
+
+\newcommand{\zI}{M_I}
+\newcommand{\tc}{t_*}
+\newcommand{\wth}{\Lambda}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\Lop}{\mathsf L}
+\newcommand{\Rop}{\mathsf R}
+\newcommand{\dsp}{\mathop{\rm dist}}
+\begin{document}\color{ink}
+\noindent{\fontsize{22}{25}\selectfont\bfseries Ordered spin flips and the largest\\[2pt]thermal measurement probability}\par
+\smallskip\noindent{\sffamily Zongzheng Zhang\enspace $\cdot$\enspace Tsinghua University\enspace $\cdot$\enspace Research note 20}\par
+\medskip\noindent\textbf{Abstract.}
+We study a chain with every longitudinal bond saturated at exponent $5/2$ and a constant nonzero transverse field. We expand the measurement effect by the first appearances of distinct transverse generators in successive spatial intervals. Uniformly over all input states, the sum stopped before completing the crossings, including crossings that miss prescribed deadlines, is exponentially small in the thermal exponent $\mu$. The remaining signed operator requires many ordered groups of distinct spin flips. An imaginary-time estimate reduces the remaining upper Rayleigh quotient to a single parity and a narrow energy window with polynomial cost independent of both volumes. In a separate argument we bound a frozen-sender comparison for arbitrary correlated states by a polylogarithmic change of a log moment. A parity projection then yields a retarded identity with two explicit transverse insertions. We reduce a sufficient relative bound on a short arc to an order inequality with a sender of polynomial length in the arc allowance. A linear thermal light cone at the endpoint remains open.
+
+\sect{1. Chain and question}
+Take a finite integer interval and
+\begin{equation}\label{model}
+ H=h\sum_i \px_i+J\sum_{i<l}(l-i)^{-5/2}\pa_i\pa_l,\quad 0<h\le J.
+\end{equation}
+The symbols $\px,\py,\pa$ denote Pauli matrices. Fix $J,h,\beta>0$. Write $\rho_D$ for the isolated Gibbs state on $D$, $\rho$ for the full Gibbs state and $U(t)\sigma=\e^{\ii t H}\sigma\e^{-\ii tH}$. Trace is unnormalized, and subscripts indicate Schatten norms. The target here is
+\begin{equation}\label{goal}
+ \HS{\rho^{1/4}[U(t)A_x,B_y]\rho^{1/4}}\le C r^{-\nu},
+ \quad r=|x-y|\ge1,\quad |t|\le c r
+\end{equation}
+for single-site contractions. The registered
+\href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-2714}{PC-2714} includes more general models. Even for \eqref{model} the unconditional window we use remains that of \cite[Thm.~1]{fifteen}.
+
+\newpage
+\sect{2. The two tests and the input operator}
+Choose either orientation, an initial cut $a$, $T=2^j$, $n=j+1$, an allowance $0\le S\le2T$, and a large fixed $v$. Put $b=\lfloor a+vS\rfloor$. We need only consider $b$ inside the chain. Start in $\sigma_L\otimes\rho_{>a}$ for an arbitrary prefix density $\sigma_L$. Allow at most $C_*n$ operations of the following kinds.
+\begin{enumerate}
+\item Rotate for either sign of time with $H$ or $F_y+uK_y$ where $K_y$ consists of the bonds crossing $y\ge a$, $F_y=H-K_y$ and $0\le u\le1$. The sum of absolute durations $D$ is at most $S+C_*n$.
+\item Conjugate by $\pa_i$ at any site.
+\item Reset the suffix after $y\ge a$ by $\sigma\mapsto(\tr_{>y}\sigma)\otimes\rho_{>y}$.
+\end{enumerate}
+The allowance and terminal location are held fixed under comparisons. All resets use the original isolated Gibbs densities. This family contains the experiments needed by \cite[Sec.~11]{eighteen}. No selected measurement outcome is used to prepare an experiment. Signed terms in an expansion will be distinguished from experiments.
+
+For a terminal projection $E$ define the input effect $G$ by
+\begin{equation}\label{effect}
+   \Pr(E)=\tr(\sigma_LG),\qquad 0\le G\le1,\qquad
+             \sup_{\sigma_L}\Pr(E)=\norm G .
+\end{equation}
+We take the following two choices from \cite[Sec.~2]{nineteen}. Write $M_I=\sum_{i\in I}\pa_i$. All unions are over nonempty intervals and commute. In the first choice set $d_0=\lceil T/n^4\rceil$ and take a full box $I_0$ of that length within the first $\lceil Tn^4\rceil$ sites after $b$. Use
+\begin{equation}\label{old}
+ E=\bigcup_{I\subset I_0}\{|M_I|>d_0/(2n^4)\},
+                     \qquad \mu=T/n^{12}.
+\end{equation}
+
+\newpage
+For the second choice set
+\begin{equation}\label{new}
+ g=n(1+\log n)^2,\qquad \mu=T/g^3,\qquad W=\lceil T^2/\mu\rceil .
+\end{equation}
+With the window intersected with the chain, take
+\begin{equation}\label{event}
+ E=\bigcup_{I\subset(b,b+W]}\{|M_I|>\tfrac12\sqrt{\mu |I|}\}.
+\end{equation}
+Both tests have polynomially many intervals and squared threshold divided by length at least $\mu/4$. Put
+\begin{equation}\label{scale}
+  u_* = T/\mu,\qquad B=\lceil D_0 u_*^2\rceil,\qquad
+  k=\max\left(1,\left\lfloor\frac{u_*}{\log(\e+u_*)}\right\rfloor\right).
+\end{equation}
+The constant $D_0$ will be fixed large. These scales are powers of $\log T$ up to factors in $\log\log T$. In particular $n B=o(\mu)$.
+
+\paragraph{Why the largest eigenvalue matters.}
+A sufficiently large fixed inverse power bound for \eqref{effect} in either test implies \eqref{goal} by \cite[Thms.~1,3,6]{eighteen} or \cite[Thm.~7]{nineteen}. Theorem 1 of \cite{nineteen} provides a common projection $\widehat Q$ supported on the last $O(T^2/\mu)$ input spins with
+\begin{equation}\label{known}
+ \tr(\rho_L\widehat Q)\le C\e^{-c\mu},\qquad
+ \norm{(1-\widehat Q)G(1-\widehat Q)}\le\e^{-c\mu}.
+\end{equation}
+The first estimate in that theorem uses the isolated slab density. The full-prefix version here follows by the small-weight comparison across the other slab boundary and Schatten H\"older, decreasing $c$ if necessary. Thus the missing part is $\widehat QG\widehat Q$. Some of the estimates below apply to the entire effect, with no factor depending on the prefix dimension.
+
+\newpage
+\sect{3. Ordered passages with deadlines}
+The following definition uses the exact series in the transverse field. In a particular interval $I$ of $B$ sites, one may turn off the terms $h\px_i$ for $i\in I$ and expand them back by Duhamel's formula. A letter at site $i$ denotes the generator $\xi h\mathcal X_i$ at a time on a rotation arc, with $\mathcal X_i(\sigma)=\ii[\px_i,\sigma]$ and sign $\xi=\pm1$. Absolute rotation time is the clock. The pulses and resets take zero clock time.
+
+For $S$ larger than a small fixed multiple of $\mu$, lay down consecutive disjoint intervals $I_1,\dots,I_M$ of length $B$ after $a$, leaving a final gap of at least $\lceil\mu\rceil$ before $b$. More precisely let
+\begin{equation}\label{blocks}
+ M=\left\lfloor\frac{(b-a-\lceil\mu\rceil)_+}{B}\right\rfloor,\quad
+ d_i=a+iB,\quad R_i=b-d_i \quad(0\le i\le M).
+\end{equation}
+Here $(x)_+=\max(0,x)$. For $1\le i\le M$ give interval $i$ the deadline
+\begin{equation}\label{deadline}
+               t_i=D-\epsilon\sqrt{\mu R_i}.
+\end{equation}
+These deadlines increase with $i$.
+
+Start with the first interval at time zero. Register the first occurrence of each distinct letter site there. On the $k$-th different site complete the passage, release that interval and start at the next one. Letters before the start of a passage do not count for it. Require completion by its deadline. At a missed deadline stop registering and propagate for the rest of the schedule with the full prescribed generators. A nonpositive first deadline stops the procedure immediately. After completing all passages, also propagate with the prescribed generators. Section 6 gives an exact formula for these rules, including the terms in which a site occurs repeatedly. Let $G_{\rm pass}$ be the sum for complete passages on time, as a Hermitian effect on the initial prefix. It need not be positive.
+
+\newpage
+\begin{theorem}[Uniform bound on incomplete and late terms]\label{ordered}
+For either test one can fix $D_0$ large, $\epsilon>0$ small and constants $c_0,c>0$ so that for all large $T$
+\begin{align}
+ S\le c_0\mu &\quad\Longrightarrow\quad \norm G\le \e^{-c\mu},\label{short}\\
+ S>c_0\mu &\quad\Longrightarrow\quad
+               \norm{G-G_{\rm pass}}\le \e^{-c\mu}.
+ \label{stop}
+\end{align}
+In \eqref{stop}, if $M=0$, set $G_{\rm pass}=G$. The constants are uniform over the original lengths, inputs and schedules. One can use any smaller fixed positive fraction of $b-a$ as the block region provided the unused gap is at least $\mu$.
+\end{theorem}
+
+For the nontrivial case we may and do take $v$ so large that $v c_0\ge4$. For $S\ge c_0\mu$ we then have $M\asymp_v S/B$ at large heights. If $S\asymp T$ the number of distinct site appearances required in the original expansion is at least
+\begin{equation}\label{order}
+          kM\asymp_v \mu/\log(\e+u_*).
+\end{equation}
+At least the first half of the blocks have to be passed by time $D-c_v\sqrt{\mu S}$. At any one interval the counting can be restarted at arbitrary times between original interventions. No spacing assumption on the individual letters is made.
+
+\paragraph{Consequence inside the exceptional space.}
+By \eqref{stop} and compression, the largest Rayleigh quotients of $G$ and $G_{\rm pass}$ on $\widehat Q$ differ by at most $\e^{-c\mu}$. Positivity of $G$ gives
+\[
+ \sqrt{\norm G}\le
+ \sqrt{\norm{\widehat QG\widehat Q}}+\e^{-c'\mu}.
+\]
+A one-sided upper bound on the signed completed term therefore suffices. The proof below does not establish this last bound.
+
+\newpage
+\sect{4. Thermal conditioning without a volume factor}
+Take a fixed small $q>0$ and let $1/p=1-2q$, $1/p'=2q$. For a positive, possibly subnormalized state write
+\[
+ N_c(\sigma)=\norm{\rho_{>c}^{-q}\sigma_{>c}\rho_{>c}^{-q}}_p .
+\]
+This is the square of the suffix moment of $\sqrt{\sigma}$. We use four facts from \cite[Sec.~2]{fourteen}, \cite[Thm.~2]{fifteen} and \cite[Sec.~4]{nineteen}.
+\begin{enumerate}
+\item Changing the Gibbs Hamiltonian by one- and two-site terms of total norm $a_0$ costs at most $\exp(Ca_0)$ in this comparison, for the uniformly bounded local envelopes here. Partition the change into bounded pieces and multiply small imaginary-time comparisons. The same proof bounds conjugation of a one-site contraction by $\rho^{\pm q}$ uniformly. Deleting sites can be represented by keeping them with zero interactions.
+\item A rotation of duration at most $s$, $s\ge1$, with a cut advanced by $\eta s$, $\eta\ge\eta_0$, costs $C\exp(Cs/\eta)$. At a fixed cut the cost is $C\exp(C|t|)$. The attenuated generators have the same bounds by comparing references at both ends.
+\item Advancing the cut alone, a Pauli operation or a reset costs a constant. For a reset before the mark, the new marginal is the restriction of an isolated Gibbs state, and comparison across the mark suffices. For a later reset use positive dual tests as in \cite[Sec.~4]{nineteen}.
+\item At any cut $c$ preceding the tested intervals,
+\begin{equation}\label{thermal}
+             \tr(E\sigma)\le\e^{C n-\gamma\mu}N_c(\sigma)
+\end{equation}
+for some $\gamma>0$. This uses spin flip, the centered concentration estimate of \cite[Sec.~12]{four}, and a polynomial union bound.
+\end{enumerate}
+For \eqref{short} use the stationary estimate at $a$, initially with norm one. Fix $c_0$ small using $\gamma$ before choosing $v$.
+
+\newpage
+\begin{lemma}[Classical label on a quantum block]\label{label}
+Let $B_1,C_1$ be adjacent intervals. Measure any orthogonal resolution $(P_z)$ on $B_1$ and trace out $B_1$, writing the subnormalized outputs as $\sigma_{z,C_1}$. Use the isolated density for each interval. Then
+\begin{equation}\label{read}
+ \sum_z \norm{\rho_{C_1}^{-q}\sigma_{z,C_1}\rho_{C_1}^{-q}}_p
+ \le C\norm{\rho_{B_1 C_1}^{-q}\sigma_{B_1 C_1}\rho_{B_1 C_1}^{-q}}_p .
+\end{equation}
+The constant is independent of the number of labels.
+\end{lemma}
+\begin{proof}
+Replace the reference on the right by the product at constant cost. By positive duality test each output by a positive $X_z$ with $\norm{X_z}_{p'}\le1$ after weighting. Put $X=\sum_z P_z\otimes X_z$ and $\omega=\rho_{B_1}\otimes1$. It suffices to show $\norm{\omega^q X\omega^q}_{p'}\le1$.
+
+For $0\le\Re w\le1$ consider $\omega^{w/2}X^{p'w}\omega^{w/2}$, with zero eigenvalues of $X$ identically zero. On the first boundary the operator norm is at most one. On the second, the trace norm is at most $\tr\omega X^{p'}\le1$ by placing the imaginary power between two copies of $X^{p'/2}$ and applying Hilbert--Schmidt Cauchy--Schwarz. For an elementary interpolation proof pair with $Y^{p(1-w)}$ for $Y\ge0$, $\norm Y_p=1$. This has trace norm one on the first boundary and operator norm at most one on the other. Apply the scalar three-lines theorem at $w=1/p'$ and use positive duality.
+\end{proof}
+
+We will retain $r$ additional active spins in some conditional outputs. For $Z\ge0$ on these spins and $C_1$, $Z\le 2^r 1\otimes\tr_{\rm spins}Z$ by block Cauchy--Schwarz. Thus retaining them with maximally mixed reference costs at most $4^r$ in \eqref{read}. Tracing them back out in the product reference costs at most one by duality.
+
+\newpage
+\sect{5. A sparse interval}
+An interval $I$ of $B$ sites separates a left and a right part. Keep the transverse field on a set $A\subset I$ and remove it on $I\setminus A$. The diagonal bonds are kept. Call the latter sites frozen. During this comparison the two exterior parts have their original fields. All controls use the conventions of Section 2.
+
+\begin{lemma}[A cut with weak active interactions]\label{geometric}
+With $m=|A|$ there is a cut in the middle third of $I$ such that the sum of norms crossing the cut with neither endpoint frozen is at most
+\begin{equation}\label{bridge}
+                C J\left(B^{-1/2}+(m/B)^{5/2}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Pairs with at least one exterior endpoint cost at most $CJ\sum_{r\ge B/4} r^{-3/2}\le C'J B^{-1/2}$ for large $B$. Suppose $m>0$. There is a half-integer cut position $c$ in the middle third for which every centered interval of radius $r\ge1$ contains at most $C_1 r m/B$ sites of $A$. To see this, for every bad candidate choose a witnessing interval. Select disjoint intervals greedily by decreasing radius. Every discarded candidate is covered by the triples of the selected intervals. Each triple contains at most $7r$ half-integers, and the sum of selected radii is less than $B/C_1$ since their site counts sum to at most $m$. Take $C_1$ large enough.
+
+For lengths in $[r,2r)$, $r$ dyadic, both endpoints of a crossing inside $I$ lie within $2r$ of $c$. There are at most $C(rm/B)^2$ pairs and none when $r<c_2 B/m$. Summing $C J(m/B)^2 r^{-1/2}$ over the remaining dyadic lengths gives $CJ(m/B)^{5/2}$. For $m=0$ only the exterior estimate is needed.
+\end{proof}
+
+In particular at $m\le k$ the right side is $O(B^{-1/2})$ for all large $T$, with a constant independent of fixed $D_0\ge1$. The maximal-density argument also covers clustered active sites.
+
+\newpage
+\begin{lemma}[Cost of crossing a sparse interval]\label{cost}
+Let $d$ be the cut just before $I$. For an arc of absolute length $s$ with at most $k$ active sites in $I$ one has
+\begin{equation}\label{sparse}
+ N_{d+B}(\sigma_{\rm out})\le
+        \exp\big(C(1+k)+C s/\sqrt B\big)\,N_d(\sigma_{\rm in}).
+\end{equation}
+An arbitrary input is allowed. A stage containing $r$ original interventions or changes of generator, with the same active set throughout, admits the same bound with an additional $C r(1+B)$ in the exponent.
+\end{lemma}
+\begin{proof}
+Write $C_1$ for the part after $I$. In a diagonal sector $z$ of the frozen $Z$ spins let $R'$ consist of $C_1$ and the active sites of $I$ to the right of the cut of Lemma~\ref{geometric}. The left system consists of the remaining nonfrozen sites. The frozen labels are conserved on the arc, and the final trace on $C_1$ sees only the diagonal sectors. This remains true at an intervention because a Pauli $Z$ preserves the labels and a reset either traces out a frozen spin or retains its labels. For estimates allowing resets we also explain a restart bound below.
+
+In sector $z$, the Hamiltonian is the sum of the two internal generators, with fields induced by the frozen spins, and a coupling of total strength $O(B^{-1/2})$. Use the Gibbs reference of the right internal generator on $R'$. Its difference in total local strength from the reference Hamiltonian on $C_1$ extended by zero is $O(1+k)$. Indeed terms touching the retained active sites cost $O(k)$, fields from frozen sites on $C_1$ have bounded total strength across the end of $I$, and any attenuation removes at most a bounded amount across one cut. All one-site fields remain uniformly bounded by summability. Lemma~\ref{label} with the additional active spins therefore bounds the sum of the initial conditional norms by $\exp(C(1+k))N_d$.
+
+\newpage
+For clarity, let $\omega$ denote the sector reference and let $\tau$ be the joint positive state there. Put $Y=\omega^{-q}\tau_{R'}\omega^{-q}$. A crossing $a X\otimes Z$ with Hermitian one-site contractions produces a term involving $D=\tr_{\rm left}(X\tau)$. One has $-\tau_{R'}\le D\le\tau_{R'}$, hence
+\[
+       \norm{\omega^{-q}D\omega^{-q}}_p\le\norm Y_p .
+\]
+Factor the weighted signed operator as $Y^{1/2} V Y^{1/2}$ with $\norm V\le1$. The conjugated $Z$ factors have bounded operator norm. The contribution to the rate of $\norm Y_p$ is at most $C|a|\norm Y_p$. The internal rotations preserve this norm. Summing and integrating gives the second term in the exponent of \eqref{sparse}. Comparing references back and tracing out the active spins gives the claim.
+
+At an interior intervention retain only the estimate on $C_1$. Its norm increases by at most a constant at a pulse or reset by Section 4. To resume, each newly conditioned output on $C_1$ is dominated by the full marginal there, so summing over labels now costs at most $2^B$. Retain the active spins and compare references as before. This proves the stated restart cost. A restart is also allowed for a change of sign or generator. The initial measurement estimate \eqref{read} is essential at each new interval. Paying $2^B$ there would spoil the result.
+\end{proof}
+
+\paragraph{A consequence without switching experiments.}
+If one whole interval between $a$ and $b$ has a fixed set of at most $k$ transverse sites throughout, the probability in either test is exponentially small at that scale. Use \eqref{sparse} at that interval, monotonicity up to a constant at its entrance and \eqref{thermal} at its exit. The preparation and reset states may still be those of the fully active model. This statement concerns a modified dynamics. We use it to analyze an exact expansion of the original one.
+
+\newpage
+\sect{6. Counting distinct transverse sites in continuous time}
+Consider one stage on $I$. Hold its start time $s$ fixed. For $A\subset I$ let $\mathcal V_A(t,s)$ be the prescribed evolution, including intervening resets and pulses, with the field kept in $I$ precisely on $A$. The empty choice keeps all dynamics outside $I$. Define
+\begin{equation}\label{mobius}
+    \mathcal D_A(t,s)=
+       \sum_{D'\subset A}(-1)^{|A|-|D'|}\mathcal V_{D'}(t,s).
+\end{equation}
+In the absolutely convergent series in the fields of this block, $\mathcal D_A$ selects exactly the words whose distinct sites in $I$ form $A$. For a word with support $F\subset A$ its coefficient is the alternating sum over $F\subset D'\subset A$, equal to one if $F=A$ and zero otherwise. The reset maps are fixed independently of all masks.
+
+Write $\mathcal V(t,s)$ for the unrestricted propagator. If the deadline is $t_*\ge s$, decompose the propagator through $D$ as
+\begin{align}
+ &\mathcal V(D,t_*)\sum_{|A|<k}\mathcal D_A(t_*,s) \notag\\
+ &\quad+\int_s^{t_*}\sum_{\substack{|A|=k-1\\ i\in I\setminus A}}
+ \mathcal V(D,t)\,\xi(t)h\mathcal X_i\,\mathcal D_A(t,s)\dd t .
+ \label{firstpass}
+\end{align}
+For a word completing in time the integration variable is precisely the first occurrence of its $k$-th distinct site. Everything later is unrestricted. The remaining words are in the first line. This proves the identity with all signs. Endpoint coincidences have zero integration measure. Zero-duration operations at a split are assigned once in the given order.
+
+In the second line apply \eqref{firstpass} to $\mathcal V(D,t)$ at the next block with start time $t$. The first line ends the expansion. After $M$ successful second lines the remaining propagator is the original continuation. The corresponding input functional is precisely $G_{\rm pass}$. At no point is a measurement likelihood divided by the probability of a selected history.
+
+\newpage
+\sect{7. Estimating the sum of stopped terms}
+\paragraph{A positive comparison for insertions.}
+For $X=\px_i$ let $\mathcal J_i(\sigma)=\sigma+X\sigma X$. Then
+\[
+       (\mathcal J_i\pm\mathcal X_i)(\sigma)
+                 =(1\pm\ii X)\sigma(1\pm\ii X)^* .
+\]
+Consequently each signed insertion is the difference of two completely positive maps whose sum is $\mathcal J_i$, with the scalar $h$ charged separately. Expanding all such differences bounds the absolute terminal expectation by the positive one with every insertion replaced by $h\mathcal J_i$. Each costs mass $2h$. At a completed block its location is on the discarded side of the outgoing cut, so it leaves the outgoing marginal unchanged apart from this mass. The next stage permits arbitrary correlations at its entrance.
+
+\paragraph{A missed deadline.}
+Suppose $m<M$ passages have been completed and the next one is stopped by its deadline. Expand the finite sums \eqref{mobius}. Every resulting stage including the last incomplete one now has fewer than $k$ active sites inside its current block. Lemma~\ref{cost} passes the norm from $d_i$ to $d_{i+1}$. Total durations are at most $3T$ and only $O(n)$ original interventions and changes of arc occur. Thus for each positive branch, after extracting the mass factors, the log cost through $d_{m+1}$ is at most
+\begin{equation}\label{earlycost}
+      C\left((M+1)(1+k)+n(1+B)+T/\sqrt B\right).
+\end{equation}
+Every stage has a single fixed mask in a term of \eqref{mobius}. The argument incurs no cost per occurrence of an already counted letter.
+
+There remains the full continuation from the missed deadline. Its duration is at most $\epsilon\sqrt{\mu R_{m+1}}$. Pad each rotation to at least one. Use the moving estimate with total padded allowance $s_*\le\epsilon\sqrt{\mu R_{m+1}}+C n$ and speed $R_{m+1}/s_*$, rounding the marks down. With no rotations the continuation requires just the operations of Section 4.
+
+\newpage
+Since $R_{m+1}\ge\mu$ and $n=o(\mu)$, the speed is admissible for small $\epsilon$, and the final log cost is at most
+\begin{equation}\label{latecost}
+          C n+C s_*^2/R_{m+1}\le C' n+C'\epsilon^2\mu .
+\end{equation}
+If the first deadline is nonpositive, advance from $a$ directly, using the larger gap $R_0$. All measurements lie after the final mark. Use \eqref{thermal}.
+
+\paragraph{Summing over histories.}
+Set $L_k=\sum_{j<k}\binom Bj 2^j$. This bounds the coefficient count of an incomplete stage. For a completed stage include the additional choice of the new site, at most $B$. For $m$ completions, the time simplex has volume at most $(3T)^m/m!$. The total extra mass is at most
+\begin{equation}\label{mass}
+            C_{\rm sum}=L_k^{M+1}\sum_{m=0}^M (6hBT)^m/m! .
+\end{equation}
+For fixed $D_0$ and sufficiently large $T$ one has $\log L_k\le C k\log(\e B)\le C'u_*$ with absolute $C'$ independent of $D_0$. Also $M\le C_v T/B$. The sum in \eqref{mass} has log at most $O_{h,v}((T/B)\log(\e B))$. For instance, use $m!\ge(m/\e)^m$ and maximize $m\log(6\e hBT/m)$ up to $\lceil C_v T/B\rceil$. That function increases there for all large $B$ at fixed $h>0$. Thus
+\[
+ \log C_{\rm sum}
+     \ \le\ C_v\mu/D_0+o(\mu).
+\]
+
+Choose $\epsilon$ small and $D_0$ large. The $T/\sqrt B$ term costs at most $C\mu/\sqrt{D_0}$, and $(M+1)(1+k)+n(1+B)=o(\mu)$. In total \eqref{earlycost}, \eqref{latecost} and the log mass can be made less than $\gamma\mu/2$ at large heights. The scalar estimate is uniform on all prefix densities. Since the stopped sum is Hermitian, this proves \eqref{stop}. \hfill$\square$
+
+\newpage
+\sect{8. A finite system of linear equations for the signed term}
+For a fixed stage, a useful computational alternative keeps a matrix $Y_A$ for every subset $A\subset I$ of size less than $k$. Let $\mathcal L_A$ be the signed Liouvillian with only $A$ active inside the stage. Between original operations,
+\begin{equation}\label{ode}
+   \dot Y_A=\mathcal L_A Y_A+
+     \sum_{i\in A}\xi h\mathcal X_i Y_{A\setminus\{i\}}+J_A.
+\end{equation}
+Only the empty label receives input $J_\varnothing$ from the preceding stage. The output to the next stage is
+\[
+         \sum_{|A|=k-1}\ \sum_{i\in I\setminus A}\xi h\mathcal X_i Y_A .
+\]
+Initialize the first empty label by the input state. The final completed label evolves with the full generator. At a deadline move all surviving labels at that stage to one failure register with full subsequent evolution. Apply fixed operations to every label. With deadlines omitted, simply sum all incomplete labels at the end.
+
+The sum of all matrices evolves with the exact original generator. Indeed, for each $Y_A$ the outgoing terms add back precisely the missing fields in $\mathcal L_A$. Each word has the unique label described by its ordered first appearances. This gives an independent derivation of \eqref{firstpass}. The matrices on intermediate labels can have either sign. Interpreting their traces as transition probabilities would be incorrect.
+
+\paragraph{An exact zero at a release.}
+At the release instant $\tr_{\le d_i}\mathcal X_l Y=0$ for every $l\in I_i$. Thus the released term is invisible to every observable strictly to its right until the subsequent evolution couples the two sides. This cancellation is lost in the positive comparison of Section 7. Using that comparison on all completed terms would leave an uncontrolled final duration, typically of order $T$.
+
+\newpage
+\sect{9. A second method using the exact spatial kernel}
+We return to a single cut $c$ with no missing transverse terms in the physical chain. For a comparison on one rotation arc remove the transverse field on the entire prefix, keeping the full right field and all longitudinal bonds. Write $H_0$ for this generator and $H=H_0+hX$, where $X=\sum_{i\le c}\px_i$. The notation also permits the prescribed crossing attenuation at any $y\ge a$.
+
+\begin{theorem}[Frozen comparison with correlated inputs]\label{static}
+Uniformly in both lengths, $c$, $y$, the attenuation and every positive input,
+\begin{equation}\label{fr}
+        N_c(U_0(t)\sigma)\le
+         \exp\big(C\log^3(\e+|t|)\big)N_c(\sigma).
+\end{equation}
+Here $U_0(t)$ is conjugation by $\e^{\ii tH_0}$. The physical receiver has its full noncommuting transverse field.
+\end{theorem}
+This estimate has no sector-count factor exponential in the left length. There is no equilibrium or independence condition on the incoming state. By contrast, for arbitrary correlated inputs it is not enough to note that each separate sector is almost isometric. The sum of the norms of the conditional states can be much larger than the norm of their sum.
+
+\paragraph{Conditional longitudinal fields.}
+Index sites on the left by distance $l=0,1,\ldots$ from $c$ and on the right by $r=1,2,\ldots$. A left configuration $z_l\in\{-1,1\}$ acts on the right through
+\begin{equation}\label{profile}
+       b_z(r)=J\sum_{l\ge0}\theta_{lr}z_l(l+r)^{-5/2}.
+\end{equation}
+The sums use existing sites only. For one attenuated cut, $\theta_{lr}$ is either a function of $l$ alone or of $r$ alone, with values in $[0,1]$. Indeed the attenuated cut lies on one side of $c$ or coincides with it. Let $H_R'$ be the right internal Hamiltonian on the arc. With $\sigma_z$ the left diagonal blocks, the outgoing right state is exactly
+\[
+      \sum_z \e^{\ii t(H_R'+b_z\cdot\pa)}\sigma_z
+                        \e^{-\ii t(H_R'+b_z\cdot\pa)} .
+\]
+
+\newpage
+\begin{lemma}[Simultaneous brackets]\label{bracket}
+For $0<\delta\le1/2$ the profiles split into at most $\exp(C\log^3(\e/\delta))$ classes. In each class one may choose a representative $b_*$ such that
+\begin{equation}\label{sup}
+           \sum_{r\ge1}\sup_{z\ {\rm in\ class}}
+                  |b_z(r)-b_*(r)|\le\delta .
+\end{equation}
+In particular the supremum is inside the sum.
+\end{lemma}
+\begin{proof}
+Keep $l=0$ exactly and ignore $l\ge L$ for a dyadic $L$ of order $\delta^{-2}$ with large enough factor. The sum of uniform tail errors in differences is at most $C L^{-1/2}$. On $s\le l<2s$, $s$ dyadic, use the expansion
+\[
+ (l+r)^{-5/2}=(3s/2+r)^{-5/2}
+       \sum_{d\ge0} a_d
+       \left(\frac{l-3s/2}{3s/2+r}\right)^d ,
+ \qquad |a_d|\le C(1+d)^2 .
+\]
+The ratio in absolute value is at most $1/3$. The tail starting at $m$ costs at most $C s^{-1/2}(m+1)^2 3^{-m}$ in the sum of pointwise suprema. Take $m=C_1\log(\e/\delta)$ rounded up with large fixed $C_1$.
+
+Writing $\theta_{lr}=\alpha_l\beta_r$ with both factors bounded by one, keep the first $m$ numbers
+\[
+   s^{-1}\sum_{s\le l<2s}\alpha_l z_l
+        \big((l-3s/2)/s\big)^d,\qquad 0\le d<m,
+\]
+to mesh $c_1\delta$. Their magnitudes are at most one. The discretization cost in \eqref{sup} is at most $C c_1\delta\sum_s s^{-1/2}\sum_{d\ge0}(1+d)^2(2/3)^d$ using dyadic $s$. Choose $c_1$ small. There are $O(\log^2(\e/\delta))$ coordinates and $O(1/\delta)$ bins each. Select an actual configuration in each nonempty bin.
+\end{proof}
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{static}]
+Take $\delta=(2+|t|)^{-1}$. For each class use the reference $\omega$ of $H_*=H_R'+b_*\cdot\pa$. Uniform comparison with $\rho_R$ follows from the bounded crossing sum and the single attenuation. Put $Y_z=\omega^{-q}\sigma_z\omega^{-q}$. For any complex coefficients of modulus at most one,
+\[
+    \Big\|\sum_{z\ {\rm in\ class}} c_zY_z\Big\|_p
+        \le 2\Big\|\sum_{\text{all } z}Y_z\Big\|_p .
+\]
+Use positive order on the real and imaginary parts as in Lemma~\ref{cost}. This is where correlations with the left input are allowed.
+
+Pass to the interaction picture of $H_*$. The perturbation is
+$\sum_r(b_z(r)-b_*(r))\tau_s^{H_*}(\pa_r)$ up to the sign of $s$. Both conjugations of each rotated Pauli by $\omega^{\pm q}$ have norm bounded by a uniform constant, since the real rotation commutes with the weight. Expand both sides of the density matrix. At fixed ordered times and fixed site indices all $z$ dependence lies in the scalar coefficients and $Y_z$. Divide the coefficients site by site by the pointwise suprema in \eqref{sup}, omitting any zero summands. Sum over $z$ first by the preceding inequality.
+
+For orders $d,e$ the resulting cost relative to $\norm{\sum_z Y_z}_p$ is bounded by
+\[
+               2\frac{(C|t|\delta)^{d+e}}{d!\,e!} .
+\]
+The complete sum costs a constant. Undo the frame and compare the two references. Summing this estimate over classes proves \eqref{fr}.
+\end{proof}
+
+The argument uses separability of the smooth spatial profile only for the frozen comparison. The geometric cut estimate of Section 5 works with the power envelope. Merely approximating the profile of each word separately in the unweighted operator norm would give an additive error on probabilities, too large relative to a rare event.
+
+\newpage
+\sect{10. Two transverse insertions with the full evolution inside}
+We give the exact comparison underlying a second sufficient condition. Let $P=\prod_{i\le c}\pa_i$, and write
+\[
+     \mathcal E_\pm(\sigma)=(\sigma\pm P\sigma P)/2,\qquad
+     \mathcal X(\sigma)=\ii[X,\sigma].
+\]
+The even projection is a positive trace-preserving pinching. It leaves the entire right marginal unchanged and $\sigma\le2\mathcal E_+(\sigma)$ for $\sigma\ge0$. This is one binary pinching, independent of the number of sites. It is used on the joint state in a comparison. It can change the physical evolution of the input.
+
+On a single arc of length $s$ write $U,U_0$ for full and frozen conjugations, absorbing the common sign in both generators. Start at a positive even state $Y$ and put $Y_+(w)=\mathcal E_+ U(w)Y$. The right marginal at time $s$ obeys
+\begin{align}
+  \tr_L U(s)Y&=\tr_L U_0(s)Y+\mathcal B_s(Y),\label{identity}\\
+ \mathcal B_s(Y)
+  &=h^2\int_0^s\dd t\int_0^t\dd w\,
+    \tr_L U_0(s-t)\mathcal X
+             U_0(t-w)\mathcal X Y_+(w).\notag
+\end{align}
+In this section $L$ denotes the prefix through $c$. In fact $PH_0P=H_0$ and $PXP=-X$. The frozen generator preserves the two parities and $\mathcal X$ interchanges them. Variation of constants for the odd part has zero initial value. Insert it into variation of constants for the even part. The two signs multiply to one, and partial trace kills the odd part. This proves \eqref{identity}. The inner state contains the full physical evolution at the given nonzero field. Replacing it by a frozen state would only compute a perturbative coefficient.
+
+For $c'\ge c$ write $R'=\{i>c'\}$. With $\widetilde D=1_{(c,c']}\otimes D$ define a one-sided test beyond the advanced mark
+\begin{equation}\label{b}
+        B_{s,c'}(Y)=\sup_{\substack{D\ge0\\\norm{\rho_{R'}^qD\rho_{R'}^q}_{p'}\le1}}
+                                   \tr(\widetilde D\mathcal B_s(Y)).
+\end{equation}
+
+\newpage
+\sect{11. Testing only short arcs}
+We specify the quantifiers in a sufficient condition for the original test. Fix $P_*>0$ large enough for the required inverse power. Use any fixed $K\ge1$ and the arc length
+\begin{equation}\label{clock}
+       L_*= K u_*(1+\log u_*)^3 .
+\end{equation}
+Break each original rotation at these lengths with the last piece possibly shorter. The number of resulting pieces satisfies $m_*\le3T/L_*+C_*n$. Starting at $a$, advance marks proportionally to absolute time to end at $b$ (keep a stationary mark for $D=0$). Denote the start and end marks of each piece by $c,c'$. Before that piece insert the binary pinching of Section 10 at the \emph{start} mark $c$. Keep all original operations. We call the states immediately after these insertions the comparison inputs.
+
+\begin{theorem}[Short-arc test]\label{pairtest}
+Suppose there is a constant $C_0$ independent of $K$ such that for every sufficiently large fixed $K$ and then every sufficiently large $T$, on all comparison inputs,
+\begin{equation}\label{missing}
+ B_{s,c'}(Y)\le \exp\big(C_0\log^3(\e+L_*)\big)\, N_c(Y),
+                         \qquad 0\le s\le L_* ,
+\end{equation}
+where $s$ is the length of the piece. It is enough to test initial pure inputs on $\widehat Q$ for the original experiments, allowing the comparison inputs subsequently generated by the pinched trajectory. Then $\norm G\le T^{-P_*}$ for every sufficiently large $T$.
+\end{theorem}
+\begin{proof}
+By \eqref{identity}, positive duality and Theorem~\ref{static}, the log moment cost across one such piece is at most $C_2\log^3(\e+L_*)$. Indeed after \eqref{identity} take the further partial trace onto $R'$. The frozen term there costs at most a constant times the bound at $c$ by the cut comparison of Section 4. The inserted pinching leaves the starting marginal unchanged. Intervening operations cost at most $\exp(Cn)$ in total. To return to the original experiment use positive order at each pinching and the positivity of every subsequent map. It costs $2^{m_*}$ in probability.
+\newpage
+\noindent
+Including this factor, \eqref{thermal} bounds the probability on the specified input space by
+\[
+   \exp\left(-\gamma\mu+C_3n+
+           C_4(3T/L_*+C_*n)\log^3(\e+L_*)\right).
+\]
+For fixed $K$, $\log(\e+L_*)/(1+\log u_*)\to1$. Choose $K$ large after $C_4$. The exponent is then at most $-\gamma\mu/2$ at large heights. Use \eqref{known} and positivity of $G$ on the full input space as in Section 3. This proves Theorem~\ref{pairtest}.
+\end{proof}
+
+\paragraph{Why the order of the marks matters.}
+The auxiliary $\pa$ product can change the energy of an extensive prefix in the presence of the transverse field. Applying it at the start of a piece and measuring only after the advance avoids placing a newly disturbed region immediately next to the final test on that piece. The argument does not assume that pinching preserves the full Gibbs state.
+
+\paragraph{An exact local diagnostic for the first method.}
+For a rotation at a fixed cut retain the last $l$ prefix sites as a block $I$ with $Z$ configurations $z$. Trace out the earlier sites $A$ and denote the unnormalized diagonal blocks on the right by $\sigma_z$. Use the conditional right Hamiltonian $H_z$ with the fields from $I$ included, and put
+\[
+ Y_z=\rho_z^{-q}\sigma_z\rho_z^{-q},\quad
+ M=\sum_z\tr Y_z^p,\quad W_z=\rho_z^{-q}Y_z^{p-1}\rho_z^{-q}/M .
+\]
+For positive total trace consider $f=p^{-1}\log M$. For a positive-time rotation of the density $\Sigma$, with $K_{AR}$ the direct bonds from $A$ to the right, its derivative is exactly
+\begin{align}
+ \dot f&=\sum_{i\in I} j_i+j_{\rm deep},\label{current}\\
+ j_i&=h\sum_z\tr W_z\,\tr_A(\mathcal X_i\Sigma)_{zz},\notag\\
+ j_{\rm deep}&=\sum_z\tr W_z\,\tr_A(\ii[K_{AR},\Sigma])_{zz}.\notag
+\end{align}
+Indeed every remaining term is diagonal in the labels and either acts on $A$ alone or rotates a block by its own Hamiltonian, at zero cost. The trace power derivative is valid at zero eigenvalues because $p>1$. Each $j_i$ pairs only coherences at labels differing at $i$. The same signed-operator argument as in Lemma~\ref{cost} gives $|j_{\rm deep}|\le C(1+l)^{-1/2}$ by summing the direct crossing strengths.
+\newpage
+\sect{12. Keeping cancellations on the projected path}
+There is a way to use the ordered expansion without taking the worst control in Section 2. We state it for \eqref{new} and \eqref{event}. Use the dressed Hilbert--Schmidt paths of \cite[Sec.~2]{eighteen}. At cut $y$ let $P_y^0$ project onto $X_{\le y}\otimes\rho_{>y}^{1/2}$. The dressed orthogonal projection $P_y$ has the transported range $S_y\ran(P_y^0) S_y^*$ of \cite[Sec.~4]{four}. The path starts at $P_a Z$, uses at most $12n$ rotations and projections or complements, has allowance $S\le2T$ and uses cuts $y\ge a+vs$ at elapsed allowance $s$. Write $Y$ for its output. Keep the original rotations and projections, including all late ones.
+
+\begin{proposition}[Ordered amplitude]\label{ampl}
+For every fixed $P_0>0$, a signed sum of completed matrix histories $Y_{\rm pass}$ defined below satisfies, uniformly on these paths,
+\begin{equation}\label{ampbound}
+ \max\big\{\HS{E(Y-Y_{\rm pass})},
+           \HS{(Y-Y_{\rm pass})E}\big\}
+                 \le C_{P_0} T^{-P_0}\HS Z .
+\end{equation}
+Every retained history on a long schedule completes the ordered passages of Section 3 on time. On short schedules set $Y_{\rm pass}=0$.
+\end{proposition}
+
+\begin{proof}
+Apply the total degree and control cost truncations in the proof of \cite[Thm.~6]{eighteen} to the \emph{whole path first}. They yield an approximation $\widetilde Y=\int c_w Y_w\dd w$ with
+\[
+    \HS{Y-\widetilde Y}\le C_{P_0}T^{-P_0}\HS Z,\qquad
+                \int |c_w|\dd w\le C_{P_0}T^{b(P_0)} .
+\]
+To recall the bounds, the inverse Gram series at a slot has norm tail geometric in the degree with uniform ratio less than one. Weight the slot degrees by a fixed small positive exponential before taking the product, then cut at total degree $C_{P_0}n$.
+
+\newpage
+Expand the retained factors into bare projections and thermal transport series. The real-time kernel of thermal transport has an exponential moment, while the crossing coefficients have bounded sum at each cut. Thus the total absolute coefficient bound weighted by an exponential of the extra cost is at most $\exp(C_{P_0}n)$. Truncate at a sufficiently large multiple of $n$ again. This uses exactly the estimates of the cited proof before its application of a supremum. No discarded amplitude is subsequently expanded.
+
+In each retained word, absorb the part through the first bare projection at $a$ into an input $W_L\otimes\rho_{>a}^{1/2}$ of norm at most $\HS Z$. Such a projection occurs because the initial dressed operator is $P_a$. Each conjugated Pauli multiplier on one matrix side can be implemented by two full matrix conjugations with that generator and a one-sided Pauli product between them. On the other matrix side these conjugations cancel. Thus the rest of a word consists of genuine matrix rotations, bare projections, identities and one-sided Pauli operations. Its number of operations and added absolute time are $O_{P_0}(n)$. Use its own absolute rotation clock $D$ and the original $b$.
+
+Apply \eqref{firstpass} to these matrix rotations, leaving bare projections and multipliers fixed. Define $Y_{\rm pass}$ by summing the completed outputs against the \emph{original coefficients} $c_w$. At a stopped history expand $\ii[\px_i,V]$ into two one-sided multiplications. On either Gram matrix, unitaries on the observed side act by conjugation and the others leave it unchanged. For a bare operation use the order comparison
+\[
+        (P_y^0 V)(P_y^0 V)^*
+          \le (\tr_{>y}VV^*)\otimes\rho_{>y}
+\]
+and its adjoint version. It follows by block Hilbert--Schmidt Cauchy--Schwarz. Each positive comparison therefore obeys the same sparse-interval and continuation estimates. The extra $\px_i$ at a release is behind the new mark, just as in Section 7.
+
+\newpage
+Taking square roots halves the available exponent $\gamma$ in \eqref{thermal}. The count \eqref{mass} still applies, now from two choices of side per commutator. Choose the numerical margins in Section 7 with this smaller exponent. The stopped contribution for either observed matrix index is bounded by $\exp(-c\mu)\HS Z$ per retained word. This absorbs the polynomial mass in $w$. The initial truncation error gives \eqref{ampbound}.
+\end{proof}
+
+\paragraph{Two-point route.}
+For a fixed large $A$ keep $\HS Y\ge T^{-A}\HS Z$ and take $P_0>A+2$. Use full dyadic intervals $I$ of length $d>\mu$ within the window of \eqref{event}, rooted at the first site after $b$. Use $V=Y,Y^*$ and $V_{\rm pass}=Y_{\rm pass},Y_{\rm pass}^*$ respectively. The remaining test is
+\begin{equation}\label{pairs}
+   \sum_{i,l\in I}\tr\!\left(
+        E V_{\rm pass}V_{\rm pass}^* E\,\pa_i\pa_l\right)
+                         \le C_A\mu d\,\HS Y^2 .
+\end{equation}
+The left side is $\HS{M_I E V_{\rm pass}}^2$. In particular the sum over completed words occurs before the square. Cross terms have been retained. The denominator uses the original path.
+
+To verify sufficiency, \eqref{ampbound} changes the corresponding unsquared norm by at most $C d T^{A-P_0}\HS Y=o(\sqrt{\mu d})\HS Y$, since $W/\mu=O(u_*^2)$. On $1-E$ the unsquared bound is already $\tfrac12\sqrt{\mu d}\HS Y$. Hence \eqref{pairs} implies the surviving-path criterion of \cite[Thm.~7]{nineteen} and thus \eqref{goal}. Conversely that criterion implies \eqref{pairs} by the same error bound and commutation of $E$ and $M_I$. This equivalence concerns the two sufficient tests, with constants allowed to change. It gives no converse from a physical light cone to a test on all projected branches.
+
+\newpage
+\sect{13. Reducing the sender length in a relative estimate}
+The test in Section 11 can be strengthened to one with arbitrary positive inputs. A useful feature of that stronger problem is that the sender may be made finite with a bound in terms of the \emph{piece length alone}. Ordinarily a norm error on a propagator gives an additive error on probabilities, with no control on a thermally weighted norm. We show the required relative estimate.
+
+Take a single rotation of either sign and length $s\le L_*$, with the original allowed attenuation. Put $L=1+L_*$. Keep all of $R=\{i>c\}$, with $c'\ge c$ arbitrary. Choose a range $r_0$ of order $L^4$ in the sequence of \cite[Lemma~4]{eighteen}, large enough that $s\le c_1\sqrt{r_0}$ for that lemma. Let
+\[
+       m=\lceil A L r_0\rceil .
+\]
+Retain at most the last $m$ sender spins before $R$, including site $c$. Denote the marginal there and on $R$ by $\sigma'$. If no sender spins are removed, use no extra pulses in the following prescription.
+
+Otherwise call the retained sender the buffer. List the bonds longer than $r_0$ touching the buffer or jumping over it. Give each bond its absolute coupling $a_e$ on the arc and restrict its Pauli product to the retained chain, denoting the result by $P_e$. The list is finite. On the retained chain take the \emph{full} generator $H'$ with the prescribed attenuation and the two maps
+\[
+ \mathcal F=\xi\ii[H',\,\cdot\,]+2\sum_e a_e P_e(\,\cdot\,)P_e,\qquad
+ \mathcal F_0=\mathcal F-\xi h\mathcal X ,
+\]
+where $\mathcal X$ is now for the retained sender and $\xi=\pm1$. In particular the positive terms do not include any subtraction. The common rate satisfies
+\begin{equation}\label{budget20}
+     s\Gamma=s\sum_e a_e\le C s(m r_0^{-3/2}+r_0^{-1/2})\le C_A .
+\end{equation}
+This counts all long bonds per buffer site and the remaining crossing tail. We do not attach a probability interpretation to the unnormalized maps.
+
+\newpage
+\begin{proposition}[Relative comparison on a short piece]\label{relative}
+With fixed $A$ sufficiently large and positive $\sigma$,
+\begin{equation}\label{slice20}
+ N_{c'}(U(s)\sigma)
+   \le C_A N_{c'}(\e^{s\mathcal F}\sigma')
+          + C_A \e^{-L} N_c(\sigma) .
+\end{equation}
+Here $U$ denotes the specified arc. The constants do not depend on either original length, the attenuation or the advance.
+\end{proposition}
+\begin{proof}
+For the reference Hamiltonian delete the listed bonds. Expand around it with unitary Pauli insertions as in \cite[Sec.~7]{nineteen}. For any positive output test $D$ on $R'$ with $\norm{\rho_{R'}^q D\rho_{R'}^q}_{p'}\le1$, purify the input and apply Cauchy--Schwarz to the amplitudes after multiplication by $\sqrt D$. This costs an outside factor $\exp(s\Gamma)$ and leaves an integral of reference expectations, with nonnegative weights $\prod a_e$ times the ordered time elements.
+
+Fix one such history. We compare its expectation to the one on the retained reference chain with pulses restricted there. Work first with an operator on the full chain. Across the original cut put
+\[
+ \pi(V)=\inf_{V=\sum_i B_i\otimes C_i}
+       \sum_i\norm{B_i}\norm{\rho_R^{-q} C_i\rho_R^q}.
+\]
+It is submultiplicative. For a positive joint input one has
+\begin{equation}\label{cross20}
+ \left\|\rho_R^{-q}\tr_{\le c}(V\sigma W^*)\rho_R^{-q}\right\|_p
+                  \le 2\pi(V)\pi(W)N_c(\sigma).
+\end{equation}
+Indeed for two product terms take the partial trace with $B_j^* B_i$ on the sender. Its real and imaginary parts, after normalizing those two factors, are each bounded in both signs by the right marginal. Use the factorization of Section 5 and sum. The test $\widetilde D$ extended to $R$ has dual norm at most $C$ by the product comparison at $c'$.
+
+\newpage
+Separate the sender exterior, buffer and $R$, including all product pulses in their respective free rotations. In this interaction picture restore the two edges of the buffer. Each summand has a rotated one-site buffer factor initially within $r_0$ of the corresponding edge. The exterior factors have norm one. For the right factors the weighted bound must be used with care. The free right Hamiltonian differs from the isolated one by at most one cut attenuation. Without pulses its rotations have bounded weighted norm by comparison with their own Gibbs reference. A product pulse has at most two nontrivial sites and hence bounded weighted norm.
+
+To avoid paying a pulse count in the exponential of the generator estimate, use a different frame on $R$: leave all its rotations and pulses in the propagator, transforming only the exterior and buffer. The right factors of the inner edge are then bare one-site operators. A free right segment costs at most a constant in $\pi$, independent of duration. On each such segment take its interaction picture separately. The two edge generators then have bounded $\pi$, since the sum of crossing strengths at each edge is bounded. With $j$ pulses, products of these segment comparisons and the pulses cost at most $C^{j+1}\exp(Cs)$.
+
+Localize each buffer factor to the nearest third of the buffer by normalized partial trace. Lemma 4 of \cite{eighteen} gives operator norm error $C\exp(-c_2 m/r_0)$ uniformly in the history. Indeed the buffer has range $r_0$, and the product pulses there are removed by local changes of frame preserving supports and norms. Thus the error in each edge generator in the segment picture has the same bound in $\pi$. Duhamel's formula on each segment and telescoping the products gives error
+\[
+                 C^{j+1}(1+s)\exp(Cs-c_2 m/r_0)
+\]
+in $\pi$, including the final free rotations. The constants in $Cs$ do not depend on the number of segments. By \eqref{cross20}, increasing $A$ if necessary, the error in the tested expectation is at most $C^{j+1}\e^{-L}N_c(\sigma)$, including the cost of the other amplitude.
+
+\newpage
+The localized outer evolution on the exterior and the outer buffer third commutes at all times with the inner one and all right factors. It cancels from the output test. The free left rotations at the final time cancel as well. What remains uses precisely the localized retained reference evolution on $\sigma'$. Undo its localization at the same cost. This comparison needs no factorization of the initial state across the discarded boundary.
+
+Integrating errors costs only a constant by \eqref{budget20}, since $\sum_{j\ge0}C^j(s\Gamma)^j/j!=\exp(Cs\Gamma)$. For each retained reference history expand back to $H'$ with the deleted internal pairs as insertions. A second Cauchy--Schwarz on the tested amplitudes costs at most another $\exp(s\Gamma)$. Enlarge the second insertion list to the whole restricted first list. The two colors interlace to give exactly the positive series of $\exp(s\mathcal F)$. Taking the supremum over tests proves \eqref{slice20}.
+\end{proof}
+
+\paragraph{The frozen part after restriction.}
+Theorem~\ref{static} gives, with a single use of the covering argument,
+\begin{equation}\label{fr20}
+ N_{c'}(\e^{s\mathcal F_0}\sigma')
+           \le \exp\big(C_A\log^3(\e+L)\big) N_c(\sigma').
+\end{equation}
+Indeed fix an inserted history and use one class of profiles for the entire piece with $\delta=1/(2+s)$. The pulses preserve all frozen labels and on $R$ are independent of the label up to a sign that cancels. In the common reference of that class each right pulse has bounded weighted norm. In the two series for the profile difference simply intersperse these fixed factors among the free evolutions. They cost $C^j$ for $j$ pulses, the ordered time volumes for the profile insertions remaining $s^d/d!$ on each side at order $d$. Integrate the bound with total cost $\exp(2Cs\Gamma)$, and advance from $c$ to $c'$.
+
+\newpage
+\sect{14. An order inequality for the remaining response}
+Use the parity projection of Section 10 on the retained sender, and define
+\[
+   \mathcal T=(\e^{s\mathcal F}-\e^{s\mathcal F_0})\mathcal E_+,\qquad
+   d_R(W)=\norm{\rho_R^q W\rho_R^q}_{p'} .
+\]
+The pulse generator commutes with both parity projections, so \eqref{identity} holds with the new semigroups and the same two explicit insertions. Neither trace preservation nor unitarity is needed for that identity. For a fixed positive output test $D$ normalized as in \eqref{b}, put $A_D=\mathcal T^*(1_{\le c'}\otimes D)$ with identities on the retained sites. There is an exact dual formula
+\begin{equation}\label{dual20}
+ \sup_{\tau\ge0,\ N_c(\tau)\le1}\tr(A_D\tau)
+       =\min_{W\ge0,\ 1_{\le c}\otimes W\ge A_D}d_R(W).
+\end{equation}
+Indeed any feasible $W$ gives the upper bound. For the reverse implication let $a$ denote the supremum on the left. The set of $1\otimes W-Z$ with $W,Z\ge0$ and $d_R(W)\le a$ is closed and convex by compactness of the allowed $W$. A strict separating functional if $A_D$ were outside would be a positive $\tau$ since $-Z$ is unrestricted in the negative cone. Its supremum on the set is $a N_c(\tau)$ by positive duality, which contradicts homogeneity. This proves equality, including $a=0$.
+
+Consequently it suffices to bound the right side by $\exp(C\log^3(\e+L))$ uniformly in the tests, for the advances in Section 11, with $C$ independent of $K$. Indeed $\sigma'\le2\mathcal E_+\sigma'$, and \eqref{fr20} and \eqref{dual20} bound the main term of \eqref{slice20} at this cost. The same iteration as in Section 11 applies directly to the original pieces. This stronger sufficient test uses at most $O(L^5)$ sender sites. It allows arbitrary inputs and still has an unrestricted receiver. We have not proved the proposed bound on the minimum.
+
+\newpage
+\sect{15. A shorter sender using the bound on subintervals}
+We can reduce the power five in Section 13. We give the argument separately since the new comparison uses the unknown short-arc bound at intermediate times. It is important to avoid an exponential in the number of artificial pulses when estimating the generator.
+
+Fix a large allowance $L$ and a single arc $s\le L$. Use a trajectory of integer marks $z(t)=\lfloor c+w t\rfloor$ on the arc, $0\le w\le v$ and $0\le t\le s$, ending inside the chain. Here $c$ may be real, with initial cut $\lfloor c\rfloor$. Put
+\[
+ a_L=\log^4(\e+L),\qquad r_0\asymp L^2 a_L^2,\qquad
+                m=\lceil a_L r_0\rceil ,
+\]
+using the range sequence from Section 13. Use exactly the deletion list, retained generator and map $\mathcal F$ of that section at the initial mark, with these new lengths. Again $s\Gamma\le C$ by \eqref{budget20}. For each $0\le t\le t'\le s$ suppose that for all positive retained inputs
+\begin{equation}\label{seg20}
+ N_{z(t')}(\e^{(t'-t)\mathcal F}\tau)\le D_L N_{z(t)}(\tau).
+\end{equation}
+Use the \emph{same} list for the entire arc, even when the starting mark of the test changes. The sender in a test thus has length at most $m+vL+1$. By \eqref{fr20} and the parity argument, it suffices for \eqref{seg20} at cost $\exp(C\log^3(\e+L))$ to have the corresponding estimate on \eqref{dual20}, freezing through $z(t)$. The profiles at this new cut obey the very same bracket lemma.
+
+\begin{proposition}[A comparison with a moving mark]\label{shorter}
+Uniformly in positive joint inputs the original unmodified arc satisfies
+\begin{equation}\label{use20}
+ N_{z(s)}(U(s)\sigma)
+    \le \exp(Cs\Gamma)\,D_L
+       \exp\!\left(C s^2 \e^{-c_3 a_L}D_L\right)N_{z(0)}(\sigma).
+\end{equation}
+This assertion uses no smallness of $D_L$. When $D_L\le\exp(C_1\log^3(\e+L))$ with fixed $C_1$, the second exponential tends to one.
+\end{proposition}
+
+\newpage
+\begin{proof}
+Assume an exterior was removed. The original left part consists of the exterior and buffer. Do the first positive expansion in the proof of Proposition~\ref{relative}, with factor $\exp(s\Gamma)$. Fix its pulse history $\eta$. Let $V_\eta(t)$ be the free left unitary for the reference dynamics, including exterior, buffer, their mutual bonds and the left components of the pulses. Let $V'_\eta(t)$ be the buffer unitary with exterior removed and pulses restricted, extended by the identity. Both omit all couplings to $R$.
+
+For each left factor $\pa_i$ of a remaining bond to $R$, the site $i$ is in the last $r_0$ buffer sites. Uniformly in the pulses we have
+\begin{equation}\label{edge20}
+ \norm{V_\eta(t)^*\pa_i V_\eta(t)-
+              V'_\eta(t)^*\pa_i V'_\eta(t)}
+                \le C s\exp(-c_3 a_L)=:\delta .
+\end{equation}
+For this comparison one may append the free exterior unitary to $V'_\eta$ since it cancels on $\pa_i$. Apply Duhamel at the outer edge, evolving $\pa_i$ back from $t$ in the separated system. For any intermediate time the evolved operator is supported up to error $C\exp(-c_3 a_L)$ on the inner buffer half by the finite-range lemma. All outer bonds have buffer endpoint within $r_0$ of the other end and have bounded total strength. The commutator of the localized operator with these bonds vanishes. Integration proves \eqref{edge20}. Both evolutions have the same product kicks and the finite-range estimate is uniform after local changes of frame.
+
+Now transform the reference state on its left by $V'_\eta(t)V_\eta(t)^*$. This has no effect on any tested marginal. The left internal dynamics becomes the retained one, with identity on the exterior, and each pulse becomes its restriction. Relative to the retained reference Hamiltonian the only generator errors come from the bonds just considered. They are commutators with
+\[
+               \sum_{ir} b_{ir} B_{i,\eta}(t)\otimes\pa_r,
+       \qquad B_{i,\eta}=B_{i,\eta}^*,\quad \norm{B_{i,\eta}}\le\delta ,
+\]
+where $\sum |b_{ir}|\le C$ and $r\in R$. Indeed the difference in \eqref{edge20} is conjugated by $V'_\eta(t)$. These coefficients depend only on the history through $t$.
+
+\newpage
+Expand these errors in chronological order. For a Hermitian contraction $M$, the absolute comparison of $\ii[M,\,\cdot\,]$ by $\tau\mapsto\tau+M\tau M$ in Section 7 works without $M^2=1$. Thus each error can be replaced in a positive upper bound by the sum of maps
+\[
+     |b_{ir}|\delta(\tau+M_{ir,\eta}\tau M_{ir,\eta}),\qquad
+       M_{ir,\eta}=(B_{i,\eta}/\delta)\otimes\pa_r .
+\]
+Zero coefficients are omitted. Restore all deleted retained bonds by the same expansion around $H'$. Each of these insertions is bounded by its rate times the identity map plus the Pauli conjugation at that rate. The identity part costs at most $\exp(s\Gamma)$, and the Pauli part can be enlarged to a second copy of the first list. All comparisons hold against any positive terminal test by expanding the signed insertions into differences of completely positive maps. Series converge absolutely at fixed length.
+
+\paragraph{Averaging at a fixed error time.}
+Fix the error times only. Between two such times, the two colors of ordinary pulses integrate to $\exp((t'-t)\mathcal F)$ on the retained marginal. In fact their future time and pair integrations are independent of the past, and the free evolution in this frame is the same retained one for every past. At an error time $t$, the matrix $B_{i,\eta}$ may be correlated with every past pulse. Let $S_\eta$ be the incoming positive joint term and $S$ its integral over the past. With $R_t$ the sites beyond $z(t)$, the marginal of the integrated error is bounded in positive order by
+\[
+   \delta\sum_{ir}|b_{ir}|
+         \left(S_{R_t}+Z_{r,t}S_{R_t} Z_{r,t}\right),
+ \qquad
+ Z_{r,t}=\begin{cases}
+      \pa_r & r>z(t),\\
+      1 & r\le z(t).
+ \end{cases}
+\]
+This holds before integration for each $S_\eta$ because the discarded factor of $M_{ir,\eta}$ is a contraction. It also acts on the discarded side when $r\le z(t)$. The displayed majorant involves only fixed right operators. Thus the cost in $N_{z(t)}$ of the integrated insertion is at most $C\delta$. Taking a supremum or a norm separately for each incoming history would not justify this step.
+
+\newpage
+For $j$ fixed ordered error times we may now apply \eqref{seg20} to the averaged retained state on each of $j+1$ segments, and the preceding estimate at each of the $j$ insertions. We retain the history dependence for future insertions, using the marginal bound only to estimate the norm at this time. The result is at most
+\[
+       \e^{2s\Gamma} D_L^{j+1}(C\delta)^j N_{z(0)}(\sigma).
+\]
+Integrate over the time simplex and sum $j\ge0$. This gives \eqref{use20}. If there was no exterior to remove, the assertion follows directly from \eqref{seg20} with the empty list.
+\end{proof}
+
+\paragraph{Applying the comparison to the original problem.}
+On the long schedules $S>c_0\mu$ we have $D\le S+C_*n\le 2S$ for large $T$. We may use marks $\lfloor a+(v/2)t\rfloor$ throughout, with $t$ the absolute rotation clock. They end at or before $b$. Any unused advance costs a constant by Section 4. This choice also works in Section 11 in place of proportional marks. The short schedules were already handled by \eqref{short}.
+
+Choose $L=1+L_*$, and use these marks in each piece of Section 11. If the bound following \eqref{seg20} holds for the retained tests with constant independent of $K$, then \eqref{use20} gives the bound of that order for each actual piece. The iteration proving Theorem~\ref{pairtest} gives \eqref{goal}. It suffices to test retained sender lengths
+\[
+           O\!\left(L^2\log^{12}(\e+L)\right)
+\]
+and the prescribed positive generator on each subinterval. The length improvement results from paying only the logarithm of $D_L$ in the localization exponent. It does not put an upper bound on $D_L$. In particular an available estimate $D_L\le\exp(CL)$ would make the last exponential in \eqref{use20} ineffective.
+
+\newpage
+\sect{16. Narrow energy windows inside the exceptional-space test}
+There is a reduction directly on $G$ that avoids the stronger arbitrary-input condition of Section 15. Write $H_L$ for the isolated Hamiltonian through $a$. Its transverse term is the actual fixed field. Write $F_L=\prod_{i\le a}\px_i$. For $0<\delta\le1$ let $P_{j,\pm}$ be the joint spectral projections onto
+\[
+      j\delta\le H_L<(j+1)\delta,\qquad F_L=\pm1,\qquad j\in\mathbb Z .
+\]
+Here the window index is independent of the dyadic height. Use only nonempty projections. Write $[A]_+$ for the positive part of a Hermitian matrix. In the long schedules of Theorem~\ref{ordered} set
+\[
+  R=\widehat Q G_{\rm pass}\widehat Q,\qquad
+  m_\delta=\sup_{j,\pm}\norm{[P_{j,\pm} R P_{j,\pm}]_+}.
+\]
+The order of these projections is part of the definition. It does not require the two tested subspaces to intersect or their projections to commute.
+
+\begin{theorem}[Energy localization with a volume-independent cost]\label{energy20}
+Fix $d>0$ and set $\delta=T^{-d}$. There are constants $c,C>0$ uniform in both lengths and all the controls of Section 2 such that
+\begin{align}
+ m_\delta&\le \norm G+C\e^{-c\mu},\notag\\
+ \norm G&\le C\left(1+\frac{h(D+C_*n)+\mu}{\delta}\right)
+                      m_\delta+C\e^{-c\mu} .\label{energytest}
+\end{align}
+In particular it suffices to test the upper Rayleigh quotient of the ordered, compressed operator on inputs of one parity in a single inverse-power window of any fixed exponent, uniformly in its center. The cost in inverse powers increases by at most $1+d$ up to a constant. The bound on that quotient is open.
+\end{theorem}
+
+\newpage
+\begin{proof}
+First work with the positive physical effect $G$. The full global spin flip preserves every rotation Hamiltonian, all reset states and the terminal events. The sign it gives a pulse cancels in conjugation. Thus $[G,F_L]=0$. A rare-subspace projection with this symmetry is unnecessary.
+
+For a small fixed $\theta>0$ we claim the two bounds
+\begin{equation}\label{mod20}
+     \norm{\e^{\pm\theta H_L}G\e^{\mp\theta H_L}}
+           \le \exp\big(C\theta h(D+C_*n)\big).
+\end{equation}
+Use the same conjugation on the entire chain, tensored by the identity. On every left site $i$ one has
+\[
+ \norm{\e^{t H_L}\pa_i\e^{-tH_L}-\pa_i}\le C h |t|,
+                              \qquad |t|\le\theta .
+\]
+Indeed $[H_L,\pa_i]=h[\px_i,\pa_i]$, so integration needs just the uniform short imaginary-time estimate for a single Pauli. That estimate follows also by expanding nested commutators. At the $k$-th step the support has at most $k+1$ sites, giving a factor at most $C(k+1)$ in the sum of norms before the factorial. Take $\theta$ below the resulting convergence radius.
+
+Since every attenuated cut satisfies $y\ge a$, the internal generator on $L$ stays exactly $H_L$. Only the crossing terms change under the conjugation, by at most $C\theta h$ in total norm. In the interaction picture of the original Hermitian generator the norm of the conjugated unitary for a rotation of duration $t$ is therefore at most $\exp(C\theta h|t|)$, and likewise for its inverse. A conjugated pulse costs at most $1+C\theta h$. Each adjoint reset commutes with the conjugation and is an operator norm contraction, as is the initial averaging over the suffix. The terminal test is unchanged. Apply these bounds backwards, counting the two sides of each rotation and pulse. This proves \eqref{mod20}.
+
+\newpage
+Within a single parity write $P_j=P_{j,\pm}$. Factoring out the two energy weights in \eqref{mod20}, choosing the favorable sign, gives for $j\ne k$
+\[
+     \norm{P_j G P_k}
+       \le \exp\!\left(C\theta h(D+C_*n)
+                    -\theta(|j-k|-1)\delta\right).
+\]
+One block diagonal of fixed offset has norm equal to the supremum of its block norms, by orthogonality on both sides. Hence the sum of diagonals of absolute offset greater than
+\[
+        N=\left\lceil C_2(h(D+C_*n)+\mu)/\delta\right\rceil
+\]
+has norm at most $C\delta^{-1}\e^{-c_2\mu}$ for large fixed $C_2$. For the remaining $2N+1$ diagonals use
+\[
+ \norm{P_j G P_k}\le
+      \norm{P_j G P_j}^{1/2}\norm{P_k G P_k}^{1/2}
+\]
+by positivity. This bound is taken before replacing $G$ by the signed operator. Taking the maximum over the two parities now bounds $\norm G$ by $(2N+1)\sup_{j,\pm}\norm{P_{j,\pm}G P_{j,\pm}}$ plus the tail. No count of occupied windows occurs.
+
+Finally \eqref{known} and $0\le G\le1$ imply $\norm{G-\widehat QG\widehat Q}\le C\e^{-c_4\mu}$ by the same square-root argument for the off-diagonal blocks. Use \eqref{stop} inside the compression. Every diagonal upper Rayleigh quotient changes by at most $C\e^{-c_5\mu}$ on replacing $G$ by $R$. Both $\delta^{-1}$ and $N$ are polynomial, so the errors are absorbed by decreasing the exponent. This proves \eqref{energytest}.
+\end{proof}
+
+For $d>1$ a unit vector in the tested window changes under isolated evolution for $|t|\le3T$, after a scalar phase, by at most $3T^{1-d}$. This concerns the vector before applying $\widehat Q$. Neither its compressed component nor its coupled evolution is asserted to be stationary. Degeneracy and arbitrary coherent superpositions within the window remain essential.
+
+\newpage
+\sect{17. What remains to be proved}
+For the dense homogeneous chain the following are three sufficient ways to proceed.
+\begin{enumerate}
+\item Control the upper Rayleigh quotient of $G_{\rm pass}$ on $\widehat Q$, for the original unmasked experiments. By \eqref{stop} fixed inverse powers suffice. One can work with a single energy window and parity by Theorem~\ref{energy20}. The finite-volume comparison of \cite[Thm.~2]{nineteen} may first be used if desired, with its enlarged control budget and power loss.
+\item Prove the one-sided estimate \eqref{missing} for the pinched inputs. In this formulation each arc has length at most a fixed power of $\log T$ up to logarithms of $\log T$. Alternatively prove the order bound after \eqref{dual20} for arbitrary inputs on the restricted geometry, using Section 15 to shorten the sender if the test is available also on subintervals. The full elapsed time and the incoming correlations still matter.
+\item Prove \eqref{pairs} with the signed matrix amplitudes. This avoids optimizing over auxiliary experiments.
+\end{enumerate}
+For comparison, using absolute values on all successful releases costs \eqref{mass} before propagation through the remaining final time. There is no small factor from a missed deadline on that time interval. In the second formulation a bound by two powers of the norm of $X$ in \eqref{identity} would depend on the length of the prefix and would also discard the relative signs. Neither approach proves the stated tests.
+
+These results leave the known unconditional time scale for the endpoint at order $r/(1+\log\log(\e+r))^{3/4}$ from note 15. In particular we do not infer a new unconditional speed from the number of required letters. A transverse letter is a commutator insertion in an operator expansion. It is not a classical random transition.
+
+\paragraph{Difference from note 13.}
+The ordering argument in \cite[Secs.~8--11]{thirteen} concerns projected samples and spaced slots. Here the clock is continuous, the labels count distinct sites inside each interval, and the error bound is on the operator norm of a stopped sum for arbitrary prefix states. A separate argument keeps the interference of the original projected amplitudes. No assumption of independence between spatial passages is made.
+
+\newpage
+\sect{18. Finite checks and their limitations}
+All alignment probabilities in this section use a terminal block of four sites measured for complete longitudinal alignment. This observable is small enough to compute directly. These are diagnostics of finite matrices. They are not measurements at the asymptotic threshold in \eqref{event}.
+
+\paragraph{Largest eigenvalues.}
+We diagonalize \eqref{model} in the two global spin-flip sectors and form the rows of the propagator corresponding to the selected event. We contract with the exact isolated Gibbs density of the suffix. The code checks against an independent full exponential with and without a mid-time $\pa$ pulse. A diagnostic input subspace uses the highest-energy eighth of the isolated prefix spectrum (at least two vectors). It is distinct from the abstract projection $\widehat Q$ in \eqref{known}.
+
+For example, set $J=1$, $h=0.63$, $t=12$, with six prefix sites, two intervening sites and four measured sites. For an uninterrupted rotation we get
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+$\beta$ & Gibbs mean & Maximum & Hot maximum & Hot weight\\ \hline
+$0.15$ & 0.075622 & 0.446026 & 0.442439 & $5.78\,10^{-2}$\\
+$0.71$ & 0.013298 & 0.272949 & 0.246586 & $1.29\,10^{-3}$\\
+$2$ & 0.005655 & 0.176822 & 0.121521 & $2.13\,10^{-8}$\\
+$4$ & 0.005862 & 0.156118 & 0.097598 & $3.49\,10^{-16}$\\
+\end{tabular}
+\end{center}
+The hot weight is the isolated Gibbs probability of that subspace. The hot maximum is the top of the compression to it. Even for a small system a very low Gibbs weight can coexist with a substantial conditional probability. These times are long compared with the two-site gap. The examples give no lower bound outside a linear cone.
+
+At $\beta=4$ in this same example, the largest diagonal compression of the physical $G$ over windows of width $0.01$ and a fixed parity is $0.100500$. It occurs at negative parity, in $[2.63,2.64)$, in rank one with isolated Gibbs weight $5.15\,10^{-15}$. Even restricting the input to one exact eigenstate can leave a large value in small volumes. This computation concerns $G$ before any replacement by the ordered operator.
+
+\paragraph{Signed current.}
+At ten sites, $h=0.25$, $\beta=0.71$, $t=8$, one intervening site and a block of five sender sites, the largest eigenvector of the free measurement effect gives $\Delta f=0.07706$ in \eqref{current}, with $q=0.08$. The integrated sum of absolute currents is $0.47272$. There is no deep term in this example. Cancellation is visible, but its uniform size is unknown.
+
+\newpage
+\paragraph{Moving the readout after the pinching.}
+On a full Gibbs input one can quantify the disturbance exactly. With the unattenuated Hamiltonian \eqref{model},
+\[
+   \tr H(\mathcal E_+(\rho)-\rho)=-h\sum_{i\le c}\tr(\rho\px_i)\ge0 .
+\]
+This follows from the conjugation by $P$ and Gibbs passivity. In an energy eigenbasis each unitary conjugation mixes the Gibbs probabilities by a doubly stochastic matrix. The decreasing Gibbs weights paired with increasing energies already minimize the energy.
+
+For $Y=\mathcal E_+(\rho)$ let $\Delta$ be the difference of the full and frozen marginals after $c'$. Positive Schatten duality gives
+\[
+ B_{s,c'}(Y)=\norm{(\rho_{R'}^{-q}\Delta\rho_{R'}^{-q})_+}_p .
+\]
+The positive part is taken after the congruence. At ten sites with prefix length five, $J=h=1$, $\beta=4$, $q=0.08$ and $s=16$, the energy change is $3.96348$ and the initial norm is $1.07033$. The outputs are
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+$c'-c$ & Frozen norm & Full norm & $B_{s,c'}$\\ \hline
+0 & 1.27791 & 16.77715 & 16.41113\\
+1 & 1.19324 & 6.71806 & 6.22680\\
+2 & 1.15635 & 3.31017 & 2.64213\\
+3 & 1.08152 & 2.03044 & 1.28312
+\end{tabular}
+\end{center}
+The right side shrinks with each advance. The numbers illustrate the importance of where the output is measured. They do not establish monotonicity in the isolated reference or an estimate for a family of growing systems. The choices of $q$ for finite checks need no thermodynamic comparison and do not specify the small analytic parameter.
+
+\paragraph{Quadrature.}
+Across 288 measurements of the integrated identity \eqref{current} the largest absolute residual was $1.49\,10^{-6}$ or less. Repeating the six largest residuals at four times the resolution gave a maximum below $1.6\,10^{-9}$ on those six. These tests use numerical eigenvectors of the full input effect.
+
+\newpage
+\paragraph{Independent checks.}
+The seven-site test in \texttt{checks/ordered.py} constructs a sparse linear system \eqref{ode} for two successive two-site blocks with $k=1,2$, a reset, a pulse and both time signs. For this small check it takes the final time as the common deadline. Summing the two output labels recovers the unrestricted effect to absolute error below $10^{-10}$. The generator identity is checked before exponentiation. The same script checks 111974 words and 100 sparse subsets.
+
+The test in \texttt{checks/memory.py} uses a correlated five-site input and both signs. It compares \eqref{identity} by Gauss--Legendre quadrature with a separate full evolution to error below $5\,10^{-11}$ in the four examples. It also tests the block Taylor expansion of \eqref{profile}. The data scripts and the review guide specify schedules, sample counts and convergence checks. Numerical tolerances here are observed discrepancies, without interval certification.
+
+The four-site program \texttt{checks/dual.py} evaluates both sides of \eqref{dual20} at a fixed test for each of eight choices of parameters. It constructs an input factor and a positive majorant with a scalar correction for the least eigenvalue. The largest observed gap was below $2\,10^{-10}$. Two sites lie on each side, $q=1/8$, and the test is a normalized projection onto all spins up on the remaining suffix. The denominator in \eqref{dual20} permits subnormalized positive matrices. This checks the optimization formula at chosen tests, without optimizing over tests or checking a large-volume assertion.
+
+\paragraph{Status.}
+The Lean record covers 578 auxiliary declarations including 36 additions on ordered detection, parity, algebraic decompositions and scalar estimates. It does not formalize the thermal comparisons, ordered operator bound, limiting argument or registered problem. OpenAI Codex assisted with mathematical exploration, writing, computation and formalization.
+
+\begin{thebibliography}{9}\small
+\bibitem{four} Z. Zhang, \emph{Thermal light cones from dressed cuts in long-range quantum spin chains}, research note 4, especially Sections 4--7, 10, 12--14.
+\bibitem{thirteen} Z. Zhang, \emph{Fixed thermal measurements and ordered transmission in Ising chains}, research note 13.
+\bibitem{fourteen} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f81a766ac3bf6c7457a46aa292608c150c7fef7b/research/v14/output/pdf/suffix-moments-v14.pdf}{\emph{Thermal moments on subintervals and propagation in a spin chain}}, research note 14.
+\bibitem{fifteen} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/34995c8cbf43ea9acb771ccdf990696eb901c502/research/v15/output/pdf/moving-cuts-v15.pdf}{\emph{Optimal growth of thermal moments at a moving cut}}, research note 15.
+\bibitem{eighteen} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/829c6291bd99cc1fb20b0f81295ec782160475e8/research/v18/output/pdf/critical-magnetization-v18.pdf}{\emph{A magnetization test at exponent $5/2$ and removal of late projections}}, research note 18.
+\bibitem{nineteen} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/ac2925627e2ca79c6e6220267e87950fe58d5d27/research/v19/output/pdf/exceptional-subspace-v19.pdf}{\emph{A common exceptional subspace for thermal spin transport}}, research note 19.
+\end{thebibliography}
+\end{document}

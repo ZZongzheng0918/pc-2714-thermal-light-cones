@@ -1,0 +1,4 @@
+Four retarded identities and static sector sums checked to 5e-11
+order 5 l1 error 6.6145e-04
+order 11 l1 error 8.8682e-07
+order 19 l1 error 6.7268e-11

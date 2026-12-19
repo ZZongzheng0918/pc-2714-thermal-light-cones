@@ -1,0 +1,4 @@
+Ordered word tests 111974
+k=1 full_max 0.2451688163 complete_norm 2.0650e-06 failed_norm 0.2451667513
+k=2 full_max 0.2451688163 complete_norm 1.3595e-08 failed_norm 0.2451688027
+100 sparse finite cuts, largest normalized inner strength 2.1918323

@@ -69,3 +69,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## A common exceptional subspace, 19 December 2026
 
 [Note 19](research/v19/output/pdf/exceptional-subspace-v19.pdf) studies the outstanding worst-input estimate for the saturated Ising chain. The [guide](research/v19/ProofGuide.md) separates the uniform compression and finite-size reduction from the open estimate inside the rare subspace.
+
+## Ordered spin flips and energy windows, 19 December 2026
+
+[Note 20](research/v20/output/pdf/ordered-spin-flips-v20.pdf) bounds the stopped histories for the saturated chain. The [guide](research/v20/ProofGuide.md) distinguishes the energy localization, the sufficient moving-moment test and the remaining uniform bound.
