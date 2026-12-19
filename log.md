@@ -73,3 +73,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## Ordered spin flips and energy windows, 19 December 2026
 
 [Note 20](research/v20/output/pdf/ordered-spin-flips-v20.pdf) bounds the stopped histories for the saturated chain. The [guide](research/v20/ProofGuide.md) distinguishes the energy localization, the sufficient moving-moment test and the remaining uniform bound.
+
+## Energy exchange and directed transitions, 19 December 2026
+
+[Note 21](research/v21/output/pdf/energy-exchange-v21.pdf) studies the coupled motion of narrow-window inputs, separated magnetic frequencies and simultaneous exterior tests. The [review guide](research/v21/ProofGuide.md) distinguishes the new necessary conditions from the outstanding population estimate.

@@ -88,3 +88,7 @@ The new fragments cover [signed cells](../formal/src/Gates.lean.inc), [endpoint 
 ## Research note 20
 
 [Ordered words](../formal/src/Ordered20.lean.inc) and [parity](../formal/src/Parity20.lean.inc) add 36 auxiliary results, bringing the total to 578. The [audit](../research/v20/checks/audit.py) checks the stored spectra, currents and energy windows. The operator estimates remain analytical.
+
+## Energy windows and directed products, 19 December 2026
+
+[Energy estimates](../formal/src/Energy21.lean.inc) and [matrix powers](../formal/src/Ladder21.lean.inc) add 27 auxiliary results for a total of 605. The [audit](../research/v21/checks/audit.py) compares the saved time series, energy balances and directed products. The formal files do not prove the registered theorem.
