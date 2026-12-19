@@ -80,3 +80,7 @@ The new fragments cover [signed cells](../formal/src/Gates.lean.inc), [endpoint 
 ## Research note 18
 
 [CellMass](../formal/src/CellMass.lean.inc) and [BandWidth](../formal/src/BandWidth.lean.inc) check scalar estimates, interval joins, finite sums and site counts. The [finite checks](../research/v18/records/cells.txt) test the ordering of projections, two-point functions, reset comparison and optimization of a channel effect. The combined record contains 514 named results. The operator estimates remain analytical.
+
+## Research note 19
+
+[Slab](../formal/src/Slab.lean.inc) and [Reservoir](../formal/src/Reservoir.lean.inc) check scalar estimates, finite sums and error budgets. The [finite checks](../research/v19/records/slab.txt) cover spectral compression, two positive expansions, partial traces and erasure. The record now covers 542 auxiliary results. The operator estimates remain analytical.

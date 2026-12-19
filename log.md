@@ -65,3 +65,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## A magnetization test at exponent 5/2, 19 December 2026
 
 [Note 18](research/v18/output/pdf/critical-magnetization-v18.pdf) gives a block test and two comparisons for projected paths. The [guide](research/v18/ProofGuide.md) distinguishes the Gibbs average from the outstanding worst-input probability estimate.
+
+## A common exceptional subspace, 19 December 2026
+
+[Note 19](research/v19/output/pdf/exceptional-subspace-v19.pdf) studies the outstanding worst-input estimate for the saturated Ising chain. The [guide](research/v19/ProofGuide.md) separates the uniform compression and finite-size reduction from the open estimate inside the rare subspace.

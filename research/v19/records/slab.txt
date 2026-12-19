@@ -1,0 +1,12 @@
+Forward, dual and pair checks passed on six sites (tolerance 1e-10)
+Gibbs mean and top eigenvalue, four schedules
+0.2263295 0.2263295
+0.2528502 0.2528571
+0.3290475 0.3293808
+0.3812825 0.3825196
+Feasible witness and joint compression inequalities passed
+Rare projection diagnostic passed, ranks one on 1 through 7 sites
+Positive single and double Dyson comparisons checked for four signed times
+Erasure, twirling and compressed spectral tests passed: 40
+Disjoint boundary cancellation checked by exact diagonalization
+Window and buffer identities passed

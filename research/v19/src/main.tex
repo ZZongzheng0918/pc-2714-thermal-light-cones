@@ -1,0 +1,577 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={A common exceptional subspace for thermal spin transport},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{12pt}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 19 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace A common exceptional subspace}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom\linespread{1.12}
+
+\newcommand{\wt}[1]{\langle #1\rangle}
+\newcommand{\h}[1]{\lVert #1\rVert_\rho}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sg}{\sigma}
+
+\newcommand{\Cs}{\mathcal C}
+\newcommand{\Ls}{\mathcal D}
+\newcommand{\pol}{\mathrm{pol}}
+\newcommand{\plus}{\boldsymbol{+}}
+\newcommand{\minus}{\boldsymbol{-}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Nq}{\mathcal N}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Frob}{\mathrm{HS}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SC}{\mathcal C}
+\newcommand{\Ncal}{\mathcal N}
+\newcommand{\var}{\vartheta}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\cut}{\mathsf{P}}
+\newcommand{\pa}{\mathsf Z}
+\newcommand{\px}{\mathsf X}
+\newcommand{\bR}{\mathcal R}
+\newcommand{\bD}{\mathcal D}
+\newcommand{\xH}{\mathsf H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\hh}[1]{\lvert #1\rvert_2}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ddotX}{\mathcal X''}
+\newcommand{\J}{\mathcal J}
+\newcommand{\bbE}{\mathbb E}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\LL}{\log(\e+r)}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\suf}{\mathcal M}
+\newcommand{\bud}{\mathcal E}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\ecrit}{b_*}
+\newcommand{\Mix}{\mathcal F}
+\newcommand{\avI}{\mathop{\mathrm{av}}}
+
+\newcommand{\de}{d_q}
+\newcommand{\Ralg}{\mathfrak R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Mtil}{\widetilde{\mathcal M}}
+\newcommand{\vk}{\kappa}
+\newcommand{\bc}{b_{\rm c}}
+
+\newcommand{\py}{\mathsf Y}
+\newcommand{\Ent}{\mathsf D}
+\newcommand{\vv}{\mathsf V}
+\newcommand{\qlo}{q_{\rm min}}
+\newcommand{\qhi}{q_{\rm max}}
+\newcommand{\muq}{\mathfrak m}
+\newcommand{\lam}{\lambda}
+
+\newcommand{\Dband}{\mathfrak D}
+\newcommand{\med}{\mathfrak m}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\avg}[1]{\langle #1\rangle}
+
+\newcommand{\zI}{M_I}
+\newcommand{\tc}{t_*}
+\newcommand{\wth}{\Lambda}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\Lop}{\mathsf L}
+\newcommand{\Rop}{\mathsf R}
+\newcommand{\dsp}{\mathop{\rm dist}}
+\begin{document}\color{ink}
+\noindent{\fontsize{22}{25}\selectfont\bfseries A common exceptional subspace\\[2pt]for thermal spin transport}\par
+\smallskip\noindent{\sffamily Zongzheng Zhang\enspace $\cdot$\enspace Tsinghua University\enspace $\cdot$\enspace Research note 19}\par
+\medskip\noindent\textbf{Abstract.}
+For a fully coupled Ising chain with exponent $5/2$, a prescribed transverse field and a thermal right interval, we study how an arbitrary state on the left can affect a rare magnetization measurement. We construct one projection on the last $O(T^2/\mu)$ spins of the input, of Gibbs weight at most $\e^{-c\mu}$. Outside this projection the largest probability is exponentially small, uniformly over both chain lengths and a family of interventions. Here $\mu$ is the thermal exponent of the measurement. We also reduce the unrestricted problem to chains of length $O(T^2\log T)$ at any fixed inverse power accuracy. A separate second-moment criterion raises the usable exponent from $T/n^{12}$ to $T/[n(1+\log n)^2]^3$, with $n=1+\log_2 T$. The concentration of high eigenvectors persists after erasing any sufficiently small multiple of $\mu$ sites. Control on the exceptional subspace remains open.
+
+\sect{1. Model and objective}
+Take a finite integer interval with
+\begin{equation}\label{h}
+ H=h\sum_i\px_i+J\sum_{i<k}(k-i)^{-5/2}\pa_i\pa_k,\qquad 0<h\le J .
+\end{equation}
+Here $\px,\py,\pa$ are Pauli matrices. Fix $J,h,\beta>0$. All Gibbs states $\rho_D$ use the isolated Hamiltonian on $D$ and ordinary trace. Write $\rho$ for the full state, $U(t)V=\e^{\ii tH}V\e^{-\ii tH}$. We seek, for single-site contractions,
+\begin{equation}\label{goal}
+ \HS{\rho^{1/4}[U(t)A_x,B_y]\rho^{1/4}}\le C r^{-\nu},
+ \quad r=|x-y|\ge1,\quad |t|\le c r .
+\end{equation}
+The subscript denotes Schatten norm. The registered
+\href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-2714}{PC-2714} covers a larger class. Equation \eqref{goal} remains unproved even here.
+
+\newpage
+\sect{2. Controls, effects and two choices of measurement}
+Let $T=2^j$, $n=1+j$, and use either orientation. Put the last prefix site at coordinate $a$. Start with any density $\sigma_L$ on $L=\{i\le a\}$ in product with $\rho_{>a}$. The right interval can have any length. Allow $Cn$ elementary operations, with a fixed $C$.
+\begin{enumerate}
+\item Rotate by $F_y+uK_y$, where $y\ge a$, $K_y$ consists of bonds crossing $y$, $F_y=H-K_y$ and $0\le u\le1$. Either sign is allowed, with total absolute time at most $3T$.
+\item Apply a single $\pa_i$ by conjugation anywhere.
+\item Reset at $y\ge a$ by $\sigma\mapsto(\tr_{>y}\sigma)\otimes\rho_{>y}$.
+\end{enumerate}
+The class includes all experiments in \cite[Sec.~11]{eighteen} at large heights, allowing an increase of $C$. No outcome is postselected. For a final diagonal event $E$ in the right interval let $G$ be the effect on $L$,
+\begin{equation}\label{effect}
+      \Pr(E)=\tr(\sigma_L G),\qquad 0\le G\le1 .
+\end{equation}
+The supremum for this experiment is $\norm G$. Fix $v$ and a terminal location $a\le b\le a+2vT$ with integer rounding. The clock requirement $b=\lfloor a+vS\rfloor$ will be restored when we use the results for propagation.
+
+\paragraph{The earlier measurement.}
+Put $D=\lceil T/n^4\rceil$. For any full box $I$ of length $D$ in the next $\lceil Tn^4\rceil$ sites after $b$, use
+\begin{equation}\label{old}
+ E=\bigcup_{\varnothing\ne I'\subset I}
+ \{|M_{I'}|>D/(2n^4)\},\quad M_{I'}=\sum_{i\in I'}\pa_i,
+ \qquad \mu=T/n^{12}.
+\end{equation}
+Subsets in such unions are intervals. This includes the exact enlarged event in the probability test of \cite[Eq.~(30)]{eighteen}. All unions here are commuting projections.
+
+\newpage
+\paragraph{A measurement at several lengths.}
+Our second choice is
+\begin{equation}\label{matched}
+ g=n(1+\log n)^2,\quad m=T/g^3,\quad W=\lceil T^2/m\rceil,
+ \qquad \mu=m .
+\end{equation}
+Within $\cW=(b,b+W]$ intersected with the chain take
+\begin{equation}\label{event}
+ E=\bigcup_{\varnothing\ne I\subset\cW}
+               \{|M_I|>\tfrac12\sqrt{m|I|}\}.
+\end{equation}
+For either choice the number of intervals, number of possible tests per chain and maximum distance from $a$ are polynomial in $T$. Each threshold $u_I$ has $u_I^2/|I|\ge\mu/4$. In both cases $\mu/n^k\to\infty$ for every fixed $k$. The improved exponent applies to the new test. It does not change the thermal scale of \eqref{old}.
+
+\sect{3. Results}
+Write $B$ for the last $\min(|L|,w)$ prefix sites and $A=L\setminus B$. Use $Q$ for a projection on $B$ and $\widehat Q=1_A\otimes Q$.
+
+\begin{theorem}[Simultaneous compression]\label{common}
+For each fixed $C,v$ and either test family there exist $K,c>0$ such that for all large $j$, with $w=\lceil K T^2/\mu\rceil$, there is a projection $Q$ satisfying
+\begin{align}
+ \tr(\rho_B Q)&\le\e^{-c\mu},\label{small}\\
+ \norm{(1-\widehat Q)G(1-\widehat Q)}&\le\e^{-c\mu}.\label{compress}
+\end{align}
+One $Q$ works for all controls, all allowed terminal measurements of that family and all left and right lengths with the same $|B|$, using the identification by distance from $a$.
+\end{theorem}
+The earlier estimate \cite[Eq.~(32)]{eighteen} controls Gibbs weight for the high spectrum of one fixed effect on the entire prefix. Here even the spatial support of the common projection is specified.
+
+\newpage
+If $\Pi=\mathbf 1_{[\lambda,1]}(G)$, positivity implies
+\begin{equation}\label{angle}
+   \norm{(1-\widehat Q)\Pi}^2\le\e^{-c\mu}/\lambda,\qquad
+   \sqrt{\norm G}\le \sqrt{\norm{\widehat QG\widehat Q}}+\e^{-c\mu/2}.
+\end{equation}
+Use $\lambda\Pi\le G$ on the complement and split $G^{1/2}$ on the right. In particular, when $\lambda$ is an inverse power, every high eigenvector must lie almost entirely in a common rare space. No exact inclusion is claimed.
+
+\begin{theorem}[Reduction to finite chains]\label{core}
+Take the supremum $p$ of \eqref{effect} over the experiments of Section 2. One may keep the original clock and any fixed restrictions on the original rotations. For every $P,\delta>0$ there exist $K',C'$ and $0<\theta<1$ such that
+\begin{equation}\label{corebound}
+          p\le T^\delta (p_{\rm fin})^\theta+O_P(T^{-P}).
+\end{equation}
+Here $p_{\rm fin}$ allows chains of at most $K'T^2n$ sites, with at most $C'n$ operations. It suffices to split the original rotations by additional single-site $\pa$ pulses, restrict cuts to the shortened interval and allow identities. The same clock, threshold and terminal event are used. The estimate holds also with inputs restricted to $\widehat Q$ if the same $Q$ is used throughout.
+\end{theorem}
+The constants are independent of both original lengths. The power loss $\theta$ comes from separating a thermal right reservoir. For shortening only the left side, one can take $\theta=1$. Finite refers to the volume at each $T$. The remaining dimension still grows exponentially with volume.
+
+\paragraph{Use of both results.}
+Choose $P$ larger than the required power and then apply Theorem~\ref{common} to the enlarged controls at the finite sizes. By \eqref{angle} it suffices to bound the compressed maximum there. This implication leaves the largest eigenvalue inside the rare space to be estimated.
+
+\newpage
+\sect{4. A marginal condition for arbitrary prefix lengths}
+Fix a sufficiently small $q>0$ as in \cite[Sec.~2]{fourteen}. For a positive, possibly subnormalized input $\sigma$ at a cut $d$, put $R=\{i>d\}$ and
+\begin{equation}\label{moment}
+ N_d(\sigma)=\norm{\rho_R^{-q}\sigma_R\rho_R^{-q}}_{1/(1-2q)}
+                    =\suf_{d,q}(\sqrt\sigma)^2 .
+\end{equation}
+The row Gram matrix in the suffix moment is the reduced density $\sigma_R$, and the two choices of matrix adjoint coincide. The norm is monotone in the positive order. We use the following consequences of the earlier estimates.
+\begin{enumerate}
+\item For $|t|\le s$, $s\ge1$, $\eta\ge\eta_0$ and a full rotation,
+\[
+ N_{d+\eta s}(U(t)\sigma)\le C_0\exp(C_0s/\eta)N_d(\sigma).
+\]
+This is \cite[Thm.~2]{fifteen} at $5/2$. It also holds for an attenuated crossing rotation, since the same envelope applies. At the two ends compare its isolated reference with the original one by the small imaginary-time estimate of \cite[Sec.~2]{fourteen}. The changed two-site terms have uniformly bounded total strength. Cuts can be rounded down on each arc.
+\item At a stationary cut the factor is $C_0\exp(C_0|t|)$. At the empty prefix the full rotation is isometric. The modified rotation there costs a constant independent of time by the same comparison.
+\item A single $\pa$ costs a constant by local imaginary time. A reset at $y\ge d$ costs a constant. To see the latter, compare the reference across $y$ with its isolated product inside $R$. Test the input by positive dual variables on $(d,y]$ tensored with identity. The dual denominator factors, with the other factor equal to one. This gives precisely the output norm as a lower bound for the input norm in the product reference.
+\end{enumerate}
+
+\newpage
+\noindent If the measured intervals are after $d$, the event bound in \cite[Sec.~2]{fourteen} and the Gibbs concentration in \cite[Sec.~12]{four} yield
+\begin{equation}\label{tail}
+       \tr(E\sigma)\le \exp(C_0n-c_0\mu)N_d(\sigma).
+\end{equation}
+Each isolated Hamiltonian has spin-flip symmetry. The $Z$ means vanish. Apply the concentration bound to each interval and sum. The number of intervals costs $\exp(O(n))$.
+
+\begin{lemma}[Local preparation]\label{marg}
+Let $\sigma_L\ge0$, $\tr_A\sigma_L\le\rho_B$. For $w$ as in Theorem~\ref{common}, the probability is at most $\exp(-c_1\mu)$, with no restriction on entanglement between $A$ and $B$. More generally, for schedules of at most $C_*n$ operations and additional $k$ instantaneous Pauli products, the bound is
+\begin{equation}\label{many}
+ \tr(G\sigma_L)\le\exp(-c_1\mu+C_1 k).
+\end{equation}
+Here each product is on at most two sites, the total rotation time can be up to $4T$, and $C_*$ is fixed.
+\end{lemma}
+\begin{proof}
+Start at $d=a-w$ or the empty prefix for a shorter chain. The suffix density is dominated by $\rho_B\otimes\rho_{>a}$, hence $N_d$ is bounded by comparison at $a$. In fact the product weight gives norm at most one by monotonicity. If starting at the empty prefix keep this cut fixed. Otherwise use speed $\eta=w/(5T)$, padding each original rotation to allowance at least one. For inserted kicks one may pad the resulting pieces separately when $k\le T/4$. For large $T$ the total is then at most $5T$ and all cuts remain at or before $a$. Each reset is admissible. The total cost in the log norm is at most
+\[
+                C_2(n+k)+25 C_2 T^2/w .
+\]
+Take $K$ sufficiently large in $w$ and use \eqref{tail}. For $k>T/4$ increase $C_1$ and use the trivial bound one.
+\end{proof}
+
+\newpage
+There are two direct unrestricted consequences. At $a$ the initial norm is one for arbitrary left input. Thus the stationary estimate covers total times $\le c_2\mu$ with $c_2$ small. At the empty prefix, the product Gibbs bound and $\rho_L\ge\e^{-C_3|L|}1$ imply
+\begin{equation}\label{short}
+      \norm G\le\exp(C_3|L|-c_1\mu).
+\end{equation}
+In particular a prefix of length at most $c_3\mu$ poses no difficulty. For longer prefixes any input with $\sigma_B\le\e^{c_1\mu/2}\rho_B$ still has exponentially small probability by rescaling in Lemma~\ref{marg}.
+
+\sect{5. Positive witnesses instead of unions of subspaces}
+For a positive effect $D$ on $A\otimes B$ we use the exact identity
+\begin{equation}\label{sdp}
+ \max_{\sigma\ge0,\ \tr_A\sigma\le\rho_B}\tr(D\sigma)
+ =\min_{H_B\ge0,\ 1_A\otimes H_B\ge D}\tr(\rho_B H_B).
+\end{equation}
+For completeness define $f(R)$ by the maximum on the left with $R>0$ replacing $\rho_B$. It is finite, increasing, homogeneous and concave, by taking convex combinations of feasible inputs. At $\rho_B$ the finite-dimensional supporting hyperplane theorem gives a supergradient $H_B$. Monotonicity makes it positive and homogeneity gives $f(\rho_B)=\tr(\rho_B H_B)$. Hence $f(R)\le\tr(RH_B)$. Use $R=\tr_A\sigma+\epsilon 1$ and let $\epsilon$ tend to zero to get $D\le1_A\otimes H_B$. The converse follows by pairing any feasible pair.
+
+This also works for positive weighted averages of effects. For a finite list of such operators, possibly with different exterior lengths, form $H_\Sigma=\sum H_B$ on the same $B$. At a threshold $\xi>0$ take
+\[
+ Q=\mathbf 1_{(\xi,\infty)}(H_\Sigma),\quad
+ \tr\rho_B Q\le\xi^{-1}\tr(\rho_B H_\Sigma).
+\]
+Each compressed effect has norm at most $\xi$. Taking a span of individual rare eigenspaces would not justify the same estimate.
+
+\newpage
+\sect{6. Shielding the measurement from the two ends}
+We give one construction with two accuracy parameters. Use $s=n$ for inverse powers and $s=\mu$ for exponential accuracy. Choose $L_0$ to be the first power of the integer in \cite[Lemma~4]{eighteen} above $D_0 T^2$. Put
+\begin{equation}\label{width}
+       R_0=\lceil D_1 s L_0\rceil .
+\end{equation}
+Keep at most $R_0$ spins of the original prefix. On the right keep the entire observation window, including the sites up to it, and a further $R_0$ sites if present. Keep all sites on a side if that side is shorter. A side where sites were dropped has a buffer of length $R_0$ in the retained interval. The terminal measurement misses both buffers. The prefix buffer includes $B$ for all large $T$. Lengths of the resulting intervals have only polynomially many choices.
+
+\paragraph{Splitting thermal preparations on the right.}
+Represent each reset by a swap with a fresh Gibbs register for its suffix. Prepare these independent registers at time zero. If the retained right endpoint divides a prepared Gibbs interval, replace that density by the product of its two isolated factors. This applies also to the original suffix. Denote the resulting probability by $p_{\rm sp}$ and the original one by $p_0$. For a fixed prefix input,
+\begin{equation}\label{transfer}
+                  p_0\le\e^{C_4 n} p_{\rm sp}^{\,2q}.
+\end{equation}
+Indeed let $\omega,\omega_0$ denote the two joint preparations on these registers and the original suffix. Freeze the prefix input and pull the measurement back to a positive contraction $D$ on these registers. Each split has $\norm{\omega_0^{-q}\omega^q}\le C$ for that factor by the small-weight comparison. The norms multiply. Schatten H\"older gives
+\[
+ \HS{D^{1/2}\omega^{1/2}}
+ \le \norm{D^{1/2}\omega_0^q}_{1/q}
+       \norm{\omega_0^{-q}\omega^q}
+       \norm{\omega^{1/2-q}}_{1/(1/2-q)} .
+\]
+The first factor is at most $(\tr D\omega_0)^q$ by compression Jensen, using a projection dilation of $D$.
+
+\newpage
+For clarity, with $Vx=(D^{1/2}x,(1-D)^{1/2}x)$ an isometry, apply scalar Jensen to eigenvectors of $V^*(\omega_0^{2q}\oplus0)V$ with the power $1/(2q)$. Summing yields the asserted Schatten bound. The last factor in the preceding display equals one. With no split, use $p_0=p_{\rm sp}$.
+
+\paragraph{The reference dynamics.}
+Use the enlarged system with swaps and purify the split input. In each time interval delete every bond of length $>L_0$ that touches a buffer or crosses one completely. This rule includes long bonds inside a buffer. Other terms are unchanged. The deletion is bounded, in sum of the absolute Pauli coefficients, by
+\begin{equation}\label{rate}
+       \gamma\le C_5\left(R_0 L_0^{-3/2}+L_0^{-1/2}\right).
+\end{equation}
+For the first term sum over each buffer site and the tail of $r^{-5/2}$. Bonds skipping a buffer are bounded by the crossing tail $\sum_{r>L_0}r^{-3/2}$. Dropping the attenuation only increases this bound. Write $g_0=4T\gamma$. For any prescribed $\eta_1>0$ one can ensure
+\begin{equation}\label{smallrate}
+                 g_0\le\eta_1 s
+\end{equation}
+by taking $D_0$ large after $D_1$. The factor $s$ in \eqref{width} is retained in this calculation.
+
+\paragraph{A fixed history.}
+Expand the actual propagator around the reference in a time-ordered series. Each deleted bond inserts a unitary $\pa_i\pa_k$. The sum of absolute coefficients at order $k$ is at most $g_0^k/k!$, by the simplex volume, also with time signs and intervening swaps. For a fixed history these inserted pulses are tensor products across all spatial cuts. We next remove the two exterior regions in this history, uniformly in the number and positions of the pulses.
+
+\newpage
+\begin{lemma}[Cancellation at separated boundaries]\label{ends}
+For any fixed history in the reference dynamics, the probability changes by at most
+\begin{equation}\label{local}
+                     \Delta=C_6 T\,\exp(-c_6 R_0/L_0)
+\end{equation}
+on removing both exteriors, taking the marginal on the retained input and restricting all pulses and swaps to it.
+\end{lemma}
+\begin{proof}
+First separate the central interval, each buffer and each exterior into individual systems. The central interval contains the measurement. An absent buffer and its absent exterior require no cut on that side. Take the interaction picture with respect to the resulting decoupled evolution including all kicks and swaps. Registers for swaps are grouped at the same spatial coordinate as the active spin. A swap, even on a long suffix, is a product over coordinates.
+
+The only generators to restore are at the inner and outer edges of each buffer. Every term there has range at most $L_0$ and crosses one edge. Their total strengths are bounded independently of $T$. In the interaction picture each buffer factor is an initially single-site operator rotated inside that buffer. The total duration is at most $4T\le c\sqrt{L_0}$. Remove all instantaneous operations by a local change of frame. The new Hamiltonian still has one- and two-coordinate terms of the same norms, of range at most $L_0$. The proof of \cite[Lemma~4]{eighteen} uses only interval supports and sums of operator norms, hence its constants are independent of the number of spare registers at a coordinate.
+
+Apply that lemma and take the normalized partial trace expectation onto the nearest third of the buffer. The discarded tail in operator norm is at most $C\e^{-c_6 R_0/L_0}$ per unit factor, since the original coordinate is within $L_0$ of that edge. Use the expectation on Hermitian factors to preserve self-adjointness. Summing with the crossing strengths gives the same order of error for the generators. Duhamel's formula costs at most $C T\e^{-c_6 R_0/L_0}$ in propagator norm.
+
+\newpage
+\noindent
+After localization the outer-edge generators commute with all inner-edge generators at every pair of times. They also commute with the decoupled final observable, which lies in the central interval. Their propagators cancel from the Heisenberg effect. The inner dynamics is exactly the same as for the retained reference chain with the same localization. Undo that localization at the same cost. The resulting norm bound proves \eqref{local}, including for states entangled across the removed left boundary. The split thermal registers on the retained side give precisely the appropriate isolated reset states.
+\end{proof}
+
+\sect{7. A positive majorant on the retained chain}
+For each buffer geometry form a list of deleted pairs with positive rates $Jr^{-5/2}$. Extend the list into a semi-infinite exterior at every removed end. It still obeys \eqref{rate}. Use the restriction $P_e$ of the Pauli product to the retained interval, possibly the identity. The sum $\gamma$ now refers to this enlarged list. For a fixed retained schedule define $\mathcal D$ to be its final effect with two independent colors of insertions of these $P_e$ at the listed rates. The average is \emph{unnormalized}. An ordered history has weight the product of rates times the time differentials, with no survival exponential. Thus the mass is $\exp(2\gamma t_{\rm abs})$ for total absolute time $t_{\rm abs}$. On each rotation of duration $t\ge0$ and sign $\pm$, the map on states is
+\begin{equation}\label{cp}
+ \exp\left[t\left(\pm\ii [F_y+uK_y,\,\cdot\,]
+                   +2\sum_e\gamma_e P_e(\,\cdot\,)P_e^*\right)\right]
+\end{equation}
+on the \emph{full} retained Hamiltonian, with resets and original pulses in their original positions. Here $\gamma_e=Jr_e^{-5/2}$. There are finitely many distinct restrictions and the series converges in norm. The formula follows by expanding the positive insertion part in the interaction picture.
+
+\newpage
+\begin{lemma}[Two expansions]\label{positive}
+For the reduced prefix input $\sigma'$ on the retained chain,
+\begin{equation}\label{comparison}
+           p_{\rm sp}\le \e^{2g_0}\big(\tr(\sigma'\mathcal D)+\Delta\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the first series of Section 6 apply Cauchy--Schwarz to the final measured amplitudes. In general
+\[
+ \Big\|\int a(h)\psi_h\,\dd h\Big\|^2
+       \le \left(\int |a(h)|\,\dd h\right)
+               \int |a(h)|\,\norm{\psi_h}^2\dd h .
+\]
+Purification and a projection on the active system realize the probabilities as squared norms even with resets. The first factor is at most $\e^{g_0}$. Use Lemma~\ref{ends} inside the second integral. The accumulated contribution of its error is at most $\e^{2g_0}\Delta$ including the first factor.
+
+In each retained history expand the reference propagator back around the full retained Hamiltonian, using insertions from its deleted internal bonds. The same inequality adds a second factor at most $\e^{g_0}$ to the main term. Both series now have positive weights bounding probabilities for the full retained dynamics. The second expansion takes place on the arcs separated by the first insertions. Interlacing the two ordered lists gives exactly the two-color simplices, up to coincidences of measure zero. Enlarge each rate to the listed rate and include missing pairs with their restricted operation. This only adds nonnegative terms. The resulting integral is $\tr(\sigma'\mathcal D)$.
+\end{proof}
+
+An arbitrary truncation of the Hamiltonian might change the problem under study. Here all the probabilities in the positive integral again have the exact full couplings \eqref{h} on their finite interval, with just the original attenuations and extra single-site pulses. Each extra pair can be implemented by at most two such pulses. No fresh controls are required on an inaccessible exterior.
+
+\newpage
+\sect{8. Fixed powers and exponential accuracy}
+\paragraph{Proof of Theorem~\ref{core}.}
+Take $s=n$ and start from \eqref{transfer}. The thermal prefactor $\e^{C_4 n}$ there would by itself exceed $T^\delta$ for small $\delta$. We first explain how to avoid this fixed loss for the two-sided assertion.
+
+For a split preparation the same estimate as \eqref{transfer} costs at most $\e^{C_4 n}$. Also $p_0\le1$. Interpolate these two scalar bounds with exponent $0<\zeta\le1$:
+\begin{equation}\label{interpolate}
+              p_0\le\e^{\zeta C_4 n}p_{\rm sp}^{\,2q\zeta}.
+\end{equation}
+Choose $\zeta$ so that the prefactor is at most $T^{\delta/3}$ for large $T$. Use $\theta=2q\zeta$ in Theorem~\ref{core}. For just the left reduction no thermal input is split, so use $\theta=1$ without the prefactor.
+
+The mass beyond $k_0$ insertions in \eqref{cp} is bounded by
+\[
+       \sum_{k>k_0}(2g_0)^k/k!\le\exp(2\e g_0-k_0).
+\]
+Each retained term below the cutoff $k_0=\lceil C_7 n\rceil$ is bounded by $p_{\rm fin}$. Splitting an arc adds one rotation per new pulse pair at most, and no absolute time. Consequently
+\[
+  p_{\rm sp}\le\e^{4g_0}p_{\rm fin}
+       +\e^{2g_0}\left(\e^{2\e g_0-k_0}+\Delta\right).
+\]
+Choose $\eta_1$ small for $\e^{4g_0}\le T^{\delta/3}$, then $C_7,D_1$ large so the errors after \eqref{interpolate} are $O(T^{-P})$, and finally $D_0$ large for \eqref{smallrate}. Since $(x+y)^\theta\le x^\theta+y^\theta$ on nonnegative numbers for $0<\theta\le1$, this proves \eqref{corebound}. Taking a marginal outside $B$ preserves support in $\widehat Q$. \hfill$\square$
+
+\newpage
+\paragraph{Exponential accuracy for a fixed retained schedule.}
+Now set $s=\mu$. All retained lengths are still polynomial in $T$, though they can be larger than in Theorem~\ref{core}. Integrate \eqref{many} directly in \eqref{cp}. For every $\tr_A\sigma'\le\rho_B$,
+\begin{equation}\label{positiveaverage}
+ \tr(\sigma'\mathcal D)\le\exp(-c_1\mu+2\e^{C_1}g_0)
+                                  \le\exp(-3c_1\mu/4)
+\end{equation}
+by choosing $\eta_1$ small. Here $A$ in the partial trace is the part of the retained prefix preceding $B$. The extra insertion times and sites have been integrated. They will require no union bound. In particular there is no entropy cost proportional to $\mu\log T$. The order of the choices is to fix the local preparation constants and the eventual compression exponent first, then choose $\eta_1$ small, $D_1$ large and finally $D_0$ large.
+
+\sect{9. One projection for every control}
+We need a common bound over a continuum of rotations. A mesh based just on an absolute Lipschitz bound at exponential accuracy would lose too much. We give a polynomial approximation and a norming argument on the retained geometries.
+
+Allow all retained discrete schedules with at most $C n$ operations, retaining signs separately. The positions, cut indices, possible window endpoints and retained lengths have polynomially many choices per slot. A cut beyond the retained chain acts as the end cut. An external Pauli is the identity after restriction. Include flags recording which ends are shortened, so that the rates in \eqref{cp} are fixed by each geometry. The observations only use the stated interval and there are polynomially many possible truncated windows. Thus there are at most $\exp(O(n^2))$ discrete choices. This count is independent of the original volume.
+
+For $d$ rotation slots cover $t_i\ge0$, $\sum_i t_i\le3T$ by boxes of mesh $T/(d+1)$, retaining boxes meeting this simplex. Every point of every box has total duration at most $4T$. Add the coordinates $u_i\in[0,1]$. The number of boxes per schedule is at most $(4d+5)^d$.
+
+\newpage
+\begin{lemma}[A norming grid]\label{grid}
+For each box there is a set of $\exp(O(n^2))$ points, independent of the input, such that every prefix density $\tau$ satisfies
+\begin{equation}\label{norming}
+     \sup_{\rm box}\tr(\tau\mathcal D)
+        \le 2\max_{\rm grid}\tr(\tau\mathcal D)+O(\e^{-T^2}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Work in the induced trace norm. The norm of each exponent in \eqref{cp} is bounded by a fixed polynomial in $T$ by the volume bound and \eqref{rate}. More precisely, the sum of all such norms is at most $C_8 T^4$ since the retained volume is $O(T^2\mu)=O(T^3)$. Resets and conjugations have norm one. Taylor truncate each exponential through degree $N=\lceil T^6\rceil$. A remainder for an exponent of norm $x$ is at most $\exp(\e x-N)$ by the exponential-series tail. A telescoping bound on the product, using $\exp(x)$ for every other exact or truncated factor, gives error at most $\e^{-T^2}$ for all large $T$. Pairing with the final event yields a real polynomial $p$ of degree at most $N$ separately in each $t_i,u_i$.
+
+On rescaling the coordinates to $[-1,1]$ put $x_i=\cos\phi_i$. In each angular variable the trigonometric degree is at most $N$. Every Fourier coefficient is bounded by $\sup |p|$ by integration, so each angular derivative is bounded by $N(N+1)\sup|p|$. A grid of angular mesh at most $1/[8(d+1)N(N+1)]$ in all $2d$ variables recovers the supremum of $|p|$ within a factor two by varying one coordinate at a time. The grid has $\exp(O(n^2))$ points. The exact function is nonnegative, so the uniform approximation proves \eqref{norming}. The case $d=0$ is immediate.
+\end{proof}
+
+\newpage
+\paragraph{Proof of Theorem~\ref{common}.}
+At fixed $|B|$ apply \eqref{sdp} to $\mathcal D$ at every grid point of every geometry, schedule, box and measurement. The reference $\rho_B$ is common because the chain is homogeneous. By \eqref{positiveaverage} their summed witness has Gibbs expectation at most
+\[
+        \exp(O(n^2)-3c_1\mu/4)\le\exp(-c_1\mu/2).
+\]
+Use the spectral cutoff $\xi=\exp(-c_1\mu/4)$ of Section 5. This gives \eqref{small}. For any full prefix density supported in the complement of $\widehat Q$, its retained marginal has the same support constraint. Hence every grid value is bounded by $\xi$ there. By Lemma~\ref{grid} every retained value is at most $2\xi+O(\e^{-T^2})$. Equations \eqref{comparison} and \eqref{transfer} now give
+\[
+ \Pr(E)\le\e^{C_4n}
+     \left[\e^{2\eta_1\mu}
+        (2\xi+O(\e^{-T^2})+\Delta)\right]^{2q}.
+\]
+Take $\eta_1<c_1/32$ and small enough for \eqref{positiveaverage}, then make $\Delta\le\xi$ by \eqref{local}. Since $n=o(\mu)$ the right side is at most $\exp(-c\mu)$. Taking the supremum over the complement gives \eqref{compress}. \hfill$\square$
+
+\paragraph{Two different uses of the buffers.}
+The large buffers for the common projection have length $O(T^2\mu)$ and only enter its existence proof. The smaller buffers for \eqref{corebound} have length $O(T^2 n)$. The projection acts on just $w=O(T^2/\mu)$ sites in both arguments. No estimate assumes that the thermal state commutes with a witness or with a measured effect.
+
+\sect{10. A surviving-path criterion from two-point functions}
+We next justify the second test in Section 2. Retain the Hilbert--Schmidt paths of \cite[Sec.~2]{eighteen}. At each $y$ the projection $P_y$ has range $S_y(X_{\le y}\otimes\rho_{>y}^{1/2})S_y^*$ for arbitrary prefix matrices, with the transport of \cite[Sec.~4]{four}. Its complement is $1-P_y$.
+
+\newpage
+Start at $P_a Z$ for a nonzero matrix $Z$. Use at most $12n$ rotations and projections as in that note. Rotations have allowances at least their absolute times. A projection or complement at elapsed allowance $s$ uses $y\ge a+vs$. At final allowance $S\le2T$ put $b=\lfloor a+vS\rfloor$, and denote the final matrix by $Y$. Here rotations use the original $H$. Use either orientation and the scales \eqref{matched}. Fix a dyadic grid starting at the first site after $b$.
+
+\begin{theorem}[Several lengths]\label{dyadic}
+For sufficiently large fixed $v$ and $A$ it suffices for \eqref{goal} to have the following bound on paths with $\HS Y\ge T^{-A}\HS Z$. For $V=Y,Y^*$ and every full dyadic interval $I\subset\cW$ with $|I|>m$ require
+\begin{equation}\label{pair}
+ \frac{\sum_{i,k\in I}\tr(VV^*\pa_i\pa_k)}{\tr(VV^*)}
+                     \le C_A m |I|.
+\end{equation}
+It is also sufficient to have $\norm G\le T^{-P_0}$ for \eqref{event} with sufficiently large fixed power and control budget, on the comparison schedules of Section 11 below.
+\end{theorem}
+\begin{proof}[Proof of the second-moment implication]
+The left side of \eqref{pair} is $\HS{M_I V}^2/\HS Y^2$. No absolute value is taken term by term, and no centering is made. For $|I|\le m$ the estimate is trivial. There are $O(W/m)=O(g^6)$ longer grid intervals. Any subinterval of $\cW$ partitions into maximal dyadic intervals with at most two per length, since a full sibling pair would merge. The sum of square roots of the lengths is at most a constant times the square root of the total length by the geometric series. Triangle inequality therefore gives the required estimate for every subinterval. For a nonsurviving path use $|I|T^{-A}\HS Z$ in the unsquared inequality.
+\newpage
+\noindent
+To go beyond $\cW$, start at $a$ and use the moving moment on matrices of \cite[Thm.~2]{fifteen} with speed $W/(4T)$ and total padded time at most $3T$. Projections and complements at arbitrary positions cost constants in this moment, as in \cite[Sec.~3]{eighteen}. The final mark is at or before $b+W$, with moment at most $\exp(C(n+T^2/W))\HS Z$. For any interval past the window use thermal concentration at $C'\sqrt{m|I|}$ for $C'$ large. The tail in Hilbert norm is $O(\e^{-cm})\HS Z$. Joining at the window endpoint gives, on every interval after $b$,
+\begin{equation}\label{allintervals}
+       \HS{M_I V}\le C_A\sqrt{m|I|}\,\HS Y+
+                                  C_A |I|T^{-A}\HS Z .
+\end{equation}
+
+We specify how the earlier induction is used. Equation \eqref{allintervals} is exactly the input of \cite[Eq.~(8), Secs.~3--5]{eighteen} with $D$ replaced by $m$. Abel summation against the power kernel gives coefficient $C_A\sqrt m\,\norm z_2$ and error $C_A T^{-A}\norm z_1$ on the recorded mark input. The terminal rotation argument there uses the allowance and the interval estimate and has no box-length dependence. The threshold at height $j$ can therefore be taken as $\min(M_0,K\max(1,m))$. The added radius divided by $T$ is bounded by
+\[
+    C\big(\max(1,m)/T\big)^{1/3}
+            \le C\big(T^{-1/3}+1/[n(1+\log n)^2]\big).
+\]
+Its sum converges. The error for a newly inserted mark is at most $C_A 32^{j+1}T^{-A}$ at large heights. Choose $A>7$ and treat finitely many small heights by the stationary moment as there. The empty mark has cap a sufficiently large multiple of $\log(\e+r)$. This gives \eqref{goal} under \eqref{pair}.
+\end{proof}
+
+\newpage
+\sect{11. Probability version and deletion of late projections}
+In the original path one may keep all projections or delete a terminal collection as in \cite[Thm.~3]{eighteen}. For the new test we can allow a larger net time. For each deleted projection the sum of subsequent signed rotation times must have magnitude at most
+\begin{equation}\label{strip}
+              t_*=\frac{\sqrt m}{n^{5/2}(1+\log n)} .
+\end{equation}
+Keep the rotations and the original clock. Denote the shortened output by $Y^\circ$. Use the actual controls of \cite[Sec.~11]{eighteen} at its remaining slots, including the preparation slot. They are resets and conjugations by rotated crossing Pauli products at extra cost $O(n)$, each rotation pair charged its total absolute time. Section 2 here permits all these operations.
+
+Let $E_0$ be \eqref{event} with threshold $\sqrt{m|I|}$ in place of half this value. For any fixed $P>0$, we claim
+\begin{equation}\label{delete}
+ \HS{E_0 V}\le\HS{E V^\circ}+O_P(T^{-P})\HS Z,
+ \quad (V,V^\circ)=(Y,Y^\circ),(Y^*,(Y^\circ)^*).
+\end{equation}
+Here are the details needed to reuse the deletion proof. In \cite[Secs.~7--9]{eighteen}, use cells of size $B_0\asymp (1+t_*)^2n^3$ and approximate the inverse Gram operator with degree $O_P(n)$. The finite-range estimate and the site-count proof there use the first allowed range above $C(1+t_*)^2 n^2$, so the same bounds apply with this time. In each approximate word for one projection, the multipliers touch a total of at most $C_P n B_0$ sites with repetitions. There are $O_P(n)$ bare projections. Truncate each bare suffix vector on both indices to have sums bounded by $C_P\sqrt{Wn}$ for all subintervals of the window in that suffix. The union bound costs at most $2W^2$ tests and the individual Gibbs tails are exponentially small in $C_P^2n$. Increase $C_P$ to cover the coefficient cost and the requested power.
+
+\newpage
+All deleted projections conjugated to the end are contractions, and the norm errors telescope as in \cite[Sec.~9]{eighteen}. In the $Z$ basis each affected site changes a sum by at most two. A bare projection keeps prefix indices and appends the truncated suffix. Following any measured interval backwards therefore gives a subinterval of the original interval, possibly empty, with total added allowance bounded by
+\begin{equation}\label{cost}
+        C_P n^2(B_0+\sqrt{Wn})=o(m).
+\end{equation}
+Indeed $n^5 t_*^2=m/(1+\log n)^2$ and $n^{5/2}\sqrt W/m\to0$. For an interval with $|I|\le m$ the event in $E_0$ is impossible. Otherwise $\sqrt{m|I|}\ge m$. On the complement of $E$ the original subinterval contributes at most $\tfrac12\sqrt{m|I|}$, leaving more than \eqref{cost} for all large $j$. This proves \eqref{delete} for both indices, including complements of projections by the identity expansion.
+
+Apply \cite[Thm.~6]{eighteen} to $E$ on the shortened path. Its conclusion for either index reads
+\[
+       \HS{E V^\circ}\le C_P\big(T^{b(P)}\sqrt{\sup\norm G}
+                                          +T^{-P}\big)\HS Z .
+\]
+Thus $P>A+2$ and $P_0\ge2(P+b(P))$ suffice. On a surviving path, split the moment for $I$ into its good and bad parts to obtain
+\[
+ \frac{\HS{M_I V}^2}{\HS Y^2}
+           \le m |I|+ C_P |I|^2 T^{-2(P-A)}\le C'_P m|I|.
+\]
+We used $W/m=O(g^6)$. This completes Theorem~\ref{dyadic}. The probability condition is sufficient. The two-point version may still hold even if some enlarged controls are too strong.
+
+\newpage
+\sect{12. After erasing arbitrary sites}
+We can strengthen the conclusion of Theorem~\ref{common} without a union bound. Let $D\subset B$ be any set of $k$ sites, possibly disconnected, let $R=B\setminus D$ and put $\omega_R=\tr_D\rho_B$. This reference is a marginal. Define $d=2^k$ and
+\[
+     S_R=d^{-1}\tr_D Q,\qquad
+     Q_R=\mathbf 1_{(\xi,\infty)}(S_R).
+\]
+Projections on $R$ below are extended by identities where needed.
+
+\begin{proposition}[Erasure of local defects]\label{erasure}
+There exist constants $c',\kappa>0$ such that for every $k\le\kappa\mu$ and every choice of $D$, with a common threshold $\xi$,
+\begin{align}
+    \tr(\omega_R Q_R)&\le\e^{-c'\mu},\notag\\
+    \norm{(1-Q_R)G(1-Q_R)}&\le\e^{-c'\mu},\label{robust}\\
+    \norm{(1-Q_R)\mathbf 1_{[\lambda,1]}(G)}^2
+                       &\le \e^{-c'\mu}/\lambda.\notag
+\end{align}
+In particular the full maximum probability over all inputs with prescribed remaining marginal $\sigma_R=\omega_R$ is exponentially small. This permits arbitrary joint operations on the erased sites and the deep exterior that preserve that marginal.
+\end{proposition}
+\begin{proof}
+For $X\ge0$ on $D\otimes R$ one has $X\le d\,1_D\otimes\tr_D X$. Indeed decompose a vector by an orthonormal basis on $D$, apply the square norm inequality for the sum of its $d$ images under $\sqrt X$, and bound each diagonal block by their sum. Hence $Q\le d^2\,1_D\otimes S_R$ and
+\[
+          \norm{\widehat Q(1-Q_R)}\le d\sqrt\xi .
+\]
+The Gibbs mean of $S_R$ equals $\tr[Q(1_D/d\otimes\omega_R)]$. The density inside this expression is the average of $P\rho_B P^*$ over all tensor Pauli products on $D$, by the single-spin Pauli identity applied successively.
+
+\newpage
+For each such product, the small imaginary-time estimate for one Pauli, multiplied $k$ times, gives $\norm{\rho_B^{-q}P\rho_B^q}\le C^k$. Schatten H\"older as in Section 6 yields
+\[
+   \tr(QP\rho_B P^*)\le C^{2k}(\tr Q\rho_B)^{2q}.
+\]
+Consequently
+\[
+ \tr(\omega_R Q_R)\le\xi^{-1} C^{2k}\e^{-2qc\mu},
+ \qquad
+ \norm{G^{1/2}(1-Q_R)}\le\e^{-c\mu/2}+2^k\sqrt{\xi}.
+\]
+For the second estimate split through $\widehat Q$ and its complement. Choose $\xi=\e^{-qc\mu}$ and then $\kappa>0$ small compared to $qc/(1+\log C+\log 2)$. These bounds prove the first two conclusions for a uniform $c'>0$. The last one follows by spectral order as in \eqref{angle}.
+
+Finally, for any density on the prefix,
+\begin{equation}\label{robustinput}
+   \sqrt{\tr(G\sigma_L)}\le
+    \sqrt{\tr(Q_R\sigma_R)}+\e^{-c'\mu/2}.
+\end{equation}
+Apply the triangle inequality to $G^{1/2}\sqrt{\sigma_L}$ split at $Q_R$. Taking $\sigma_R=\omega_R$ proves the assertion about all extensions.
+\end{proof}
+
+The same argument permits $\sigma_R\le\e^{c'\mu/2}\omega_R$. No independence of the prefix spins is assumed. If $k$ is small enough, one may choose the erased set separately for each input. Equation \eqref{robust} uses a separate projection for each set and makes no commutation claim between distinct erasures. In particular it does not allow repeated erasures of a total number of sites much larger than $\mu$. The factors $2^k$ and $C^{2k}$ would exhaust the exponent.
+
+For the measurement \eqref{event}, the ratio of the full slab length to the allowed number of erasures is of order $g^6$ when $|L|\ge w$. Thus a fixed number of exceptional spins can be handled at arbitrarily long times. An arbitrary state throughout the slab can still evade this estimate.
+
+\newpage
+\sect{13. What could still give an order-one eigenvalue?}
+Combining Theorems~\ref{common}, \ref{core} and \ref{dyadic} gives a necessary consequence of failure of \eqref{goal}. Fix large enough powers and the corresponding control budgets in that order. If \eqref{goal} fails, at unbounded heights the following must occur.
+\begin{itemize}
+\item Some surviving projected paths violate the uniform two-point estimate. The shortened experiments have an event of probability at least an inverse power.
+\item On a chain of $O(T^2 n)$ sites, some enlarged experiment has $\norm{\widehat QG\widehat Q}\ge T^{-b_*}$ for a fixed $b_*>0$. Indeed use \eqref{corebound} with $P>P_0+1$ and then \eqref{angle}. Constants can be absorbed in $b_*$.
+\item The effect has a unit vector of high expectation supported on the common exceptional space of the last $O(Tg^3)$ prefix sites. Any eigenvector above that power threshold has squared leakage at most $T^{b_*}\e^{-cm}$ by \eqref{angle}.
+\end{itemize}
+
+The Gibbs cost alone cannot settle the second item. For example choose the product vector $\psi$ with every spin of $B$ in the positive $\py$ eigenstate. Put $Q_\psi=|\psi\rangle\langle\psi|$. Its $Z$ measurement distribution is exactly uniform. All off-diagonal-site $Z_iZ_k$ expectations vanish in that vector. On the other hand
+\[
+     Q_\psi\le \mathbf 1_{\{\sum_{i\in B}\py_i>|B|/2\}} .
+\]
+Spin flip gives zero $\py$ means, so the same centered Gibbs concentration as in Section 4 bounds $\tr(\rho_B Q_\psi)$ by $C\e^{-c|B|}$. The abstract effect $1_A\otimes Q_\psi$ has norm one, satisfies the marginal test for $|B|\gg\mu$, and is zero on the common complement. This is a test of logical sufficiency only. We have no construction of this effect by the allowed dynamics.
+
+\newpage
+\sect{14. Scope and checks}
+The independent missing estimate can be written with a single supremum over the finite geometries and the enlarged schedules of Theorem~\ref{core}:
+\[
+ \sup_{\rm fin}\ \sup_{\substack{\norm\psi=1\\\widehat Q\psi=\psi}}
+              \langle\psi,G\psi\rangle \ \le\ T^{-b_*}.
+\]
+Use zero for the inner supremum if the projection vanishes. A sufficiently large fixed exponent would suffice. A different way to finish would be to prove \eqref{pair} directly, without optimizing over the enlarged controls. Neither estimate follows from the compression theorem. The unconditional time window used here is still that of \cite[Thm.~1]{fifteen}, of order $r/(1+\log\log(\e+r))^{3/4}$ at exponent $5/2$. This note makes no claim of a complete solution.
+
+\paragraph{Finite diagnostics.}
+The script \texttt{checks/slab.py} uses a six-spin chain with $J=1$, $h=0.63$, $\beta=0.71$. A full rotation, a reset, a Pauli pair and a negative attenuated rotation are followed by the aligned event on the last two spins. The forward probabilities from a subnormalized entangled input agree with the pulled effects and the two-point expression within $10^{-10}$. At first duration $1.6$ the isolated Gibbs mean is $0.3812825$ and the maximum is $0.3825196$. The script also tests a feasible witness, common compression, a positive insertion series on three spins and exact cancellation for disconnected edges. The small systems illustrate identities only.
+
+The Lean record covers 542 auxiliary results, including 28 additions on scalar inequalities, finite sums and budgets. It does not formalize the operator estimates or the registered theorem. OpenAI Codex assisted with mathematical exploration, writing, formalization and computation.
+
+\newpage
+\begin{thebibliography}{9}\small
+\bibitem{four} Z. Zhang, \emph{Thermal light cones from dressed cuts in long-range quantum spin chains}, research note 4, especially Sections 4--7, 10, 12--14.
+\bibitem{fourteen} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f81a766ac3bf6c7457a46aa292608c150c7fef7b/research/v14/output/pdf/suffix-moments-v14.pdf}{\emph{Thermal moments on subintervals and propagation in a spin chain}}, research note 14.
+\bibitem{fifteen} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/34995c8cbf43ea9acb771ccdf990696eb901c502/research/v15/output/pdf/moving-cuts-v15.pdf}{\emph{Optimal growth of thermal moments at a moving cut}}, research note 15.
+\bibitem{eighteen} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/829c6291bd99cc1fb20b0f81295ec782160475e8/research/v18/output/pdf/critical-magnetization-v18.pdf}{\emph{A magnetization test at exponent $5/2$ and removal of late projections}}, research note 18.
+\end{thebibliography}
+\end{document}
