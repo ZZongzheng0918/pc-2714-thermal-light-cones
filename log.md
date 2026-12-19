@@ -77,3 +77,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## Energy exchange and directed transitions, 19 December 2026
 
 [Note 21](research/v21/output/pdf/energy-exchange-v21.pdf) studies the coupled motion of narrow-window inputs, separated magnetic frequencies and simultaneous exterior tests. The [review guide](research/v21/ProofGuide.md) distinguishes the new necessary conditions from the outstanding population estimate.
+
+## Magnetic order and thermal weights, 19 December 2026
+
+[Note 22](research/v22/output/pdf/energy-detectors-v22.pdf) gives an optimal energy-lowering test and bounds mixed ordered products. The [guide](research/v22/ProofGuide.md) explains why exact stationarity allows a large low-frequency response, how it persists on the sender for a growing time and which decay is missing for the distant receiver.

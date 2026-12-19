@@ -1,0 +1,1214 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={How far can a magnetic measurement lower the energy of a spin chain?},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{16pt}\phantomsection\addcontentsline{toc}{section}{#1}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 19 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Energy detectors}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000\raggedbottom\linespread{1.12}
+
+\newcommand{\wt}[1]{\langle #1\rangle}
+\newcommand{\h}[1]{\lVert #1\rVert_\rho}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sg}{\sigma}
+
+\newcommand{\Cs}{\mathcal C}
+\newcommand{\Ls}{\mathcal D}
+\newcommand{\pol}{\mathrm{pol}}
+\newcommand{\plus}{\boldsymbol{+}}
+\newcommand{\minus}{\boldsymbol{-}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Nq}{\mathcal N}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Frob}{\mathrm{HS}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SC}{\mathcal C}
+\newcommand{\Ncal}{\mathcal N}
+\newcommand{\var}{\vartheta}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\cut}{\mathsf{P}}
+\newcommand{\pa}{\mathsf Z}
+\newcommand{\px}{\mathsf X}
+\newcommand{\bR}{\mathcal R}
+\newcommand{\bD}{\mathcal D}
+\newcommand{\xH}{\mathsf H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\hh}[1]{\lvert #1\rvert_2}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ddotX}{\mathcal X''}
+\newcommand{\J}{\mathcal J}
+\newcommand{\bbE}{\mathbb E}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\LL}{\log(\e+r)}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\suf}{\mathcal M}
+\newcommand{\bud}{\mathcal E}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\ecrit}{b_*}
+\newcommand{\Mix}{\mathcal F}
+\newcommand{\avI}{\mathop{\mathrm{av}}}
+
+\newcommand{\de}{d_q}
+\newcommand{\Ralg}{\mathfrak R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Mtil}{\widetilde{\mathcal M}}
+\newcommand{\vk}{\kappa}
+\newcommand{\bc}{b_{\rm c}}
+
+\newcommand{\py}{\mathsf Y}
+\newcommand{\Ent}{\mathsf D}
+\newcommand{\vv}{\mathsf V}
+\newcommand{\qlo}{q_{\rm min}}
+\newcommand{\qhi}{q_{\rm max}}
+\newcommand{\muq}{\mathfrak m}
+\newcommand{\lam}{\lambda}
+
+\newcommand{\Dband}{\mathfrak D}
+\newcommand{\med}{\mathfrak m}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\avg}[1]{\langle #1\rangle}
+
+\newcommand{\zI}{M_I}
+\newcommand{\tc}{t_*}
+\newcommand{\wth}{\Lambda}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\Lop}{\mathsf L}
+\newcommand{\Rop}{\mathsf R}
+\newcommand{\dsp}{\mathop{\rm dist}}
+\begin{document}\color{ink}
+\noindent{\fontsize{22}{25}\selectfont\bfseries How far can a magnetic measurement\\[2pt]lower the energy of a spin chain?}\par
+\smallskip\noindent{\sffamily Zongzheng Zhang\enspace $\cdot$\enspace Tsinghua University\enspace $\cdot$\enspace Research note 22}\par
+\medskip\noindent\textbf{Abstract.}
+We give an exact singular-value formula for the largest guaranteed decrease of energy compatible with detecting a given event to a specified amplitude error. For the positive power-law Ising chain in a uniform transverse field, a large longitudinal magnetization on $d$ spins admits a norm-one detector lowering their energy by order $R^2/d$, where $R$ is the magnetic threshold. The error is smaller than any fixed inverse power in the regime considered here. A swap between two copies controls gaps in canonical state counts down to logarithmic scales. We use reflection positivity and extension of subspaces along an energy flag. It also covers the transverse response at arbitrarily low frequencies. We control mixed products of raising and lowering operators. Conversely, every fixed field in the stated range admits a stationary sender with macroscopic response, which persists under coupling for a growing time interval. We transfer the new tests through the real forward and reverse evolutions. Controlling their probability on every nonequilibrium output remains open.
+
+
+\sect{1. The problem and the energy scale}
+Consider an open integer interval with Pauli matrices $\px,\py,\pa$ and
+\begin{equation}\label{model}
+      H=h\sum_i\px_i+\sum_{i<j}J(j-i)^{-5/2}\pa_i\pa_j,
+                  \qquad 0<h\le J .
+\end{equation}
+Both parameters are fixed. Write $H_D$ for the isolated Hamiltonian on an interval $D$, $Z_\beta(G)=\tr \e^{-\beta G}$ and $\rho_D=\e^{-\beta H_D}/Z_\beta(H_D)$ at fixed inverse temperature $\beta>0$. Use ordinary traces. The operator norm is $\norm\cdot$ and $\HS{\cdot}$ is the Hilbert--Schmidt norm. Our motivation is the problem
+\href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-2714}{PC-2714}.
+The registered conjecture quantifies over all permitted interactions and local dimensions at $2<\alpha<3$, for every fixed tolerance. We study one difficult model at $\alpha=5/2$.
+
+
+
+For a dyadic height $T=2^j$ define
+\begin{equation}\label{scales}
+ n=j+1,\quad g=n(1+\log n)^2,\quad
+ \mu=T/g^3,\quad W=\lceil T^2/\mu\rceil,\quad
+                     b_T=1+\log(\e+W/\mu).
+\end{equation}
+Use a receiving interval $D$ of at most $W$ spins. The magnetic event is the commuting union
+\begin{equation}\label{event}
+     E=\bigcup_{I\subseteq D}
+          {\bf1}_{\{|M_I|>R_I\}},\qquad
+      M_I=\sum_{i\in I}\pa_i,\qquad R_I=\tfrac12\sqrt{\mu|I|},
+\end{equation}
+over nonempty subintervals. Only $|I|\ge\mu/4$ can contribute. We use $\mu/n^k\to\infty$ for each fixed $k$ and $b_T=O(1+\log n)$.
+
+Let $L$ be a sender prefix ending at $a$, and put $b=\lfloor a+vS\rfloor$ with $v$ a fixed large speed and $0\le S\le 2T$. In the application $D$ is the first $W$ available sites after $b$, intersected with the chain. Prepare a sender density $\sigma$ times the isolated Gibbs density on the remaining sites. Allow $O(n)$ operations of the following types.
+\begin{enumerate}
+  \item Rotate with either time sign under $H$ or $H-(1-u)K_y$, where $K_y$ is the sum of bonds crossing $y\ge a$ and $0\le u\le1$. The total absolute duration is at most $S+O(n)$.
+  \item Apply a single $\pa_i$ pulse.
+  \item Replace the suffix after $y\ge a$ by its isolated Gibbs density, discarding correlations with the retained prefix.
+\end{enumerate}
+As in \cite[Sec.~2]{twentyone}, dilate a replacement by exchanging that suffix with a fresh register, prepared at the beginning. Keep every register. Write $U$ for the full unitary and $\tau$ for the final density.
+
+
+
+\paragraph{How the test enters propagation.}
+For the commutator problem, a sufficiently high inverse-power bound on $\tr\tau E$, uniformly in the allowed experiments, is sufficient by \cite[Thm.~7]{nineteen}. It would yield for single-site contractions $A_x,B_y$ at distance $r$
+\begin{equation}\label{goal}
+ \HS{\rho^{1/4}[\e^{\ii tH} A_x\e^{-\ii tH},B_y]\rho^{1/4}}
+              \le C r^{-\nu},\qquad |t|\le c r ,
+\end{equation}
+with some $\nu,c>0$ and the full Gibbs density $\rho$. By \cite[Thm.~11]{twenty} and \cite[Eq.~(6)]{twentyone} one can first restrict to a pure sender vector of one spin-flip parity and
+\begin{equation}\label{input}
+        {\bf1}_{[\lambda,\lambda+\delta]}(H_L)v_0=v_0,
+              \qquad \delta=T^{-d_0}
+\end{equation}
+for any fixed $d_0>0$, increasing the required inverse power. For $d_0>1$ this input is nearly stationary in isolation over the whole experiment. Its coupled evolution is retained throughout.
+
+\paragraph{Main conclusions.}
+For any Hermitian $G$ write $\Pi^G_e={\bf1}_{(-\infty,e]}(G)$ and $N_G(e)=\tr\Pi^G_e$. A contraction $C$ lowers energy by at least $\Delta$ if
+\begin{equation}\label{shift}
+           C\Pi^G_e=\Pi^G_{e-\Delta} C\Pi^G_e
+                       \quad\text{for every }e\in\mathbb R .
+\end{equation}
+This refers to every nonzero matrix element in energy coordinates. The output can have small norm. For an orthogonal projection $P=C^*C$ the squared norm $\norm{C v}^2$ is the probability of $P$ on a unit vector. The partial isometry may change the state after that outcome.
+
+
+
+\begin{theorem}[A detector on the original receiving interval]\label{main}
+For all sufficiently large $T$ there is a partial isometry $C_D$ on $D$ satisfying \eqref{shift} with $G=H_D$ and $\Delta=c_0\mu$, $c_0>0$ fixed. Its initial projection $P_D=C_D^*C_D$ satisfies
+\begin{align}
+           \norm{E(1-P_D)}&\le C\e^{-c\mu/b_T},\label{success}\\
+                \tr \rho_D P_D&\le\e^{-\beta c_0\mu}.\label{thermal}
+\end{align}
+It depends only on the receiving system and scale. For any state of the full experiment,
+\begin{equation}\label{read}
+                \sqrt{\tr \tau E}\le\sqrt{\tr\tau P_D}
+                                  + C\e^{-c\mu/b_T}.
+\end{equation}
+One may insert the same exterior projection on both sides of \eqref{read}. Neither a new heat reservoir nor a change of local dimension is needed to construct $C_D$.
+\end{theorem}
+Here and below constants in estimates of a single model may depend on $J,h$. The construction of the detector is independent of $\beta$. The theorem includes arbitrary lengths of the sender. The size of the energy drop has no logarithmic divisor relative to $\mu$. The quantity $b_T$ in the error exponent is harmless at any required inverse power. Neither statement by itself bounds $\tr\tau P_D$ on arbitrary coupled inputs.
+
+For $I=D$ alone the argument gives the following scaling interpretation. A threshold $R\le d=|I|$ has energy scale $a_R=R^2/d$. The proof works when $a_R\ge C_*\log(2+d)$ with sufficiently large fixed $C_*$ with $\Delta=c_0 a_R$ and error $C\exp(-c a_R/(1+\log(\e+d/a_R)))$. In this interpretation there is one event, with no union cost. The subinterval theorem follows from a cumulative count on the whole of $D$.
+
+
+
+
+\sect{2. Optimal detection on nested energy spaces}
+We first solve a finite-dimensional problem. The input and output energy operators $G,H'$ can act on different spaces. Let $B$ be any test matrix on the input, possibly rectangular. Use \eqref{shift} with $H'$ on the output side. Write $s_k$ for singular values in decreasing order, using zeros past the rank. For each $\Delta$ consider
+\[
+ \epsilon_\Delta(B)=
+      \min_{C\ {\rm partial\ isometry\ satisfying\ the\ shift}}
+                           \norm{B(1-C^*C)}.
+\]
+
+\begin{theorem}[Exact optimum]\label{flag}
+One has
+\begin{equation}\label{minimax}
+ \boxed{\quad\epsilon_\Delta(B)=
+    \max_{e\in{\rm spec}(G)} s_{\,N_{H'}(e-\Delta)+1}(B\Pi^G_e).\quad}
+\end{equation}
+For every $\epsilon\ge\epsilon_\Delta(B)$ there is a choice with error at most $\epsilon$ and
+\begin{equation}\label{inertia}
+    \operatorname{rank}(C^*C\Pi^G_e)
+              =\#\{k:s_k(B\Pi^G_e)>\epsilon\}
+\end{equation}
+at every energy simultaneously. This includes degenerate levels and zero singular values.
+\end{theorem}
+\begin{proof}
+For a candidate initial projection $P=C^*C$,
+$\operatorname{rank}(P\Pi^G_e)=\operatorname{rank}(C\Pi^G_e)\le N_{H'}(e-\Delta)$.
+The norm of $B(1-P)\Pi^G_e$ is at least the indicated singular value by best rank approximation. This proves the lower bound.
+
+For the converse, consider the Hermitian form
+\[
+                q(v)=\norm{B v}^2-\epsilon^2\norm v^2 .
+\]
+On each subspace $L_e=\Pi^G_e\cH$, its positive index is exactly the right side of \eqref{inertia}. We will retain a nested family of maximal nonpositive subspaces for this form.
+
+
+
+In any finite-dimensional Hermitian space, each nonpositive subspace extends to one having dimension the full dimension minus the positive index. To see this, split the form after a change of coordinates as
+\[
+          -\norm{x_-}^2+0\cdot\norm{x_0}^2+\norm{x_+}^2 .
+\]
+On a nonpositive subspace, $x_+$ is determined by $x_-$ alone since a difference with vanishing negative part has zero positive part. The resulting linear contraction on its domain extends by zero on the orthogonal complement in the negative coordinates. Take its full graph and include all null coordinates. This proves the assertion and preserves the original subspace.
+
+Apply the extension successively as $L_e$ increases. The final space $K$ has maximal nonpositive intersection with each $L_e$. Indeed each old maximal choice is contained in the new intersection, which cannot have larger dimension. With $P$ the orthogonal projection onto $K^\perp$ in the original norm, $\norm{B(1-P)}\le\epsilon$ and the dimension formula gives \eqref{inertia}.
+
+Choose an orthonormal basis of $\ran P$ adapted to the increasing spaces $P L_e$. Send the $j$th basis vector to the $j$th lowest output eigenvector, and annihilate $K$. At every $e$ the dimension in \eqref{inertia} is at most $N_{H'}(e-\Delta)$. Hence the resulting partial isometry has the claimed shift on all levels.
+\end{proof}
+
+\paragraph{Thermal price.}
+If $G=H'$ and $\gamma=\e^{-\beta G}/Z_\beta(G)$, every contraction satisfying \eqref{shift} obeys
+\begin{equation}\label{price}
+      \tr\gamma C^*C\le \e^{-\beta\Delta}\tr\gamma CC^*
+                           \le \e^{-\beta\Delta}.
+\end{equation}
+Sum the squared matrix elements with their input Gibbs weights and compare to the output weights term by term. The theorem controls the part of a measurement that cannot be missed, even when $B$ does not commute with $G$. The projection $P$ generally fails to commute with $G$ as well.
+
+
+
+
+
+\sect{3. Magnetic pressure at all inverse temperatures}
+We need two estimates, one useful for large inverse temperature $b$ and one that remains informative at $b=0$. Set
+\[
+ \kappa=4J\sum_{r\ge1,\ r\ {\rm odd}} r^{-5/2},
+ \qquad C_\partial=2J\sum_{r\ge1} r^{-3/2}.
+\]
+On an open interval $I$ of $d$ sites write $H=H_I$ and $M=M_I$ for this section.
+
+\begin{lemma}[Open chain]\label{pressure}
+For every real $t$ and $b>0$ one has
+\begin{equation}\label{pressure1}
+ \log Z_b(H-tM)-\log Z_b(H)
+                  \le b\left(C_\partial+\frac{dt^2}{2\kappa}\right).
+\end{equation}
+There is a $b_0>0$ depending only on $J$ such that for $0\le b\le b_0$ and all real $z$,
+\begin{equation}\label{pressure2}
+ \log\tr \exp(-bH+z M)-\log Z_b(H)\le C d z^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the first estimate we give the reflection argument explicitly. See \cite{bu} for background on reflection positivity. Double the length to a ring of $N=2d$ sites. Let $K$ be the periodic convolution of the two-sided sequence
+\[
+ k_r=J|r|^{-5/2}\ (r\ne0),\qquad
+ k_0=-2J\sum_{r\ge1}(-1)^r r^{-5/2}.
+\]
+Include the nonzero images of zero in the diagonal. Then $K$ kills the alternating vector and maps the constant vector to $\kappa$ times itself. For a real vector $z$ use the deformation
+\[
+ H(z)=h\sum_i\px_i+\tfrac12\sum_{i,j}K_{ij}
+                         (\pa_i-z_i)(\pa_j-z_j).
+\]
+
+
+
+Reflect across opposite bonds. Index the halves by their distances $j,k=0,\ldots,d-1$ from one seam. The cross matrix has entries
+\[
+ J\sum_{\ell\ge0}\left((1+j+k+\ell N)^{-5/2}
+                   +(N-1-j-k+\ell N)^{-5/2}\right).
+\]
+It is positive semidefinite. Indeed insert the gamma integral for each inverse power. The integrands are positive multiples of Gram matrices with factors $\e^{-s j}$ or $\e^{s j}$ for $s>0$.
+
+Write the two lists in the reflected coordinates as $u,-v$. After flipping every spin on the second half by $\px$, the deformed Hamiltonian becomes
+\[
+ A(u)\otimes1+1\otimes A(v)-\sum_a L_a(u)\otimes L_a(v).
+\]
+Here $A$ includes the internal quadratic and field terms. The $L_a$ are real linear combinations of the shifted spins given by a real Gram factor of the cross matrix. In the Duhamel expansion of the partition function, each term integrates a product of two real traces with the same ordered times and the same list of indices $a$. Each trace uses its own $A,L_a$ in the same order. Absolute convergence follows from the exponential series with finite matrix norms. Hence the partition functions $\mathcal Z(u,v)$ form a Gram kernel and
+\[
+        \mathcal Z(u,v)^2\le\mathcal Z(u,u)\mathcal Z(v,v).
+\]
+Among the maximizers for entries $\pm q$ at a fixed $q>0$, take one with most opposite neighboring pairs. If a seam has equal neighbors, both doubled configurations are also maximizers. Their sum of opposite-pair counts exceeds twice the old count, since interior contributions double and every seam becomes opposite. This is impossible. Thus the alternating list maximizes, and its deformation leaves $H(0)$ unchanged. Apply this to the constant list $t/\kappa$. The ring bound has quadratic term $bNt^2/(2\kappa)$ and no boundary term.
+
+
+
+Up to a scalar the ring at zero differs from two isolated copies of $H$ by norm at most $C_\partial$. At each positive forward distance $r$ at most $2r$ terms are lost when retaining only original bonds inside each copy. The scalar is the same with and without the linear field. Compare ordered eigenvalues in both partition functions and divide by two to get \eqref{pressure1}.
+
+For \eqref{pressure2} conjugate by the product of all $\pa_i$ to put the transverse coefficient at $-h$. Use the trace of the $m$-fold Trotter product with a diagonal factor and the transverse factor at each time. The transverse matrix has nonnegative entries. The one-site variables are now periodic columns of $m$ signs with product reference weights, and a pair of columns $i,j$ contributes
+\[
+   \exp\left(-bJ|i-j|^{-5/2}m^{-1}
+                           \sum_{k=1}^m s_{ik}s_{jk}\right).
+\]
+The field couples to $Y=\sum_i m^{-1}\sum_k s_{ik}$. Changing column $j$ changes the conditional law at $i$ in total variation by at most $c_{ij}=\exp(4bJ|i-j|^{-5/2})-1$ for $i\ne j$. This follows by bounding both the density and its normalization ratio. Choose $b_0$ so all row and column sums are at most $1/2$.
+
+Reveal the columns in order. For two values of the next column with the same past, couple the future conditional laws by updating a uniform future site with a maximal coupling. In a stationary coupling the disagreement probabilities $p_i$ satisfy
+\[
+                  p_i\le c_{ij}+\sum_{k\ {\rm future}} c_{ik}p_k,
+\]
+with $j$ the newly revealed site and $c_{ii}=0$. Such a coupling exists by averaging iterates started with the two correct marginals. Thus $\sum p_i\le1$. The conditional means of $Y$ have range at most four per reveal, including the new column. Spin reversal makes its mean zero. Applying the bounded-range exponential estimate to the martingale differences gives $\log\av \e^{zY}\le 2dz^2$. Take $m\to\infty$. The case $b=0$ follows by continuity.
+\end{proof}
+
+
+
+
+\sect{4. The magnetic moment and the transverse response}
+The pressure estimate has an operator consequence with no frequency resolution or volume factor in the additive energy error.
+
+\begin{theorem}[Signed moment]\label{signed}
+With $E_0=\min\operatorname{spec}(H_I)$,
+\begin{equation}\label{coercive}
+    \boxed{\quad \frac{\kappa M_I^2}{2d}
+           \le H_I-E_0+C_\partial+\sqrt{h\kappa} .\quad}
+\end{equation}
+For $b\ge b_*>0$, $\gamma_b=\e^{-bH_I}/Z_b(H_I)$ and any density $\sigma$,
+\begin{equation}\label{entropy}
+ \frac{\tr\sigma M_I^2}{d}\le C_{b_*}
+            \left(1+\frac{\Ent(\sigma\Vert\gamma_b)}{b}\right).
+\end{equation}
+Here $\Ent$ denotes relative entropy with natural logarithms.
+\end{theorem}
+\begin{proof}
+Taking $b\to\infty$ in \eqref{pressure1} gives $H_I-E_0\ge tM-dt^2/(2\kappa)-C_\partial$ for every scalar $t$. Since $M=M_I$ need not commute with $H_I$, localize with
+\[
+    G_x=(2\pi w^2)^{-1/4}\exp(-(M-x)^2/(4w^2)).
+\]
+Sandwich the inequality for $t=\kappa x/d$ with $G_x$ and integrate in $x$. We have $\int G_x^2\dd x=1$, and the two field terms give $\kappa(M^2-w^2)/(2d)$. The longitudinal interaction is unchanged. Each $\px_i$ links configurations at magnetic distance two, so the transverse term is multiplied by $\exp(-1/(2w^2))$. The resulting error is at most
+\[
+          \frac{\kappa w^2}{2d}+\frac{hd}{2w^2}.
+\]
+Take $w^2=d\sqrt{h/\kappa}$. This proves \eqref{coercive}, including coherences between distinct energies.
+
+
+
+For \eqref{entropy} put $f_j(x)=\cos(\pi(x-j)/2)$ on $|x-j|\le1$ and zero elsewhere, for $j\in\mathbb Z$. Then $\sum_j f_j^2=1$. Set $F_j=f_j(M/\sqrt d)$, $p_j=\tr\sigma F_j^2$, $\sigma_j=F_j\sigma F_j/p_j$ on nonzero branches. The change of energy on average is at most $C h$. Indeed each transverse flip changes the argument by $2/\sqrt d$, and the change in its coefficient is minus half the squared distance of the two unit vectors of window values, hence $O(1/d)$. Each weighted permutation has norm bounded by its largest coefficient.
+
+Recording the label isometrically and then dephasing gives
+$\sum p_j S(\sigma_j)\ge S(\sigma)-H(p)$ for von Neumann and Shannon entropies. Therefore
+\[
+ \sum p_j\Ent(\sigma_j\Vert\gamma_b)/b
+       \le \Ent(\sigma\Vert\gamma_b)/b+C h+H(p)/b .
+\]
+On the other hand apply the Gibbs variational principle and \eqref{pressure1} to each branch with $t=\kappa j/\sqrt d$. Completing the square on its support gives
+\[
+ \sum p_j\Ent(\sigma_j\Vert\gamma_b)/b
+       \ge \kappa\tr\sigma M^2/(2d)-\kappa/2-C_\partial .
+\]
+Compare $p$ with the discrete Gaussian proportional to $\exp(-\ell j^2)$. Then
+\[
+ H(p)\le C_\ell+\ell\sum j^2p_j
+          \le C_\ell+2\ell+2\ell\tr\sigma M^2/d .
+\]
+Taking $\ell=\kappa b_*/8$ proves the result.
+\end{proof}
+
+Both estimates retain all signs in $\sum_{i,k}\tr\sigma\pa_i\pa_k$. They give the target order $\mu d$ if the energy above the minimum or relative entropy divided by $b$ is $O(\mu)$. Typical finite-temperature bulk energy need not satisfy the first condition.
+
+
+
+
+
+\sect{5. The low-frequency term in note 21}
+On an isolated $I$ let $\mathcal L=[H_I,\cdot]$. Write
+\[
+ B_i=\sum_{j\in I\setminus\{i\}}J|i-j|^{-5/2}\pa_j,\quad
+ K=2J\sum_{r\ge1}r^{-5/2},\qquad S_I=\sum_{i\in I}(1-\px_i)B_i .
+\]
+Write $B_\partial=K M_I-\sum_i B_i$, of norm at most $C_\partial$. Take an even, real, smooth cutoff $\chi$ between zero and one, equal to one on $[-1,1]$ and supported on $[-2,2]$. For $0<\eta\le1$ put
+\[
+     Z_0=\chi(\mathcal L/\eta)S_I/(K-h).
+\]
+The multiplier acts on matrix elements with argument $(E_i-E_j)/\eta$. Commuting twice as in \cite[Sec.~16]{twentyone} gives
+\[
+    (\mathcal L^2+4h(K-h))M_I=4h(S_I+B_\partial).
+\]
+In particular, without any frequency approximation,
+\begin{align}
+ Z_0&=q_\eta(\mathcal L/\eta)M_I
+              -\chi(\mathcal L/\eta) B_\partial/(K-h),\label{force}\\
+ q_\eta(u)&=\chi(u)\left(1+\eta^2 u^2/(4h(K-h))\right).\notag
+\end{align}
+Here $K>h$. The inverse Fourier kernels have bounded $L^1$ norm uniformly in $\eta$ before and after rescaling. Their absolute moments of order $m$ cost at most $C_m\eta^{-m}$. These facts follow by repeated integration by parts on the fixed support.
+
+
+
+\begin{proposition}[Uniform in frequency]\label{uniform}
+There are constants independent of $d$ and $\eta$ such that
+\begin{align}
+      Z_0^2&\le C d (1+H_I-E_0),\label{uniform1}\\
+      \tr\sigma Z_0^2 &\le C_{b_*}d
+           \left(1+\Ent(\sigma\Vert\gamma_b)/b\right)
+                       \quad (b\ge b_*).\label{uniform2}
+\end{align}
+The same inequalities hold for $L_0^*L_0/(K-h)^2$ with $L_0=(\chi f)(\mathcal L/\eta)S_I$ from equation (58) of note 21, obtained by filtering its equation (57), where $f$ is specified below.
+\end{proposition}
+\begin{proof}
+Use \eqref{force}, the triangle inequality on amplitudes and Theorem~\ref{signed} on each time translate. The right hand sides are invariant under isolated time translations. The bounded remainder acts with norm $O(1)$. Multiplying both smooth profiles by $f$ preserves the uniform Fourier estimates even though the kernel can become complex.
+\end{proof}
+This bounds the exact narrow term, including both parities. Its size in a state of high energy and large relative entropy is a different question. We will give a lower bound in Section 12.
+
+A useful strengthening for a Hermitian test $X=M_I$ or $Z_0$ is the following pressure statement on the \emph{whole} receiver $D$. Let $G=H_D$. For every $b\ge0$ write $l_b=1+b$. Then
+\begin{equation}\label{masterpressure}
+ \log\tr\exp(-bG+l_b z X)-\log Z_b(G)
+             \le l_b(C+A d z^2),\qquad |z|\le1 .
+\end{equation}
+Indeed splitting $I$ off costs $O(b)$ by the cut norm. On $I$ the raw estimate follows from Lemma~\ref{pressure} separately above and below $b_0$. For $Z_0$, apply convexity of the log trace exponential to the signed time integral of $M_I$, absorbing the total absolute mass in $z$ and using both signs. The bounded remainder costs $O(l_b|z|)$.
+
+
+
+
+\sect{6. A lower bound on the number of states}
+We prove a comparison useful even when the canonical energy is not known to concentrate around its mean. It only needs bounded cut strength and bounded incident strength in a one-dimensional two-body Hamiltonian $G$. Below $N=|D|$, $\norm G=O(N)$ and $p_b$ is its energy distribution in the Gibbs state at inverse temperature $b$.
+
+\begin{lemma}[Filling an intermediate energy window]\label{swaps}
+If $p_b((-\infty,x])$ and $p_b([x,\infty))$ are both at least $1/2$, then for $w=C_0\log(2+N)$ and $C_0$ sufficiently large,
+\begin{align}
+ p_b([x-w,x+w])&\ge \exp(-C l_b\log(2+N)),\label{mass}\\
+ N_G(x+w)&\ge Z_b(G)\exp(bx-C' l_b\log(2+N)).\label{count}
+\end{align}
+The constants are independent of $b\ge0$.
+\end{lemma}
+\begin{proof}
+A local estimate used twice below is
+\[
+               \norm{\e^{\pm sG'}\e^{\mp sG}}\le C
+\]
+for fixed sufficiently small $s>0$, if $G'$ and $G$ have bounded incident strengths and their difference has bounded total term norm. In fact the $m$th iterated commutator on a one- or two-site term costs at most $C^m(m+1)!$ times its norm. At step $j$ only terms touching at most $j+1$ sites can contribute. Sum the series at small $s$, then differentiate the product of exponentials and use the resulting bound on the conjugated difference. In particular a unitary conjugation that changes the Hamiltonian in this way has operator norm at most $C\e^{-sr}$ between half-lines with energy gap $r$, in either direction. Insert one exponential on each side to see this.
+
+
+
+If the indicated central window has mass at least $1/4$, the claim follows at once. Otherwise choose unit bins below $x-w$ and above $x+w$, each of mass at least $c/(2+N)$, by covering the spectrum. Shorten the bins at the endpoints if needed. Call their lower ends $a_1,a_2$ and take the tensor product projection $P$ onto the bins in two copies. Write $r=\tr P$ and
+\[
+    A=G\otimes1,\qquad F=A+1\otimes G.
+\]
+Swap the first $k$ sites of the copies with $U_k$, so $U_0=1$ and $U_N$ interchanges the copies. Let $S_k=U_kU_{k-1}^*$, $Q={\bf1}_{(x,\infty)}(A)$ and $J_x={\bf1}_{[x-w,x+w]}(A)$. By the local estimate for $S_k$ and $A$,
+\[
+            \norm{[Q,S_k](1-J_x)}\le C\e^{-s w}.
+\]
+Now $QP=0$ and $Q U_N P=U_N P$. Telescoping the commutator of $Q$ with the product of swaps gives
+\[
+        \sqrt r\le\sum_{k=0}^{N-1}\HS{J_x U_k P}
+                                  +CN\e^{-s w}\sqrt r .
+\]
+Each commutator on the strip is a contraction since it is unitarily equivalent up to one factor to a difference of projections.
+
+Every $U_k$ changes $F$ only at the cut of the two copies. Hence
+\[
+       \norm{{\bf1}_{(a_1+a_2+2+w,\infty)}(F)U_kP}\le C\e^{-s w}.
+\]
+As $J_x$ commutes with $F$, increasing $C_0$ gives, for some $k$,
+\[
+ \HS{J_x{\bf1}_{(-\infty,a_1+a_2+2+w]}(F) U_kP}
+                                      \ge\sqrt r/(2N).
+\]
+
+
+
+The joint projection thus has rank at least $r/(4N^2)$. Its Gibbs probability under the two-copy Hamiltonian is at least
+\[
+       \frac{r\,\e^{-b(a_1+a_2+2+w)}}{4N^2 Z_b(G)^2}
+                  \ge c(2+N)^{-4}\e^{-b(2+w)},
+\]
+since $r \e^{-b(a_1+a_2)}/Z_b(G)^2$ dominates the initial bin probability. Forget the second copy. This proves \eqref{mass}, and removing the largest Gibbs weight in the window proves \eqref{count}.
+\end{proof}
+
+\paragraph{Choice of inverse temperature.}
+For $x\ge\min\operatorname{spec}G$ we need only the count \eqref{count} at \emph{some} $b\ge0$. If $p_0((-\infty,x])\ge1/2$ use $b=0$ directly. Otherwise this continuous probability tends to one as $b\to\infty$, so it equals $1/2$ at a finite $b$. This meets both hypotheses even at an atom. Very low temperatures are permitted. If $x$ lies below the entire spectrum, the competing upper count in the next section vanishes instead.
+
+\paragraph{Why the width matters.}
+Approximating the chain by a product of pieces of length $N^{1/3}$ gives a cut norm of order $N^{2/3}$ and a trivial bound of order $N^{4/3}$ on the energy variance of the product. The exchange argument only spends $O(\log(2+N))$ of energy and $O((1+b)\log(2+N))$ in log count. No variance assumption is used. The swaps here are auxiliary operations on copies for counting ranks. The detector of Theorem~\ref{main} acts on a single copy.
+
+
+
+
+
+\sect{7. Turning pressure into one directed test}
+We now prove Theorem~\ref{main}. We give the construction also for a family of tests $X$ including $Z_0$ on every tested interval, with any polynomial number of choices of $\eta$ in $(0,1]$. Fix thresholds $r_X=\alpha_X\sqrt{\mu d}$ with $\alpha_X=1/2$ for $M_I$ and $1/32$ for $Z_0$. Take $d\ge\mu/4$. Use the rectangular test
+\[
+ Bv=\big({\bf1}_{\{|X|\ge r_X\}}v\big)_X .
+\]
+For the strict raw event in \eqref{event} we have $\norm{Ev}\le\norm{Bv}$ by commutativity of the raw events. No commutativity among the other tests is assumed. If there are no intervals to test, take $C_D=0$.
+
+\paragraph{Counting large compressed eigenvalues.}
+Choose $u=c_0\mu$ for a sufficiently small fixed $c_0>0$. At any level $e$ of $G$, let $Q=\Pi^G_{e+u}$ and $Y_X=QXQ$ on its range. Denote by $m_X$ the dimension of its absolute spectral subspace above $r_X/2$. For all $b\ge0$,
+\begin{equation}\label{mr}
+             m_X\le 2 Z_b(G)\exp(be-16l_b u).
+\end{equation}
+Indeed on the large positive subspace the form $-bG+l_b z X$ is at least $-b(e+u)+l_b z r_X/2$ for positive $z$. Choose $z=c_1 r_X/d\le1$ with $c_1$ fixed sufficiently small. Then
+\[
+          z r_X/2-A d z^2-C\ge 20u
+\]
+for large $\mu$, by decreasing $c_0$. Apply the eigenvalue min--max principle and \eqref{masterpressure}. Treat the negative subspace with $-z$. This proves \eqref{mr}.
+
+
+
+Put $x=e-8u$. If $x$ lies below the spectrum, \eqref{mr} tends to zero as $b\to\infty$. Otherwise use \eqref{count} at the inverse temperature chosen after Lemma~\ref{swaps}. Since $w\le u$ and $l_b\log(2+N)$ and the log of the number of tests can both be absorbed in $l_b u$,
+\begin{equation}\label{rank}
+                  \sum_X m_X\le N_G(e-u).
+\end{equation}
+The same proof works at a single threshold $R$ on $D=I$ by replacing $\mu$ by $R^2/d$, taking $\alpha_X=1$ and requiring $R^2/d\ge C_*\log(2+d)$ with $C_*$ sufficiently large. This includes the bounded-size exceptions by increasing $C_*$.
+
+\paragraph{From compression to the actual measurement.}
+At some fixed $s>0$ one has
+\begin{equation}\label{tiltx}
+                 \norm{\e^{sG} X\e^{-sG}}\le C d .
+\end{equation}
+For the isolated interval this follows from the local commutator estimate of Lemma~\ref{swaps} on the individual terms of $M_I,B_\partial$ and \eqref{force}, since the real-time rotations commute with the tilt. Splitting off $I$ costs two bounded comparison factors by the same lemma.
+
+Take a unit vector $v\in\ran\Pi^G_e$ perpendicular to every subspace counted above. For each $X$, $\norm{Y_X^k v}\le(r_X/2)^k$ at every integer $k\ge1$. The actual powers obey
+\[
+       \norm{(1-Q)X^j v}\le\e^{-s u}(C d)^j
+\]
+by \eqref{tiltx}. Subtracting $Y_X^j v$ from $X^j v$ gives the discarded term plus $QX(X^{j-1}-Y_X^{j-1})v$. Iteration gives
+\[
+  \norm{{\bf1}_{\{|X|\ge r_X\}}v}
+              \le 2^{-k}+k\e^{-s u}(C d/r_X)^k .
+\]
+
+
+
+Set $k=\lfloor c_2\mu/b_T\rfloor$ with $c_2$ small. The ratio $C d/r_X$ is at most $C'\sqrt{W/\mu}$. Hence $\norm{Bv}\le C\e^{-c\mu/b_T}$, absorbing the square root of the number of tests. In the single-interval variant use $1+\log(\e+d^2/R^2)$ in place of $b_T$, with no union cost. On $I=D$, a test with exact bandwidth $2\eta$ such as $Z_0$ has zero discarded term when $2k\eta\le u$, permitting $k$ a fixed small multiple of $\mu$ for this test alone.
+
+By \eqref{rank} the subspace we used has codimension at most $N_G(e-u)$ within the input prefix. Thus
+\[
+             s_{N_G(e-u)+1}(B\Pi^G_e)\le C\e^{-c\mu/b_T}.
+\]
+Apply Theorem~\ref{flag} with $\Delta=u$. This gives a single $P_D$ and proves \eqref{success}. Equation \eqref{price} gives \eqref{thermal}. Apply $E$ to the two pieces of $\tau^{1/2}$ obtained by $P_D$ and $1-P_D$ to obtain \eqref{read}. The proof of Theorem~\ref{main} is complete.\hfill$\square$
+
+\paragraph{Point of the construction.}
+Within each energy prefix, the magnetic event is small on a subspace of sufficiently small codimension. The good subspaces obtained by this calculation at different energies need not be nested. The nonpositive extension in Section 2 is what allows one contraction to work on their entire coherent superposition. Replacing the measurement by its energy diagonal would establish a weaker assertion.
+
+For instance, $\norm{E\Pi^G_{\min\operatorname{spec}G+u/2}}\le C\e^{-c\mu/b_T}$ since the lowering contraction vanishes on the indicated subspace. This is a tail estimate on every vector in that subspace, with no dimension factor.
+
+
+
+
+\sect{8. Ordered powers with their thermal weight}
+We next address the other term in \cite[Secs.~16--17]{twentyone}. Choose a nonnegative, smooth even density $\phi$ supported on $[-1,1]$ and put $f(u)=\int_u^\infty\phi(y)\dd y$. Thus $f(-u)=1-f(u)$. Work with $H=H_I$, $M=M_I$, $\gamma=\rho_I$ and
+\[
+ D_\eta=f(\mathcal L/\eta)M,\quad A_-=((1-\chi)f)(\mathcal L/\eta)M,
+ \quad A_+=A_-^*,\quad L_0=(\chi f)(\mathcal L/\eta)S_I .
+\]
+The approximation in note 21 is $D'_\eta=A_-+L_0/(K-h)$.
+
+\begin{theorem}[Two thermal bounds]\label{powers}
+For every integer $p\ge1$ and $0<\eta\le1$,
+\begin{align}
+ \HS{A_-^p\gamma^{1/2}}^2
+         &\le \e^{-\beta p\eta}\HS{A_+^p\gamma^{1/2}}^2,\label{balance}\\
+ \HS{A_-^p\gamma^{1/2}}^2
+         &\le \e^{-\beta p\eta/4}
+                   \big(C_\beta p d(1+|\log\eta|)^2\big)^p .\label{absolute}
+\end{align}
+\end{theorem}
+The first estimate needs no upper bound on the norm of either product. The second gives an absolute estimate even for very long products. For $R=\sqrt{\mu d}/2$,
+\[
+   \HS{(32 A_-/R)^p\gamma^{1/2}}^2\le 2^{-p}\e^{-\beta p\eta/4}
+        \quad\text{if}\quad p\le\frac{c_\beta\mu}{(1+|\log\eta|)^2}.
+\]
+One cannot interchange the two signs in \eqref{balance} at positive temperature.
+
+
+
+\begin{proof}
+The displacement in the product is at least $p\eta$. Comparing input and output weights as in \eqref{price} gives \eqref{balance}. For the absolute bound set $s_j=\beta(j-1/2)/(2p)$ for $1\le j\le p$. With smaller $j$ on the left, one has the exact factorization
+\[
+ A_-^p\gamma^{1/2}=\prod_{j=1}^p
+ \left[\gamma^{1/(4p)}\e^{s_j H}A_-\e^{-s_j H}\gamma^{1/(4p)}\right].
+\]
+The adjacent exponentials cancel, with the last one supplying the final weight. Apply Schatten H\"older with all exponents $2p$.
+
+For $s>0$ the multiplier
+\[
+         b_s(x)=\e^{s x}(1-\chi(x/\eta)) f(x/\eta)
+\]
+is supported on $x\le-\eta$. Its Fourier kernel has absolute integral at most
+\begin{equation}\label{fourier}
+       C \e^{-s\eta/2}\big(1+\log^+(1/(s\eta))\big).
+\end{equation}
+Indeed partition the negative half-line smoothly at scales $a=2^k\eta$, $k\ge0$, using supports $a\le |x|\le4a$ and including the lower transition in the first piece. After rescaling the support to fixed size, the function and its first two derivatives cost $C(1+sa)^2\e^{-sa}$. Fourier inversion with two integrations by parts gives the same bound on the absolute integral. Sum up to $sa=1$ and then geometrically. Here $\log^+ u=\max(0,\log u)$.
+
+Rotations preserve each weighted norm in the factorization. Thus \eqref{fourier} multiplies the common factor $\norm{\gamma^{1/(4p)} M\gamma^{1/(4p)}}_{2p}$. The arithmetic mean of $1+\log^+(1/(s_j\eta))$ is at most $C_\beta(1+|\log\eta|)$ by summing $\log(2p/j)$. Use the geometric mean bound and $\sum s_j=\beta p/4$.
+
+
+
+For clarity the remaining Schatten estimate is
+\begin{equation}\label{sandwich}
+   \norm{\gamma^{1/(4p)}M\gamma^{1/(4p)}}_{2p}
+           \le (\tr\gamma |M|^{2p})^{1/(2p)} .
+\end{equation}
+On the strip $0\le\Re z\le1$, interpolate
+$\gamma^{z/(2p)}M\gamma^{(1-z)/(2p)}$ at $1/2$. Both boundary norms reduce to $\norm{|M|\gamma^{1/(2p)}}_{2p}$ by unitaries and adjunction. For the latter interpolate $|M|^{pz}\gamma^{z/2}$ at $1/p$, using operator norm on the left and Hilbert--Schmidt norm on the right. Restrict the imaginary powers of $|M|$ to its support. This proves \eqref{sandwich}.
+
+Here is a direct moment proof at fixed $\beta$. Put $D=\e^{tM/2}$ and $a=\tr\gamma D^2$, and define
+\[
+            \sigma=D\gamma D/a,\qquad
+            \omega=\gamma^{1/2}D^2\gamma^{1/2}/a .
+\]
+They have the same spectrum. Preparing the vectors proportional to $\gamma^{1/2}|i\rangle$ from the original and tilted diagonal laws in the magnetic basis gives $\gamma,\omega$. Relative entropy contraction gives
+$\Ent(\omega\Vert\gamma)\le t\tr\sigma M-\log a$. By the Gibbs variational principle,
+\[
+ \log a\le\log Z_\beta(H-tM/\beta)-\log Z_\beta(H)
+                               +\beta\tr H(\sigma-\omega).
+\]
+Cyclicity writes the last trace as the expectation in $\sigma$ of
+$H-(DHD^{-1}+D^{-1}HD)/2$. Only the transverse term changes, by the factor $1-\cosh t$. From \eqref{pressure1} we get $\log a\le C_\beta(1+dt^2)$ for $|t|\le1$. Chernoff bounds up to the maximum $d$ and integration yield $\tr\gamma |M|^{2p}\le(C_\beta p d)^p$. Combining the factors and squaring gives \eqref{absolute}.
+\end{proof}
+
+
+
+
+\sect{9. Mixed signs and actual nonequilibrium inputs}
+A tilted version of the moment argument works for both directions in the same word. We retain a small power of the initial thermal weight explicitly. Fix a sufficiently small $q>0$ and define
+\[
+      \mathcal N_q(\sigma)=
+             \norm{\gamma^{-q}\sigma\gamma^{-q}}_{1/(1-2q)}
+\]
+for an arbitrary density on $I$. In particular $\mathcal N_q(\gamma)=1$. Allow letters from the list
+\[
+    M,\quad Z_0,\quad L_0/(K-h),\quad A_-,\quad A_+,\quad
+                         D_\eta,\quad D_\eta^*
+\]
+and their adjoints, using the same mesh. Adjoint letters are identified with their actual direction. Write $L_\eta=1+|\log\eta|$.
+
+\begin{theorem}[Ordered words]\label{word}
+Let $F=F_1\cdots F_p$ be any such ordered product, with $m$ occurrences of the strict lowering letter. For $p\ge1$,
+\begin{equation}\label{wordnorm}
+ \boxed{\quad
+ \tr\sigma F^* F\le
+     \mathcal N_q(\sigma)\,(C_{\beta,q}p d L_\eta^2)^p
+                       \exp\left(-\frac{\beta q\eta m^2}{2p}\right).
+ \quad}
+\end{equation}
+For words using only $M,Z_0,L_0/(K-h)$ and their adjoints, one can omit $L_\eta$. In particular the near-zero estimate is uniform down to arbitrarily small $\eta$.
+\end{theorem}
+
+This is an absolute estimate for both long raising and long lowering products. The stronger directional comparison \eqref{balance} remains useful on the Gibbs state. On an evolved state all the dependence on the incoming density in \eqref{wordnorm} is in the single power of $\mathcal N_q$, even when $p$ is very large.
+
+
+
+\paragraph{A magnetic estimate in a complex time strip.}
+We give details because using the raising multiplier with a growing exponential on a half-line would not give an integrable Fourier kernel. Put $M_s=\e^{sH}M\e^{-sH}$ with $s$ real and small. For every $r\ge2$ there is a uniform estimate
+\begin{equation}\label{strip}
+ \norm{\gamma^{1/(2r)}Y\gamma^{1/(2r)}}_r
+      \le C_\beta\sqrt{rd},\qquad
+              Y=M_s\ \text{or}\ [H,M_s].
+\end{equation}
+
+For a sum of terms $A=\sum_U A_U$ on nonempty site sets use a bound on the given expansion,
+\[
+                a_\lambda(A)=
+           \sup_i\sum_{U\ni i}\e^{\lambda|U|}\norm{A_U}.
+\]
+For $0<\lambda'<\lambda$ the expansion by commutators on intersecting sets satisfies
+\[
+     a_{\lambda'}([A,B])\le
+          \frac{C}{\lambda-\lambda'}a_\lambda(A)a_\lambda(B).
+\]
+If the prescribed site belongs to the first support, sum the second over all choices of intersection site. Pay the first cardinality with the exponential loss. Interchange the roles for the other possibility. The ordinary norm is at most $d a_\lambda$. Starting with $a_2(H)+a_2(M)\le C$, allocate a loss $1/j$ to each bracket in $\operatorname{ad}_H^j M$. Division by $j!$ gives at most $C^{j+1}$ at weight one. This proves a uniform bound on $a_1(M_s)$ for $|s|\le s_0$ with $s_0>0$ small. The same reasoning with one more bracket, or spending an additional fixed portion of weight, works for $[H,M_s]$.
+
+
+
+For either the Hermitian real or imaginary part $Y_0$ of $Y$, we have
+\[
+             Y_0=aM+[H,B],\qquad |a|\le1,\qquad B^*=-B
+\]
+with uniformly bounded $a_{\lambda_0}(B)$ at some fixed $\lambda_0>0$. Use $M_s=M+[H,\int_0^s M_u\dd u]$ and take the appropriate skew part, or the analogous identity with $B$ obtained from $M_s$ for the derivative. For real $|t|\le1$,
+\[
+      \norm{H+tY_0-\e^{-tB}(H+taM)\e^{tB}}\le Cdt^2 .
+\]
+Taylor expansion with integral remainder uses only $[[H,B],B]$ and $[M,B]$, each of norm at most $Cd$ by the incident bound, and unitaries. Thus the commutator term can be removed in a pressure estimate to second order. In particular by \eqref{pressure1},
+\[
+        \log\tr\exp(-\beta H+zY_0)-\log Z_\beta(H)
+                          \le C_\beta(1+dz^2)
+\]
+for small real $z$. To pass to $\log\tr\gamma\e^{zY_0}$ use the two equal-spectrum states from the proof of Theorem~\ref{powers} with $D=\e^{zY_0/2}$. The required symmetric conjugation error is at most $C dz^2$ since the odd terms cancel and the $j$th bracket of $H$ with $Y_0$, divided by $j!$, costs at most $d C^{j+1}$ by the same weight allocation. We may decrease the fixed range of $z$. As $\norm{Y_0}\le Cd$, this gives Gaussian tails throughout the spectrum, and
+\[
+            (\tr\gamma |Y_0|^r)^{1/r}\le C_\beta\sqrt{rd}.
+\]
+Apply the interpolation of \eqref{sandwich} with $2p$ replaced by real $r\ge2$, then sum the two parts to get \eqref{strip}.
+
+
+
+\begin{proof}[Proof of Theorem~\ref{word}]
+Choose $q$ with $\beta q\le s_0$ and $q<1/2$. By Schatten H\"older,
+\[
+       \tr\sigma F^*F\le \mathcal N_q(\sigma)
+                                      \norm{F\gamma^q}_{1/q}^2.
+\]
+Factor $F\gamma^q$ as in Section 8 but now with $r=p/q$, $s_j=\beta q(j-1/2)/p$ and $j$th factor
+\[
+           \gamma^{1/(2r)}\e^{s_j H}F_j\e^{-s_jH}\gamma^{1/(2r)} .
+\]
+The exponents $r$ give $1/q$ for the product. For the smooth letters \eqref{force} and \eqref{strip} give $C_\beta\sqrt{rd}$ in this norm. Indeed the multipliers commute with the tilt and real rotations preserve the weighted norm. The boundary term stays bounded by the local estimate in Section 6 and H\"older.
+
+For $f$ use the representation in \cite[Sec.~15]{twentyone},
+\[
+ f(\mathcal L/\eta)M_s=\tfrac12 M_s-\frac1\pi\int_0^\infty
+       \widehat\phi(\eta t)\frac{M_s(t)-M_s(-t)}{2\ii t}\dd t ,
+\]
+where $M_s(t)=\e^{\ii tH}M_s\e^{-\ii tH}$. It follows by differentiating the scalar multiplier and matching at zero. Use \eqref{strip} on the derivative up to time one and on the two translates above time one. This costs $C_\beta L_\eta\sqrt{rd}$. The reflected multiplier and removal of the smooth part obey the same estimate. Thus all letters, including the raising letter, are covered.
+
+
+
+For the $j$th strictly lowering letter, use \eqref{fourier} on $M$ itself instead. Its norm is at most
+\[
+           C_\beta\sqrt{rd}\,\e^{-s_j\eta/2}
+                         (1+\log^+(1/(s_j\eta))).
+\]
+Over the entire list the geometric mean of the logarithmic factors, using $L_\eta$ at all remaining positions, is bounded by $C_{\beta,q} L_\eta$. This follows by averaging the upper bound $C_{\beta,q}L_\eta+\log(2p/j)$. The sum of $s_j$ on the lowering letters is at least $\beta q m^2/(2p)$, attained on the first $m$ positions. Multiply and square to get \eqref{wordnorm}.
+\end{proof}
+
+\paragraph{An application to real time.}
+For the final marginal $\sigma=\tau_I$ in Section 1, at distance $l=\min I-a>0$, one has, with $t_0=1+S+C_* n$ including the time overhead,
+\begin{equation}\label{arrival}
+        \log\mathcal N_q(\sigma)
+            \le C\left(n+\min(t_0,t_0^2/l)\right).
+\end{equation}
+Here $C_*$ is fixed large enough and $q$ may be decreased once. This uses the fixed and moving suffix estimates in \cite[Sec.~4]{twenty}, with the speed $(l-1)/t_0$ if above the fixed minimum, and otherwise the fixed cut $a$. Distribute the advance according to the absolute durations, allowing unit padding per operation. To pass to $I$, split the suffix at its two boundaries at constant cost by the small tilt bound. For a product reference the norm decreases on taking a marginal, directly by dual H\"older with the other density to power $2q$. This gives \eqref{arrival} uniformly in the sender state.
+
+
+
+For example normalize each letter by $32/R$, $R=\sqrt{\mu d}/2$. For $p$ the integer part of a sufficiently small constant times $\mu/L_\eta^2$, assuming $p/n\to\infty$, every such word has squared amplitude at most
+\[
+             \exp\big(C(n+\min(t_0,t_0^2/l))-2p\big).
+\]
+For the smooth letters alone one may use $p\asymp\mu$ independently of the frequency. In particular this proves exponential suppression if $t_0\le c p$ or $l\ge C' t_0^2/p$ for suitable constants. It allows every order of raising and lowering operations, without interchanging those operations. At $t_0\asymp T$ and $l\asymp T$ the cost in \eqref{arrival} can still exceed the gain.
+
+\paragraph{Uniform near-zero tail.}
+For the spectral probability of $Z_0$ the pure power bound also gives
+\begin{equation}\label{realnear}
+  \tr\tau_I{\bf1}_{\{|Z_0|\ge r_0\}}
+   \le C\exp\left(C(n+\min(t_0,t_0^2/l))-c r_0^2/d\right).
+\end{equation}
+For $r_0^2/d$ large take $p$ the integer part of $c_1 r_0^2/d$ and apply \eqref{wordnorm} to $Z_0^p$. For bounded $r_0^2/d$ enlarge the constant. The same argument works for the absolute value of $L_0/(K-h)$ by using powers of its positive square and allowing one unpaired factor. There is no loss as $\eta$ tends to zero. This is a bound on a true evolved marginal. Its dependence on time and distance still prevents using it alone at the desired velocity.
+
+
+
+
+\sect{10. A norm-one test for a long product}
+We give another way to remove the normalization problem for an incoming state that need not be Gibbs. For either direction use
+\[
+  X=32 A_\pm/R,\quad J_\pm={\bf1}_{(4,\infty)}(X^*X),\qquad
+                     \delta_*=\norm{[X,X^*]}.
+\]
+Take $T^{-\xi}\le\eta\le1$ with fixed $0<\xi<1/2$ and $\mu/4\le d\le W$. By the commutator estimate in \cite[Secs.~15--17]{twentyone},
+\[
+        \delta_*\le C(1+|\log\eta|)^2/(\mu\eta^2).
+\]
+Write $O(T^{-\infty})$ for $O_P(T^{-P})$ for all fixed $P$.
+
+\begin{proposition}[Long products]\label{extend}
+Take $\ell=n^2$ and an integer $p\ge\ell$ with $p\delta_*\le1/4$. Put $B_p={\bf1}_{(1,\infty)}((X^p)^*X^p)$. Then
+\begin{equation}\label{longp}
+             \norm{J_\pm(1-B_p)}=O(T^{-\infty}).
+\end{equation}
+There exists a partial isometry $C_p$ with initial projection $B_p$ and displacement at least $p\eta$ in the specified direction.
+\end{proposition}
+\begin{proof}
+For a unit vector $v$ with $B_pv=0$ set $u_j=\norm{X^j v}$. Thus $u_p\le1$. Cauchy--Schwarz gives
+\[
+        u_j^4\le u_{j-1}^2(u_{j+1}^2+\delta_* u_j^2).
+\]
+Until the first zero the squared ratios can decrease by at most $\delta_*$ per step. After a ratio of norms exceeding $6/5$ they stay above one through step $p$. Therefore $u_j\le (6/5)^j+u_p$ for $j\le p$.
+
+
+
+The iteration in \cite[Thm.~14, proof]{twentyone}, stopped at $\ell$, gives
+\[
+        \norm{J_\pm v}\le 2^{-\ell/2}u_\ell
+                                    +O(T^{-\infty})(1+u_\ell)
+\]
+in its original endpoint form. To avoid multiplying a small error by $(6/5)^\ell$, use the intermediate bounds before summation. Specifically let $P_j={\bf1}_{(4-2j/\ell,\infty)}(X^*X)$. Then
+\[
+ \norm{P_j X^j v}\le 2^{-1/2}\norm{P_{j+1}X^{j+1}v}
+                                      +O(T^{-\infty})u_{j+1}.
+\]
+This follows by the inverse of $X^*X$ on $P_j$ and
+$\norm{(1-P_{j+1})X P_j}=O(T^{-\infty})$. The latter follows by the iterated commutator and gap estimates there, since the gap is $2/n^2$ and $\mu\eta^2\ge T^{1-2\xi}/g^3$. Only the bounds for the strict operator are used, so the proof is uniform up to fixed $\eta$. Sum with weights $2^{-j/2}$ and the bound $(6/5)^{j+1}+1$. This gives \eqref{longp}.
+
+In the lowering direction, $\operatorname{rank}(B_p\Pi^{H_I}_e)\le\operatorname{rank}(X^p\Pi^{H_I}_e)\le N_{H_I}(e-p\eta)$ since $\ker X^p\subseteq\ker B_p$. Map an adapted basis as in Theorem~\ref{flag}. For raising use $-H_I$.
+\end{proof}
+
+For fixed $\eta$ one may take $p$ proportional to $\mu$. This conclusion about $J_\pm$ alone does not use the low-frequency approximation. In particular one need not apply an unboundedly large power to an approximation of a state. The initial projection has the same probability as the squared output norm of the contraction, and in the lowering case its Gibbs probability is at most $\exp(-\beta p\eta)$.
+
+
+
+
+\sect{11. Returning through the true evolution}
+Let $F_0$ consist of the separate sender, original bath and register energies, $F_1$ the same sum with $D$ split off. Purify the bath and all registers in their energy bases, and let $H_{\rm copy}$ act with those initial bath and register energies on the purifying systems. Use the initial vector $\Psi$ with \eqref{input}. Define
+\[
+        \mathcal E_j=F_j-H_{\rm copy}-\lambda,\quad
+        R_U=U^* C_D U,\qquad \Delta=c_0\mu.
+\]
+The norm $\norm{R_U\Psi}$ is exactly $\sqrt{\tr\tau P_D}$. The input energy of $\mathcal E_0$ is in $[0,\delta]$.
+
+\begin{theorem}[Return with bounded norm]\label{return}
+For both time directions, all the controls of Section 1 and any permitted sender length,
+\begin{align}
+ \norm{{\bf1}_{\{\mathcal E_0>-\Delta/2\}}R_U\Psi}
+           &\le C\e^{Cn-c\Delta},\label{echo}\\
+ \sqrt{\tr\tau E}
+   &\le\norm{{\bf1}_{\{\mathcal E_0\le-\Delta/2\}}R_U\Psi}
+                           +C\e^{-c\mu/b_T}.\label{reduction}
+\end{align}
+Furthermore, if $P$ is any sender projection with
+\[
+                  w(P)=\tr(P\e^{\beta(\lambda-H_L)}),
+\]
+then
+\begin{equation}\label{sender}
+    \norm{P R_U\Psi}\le
+                C\e^{-c\Delta}\sqrt{w(P)}+ C\e^{Cn-c\Delta}.
+\end{equation}
+The projection may depend on the input vector and the controls.
+\end{theorem}
+\begin{proof}
+The two tilted norms $\norm{\e^{\pm sF_1}U\e^{\mp sF_0}}$ are at most $\e^{Cn}$ at some fixed $s>0$ by \cite[Lemma~2]{twentyone}. Each rotation preserves its own tilted weights. Comparing them to the split ones costs a constant at each of a bounded number of cuts by the local estimate of Section 6. The other operations also change only bounded total strength. These bounds pass to the adjoint and to $\mathcal E_j$.
+
+
+
+Discard the part of $U\Psi$ with $\mathcal E_1>\Delta/4$ at cost $\exp(Cn+s\delta-s\Delta/4)$. Applying $C_D$ to the rest leaves energy at most $-3\Delta/4$. The reverse unitary maps this into the region $\mathcal E_0>-\Delta/2$ with norm at most $\exp(Cn-s\Delta/4)$. This gives \eqref{echo} and then \eqref{reduction}.
+
+For \eqref{sender} use the physical $F_0$ energies in unit bins. All blocks of $R_U$ at output minus input bin offset $j$ with $j>-\Delta/2$ have joint operator norm at most $C\e^{Cn-c\Delta}$ when summed. Indeed
+\[
+           \norm{\e^{sF_0} R_U\e^{-sF_0}}
+                    \le \e^{Cn-s\Delta}.
+\]
+For the middle factor use $\norm{\e^{sH_D}C_D\e^{-sH_D}}\le\e^{-s\Delta}$. To see this, multiply the matrix entries of $C_D$ by $\exp(-s|E_i-E_j+\Delta|)$ and use the Cauchy probability kernel in time. These factors agree on the support with the desired tilted multipliers after multiplication by $\e^{s\Delta}$. Left and right time rotations and the scalar phase have norm one. At fixed offset the blocks have orthogonal domains and ranges, giving a bound $\e^{Cn-s\Delta-s(j-1)}$. Sum geometrically.
+
+Keep the offsets $j\le-\Delta/2$, writing $R'$ for the sum. Since $R_U$ is a contraction, the same block argument at $\beta/2$ gives
+\[
+             \norm{\e^{\beta F_0/2}R'\e^{-\beta F_0/2}}
+                  \le C_\beta \e^{-\beta\Delta/4}.
+\]
+The physical input density is bounded above by $\e^{\beta(\lambda+\delta-H_L)}\otimes\omega_0$ with $\omega_0$ the normalized bath and register state. Conjugate by $R'$, use the last estimate and trace against $P$. Adding back the discarded amplitude proves \eqref{sender}.
+\end{proof}
+
+
+
+\paragraph{A large displacement on the sender or many independent outputs.}
+The initial projection onto $v_0$ has $w(P)\le1$. Thus the component that returns to the same sender is exponentially small in $\mu$. More generally one can exclude a space of many physical changes of the sender. Take the span of all vectors
+\[
+           A v_0,\qquad A\text{ a Pauli string of weight at most }k
+                    \text{ on }L.
+\]
+The span can contain a normalized vector of much lower energy by ill-conditioning. We therefore truncate each vector first to $H_L\ge\lambda-\epsilon\Delta$ and take the span of these truncated vectors. The resulting projection $P_k$ has
+\[
+      w(P_k)\le \e^{\beta\epsilon\Delta}
+                     \sum_{j=0}^k\binom{|L|}{j}3^j.
+\]
+For polynomial sender lengths take $k=\lfloor c\mu/n\rfloor$. With sufficiently small fixed $\epsilon,c>0$, the right side of \eqref{sender} is exponentially small. A single string loses at most $\exp(Ck-s\epsilon\Delta)$ on truncation by the local tilt argument. No such estimate for arbitrary ill-conditioned linear combinations is used.
+
+There is an intrinsic formulation without a Pauli basis. Let
+\[
+         B_U=\tr_{\rm bath,copy}|R_U\Psi\rangle\langle R_U\Psi|.
+\]
+Taking $P$ to be rank one inside $H_L\ge\lambda-\epsilon\Delta$ in \eqref{sender} shows that the compression of $B_U$ there has norm at most $\e^{-c'\mu}$. If $\tr B_U$ is of inverse-power size, either a fixed fraction of that mass loses at least $\epsilon\Delta$ on the sender, or the complementary compression has exponentially many dimensions of effective support. In the latter case the normalized compression has largest eigenvalue at most $\e^{-c''\mu}$. This alternative concerns the state after the intervening detector and the true reverse dynamics. It does not assert either conclusion for the unperturbed state.
+
+
+
+
+
+\sect{12. Macroscopic order in an exact energy eigenstate}
+Here we show that stationarity and parity cannot by themselves give a small near-zero response. We include $h=J$. This concerns the sender and general test amplitudes. We keep the thermal initial condition on the receiver separate.
+
+\begin{theorem}[A sharp obstruction in the saturated model]\label{edge}
+For the exact open chain \eqref{model} on $N$ sites, take the normalized top eigenvector $\psi_N$. It has definite spin-flip parity. For every $0<h\le J$, with $M=M_{[1,N]}$, there is a constant $c>0$ such that for all sufficiently large $N$
+\begin{equation}\label{edgeM}
+                  \norm{M\psi_N}\ge c N .
+\end{equation}
+For $\eta\to0$ with $N\eta\to\infty$, using the chain's own energy,
+\begin{align}
+       \norm{(Z_0-M)\psi_N}&=o(N),\label{edgeZ}\\
+       \norm{(L_0/(K-h)-M/2)\psi_N}&=o(N).\label{edgeL}
+\end{align}
+Thus both terms in \eqref{edgeZ}--\eqref{edgeL} involving the transverse response have norms of order $N$. The gap from the top to the highest level of opposite parity is at most $C/N$.
+\end{theorem}
+
+We first obtain periodic order at a slightly smaller coupling. To transfer this result to the open geometry we use an exponentially decaying perturbation and a variational estimate linking pairs of blocks. The latter is needed because the boundary cost in energy is larger than the interaction between two far macroscopic pieces. Finally we identify the frequencies supporting the order.
+
+\paragraph{Ferromagnetic monotonicity.}
+The top vector of \eqref{model} is the ground vector of the ferromagnet $-H$. It is unique, strictly positive in the longitudinal basis and invariant under the global spin flip, by positivity and irreducibility of the exponential. Its longitudinal pair expectations are nonnegative and increasing in every nonnegative bond. Its mean transverse spin is decreasing in these bonds.
+
+
+
+To recall the signs, at fixed positive inverse temperature expand the Trotter product for $\e^{bH}$. It is a classical ferromagnet on a time cylinder. Its spatial couplings are $bJ_{ij}/m$ and temporal ones are $\tfrac12\log\coth(bh/m)$ plus a scalar normalization in the log weight. Classical spin products have nonnegative expectations by expanding the exponential. Covariances of products are nonnegative by duplicating the signs $\sigma,\sigma'$ and writing $s=(\sigma+\sigma')/2$, $t=(\sigma-\sigma')/2$. A product difference has a positive expansion in monomials with odd $t$ count. The doubled exponent has nonnegative coefficients in $s,t$, and each one-site monomial sums to a nonnegative value. Apply this to the product of the two differences. Thus increasing spatial couplings increases the temporal pair expectations. Differentiation of the log Trotter partition function in $h$ has a scalar term independent of the spatial bonds and a negative multiple of the temporal pair sum. Divide by $bN$ to get the transverse comparison. Pass to the Trotter limit, then $b\to\infty$. Derivatives in $h$ converge by finite-dimensional analytic product convergence, using the Trotter formula on compact complex neighborhoods and differentiating at positive $h$.
+
+\paragraph{A transverse bound.}
+Take $J'=(1-10^{-5})J$. On a ring of even length $N$ use all periodized bonds $J' r^{-5/2}$ with the convention of Section 3, omitting scalar terms. The limiting upper bound for the mean transverse spin $x_N$ is
+\begin{equation}\label{xbound}
+                         \limsup x_N < 0.65 .
+\end{equation}
+It suffices to keep only an open nearest-neighbor chain with strength $J'$. The needed free-chain calculation is included for normalization, cf.\ \cite{pfeuty}. Introduce the $2N$ anticommuting Majorana matrices
+\[
+  a_j=\left(\prod_{i<j}\px_i\right)\pa_j,\qquad
+  b_j=\left(\prod_{i<j}\px_i\right)\py_j .
+\]
+Then $\ii a_j b_j=\px_j$ and $\ii b_j a_{j+1}=\pa_j\pa_{j+1}$.
+
+
+
+An orthogonal singular value decomposition on the two lists gives the top energy as the sum of the singular values of $h1-J'S$ with $S$ the lower shift. Indeed the new paired $\ii a'_j b'_j$ commute, square to one and have all sign patterns since each nonempty product has zero trace by conjugation with one constituent. Replacing $S$ by a cyclic shift costs at most $J'$ in trace norm. Divide by $N$ and pass to the limit to get $\int_0^\pi|h-J'\e^{\ii k}|\dd k/\pi$. The top energy is convex in $h$ and the limit is differentiable even at $h=J'$ by dominated convergence. Its derivative therefore gives the limiting transverse mean.
+
+At $h=J'$ the derivative is $2/\pi$. It increases with $h$. For $J'\le h\le J$ bound the increase by one on $[0,\pi/100]$. On the rest, normalizing the complex vectors before and after the change costs at most
+\[
+         \frac{2(J-J')}{J'|1-\e^{\ii k}|}\le
+                       \frac{2\cdot10^{-5}}{(1-10^{-5})\,0.02}.
+\]
+This gives \eqref{xbound}.
+
+\paragraph{Periodic infrared estimate.}
+Use
+\[
+ D(k)=2\sum_{r\ge1}(1-\cos(kr))r^{-5/2},\qquad
+              k=2\pi j/N .
+\]
+The ferromagnetic Laplacian $\mathcal K$ has eigenvalues $J'D(k)$. Its cross entries are negative. Apply the reflection proof of Section 3 to $-h\sum\px_i+\tfrac12(\pa-z)^{\mathsf T}\mathcal K(\pa-z)$. Now there is no spin flip at a reflection. For a general real list, take all lists with entries in its finite alphabet and maximize the partition function, breaking ties by the largest number of equal neighboring pairs. The same doubling forces a constant, killed by $\mathcal K$. Thus the minimum energy at any deformation is at least the undeformed minimum.
+
+
+
+For a real unit Fourier eigenvector $u$ at $k\ne0$, set $M_u=\sum u_i\pa_i$ and $\lambda_k=J'D(k)$. Use deformation $z=t u/\lambda_k$, and let $\psi_0$ be the undeformed ferromagnetic ground vector with positive excitation gaps $\omega_l$ and excited eigenvectors $\psi_l$. Second-order perturbation theory at zero gives
+\[
+          \sum_{l>0}\frac{|\langle\psi_l,M_u\psi_0\rangle|^2}{\omega_l}
+                          \le (2\lambda_k)^{-1}.
+\]
+Indeed the perturbation is $-t M_u+t^2/(2\lambda_k)$, and solving the first-order eigenvector equation on the orthogonal complement gives the negative sum in the quadratic coefficient. The energy-weighted sum is half the double commutator expectation, equal to $2h x_N$ by translation invariance. The ground diagonal is zero by parity. Cauchy--Schwarz gives
+\[
+                    \norm{M_u\psi_0}^2\le\sqrt{h x_N/\lambda_k}.
+\]
+Use a real orthonormal Fourier basis and $\sum_i\pa_i^2=N$. Hence
+\begin{equation}\label{ir}
+ \frac{\langle M_{[1,N]}^2\rangle}{N^2}
+   \ge 1-\sqrt{h x_N/J'}\,\frac1N
+                      \sum_{j=1}^{N-1}D(2\pi j/N)^{-1/2}.
+\end{equation}
+We verify in Section 13 that the sum with its prefactor $1/N$ converges to a number below $1.19$. As $J'/J>0.99$, the lower bound for all sufficiently large even $N$ exceeds $0.03$. All the estimates concern an exactly symmetric finite-volume eigenvector. They require no selection of a broken-symmetry state.
+
+
+
+\paragraph{Seeding the open chain at a mesoscopic scale.}
+Take $N$ even and large. Reserve a fraction of the interaction for later. Put
+\[
+  J_s=J'+(s+1)(J-J')/4,\quad s=0,1,2,3,
+               \qquad l=\lfloor N^{0.65}\rfloor.
+\]
+Let $q=\exp(-A/l)$ with $A$ a large fixed constant. For the periodic correlations $c_r=\langle\pa_i\pa_{i+r}\rangle$ at $J'$, including winding indices, the discrete Fourier coefficients are nonnegative and sum to one. The zero coefficient exceeds $0.03$ by \eqref{ir}. Since the Poisson kernel is nonnegative,
+\[
+   1+2\sum_{r\ge1}q^r c_r\ge0.03\frac{1+q}{1-q}.
+\]
+Thus the sum over positive $r$ is at least $0.02l/A$ for large $N$.
+
+On both geometries add $t q^r$ to the coupling $J' r^{-5/2}$ at forward distance $r$, $0\le t\le t_l=c_* l^{-5/2}$. Take $c_*>0$ small so $t_l q^r\le(J_0-J')r^{-5/2}$ for every $r$, using boundedness of $u^{5/2}\e^{-Au}$. Include scalar terms for winding bonds in the periodic energy here. At either endpoint the open and ring top energies differ by at most $J\sum r^{-3/2}$ by counting deleted forward bonds. By convexity, the open derivative at $t_l$ is at least the ring derivative at zero minus $C/t_l$. Indeed use the secant slope on both geometries. After division by $N$ the error is $O(l^{5/2}/N)=o(l)$.
+
+Use ferromagnetic monotonicity to increase the open bonds to $J_0 r^{-5/2}$. With $\langle\cdot\rangle_s$ the top expectation in the open chain at $J_s$, we have
+\[
+    \sum_{r=1}^{N-1}q^r\sum_{i=1}^{N-r}
+             \langle\pa_i\pa_{i+r}\rangle_0\ge 0.015Nl/A .
+\]
+Terms $r\ge l$ cost at most $2\e^{-A}Nl/A$. Take $A$ large.
+
+
+
+Define a sum without weights, counting ordered pairs,
+\[
+      V_s(l)=\sum_{|i-j|<l}\langle\pa_i\pa_j\rangle_s .
+\]
+We just proved $V_0(\lfloor N^{0.65}\rfloor)\ge c N\lfloor N^{0.65}\rfloor$. We now increase the scale three times, using each reserved increment just once.
+
+\begin{lemma}[Increasing the length of ordered blocks]\label{raise}
+Suppose $V_s(l)\ge c Nl$, $s<3$. If $l\ll R\le N$ and
+\[
+                          R^{5/2}/l^3\longrightarrow0 ,
+\]
+where $l\ll R$ means $l/R\to0$, then $V_{s+1}(R)\ge c' N R$ for all sufficiently large $N$. Here $c'>0$ may depend on $c,h,J$.
+\end{lemma}
+\begin{proof}
+Partition into consecutive $l$-site blocks $B$, allowing a final short one. Write $u_B=\langle M_B^2\rangle_s/l^2$. Any pair counted in $V_s(l)$ lies in the same or adjacent blocks. Nonnegativity and Cauchy--Schwarz give
+\[
+          c N l\le V_s(l)\le3l^2\sum_B u_B,\qquad 0\le u_B\le1 .
+\]
+Consider two distinct blocks $B,C$ inside an interval of length $R$, and set $X=M_B M_C/l^2$. Then $\norm X\le1$, $\langle X\rangle_s\ge0$, and
+\[
+                     \langle X^2\rangle_s\ge u_B u_C
+\]
+by the product covariance inequality proved above in the equal-time slice. Let $G$ be the open Hamiltonian at $J_s$, $E$ its maximum, $v$ the top vector. The energy cost of multiplying by $X$ satisfies
+\[
+       \langle Xv,(E-G)Xv\rangle\le 4h/l .
+\]
+
+
+
+Indeed it is half the expectation of $[X,[X,G]]$. The diagonal interactions commute with $X$, and each transverse flip changes its value by at most $2/l$ on at most $2l$ sites. Now increase only bonds joining $B$ and $C$, by $\lambda=(J_{s+1}-J_s)R^{-5/2}$ per pair. The change is $\lambda l^2 X$. In the trial vector $(1+X)v$ the squared norm lies between one and four, and
+\[
+              \langle X+2X^2+X^3\rangle_s\ge\langle X^2\rangle_s
+\]
+since $X^2+X^3\ge0$. Thus the new top energy is at least $E+\lambda l^2 u_B u_C/4-4h/l$. Convexity bounds the expectation of $X$ after the change from below by the energy gain divided by $\lambda l^2$. All other increases up to $J_{s+1}$ only improve this expectation. Consequently
+\begin{equation}\label{link}
+              \langle X\rangle_{s+1}\ge
+                       u_B u_C/4-C_1 R^{5/2}/l^3 .
+\end{equation}
+The comparison can be made separately for each pair because the final Hamiltonian dominates every individual increase.
+
+Group consecutive blocks in batches of $\lfloor R/l\rfloor$ blocks. The last batch may be shorter. There are at most $C_2 N/R$ batches. Therefore
+\[
+    \sum_{\rm batches}\left(\sum_{B\ {\rm in\ batch}}u_B\right)^2
+                 \ge c_2 N R/l^2 .
+\]
+The diagonal terms cost $O(N/l)=o(NR/l^2)$. There are $O(NR/l^2)$ ordered pairs in the batches, each with $o(1)$ error in \eqref{link}. Multiply the summed inequality by $l^2$. Every counted pair of sites has distance less than $R$, and all omitted contributions are nonnegative. This proves the lemma.
+\end{proof}
+
+
+
+Use the sequence of scales $\lfloor N^a\rfloor$ with
+\[
+                        a=0.65,\ 0.77,\ 0.91,\ 1 .
+\]
+Each consecutive pair $a,a'$ satisfies $3a>5a'/2$. Thus $V_3(N)\ge c N^2$. Since $J_3=J$ this is exactly \eqref{edgeM}. For odd $N$ use the first $N-1$ sites and add the remaining bonds by monotonicity. The proof only makes three increases, so the possible deterioration of the positive constant does not depend on $N$.
+
+\paragraph{The frequencies carrying the order.}
+With $\Delta_j$ the gaps downwards from the top and $\psi_j$ the corresponding eigenvectors, half the double commutator gives
+\begin{equation}\label{fsum}
+      \sum_j\Delta_j|\langle\psi_j,M\psi_N\rangle|^2
+                   =2h\sum_i\langle\psi_N,\px_i\psi_N\rangle\le 2hN .
+\end{equation}
+The entire mass in \eqref{edgeM} is in the opposite parity. Hence some such gap is at most $2h/(c^2 N)$. For $g=\chi$ or $\chi f$, smoothness gives $|g(x)-g(0)|^2\le C |x|$. Consequently
+\[
+       \norm{(g(\mathcal L/\eta)M-g(0) M)\psi_N}
+                      \le C\sqrt{N/\eta}=o(N).
+\]
+By \eqref{force} the replacement of $g(\mathcal L/\eta) M$ by $g(\mathcal L/\eta)S_I/(K-h)$ for $I=[1,N]$ costs $O(1+\eta^2 N)=o(N)$. The two values at zero are one and one half. This proves Theorem~\ref{edge}.\hfill$\square$
+
+At $N\asymp T$ these bounds exclude a uniform $C\mu N$ estimate for the squared low-frequency terms on arbitrary stationary vectors. Here $A_+\psi_N=0$ exactly. Also $\norm{A_-\psi_N}^2\le 2hN/\eta$ by \eqref{fsum}. Thus the large response persists even with no upward step and a subleading downward amplitude. The stationary vector is a permitted sender. Putting it on the receiver initially would violate the thermal preparation. The result leaves the physical light-cone question open.
+
+
+
+\paragraph{Persistence under actual coupling.}
+There is a regime in which the large response above holds on a genuine evolving sender as well. Use $N\asymp T$, $L=[1,N]$, $\eta=T^{-\xi}$ with $0<\xi<1/2$, and any receiver length. Prepare the sender in $\psi_N$ and the rest as in Section 1. Allow the same controls, with total absolute duration at most $t_*/3$, where $t_*=\sqrt T/n^7$. For the final purified vector $\Phi$ we have
+\begin{align}
+             \norm{M_L\Phi}&\ge c' N, \notag\\
+             \norm{(Z_0-M_L)\Phi}
+                  +\norm{(L_0/(K-h)-M_L/2)\Phi}&=o(N).\label{persistent}
+\end{align}
+Here both frequency filters use $H_L$. All estimates are uniform in the other chain length. We give the proof to distinguish initial stationarity from the response after a noncommuting evolution.
+
+Let $M(s)=\e^{\ii sH_L}M_L\e^{-\ii sH_L}$. For a rotation generator $G$ used in the experiment let $G_c$ be the same generator with the sender separated. Its sender term is exactly $H_L$. By the boundary unitary estimate of \cite[Sec.~8]{eighteen}, for $|s|\le t_*$,
+\[
+  \e^{-\ii sG}\e^{\ii sG_c}=\sum_j U_j,\qquad
+  \sum_j\e^{\theta|\supp U_j|/B}\norm{U_j}\le C,\quad
+            B\asymp(1+t_*)^2 n^3 .
+\]
+The permitted attenuation at $y\ge a$ only reduces the incident and crossing strengths used in that estimate. Taking commutators with $M_L$ costs at most $2\sum|\supp U_j|\norm{U_j}\le C B$. Thus $\norm{\e^{\ii sG}M_L\e^{-\ii sG}-M(s)}\le CB$.
+
+
+
+To pass a rotation of signed time $t$ across $M(s)$ compare $M(s)$ with its coupled counterpart for $G$, combine the times and compare back. This costs at most $2CB$ and replaces $s$ by $s+t$, provided both magnitudes are at most $t_*$. A pulse costs at most $CB$ by the corresponding one-site estimate of \cite[Sec.~8]{eighteen} applied to the pulse conjugated by the isolated evolution. Swaps do not touch the sender.
+
+Consequently for $|s|\le t_*/3$, writing $t_{\rm net}$ for the signed sum in Heisenberg conjugation,
+\[
+           \norm{U^* M(s) U-M(s+t_{\rm net})}\le C nB=o(N).
+\]
+By \eqref{fsum} and $|\e^{\ii x}-1|^2\le 4|x|$, the action of $M(s+t_{\rm net})-M_L$ on the initial vector has norm at most $C\sqrt{N t_*}=o(N)$. We conclude that $U^* M(s)U\Psi=M_L\Psi+o(N)$ in vector norm uniformly on that interval.
+
+Use the two real-time kernels of $\chi,\chi f$ at mesh $\eta$. Their absolute mass outside $|s|\le t_*/3$ tends to zero since $\eta t_*\to\infty$. With the trivial bound $N$ on the magnetic sum there and the preceding comparison inside, the two filtered actions on $\Phi=U\Psi$ differ from $M_L\Phi$ and $M_L\Phi/2$ respectively by $o(N)$. Equation \eqref{force} then gives \eqref{persistent}.
+
+This shows that an actual coupling to the bath does not immediately eliminate the slow ordered component. The statement concerns the sender on a sublinear time interval. It gives no lower bound on any distant receiver. Equation \eqref{realnear} at the same times already makes a near-zero signal at the scale $\sqrt{\mu d}/32$ exponentially unlikely on the initially thermal side.
+
+
+
+
+\sect{13. A rational certificate for the infrared integral}
+For completeness we prove the numerical inequality in \eqref{ir} with explicit slack. Write
+\[
+                  I=\frac1\pi\int_0^\pi D(k)^{-1/2}\dd k .
+\]
+The function $D$ increases on $[0,\pi]$. Insert the gamma integral for $r^{-5/2}$ and sum $q^r\cos(kr)$ with $q=\e^{-s}$. This sum is $(q\cos k-q^2)/(1-2q\cos k+q^2)$, increasing as a function of $\cos k$ for every $0<q<1$.
+
+At $0<k\le 4/25$, set $F(x)=2(1-\cos(kx))x^{-5/2}$. The integral on the positive half-line is $4\sqrt{2\pi}\,k^{3/2}/3$, by integrating by parts twice and using the cosine integral of $x^{-1/2}$, equivalently its exponentially damped gamma integral in the limit. The part up to one is at most $2k^2$. On $[1,\infty)$ the excess of the integral over the left sum is bounded by the integral of the positive part of $F'$. This derivative is nonpositive up to $2\pi/k$ since $y\sin y\le 2(1-\cos y)$ on $[0,2\pi]$. Beyond it the positive part is at most $2k x^{-5/2}$. Thus
+\[
+       D(k)\ge 3.34k^{3/2}-2k^2-\frac{4 k^{5/2}}{3(2\pi)^{3/2}}
+                    \ge k^{3/2}(3.34-2.1\sqrt k).
+\]
+This also proves convergence of the singular Riemann sums in \eqref{ir} by comparison with $k^{-3/4}$ near zero and reflection near $2\pi$.
+
+
+
+Substitute $u=k^{1/4}$ up to $4/25$. On the first and second halves of the $u$-interval use the lower bounds $3.13,2.50$ respectively on $3.34-2.1u^2$. This gives a contribution below
+\[
+           \frac{2(0.633)}{3.14}
+                  \left(\frac1{\sqrt{3.13}}+\frac1{\sqrt{2.50}}\right)
+                   <0.49.
+\]
+For the remaining interval use 150 rectangles starting at $k_j=4/25+j/50$, $0\le j<150$, with width $1/50$. Stop the last one at $\pi$ and bound it by the full width times its left height. The following finite inequality is certified in \texttt{checks/edge.py} with integer and rational arithmetic,
+\[
+     \frac1{50(3.14)}\sum_{j=0}^{149}
+         \left(2\sum_{r=1}^{32}\frac{1-\cos(rk_j)}{r^{5/2}}\right)^{-1/2}
+                   <0.70 .
+\]
+Dropping the remaining distances lowers the dispersion at each sample. To check the arithmetic, $0\le x=rk_j<128$. Use the cosine Taylor polynomial through degree 24 at $x/64$, with error at most $2^{26}/26!$ from the Taylor formula through degree 25. Apply $z\mapsto 2z^2-1$ six times, clipping the argument to $[-1,1]$ and rounding down on a grid of mesh $10^{-24}$. Add the mesh to the error before multiplying by four at each step. Clip the upper endpoint at one. The denominator $\sqrt r$ is rounded up by integer square root on a grid of mesh $10^{-12}$. The final inverse square roots are rounded up at mesh $10^{-10}$. All tests use exact fractions. This establishes $I<1.19$ without relying on a floating point quadrature.
+
+\paragraph{Range of the argument.}
+The exponent $5/2$ is used in the explicit dispersion, the cost of transferring the pressure derivative, and the term $R^{5/2}/l^3$ in \eqref{link}. The infrared integral and link estimate are distinct requirements. Neither a finite-size fit nor an extrapolated spectral gap is an input to the theorem.
+
+
+
+
+\sect{14. Two remaining tests for propagation}
+For a density $\sigma$ on $I$ define the maximal probability of an energy decrease by
+\[
+        \mathcal W_a(\sigma)=\max_C\tr\sigma C^* C ,
+\]
+where $C$ runs over contractions lowering $H_I$ by at least $a$. Compactness gives existence. This is a nonincreasing function with values in $[0,1]$. In equilibrium it is bounded by $\exp(-\beta a)$ by \eqref{price}. Theorem~\ref{main} gives an integrated sufficient condition on the signed paths as well as the single probability condition \eqref{reduction}.
+
+Let $V$ be a nonzero path amplitude as in \cite[Sec.~10]{nineteen}, or its adjoint, and take $\sigma=\tr_{I^c}(VV^*)/\HS V^2$. For $\mu<d\le W$, using the single-interval form of Theorem~\ref{main},
+\begin{equation}\label{area}
+ \frac{\sum_{i,j\in I}\tr(VV^*\pa_i\pa_j)}{d\,\HS V^2}
+       \le \mu+C\int_{c\mu}^{c d}\mathcal W_a(\sigma)\dd a
+                            +O(T^{-\infty}) .
+\end{equation}
+Indeed integrate the probability of $M^2>sd$ in $s$ from zero to $d$. From $\mu$ onward use threshold $\sqrt{sd}$ and decrease $cs$. The uniform error is still smaller than every fixed inverse power after integration. The constant $c$ is the same at every threshold. For $d\le\mu$ the trivial bound suffices.
+
+For orientation, the paths of that criterion start at a dressed prefix projection, with at most $12n$ original rotations and projections or their complements at cuts $y\ge a+vs$ at elapsed allowance $s$. Only surviving paths of Hilbert--Schmidt norm at least $T^{-A}$ times the initial norm and full dyadic intervals in the window are needed, with $A$ fixed sufficiently large. Bound the integral by $C_A\mu$ on those paths and \cite[Thm.~7]{nineteen} yields \eqref{goal}. The sum in \eqref{area} retains its signs.
+
+
+
+\paragraph{One-sided version.}
+For the same paths there is also the more specific estimate from \cite[Sec.~15]{twentyone}
+\begin{equation}\label{onesigned}
+     \HS{M_I V}^2\le 4\HS{D_\eta V}^2+C d\eta^{-2}\HS V^2.
+\end{equation}
+At $\eta=\mu^{-1/2}$, $\HS{D_\eta V}^2\le C_A\mu d\HS V^2$ suffices. One may use $D'_\eta$ with the same order, since the substitution costs $O(1+\eta^2 d)$ in norm. This permits cancellation between the directed term and the slow term. Theorem~\ref{edge} rules out applying this sufficient condition to every pure energy-window input without the history constraint. In fact $\norm{D_\eta\psi_N-M\psi_N/2}\le C\sqrt{N/\eta}$ by the same smoothness estimate.
+
+\paragraph{Probability version.}
+For the real experiments of Section 1, the single contraction constructed on $D$ suffices. One needs an inverse-power upper bound, with sufficiently large power, on
+\begin{equation}\label{last}
+      \norm{{\bf1}_{\{\mathcal E_0\le-\Delta/2\}}U^*C_D U\Psi}.
+\end{equation}
+Theorem~\ref{return} excludes a return to the same sender vector and even to any fixed subspace of sufficiently small thermal weight. What it does not yet exclude is substantial sender energy loss or a return distributed over exponentially many sender states. In particular the estimate on the largest eigenvalue of the high-energy compression cannot be summed without a bound on the number or total weight of accessible directions.
+
+There is a difference between \eqref{area} and \eqref{last}. The first tests all lowering contractions at a continuum of thresholds on the signed paths. The second uses one chosen detector on a whole window and unconditioned experiments. Neither argument establishes the required bound on a distant nonequilibrium receiver for arbitrarily long senders. The logarithmic loss in the physical cone at the critical exponent is still present.
+
+
+
+
+
+\sect{15. Finite checks}
+All samples use $J=1$. The exact arithmetic in Section 13 is separate from the floating point experiments below. The filters use a tabulated integral of the smooth bump proportional to $\exp(-1/(1-u^2))$ on $|u|<1$, with $\chi(u)=f(2|u|-3)$. They approximate the analytic cutoffs.
+
+\paragraph{Spectral edges.}
+Table entries are for 11 sites and $\eta=0.05$, from \texttt{edge.csv}. Write $M_\chi=\chi(\mathcal L/\eta)M$. The gap column is the difference of the two highest energies, and each of the last three columns is a squared norm in the top eigenvector divided by $N^2$.
+\begin{center}\small
+\begin{tabular}{ccccc}
+\hline
+$h$ & gap & $M$ & $M_\chi$ & $Z_0$\\\hline
+0.25 & $1.5440\,10^{-8}$ & 0.98649 & 0.98512 & 0.68807\\
+0.63 & $3.0793\,10^{-4}$ & 0.91087 & 0.90109 & 0.59318\\
+1.00 & $2.8322\,10^{-2}$ & 0.74624 & 0.72411 & 0.44458\\\hline
+\end{tabular}
+\end{center}
+At $h=1$, $\eta=0.01$ the filter misses the first gap entirely. Taking $\eta$ to zero first at fixed size can change the result. The calculation forms the force on the vector in the longitudinal basis before comparing with the energy-basis identity.
+
+\paragraph{Pressure and optimal detectors.}
+The pressure code checks 960 choices of periodic sign lists including repetitions at different temperatures, shifts and fields. It also checks the open pressure, the maximum eigenvalue in \eqref{coercive} and smooth thermal moments in 216 rows. The detector code uses positive pivots of $B^*B-\epsilon^2$ in energy order, implemented with a small Schur complement on the row space. Tests include 96 complex random cases with repeated energies. The spin-chain table has 810 rows, with and without a single allowed magnetic defect.
+
+
+
+For example at $d=12$, $h=1$, $\epsilon=0.113$ and full alignment, the pivot construction gives drop $17.64541$, loss $0.112596$ and a lower bound $0.114502$ on the loss for any strictly larger drop, to the displayed precision. These are numerical tests of the minimax formula. They do not certify exact singular ranks.
+
+\paragraph{Physical trajectories and inverse runs.}
+The 33,696 trajectory rows use 8 through 13 sites, a seven-site Gibbs bath and the sender vector maximizing final four-site alignment at time 12 among isolated parity windows of width $0.01$. We also test six-site alignment on this input. The second schedule evolves for two units, applies a longitudinal pulse at the first bath site, and then evolves with the other sign. Columns include the signed moment, near-zero responses and ordered products for $p=1,2,4,6$. The singular subspaces use a relative numerical threshold with a floor of $10^{-8}$.
+
+The separate inverse runs optimize for six-site alignment. At 13 sites, $h=1$, $\beta=4$, $t=12$ and $\epsilon=0.051$, the event probability is $0.024791$ and the detector probability is $0.024501$. After normalization of the return, the probability on the initial sender vector is $0.0000692$. The mean decreases on sender and bath are about $9.003$ and $-0.981$, respectively, using the sender bin center. Initializing the seven-site bath in its Gibbs state does not initialize the last six sites independently. A finite-size conditional return can have either sign for a subsystem. These schedules sample near the source, well outside the intended high-speed test of a distant signal.
+
+\paragraph{Scope and attribution.}
+Additional tests cover 1,008 mixed words, 171 block trials and 27 two-copy steps. The analytic results in this note are partial progress for PC-2714. The Lean files cover auxiliary results only. The registered Lean theorem is open. See the accompanying guide for the precise audit status. OpenAI Codex assisted with mathematical exploration, writing, numerical work and formalization.
+
+
+
+\begin{thebibliography}{9}\small
+\bibitem{bu} J. E. Bj\"ornberg and D. Ueltschi,
+\href{https://arxiv.org/abs/2204.12896}{\emph{Reflection positivity and infrared bounds for quantum spin systems}}, arXiv:2204.12896.
+\bibitem{pfeuty} P. Pfeuty,
+\href{https://doi.org/10.1016/0003-4916(70)90270-8}{\emph{The one-dimensional Ising model with a transverse field}}, Annals of Physics \textbf{57} (1970), 79--90.
+\bibitem{eighteen} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/829c6291bd99cc1fb20b0f81295ec782160475e8/research/v18/output/pdf/critical-magnetization-v18.pdf}{\emph{A magnetization test at exponent $5/2$ and removal of late projections}}, research note 18.
+\bibitem{nineteen} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/ac2925627e2ca79c6e6220267e87950fe58d5d27/research/v19/output/pdf/exceptional-subspace-v19.pdf}{\emph{A common exceptional subspace for thermal spin transport}}, research note 19.
+\bibitem{twenty} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/5aae373a3bcc8202a13c31e1473b376e64cfd751/research/v20/output/pdf/ordered-spin-flips-v20.pdf}{\emph{Ordered spin flips and the largest thermal measurement probability}}, research note 20.
+\bibitem{twentyone} Z. Zhang,
+\href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/4da4784af28d11a87919c51338db9715201dec9f/research/v21/output/pdf/energy-exchange-v21.pdf}{\emph{Energy exchange and the cost of a distant magnetic fluctuation}}, research note 21.
+\end{thebibliography}
+\end{document}

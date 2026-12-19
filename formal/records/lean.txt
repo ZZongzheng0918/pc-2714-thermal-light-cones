@@ -1,5 +1,5 @@
-d3c6ce944df9c2db0ecc036dd883fc9fac58c1fb17e6b7c1d762c09220ad2ff1  EnergyAudit.lean
-Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+4033e4377ec8e7f58b87105a22220c9a510e72c8a429e5d5514f8773ce751f26  DetectorAudit.lean
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 'ThermalCut.split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThermalCut.scalar_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThermalCut.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -605,3 +605,22 @@ Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d
 'SpectralLadder21.spectral_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SpectralLadder21.strict_energy_power' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SpectralLadder21.edge_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagneticDetector22.directed_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagneticDetector22.directed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagneticDetector22.powered_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagneticDetector22.pivot_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagneticDetector22.swap_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagneticDetector22.swap_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagneticDetector22.energy_tilt_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagneticDetector22.gaussian_window_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagneticDetector22.window_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagneticDetector22.near_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagneticDetector22.infrared_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagneticDetector22.edge_sum_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagneticDetector22.detector_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagneticDetector22.trial_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagneticDetector22.link_from_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagneticDetector22.square_mass_in_batches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagneticDetector22.summed_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagneticDetector22.odd_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagneticDetector22.three_block_scales' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -92,3 +92,7 @@ The new fragments cover [signed cells](../formal/src/Gates.lean.inc), [endpoint 
 ## Energy windows and directed products, 19 December 2026
 
 [Energy estimates](../formal/src/Energy21.lean.inc) and [matrix powers](../formal/src/Ladder21.lean.inc) add 27 auxiliary results for a total of 605. The [audit](../research/v21/checks/audit.py) compares the saved time series, energy balances and directed products. The formal files do not prove the registered theorem.
+
+## Magnetic order and energy-lowering tests, 19 December 2026
+
+[Note 22](../research/v22/README.md) adds [19 auxiliary theorems](../formal/src/Detector22.lean.inc) on directed Gibbs weights of matrix powers, swap inequalities, the block trial estimate and a parity gap criterion. The shared Lean 4.35.0 transcript covers 624 declarations. The operator estimates and the thermodynamic limit argument are analytical. The main registered theorem remains open.
