@@ -1,0 +1,664 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Separating old senders in thermal propagation},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{16pt}\phantomsection\addcontentsline{toc}{section}{#1}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 20 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Separated senders}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000\raggedbottom\linespread{1.12}
+
+\newcommand{\wt}[1]{\langle #1\rangle}
+\newcommand{\h}[1]{\lVert #1\rVert_\rho}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sg}{\sigma}
+
+\newcommand{\Cs}{\mathcal C}
+\newcommand{\Ls}{\mathcal D}
+\newcommand{\pol}{\mathrm{pol}}
+\newcommand{\plus}{\boldsymbol{+}}
+\newcommand{\minus}{\boldsymbol{-}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Nq}{\mathcal N}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Frob}{\mathrm{HS}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SC}{\mathcal C}
+\newcommand{\Ncal}{\mathcal N}
+\newcommand{\var}{\vartheta}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\cut}{\mathsf{P}}
+\newcommand{\pa}{\mathsf Z}
+\newcommand{\px}{\mathsf X}
+\newcommand{\bR}{\mathcal R}
+\newcommand{\bD}{\mathcal D}
+\newcommand{\xH}{\mathsf H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\hh}[1]{\lvert #1\rvert_2}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ddotX}{\mathcal X''}
+\newcommand{\J}{\mathcal J}
+\newcommand{\bbE}{\mathbb E}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\LL}{\log(\e+r)}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\suf}{\mathcal M}
+\newcommand{\bud}{\mathcal E}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\ecrit}{b_*}
+\newcommand{\Mix}{\mathcal F}
+\newcommand{\avI}{\mathop{\mathrm{av}}}
+
+\newcommand{\de}{d_q}
+\newcommand{\Ralg}{\mathfrak R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Mtil}{\widetilde{\mathcal M}}
+\newcommand{\vk}{\kappa}
+\newcommand{\bc}{b_{\rm c}}
+
+\newcommand{\py}{\mathsf Y}
+\newcommand{\Ent}{\mathsf D}
+\newcommand{\vv}{\mathsf V}
+\newcommand{\qlo}{q_{\rm min}}
+\newcommand{\qhi}{q_{\rm max}}
+\newcommand{\muq}{\mathfrak m}
+\newcommand{\lam}{\lambda}
+
+\newcommand{\Dband}{\mathfrak D}
+\newcommand{\med}{\mathfrak m}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\avg}[1]{\langle #1\rangle}
+
+\newcommand{\zI}{M_I}
+\newcommand{\tc}{t_*}
+\newcommand{\wth}{\Lambda}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\Lop}{\mathsf L}
+\newcommand{\Rop}{\mathsf R}
+\newcommand{\dsp}{\mathop{\rm dist}}
+
+\usepackage{mathrsfs}
+\newcommand{\lc}{\lesssim_{\log}}
+\newcommand{\aG}{\overline G}
+\newcommand{\bE}{\mathcal E}
+\newcommand{\bA}{\mathcal A}
+\newcommand{\bK}{\mathcal K}
+\newcommand{\bY}{\mathcal Y}
+\newcommand{\Vh}{V_{\rm in}}
+\newcommand{\dr}{\partial}
+\newcommand{\pk}{\mathsf p}
+\newcommand{\gs}{\gamma_*}
+\newcommand{\DD}{\mathscr D}
+\newcommand{\Ve}{V_{\rm far}}
+\newcommand{\ut}{\widetilde U}
+\newcommand{\wtH}{\widetilde H}
+\newcommand{\vstar}{\nu_\star}
+\newcommand{\pstar}{\kappa_\star}
+\newcommand{\Er}{\mathcal R}
+\newcommand{\delay}{\mathfrak h}
+\newcommand{\dc}{\mathfrak d}
+\newcommand{\cost}{\mathscr C}
+\newcommand{\rom}{\mathcal U}
+\newcommand{\rz}{\varrho}
+\newcommand{\zzero}{\varepsilon_*}
+\newcommand{\tinyc}{\delta_*}
+\newcommand{\ee}{\mathfrak e}
+\begin{document}
+\begin{center}
+{\sffamily\bfseries\color{ink}\Large Separating old senders in thermal propagation}\\[8pt]
+{\sffamily\color{teal}An asymmetric midpoint estimate at the inverse five-halves power}\\[10pt]
+Zongzheng Zhang \quad Tsinghua University\\[3pt]
+{\small PC-2714 \enspace$\cdot$\enspace Research note 32 \enspace$\cdot$\enspace Partial results}
+\end{center}
+
+\paragraph{Abstract.}
+For finite one-dimensional spin systems with two-site interactions decaying as $r^{-5/2}$, we improve the time window for polynomial decay of the symmetrically Gibbs-weighted single-site commutator. In a window of the form
+\[
+                |t|\le c r/(1+\log\log(\e+r))^\kappa
+\]
+we obtain $\kappa=1/2$ for general interactions and every $\kappa>1/3$ for the fully saturated Ising chain with a fixed uniform nonzero transverse field. The constant-speed bound remains open.
+
+We use the distance gained by a propagation front over a slower thermal cut. In a second-half estimate, the senders behind that cut now contribute through a distance of order the full allowance times the speed. This permits different propagation estimates on the two halves. When the initial senders dominate, a single orthogonal split suffices. Otherwise we use a sequential pair of orthogonal tests and pay separately for their incompatibility. The proof permits coherent addition. The loss per intermediate scale drops from order $w^{-q/3}$ to $w^{-(1+q)/2}$ when the information rate at cut speed $w$ is $O(w^{-q})$.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lccc@{}}
+\hline
+Interactions at $5/2$ & Cut exponent $q$ & Previous $\kappa$ & Here\\
+\hline
+General two-site & $1$ & $3/4$ \cite{v15} & $1/2$\\
+Saturated Ising & $q\uparrow3$ & $>1/2$ \cite{v31} & $>1/3$\\
+\hline
+\end{tabular}
+\end{center}
+The second line does not use $q=3$. The estimates are analytical and build on the earlier notes. This paper supplements \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/935}{the partial submission}. The common entropy budget of \cite[Thm.~6]{v31} is retained as a separate constraint.
+\newpage
+\sect{1. Statements}
+
+On a finite open integer interval with fixed local dimension let
+\begin{equation}\label{model}
+ H=\sum_i h_i+\sum_{i<j}h_{ij},\quad
+ \|h_i\|\le J_*,\quad\|h_{ij}\|\le J_*|i-j|^{-5/2}.
+\end{equation}
+The terms are Hermitian on the indicated sites. Fix $\beta,J_*>0$. Write $\gamma_I$ for the isolated Gibbs density at inverse temperature $\beta$, $\gamma$ for the full density, $\Omega=\gamma^{1/2}$, and $U(t)X=\e^{\ii t H}X\e^{-\ii t H}$. Use unnormalized trace for Hilbert--Schmidt norms.
+
+\begin{theorem}\label{main}
+For any single-site contractions $A_x,B_y$ at distance $r\ge2$,
+\begin{align}
+ \HS{\gamma^{1/4}[U(t)A_x,B_y]\gamma^{1/4}}
+ &\le C r^{-\delta},\qquad
+ |t|\le c r/(1+\log\log(\e+r))^\kappa .\label{physical}
+\end{align}
+Here $c,C,\delta>0$ are independent of volume. Under \eqref{model} one can take $\kappa=1/2$. In the spin-$1/2$ model
+\begin{equation}\label{ising}
+       H=h\sum_i\px_i+J\sum_{i<j}|i-j|^{-5/2}\pa_i\pa_j
+                \qquad (h,J>0\ \text{fixed})
+\end{equation}
+one can take any $\kappa>1/3$. Here $\px,\pa$ are Pauli matrices. Constants may depend on fixed parameters and the chosen exponent.
+\end{theorem}
+
+We prove a transfer rule. Let $1\le q\le3$ and use a speed $w$ sufficiently large. The letter $q$ denotes a rate exponent, not the small Schatten tilt. For the marked estimates of Section 2 with $\lambda=w^{-q}$ the new rule is
+\begin{equation}\label{rule}
+  \eta=\sqrt{\lambda/w},\qquad
+       \kappa=\frac{2}{3+q}.
+\end{equation}
+The exponent in the previous radius sum was $3/(3+q)$. Our input is $q=1$ for \eqref{model} and every fixed $1<q<3$ sufficiently near $3$ for \eqref{ising}. For example, $\nu=17/50$ in the transport theorem of \cite{v31} gives $q=50/17$ and $\kappa=34/101<0.34$.
+
+\paragraph{Where the gain is possible.}
+In a step of duration allowance $T$, a bound $M=O(T\lambda)$ on the effective squared magnetization gives a term $T\sqrt{T\lambda}/L^{3/2}$ at gap $L$. Making this small costs a gap of order $T\lambda^{1/3}$. A nearly stationary sender can only stay close to a faster front for part of that duration. We will give a recursion whose principal new term is
+\[
+       \frac{T\sqrt{T\lambda}}{L^{3/2}}\sqrt{\frac{L}{wT}}
+                         =\eta\,\frac{T}{L}.
+\]
+The initial senders have a different weight. The two weights and the precise correction making their sum close are given in Section 4.
+
+\sect{2. Input from thermal transport}
+
+Here are the precise estimates from the earlier notes that we use. Orient the chain towards the receiver. Cut coordinates are real with integer parts in the physical operators. For a cut $a$ use the dressed Hilbert--Schmidt projection $P_a$ of \cite[Sec.~2]{v18} and $Q_a=1-P_a$. Its range consists of
+$S_a(X_L\otimes\gamma_{>a}^{1/2})S_a^*$ for arbitrary prefix matrices, where $S_a$ is the thermal transport restoring the interactions across the cut. The projections at different cuts need not be nested. Past the right end $Q_a=0$, so branches already reaching that end can stop.
+
+\paragraph{Bookkeeping.}
+The root height is $j_{\rm root}$ and the current height $j$ has time allowance $T=2^j$. The matrix at the start of a call is $Z$ and its first projection is $P_x$. A mark inserted at position $a$ records the matrix $Z_i$ just before this projection and the allowance $T_i$ at insertion. Its position after accumulated allowance $S$ is $b_i=a+w S$. Use cumulative real displacements before rounding. The list includes the empty prefix $b_0=-\infty$ with threshold $M_0$, and
+\begin{align}
+ b_1\le\cdots\le b_k\le x,\qquad
+ M_0\ge M_1\ge\cdots\ge M_k=M\ge1,\qquad
+ F_x=\sum_{i<k}\frac{\sqrt{M_i}}{(1+x-b_{i+1})^{3/2}} .
+ \label{list}
+\end{align}
+A new mark is used only if its threshold is smaller than $M$. For a fixed sufficiently large $K$ and $J_0$ the least integer with $2^{J_0}\ge w^{40}$, define
+\begin{equation}\label{threshold}
+             m(T)=
+       \begin{cases}
+               K T,&j<J_0,\\
+               K T\lambda,&j\ge J_0 .
+       \end{cases}
+\end{equation}
+The threshold of an inserted mark stays fixed for its entire history. Monotonicity of $m(T)$ across $J_0$ is unnecessary because insertion uses the actual last threshold.
+
+Write $\suf_*$ for the empty-prefix thermal moment of \cite[Eq.~(3) and Sec.~1]{v15}, at a fixed small positive tilt. With $Z_{\rm root}$ the original matrix use the additive error
+\begin{equation}\label{err}
+ \ee=\e^{-M_0}\suf_*(Z_{\rm root})+
+                   \sum_{1\le i\le k} T_i^{-20}\|Z_i\|_2 .
+\end{equation}
+For a fixed finite set of low heights a smaller exponential error will be used below. We take $M_0\ge C(1+j_{\rm root})$. Histories have a bounded number of operations at each height. An existing error is unchanged when passed down the tree.
+
+\paragraph{One-step estimate.}
+On these histories, for $l>0$ and $|t|\le1$ including $t=0$,
+\begin{equation}\label{base}
+ \HS{Q_{x+l}U(t)P_x Z}
+       \le C_0\left(\sqrt M\,l^{-3/2}+F_x\right)\HS Z+C_0\ee .
+\end{equation}
+This is the weighted part of \cite[Lemma~4]{v14} with uniformity in the list length as in \cite[Sec.~5]{v15}, and with the history errors of \cite[Secs.~4--5]{v18}. The constant is independent of $w$ and the height. We specify the two inputs to this estimate.
+
+\paragraph{General two-site case.}
+For a suffix $>a$, reshape the physical suffix of a matrix onto rows, putting prefix and copy indices on columns, denoting the result by $Y_a$. With small fixed $\zeta>0$, $1/k_\zeta=1/2-\zeta$, put
+\[
+ \suf_a(Z)=\max_{Y=Z,Z^*}\|\gamma_{>a}^{-\zeta}Y_a\|_{k_\zeta}.
+\]
+Theorem 2 of \cite{v15} gives $\suf_{a+w S}(U(t)Z)\le C\e^{CS/w}\suf_a(Z)$ for $S\ge1$, $|t|\le S$. At a stationary cut the exponent is $C|t|$. All nonzero rotations along the path to a one-step call have dyadic allowance at least one. Projection and complement costs are bounded, and $\suf_a(P_aZ)\le C\|Z\|_2$ by \cite[Sec.~2]{v14}. Thus at a mark of height $j_i\ge J_0$ the terminal moment is bounded by
+\[
+      \exp(C(1+j_i)+C T_i/w)\|Z_i\|_2.
+\]
+For earlier marks use the stationary estimate at the insertion cut and comparison to the later cut, giving $\exp(C(1+j_i)+C T_i)\|Z_i\|_2$. With $q=1$ and large $K$ in \eqref{threshold}, the usual $\exp(-m(T_i))$ tail in the one-step bound gives the errors in \eqref{err}. At the empty prefix the moment is rotation invariant. A fixed multiple of $M_0$ in the concentration cutoff absorbs all projection costs there with only a fixed factor on $\sqrt{M_0}$.
+
+\paragraph{Saturated Ising case.}
+We use the transport theorem of \cite{v31}. With $\nu=1/q>1/3$ and suffix divergence $D_x$ from the isolated Gibbs state, it gives, uniformly in all densities,
+\begin{equation}\label{transport}
+ D_{x+l}(\rho_t)\le D_x(\rho)+C_\nu(s^3+|t|/s),
+              \qquad l\ge C_\nu |t|s^\nu .
+\end{equation}
+Its proof uses delayed filtering, including the coherent matching of \cite[Lemma~4]{v31}. For clarity we give the reduction to the history estimate. For $j_i\ge J_0$ choose
+\[
+ s=(w/(2C_\nu))^{1/\nu},\qquad B_w=\lceil w^{12}\rceil,\qquad
+                    \zeta_w=c w^{-26}.
+\]
+Divide rotations into pieces of allowance at most $B_w$. The small-power comparison of \cite[Thm.~1]{v24} for the log norm divided by $\zeta_w$ gives an ordinary gain on an input density plus $O(\zeta_w(1+w B_w)^2)=O(1)$ per piece. The margin in $w$ and the bounded cost of rounding allow \eqref{transport}. Projections or complements after the mark have $O(1)$ cost by interpolation, using the Hilbert input at the initial projection. On paths surviving at Hilbert norm at least $T_i^{-20}\|Z_i\|_2>0$, terminal normalization costs at most $20\log(T_i)/\zeta_w$ once. Consequently the two oriented normalized densities of a terminal matrix $Y$ have divergence at the moving cut bounded by
+\begin{align}
+ C\left[(1+j_i)w^{26}
+       +(1+j_i+T_i/B_w)(1+s^3)+T_i/s\right]\le C' T_i\lambda .
+ \label{true}
+\end{align}
+Here $s^4=O(B_w)$ and $T_i\ge w^{40}$. This is the argument of \cite[Eq.~(46)]{v31}. It allows the terminal free rotation of \cite[Sec.~4]{v18}, with total allowance at most $2T_i$. Before $J_0$ use the stationary bound as above.
+
+For $I$ beyond the cut, measurement and the isolated magnetic Gibbs moment give in either orientation
+\[
+     \|(\sum_{a\in I}\pa_a)Y\|_2
+        \le C\sqrt{m(T_i)|I|}\,\|Y\|_2
+                 +|I| T_i^{-20}\|Z_i\|_2 .
+\]
+The second term covers nonsurvivors. Summation by parts gives the $\ell^2$ norm of a sending column in the first term and its $\ell^1$ norm in the second. In the terminal rotation of time $\tau$ at most $1+w|\tau|$ sites are lost on the moving branch, covered by $\sqrt{m(T_i)}\ge w$ and the exponential time kernels. On the stationary branch one can always use the original insertion cut. Thus the one-step argument of \cite[Secs.~3--5]{v18} applies with $m(T_i)$.
+
+\paragraph{Distance of earlier groups.}
+In both cases the column square sum for senders ending at $b_{i+1}$ is bounded by $C(1+x+l-b_{i+1})^{-3}$ because $\sum_{n\ge d}n\,n^{-5}=O(d^{-3})$. The receiver covariance is bounded. Summing the resulting square roots over groups gives \eqref{list}. Each additive error costs at most a constant times its coefficient because the absolute crossing sum is bounded. Commutator errors in the recovery estimate and the two adjacent crossing families are treated before splitting into groups as in \cite[Sec.~5]{v15}. This explains why no factor equal to the length of the list multiplies \eqref{base}.
+
+\sect{3. Orthogonal tests and coherent output}
+
+Let $T=2^j$, $j\ge1$. Set $U_1=U_2=U(t/2)$ and $V=U_1P_x Z$. Write $D=Q_{x+d}U_2$ for the output map. It is a contraction with $D^*D$ an orthogonal projection. For any orthogonal input split $V=v_1+v_2$, put $\bar D=P_{x+d}U_2$. Unitarity gives
+\begin{align}
+ \langle Dv_1,Dv_2\rangle&=-\langle\bar Dv_1,\bar Dv_2\rangle,\notag\\
+ |\langle Dv_1,Dv_2\rangle|
+ &\le\min\{\|Dv_1\|_2\|Dv_2\|_2,
+              \|\bar Dv_1\|_2\|\bar Dv_2\|_2\} .\label{gram}
+\end{align}
+In particular one cannot discard the interference. For two unit orthogonal inputs, a rank-one output projection onto their normalized sum has a positive cross term $1/2$.
+
+\paragraph{One split.}
+For a midpoint projection $S$ take $v_1=SV$, $v_2=(1-S)V$. In units $\|Z\|_2=1$, suppose $\|v_2\|_2\le f$ and $\|Dv_1\|_2\le h\|v_1\|_2$ with $f,h\in[0,1]$. Then
+\begin{equation}\label{angle}
+ \|DV\|_2\le
+ \sin\left(\min\{\pi/2,\arcsin f+\arcsin h\}\right)\le f+h .
+\end{equation}
+Indeed for $a=\|v_2\|_2$ the norm of $v_1$ is at most $\sqrt{1-a^2}$. For any unit output witness the pullback has norm at most one. Its scalar overlap in absolute value with the direction of $v_1$ is $b\le h$. Thus the tested sum is at most $b\sqrt{1-a^2}+a\sqrt{1-b^2}$ by orthogonality. Zero branches follow directly. This proves \eqref{angle}. An additive error on the $h$ estimate can be carried once by replacing $b$ by $\min(b,h)$, increasing the complementary square root. An error increasing $f$ costs at most that error because the capped sine expression has derivative at most one in $f$. The proof below will only need the final linear majorant. Even that majorant can be close to sharp at small angles.
+
+\paragraph{Two sequential splits.}
+Use two midpoint projections $P,S$ from left to right. First split by $P$, then split $(1-P)V$ by $S$. Thus
+\begin{align}
+ V&=PV+S(1-P)V+(1-S)(1-P)V,\notag\\
+ \|V\|_2^2&=\|PV\|_2^2+\|S(1-P)V\|_2^2+
+                                   \|(1-S)(1-P)V\|_2^2.\label{tree}
+\end{align}
+This is an orthogonal test at each vertex. The three terminal vectors need not be pairwise orthogonal. In particular
+\begin{align}
+ \|DV\|_2
+ &\le \|DPV\|_2+\|DS(1-P)V\|_2
+                   +\|(1-S)V\|_2+\|(1-S)PV\|_2 .\label{twosplit}
+\end{align}
+We have used contraction on the last output and restored the tail on the unsplit $V$ at the cost of a static crossing. The middle output pays two short crossing estimates in product. The first and third terms are the two long ones. Formula \eqref{twosplit} by itself has the same majorant as the old four-term expansion.
+
+\paragraph{Connection to the entropy budget.}
+For a mark no later than the two tests, \cite[Thm.~6]{v31} applies twice to \eqref{tree}. In either fixed orientation the sum of the conditional child divergences weighted by their actual squared lengths is at most the initial divergence plus $O(1)$ on a unit input. Successively discarded intervals can therefore share that budget. But \eqref{gram} shows why it cannot simply be spent on a sum of squared output norms. We will use a spatial separation instead. When the original sender term is large we avoid the two short calls entirely, using \eqref{angle} at a single asymmetric cut. In every case the new mark for a second-half call will be assigned to the input at time zero of the parent, before the first rotation.
+
+\sect{4. Two estimates for one crossing}
+
+Use the same $w,\lambda,\eta$ as in \eqref{rule}. The marks advance at speed $w$, but reserve speed $2w$ in the propagation distance. Define
+\[
+       R_0=0,\qquad R_j=2R_{j-1}+\Delta_j .
+\]
+For $j\ge1$ and $T=2^j$ take the following increments with a fixed large $D_0$:
+\begin{equation}\label{radius}
+ \Delta_j=D_0
+ \begin{cases}
+     T,& j<J_0-1,\\
+     wT,& j=J_0-1,\\
+     \eta T,& j\ge J_0,\ T\le M_0,\\
+     T^{2/3}M_0^{1/3},& j\ge J_0,\ T>M_0 .
+ \end{cases}
+\end{equation}
+The single large increment at $J_0-1$ starts the improved estimate. We call $j\ge J_0$, $T\le M_0$ the intermediate range. It can be empty.
+
+We state the usual crossing estimate at $d=2wT+R_j+l$, $l\ge0$. During its proof use the distance and variables
+\begin{align}
+ d&=2wT+2R_{j-1}+L,\qquad L>0,\notag\\
+ E&=B T F_x,\qquad X_0=A T\sqrt M L^{-3/2},\qquad
+ z_0=X_0+E .\label{ordinary}
+\end{align}
+In the usual call $L=l+\Delta_j$. At an intermediate height we also allow the following refined estimate for $L\ge3\Delta_j/4$ and $0<\rz=L/(wT)<1$:
+\begin{align}
+ X&=X_0\rz^{3/4},\qquad G=C_1\eta T/L,\qquad
+ Y=G(2-\rz^{1/4}),\qquad z=X+Y+E .\label{refined}
+\end{align}
+In particular $G=C_1 T\sqrt{T\lambda}\,L^{-3/2}\rz^{1/2}$. The factor $2-\rz^{1/4}$ supplies room for a fresh sender in the second child. It is essential for the exact power in \eqref{rule}.
+
+\paragraph{Constants.}
+Set
+\begin{equation}\label{const}
+ \zzero=2^{-160},\quad \tinyc=\zzero^2,\quad
+ c_j=2-2^{-j/2},\qquad
+ \Phi(u)=u(1+4096u^{1/8}).
+\end{equation}
+Choose $B\ge10^5(1+C_0)$, $B/A\le\tinyc/10^3$, $A\sqrt K/C_1\le10^{-3}$, all positive. Then choose $D_0$ sufficiently large to ensure
+\begin{align}
+ Y&\le\tinyc \quad\text{in \eqref{refined}},\notag\\
+ A T\sqrt{KT}\,(3D_0 T/4)^{-3/2}
+       &\le\tinyc,\qquad A(3D_0/4)^{-3/2}\le\tinyc .\label{choices}
+\end{align}
+For the first requirement $Y\le 8 C_1/(3D_0)$. Finally take $w$ large enough that $A\sqrt K\,\sqrt\lambda\, w^{-3/2}\le\tinyc$. These constants are independent of $j,M_0$ and the chain. Section 7 discusses the choice of $K$ for additive errors.
+
+\begin{proposition}\label{simul}
+On histories from Section 2 the following estimates hold with a fixed $D_1$:
+\begin{align}
+ \HS{Q_{x+d}U(t)P_x Z}
+   &\le \min\{1,c_j\Phi(u)\}\HS Z+D_1\,32^{j+1}\ee ,
+      \qquad |t|\le T .\label{goal}
+\end{align}
+Use the following choices of $u$.
+\begin{enumerate}
+\item For every $j\ge1$, $E\le2\tinyc$, $L\ge\Delta_j$ one can use $u=z_0$. At height zero use $L=d-2wT>0$ in \eqref{ordinary}.
+\item At intermediate heights with $E\le3\tinyc$ and $L\ge3\Delta_j/4$, $\rz<1$, one can use $u=z$ in \eqref{refined}.
+\end{enumerate}
+For the first choice we also use the stronger small-argument statement with $z_0\le\zzero$, $E\le3\tinyc$ and arbitrary $L>0$ at a positive height.
+\end{proposition}
+
+\paragraph{Convention for child estimates.}
+A half-duration call of distance $2w(T/2)+R_{j-1}+u'L$, $0<u'\le1$, has excess $u'L$ beyond its radius. Its ordinary estimate is available at this excess since the actual ordinary denominator uses $u'L+\Delta_{j-1}$ if $j-1\ge1$. For the refined estimate use the actual denominator if its ratio to $wT/2$ is below one. Both terms of \eqref{refined} are decreasing there as the denominator increases. If the actual ratio is at least one, the ordinary sender term is at most
+\begin{equation}\label{child}
+ A(T/2)\sqrt{M_{\rm child}}\,(u'L)^{-3/2}
+                       (2u'\rz)^{3/4}.
+\end{equation}
+Indeed for $2u'\rz<1$ the ordinary denominator is then at least $wT/2$, gaining $(2u'\rz)^{3/2}$, and otherwise the multiplier in \eqref{child} exceeds one. At the transition to $J_0-1$ the large increment in \eqref{radius} always guarantees this case. Thus for a refined parent we may majorize each child by \eqref{child}, its remote term and the formal value
+\[
+       \frac{G}{2u'}\left(2-(2u'\rz)^{1/4}\right).
+\]
+This last value is positive even if $2u'\rz>1$, and may be added when only an ordinary estimate is used. A child of an intermediate parent never lies above the upper end of the intermediate range.
+
+\sect{5. Geometry of the two halves}
+
+We prove Proposition~\ref{simul} by induction. The base follows directly from \eqref{base}. Assume the conclusions at lower heights. We first compare the scalar arguments of the child calls, keeping additive errors separate until Section 7. Each actual estimate is capped at one by contraction.
+
+\paragraph{Cuts.}
+Define $s_0=wT+R_{j-1}$. For $0<\theta<1/2$ use
+\begin{equation}\label{cuts}
+ P=P_{x+s_0+\theta L},\qquad
+ S=P_{x+d-s_0-\theta L}.
+\end{equation}
+The first long call ends at $S$ and the second long call starts at $P$. The first short call ends at $P$ and the second short call starts at $S$. Their excesses are $(1-\theta)L$ and $\theta L$ respectively in each half. The static gap is $(1-2\theta)L$. Every old mark has advanced by $wT/2$ at the midpoint, so $F_x$ cannot increase at either second-half starting position.
+
+\paragraph{The ordinary small case.}
+Without adding any mark, the two child arguments in each pair are bounded by $z_0/(2(u')^{3/2})$, $u'=1-\theta$ or $\theta$. Their remote parts are at most $3\tinyc/2\le2\tinyc$. The static coefficient from \eqref{base} for $\theta\le1/32$ is at most $z_0/(100\sqrt T)$. Section 6 will prove the small-argument assertion from these estimates.
+
+\paragraph{Separating the senders.}
+For a refined parent with $z<1$, keep the old list for all first-half and static estimates. For the second-half estimates only, if $M>m(T)$ record a mark at $x$ on $P_x Z$, with input $Z$ and allowance $T$. This is a bound on the very same matrix. There is no projection at the new position at the midpoint. The first rotation has already used allowance $T/2$, so the new mark is at $x+wT/2$, whereas both second-half starts are at or beyond $x+wT$. Thus the second child has
+\begin{align}
+ M_{\rm child}&\le KT\lambda,\notag\\
+ E_{\rm child}&\le E/2+\frac{BT\sqrt M}{2(wT/2)^{3/2}}
+       \le E/2+2(B/A)\rz^{3/4} X\le2\tinyc .
+ \label{separate}
+\end{align}
+If $M\le m(T)$ no insertion is needed, and $E/2$ suffices. The inequality uses the real cut convention of \eqref{list}. The same mark works when the first operation after the rotation is the complement at the earlier cut followed by a projection at the later cut. Both respect the mark. Formula \eqref{separate} is the essential change from a common bound for both halves. Old sending sites that remain to the right of the mark at the midpoint are handled by the new suffix estimate. Those behind the mark pay for their distance to the second start. We make no disjointness assumption about their appearances in different calls.
+
+\paragraph{Child arguments.}
+Let $a(u'),b(u')$ be upper bounds on the refined or ordinary arguments of first and second children respectively, at excess $u'L$. Write $r_0=\rz^{1/4}$ and
+\[
+     H(u')=\frac{G}{2u'}(2-(2u')^{1/4}r_0).
+\]
+By \eqref{child} and \eqref{separate} one may use
+\begin{align}
+ a(u')&=2^{-1/4}(u')^{-3/4}X+H(u')+E/2,\notag\\
+ b(u')&=2^{-1/4}(u')^{-3/4}(A\sqrt K/C_1)G r_0+
+                          H(u')+E/2+2(B/A)\rz^{3/4}X .
+ \label{children}
+\end{align}
+For instance the fresh sender contribution in the second child at $u'=1$ is bounded by $2^{-1/4}A T\sqrt{KT\lambda} L^{-3/2}\rz^{3/4}$. Dividing by $G$ leaves exactly the factor in \eqref{children}. At $u'=1$,
+\begin{align}
+ a(1)&\le0.85X+Y/2+E/2,\qquad b(1)\le0.01X+Y/2+E/2,\notag\\
+ a(1)+b(1)&\le X+Y+E .
+ \label{absorb}
+\end{align}
+Indeed $2H(1)=Y-(2^{1/4}-1)G r_0$. Half of this saving already exceeds the fresh sender term, since $2^{1/4}>1.18$. Also $2^{-1/4}<0.85$. For $0<u'\le1$ each of $a(u'),b(u')$ is bounded by its value at one times $(u')^{-3/2}$. For $H$ this follows because $u^{1/2}(2-(2u)^{1/4}r_0)$ is increasing on $(0,1]$. Its derivative is $u^{-1/2}(1-3(2u)^{1/4}r_0/4)>0$.
+
+\paragraph{Large initial contribution.}
+For the refined argument $\zzero<z<1$ invoke only $S$ with $\theta=1/32$. Use the first long and second short calls in \eqref{angle}. Since $Y\le\tinyc$ and $E\le3\tinyc$,
+\begin{align}
+ a(31/32)&\le0.88X+Y+E/2,\notag\\
+ b(1/32)&\le32Y+E/2+X/1000,\notag\\
+ a(31/32)+b(1/32)&\le0.90z .
+ \label{onecut}
+\end{align}
+For the second inequality, $H(1/32)=16G(2-r_0/2)$ and $32Y-H(1/32)\ge8G$ covers the fresh term. For the last one use $Y+E\le4\zzero^2<z/10^4$. By monotonicity and superadditivity of $\Phi$, the resulting Hilbert coefficient is at most $0.90 c_{j-1}\Phi(z)$ before the new error. If $c_j\Phi(z)\ge1$ use contraction directly. This asymmetric choice avoids having to bound a large first short crossing by a small probability.
+
+\sect{6. Small amplitudes and the return to the ordinary estimate}
+
+Let $0<y\le\zzero$ denote either small argument $z_0$ or $z$. Choose $\theta=y^{1/8}\le2^{-20}$ in \eqref{cuts}. The two long arguments $a,b$ and the two short arguments $a',b'$ satisfy
+\begin{align}
+ a+b&\le (1+4\theta)y,& \max(a,b)&\le0.90y,\notag\\
+ \max(a',b')&\le \theta^{-3/2}y\le\theta^6 .\label{small}
+\end{align}
+Use \eqref{absorb} and $(1-\theta)^{-3/2}\le(1-\theta)^{-2}\le1+4\theta$, or the ordinary bounds in Section 5. The child conclusions are available regardless of whether their own arguments exceed $\zzero$. The ordinary restriction is on their remote part only.
+
+\paragraph{Long and short terms.}
+Since $0.9^{1/8}<0.99$, the sum of the long coefficients before capping is at most
+\begin{align}
+ c_{j-1}(\Phi(a)+\Phi(b))
+ &\le c_{j-1} y(1+4\theta)(1+4096\cdot0.99\theta)\notag\\
+ &\le c_{j-1}\big(\Phi(y)-20\theta y\big).\label{gain}
+\end{align}
+The last inequality holds for $\theta\le10^{-6}$. The short coefficients are at most $16\theta^6$ because $4096\theta^{3/4}\le1/8$ and $c_{j-1}\le2$. Their product is at most $256\theta^{12}\le\theta y$. Formula \eqref{twosplit} thus gives the desired comparison with room for the static term and new additive error. For clarity, the second short estimate is applied to $(1-P)V$ before its initial projection $S$ and multiplies the first short norm bound by its capped coefficient. This step is valid for the actual output vectors.
+
+\paragraph{Static crossing.}
+Use the old list on the matrix $V$ between $P$ and $S$, with all marks advanced by $wT/2$. From \eqref{base} the coefficient is bounded by
+\[
+       \frac{2 C_0}{AT}\,X_0+\frac{C_0}{BT}\,E .
+\]
+In the refined case $X_0=X\rz^{-3/4}$. But $\rz\ge (3D_0/4)\eta/w\ge w^{-3}$, and $T\ge w^{40}$. In either case the static term costs at most $y/(100\sqrt T)$. The slack
+\begin{equation}\label{slack}
+       (c_j-c_{j-1})\Phi(y)
+           =(\sqrt2-1)\Phi(y)/\sqrt T
+\end{equation}
+pays for this and the new mark error of Section 7. This proves the ordinary small-argument assertion and the refined assertion, subject only to that error accounting. The latter also uses \eqref{onecut} for $z>\zzero$.
+
+\paragraph{Completing the ordinary estimate.}
+Suppose $\zzero<z_0<1$, $E\le2\tinyc$, and $L\ge\Delta_j$. The case $z_0\ge1$ needs only contraction. At $j\ge J_0$ with $T>M_0$, $M\le M_0$ gives $X_0\le A D_0^{-3/2}$, so the assumed case is impossible. At all other heights proceed as follows.
+
+If $M>m(T)$ record a mark at $x$ on $P_x Z$. Set $x'=x+L/4$ and decompose $P_x Z$ by $P_{x'}$ and $Q_{x'}$. Bound the discarded term using the old list and \eqref{base} at time zero. Its Hilbert coefficient is
+\begin{equation}\label{discard}
+           C_0\left(8X_0/(AT)+E/(BT)\right)\le \tinyc .
+\end{equation}
+For the retained input the new remote part is
+\[
+ E'\le E+8(B/A)X_0\le3\tinyc,\qquad L'=3L/4 .
+\]
+All previous marks stay fixed during the shift. If $M\le m(T)$, skip the discard and use $x'=x$, $L'=L$, $E'=E$. In both cases the last threshold is at most $m(T)$.
+
+Before $J_0$ use the ordinary small-argument assertion with $L'$ and \eqref{choices}. At an intermediate height with $L'\ge wT$, use the same assertion since
+$A T\sqrt{KT\lambda}(wT)^{-3/2}\le\tinyc$.
+Otherwise $L'\ge3\Delta_j/4$ and the refined estimate just proved is available at this height. Its initial part satisfies
+\[
+      X'\le (A\sqrt K/C_1) G'(\rz')^{1/4}\le Y'/1000 .
+\]
+Thus the new argument is at most $5\tinyc$ in every case, costing at most $20\tinyc$ in Hilbert coefficient. Together with \eqref{discard} this is less than $\zzero/2$. The additional mark error fits the remaining margin. There is no circular call to the ordinary conclusion at the same height. We use only its previously proved small case or the refined estimate, which take calls solely at smaller heights.
+
+\sect{7. History errors and uniformity of the induction}
+
+We finish the error accounting of Proposition~\ref{simul}. Fix either original matrix orientation throughout each invocation of a moment estimate. The Hilbert estimates apply to the full matrices, so left and right actions use the appropriate oriented bound on the same history as in \cite[Sec.~5]{v18}.
+
+\paragraph{Inherited errors.}
+The additive expression \eqref{err} is recorded at insertion. In a two-test step there are two long calls, two short calls and a static comparison. A preliminary discard at the same height adds at most one static comparison. All operations returning estimates to the parent are contractions. In particular a first short-call error is multiplied by at most one in the product term because the second coefficient is capped at one. Thus each existing error is charged at most $4D_1\,32^j+2C_0$ at height $j$, within $D_1\,32^{j+1}$ if $D_1$ is large enough. The one-test step costs less. Every call passed down a single path adds at most a first projection, a possible shift projection, one half rotation, and two midpoint projections or complements, with these tests already including the starting projection of a child when appropriate. Allowing redundant projections still gives at most $12(1+j_i)$ operations after any insertion including terminal recovery. The total allowance before recovery is at most $T_i$ by the disjoint time order of the half rotations on one descent. A static comparison has duration zero. No future projection occurs behind an advancing mark.
+
+\paragraph{New errors.}
+A mark at the current height records $Z$ just before $P_x$. The preliminary discard and the refined second-half refresh never require two new marks along one descent at that height. After the discard the threshold is already at most $m(T)$. A fresh additive contribution relative to $\|Z\|_2$ at height $j$ is at most
+\begin{equation}\label{new}
+               D_1\,32^{j+1} T^{-20}=32D_1 T^{-15}.
+\end{equation}
+No new term is needed in an ordinary small-argument step. In a refined step the argument satisfies
+\[
+       z\ge G=C_1\eta T/L\ge C_1\eta/w\ge C_1 w^{-3}.
+\]
+Since $T\ge w^{40}$, \eqref{new} is at most $z/(100\sqrt T)$ for all sufficiently large $w$. This fits \eqref{slack} after the static charge, or the larger margin in \eqref{onecut}. The preliminary discard case has a fixed margin $\zzero/2$.
+
+For the remaining finite set of small heights use the initial stationary estimate at the insertion cut with the actual fixed-tilt moment. Before the terminal comparison it is at most $C\exp(C(T_i+1+j_i))\|Z_i\|_2$. The stationary one-step estimate then permits replacing $T_i^{-20}$ in \eqref{err} by
+$\exp(-K T_i+C'(T_i+1+j_i))$ after adjusting fixed constants. The stationary method includes integration over all recovery times. Choose $K$ large enough that every such error times $D_1\,32^{j_i+1}$ is below $\zzero/2$. This adjustment is uniform. Indeed the constants on the one-step Hilbert and error terms can be chosen at a lower threshold $K_{\rm min}$, fixed by the two inputs of Section 2. Increasing thresholds only enlarges the allowed Hilbert term. One first fixes the one-step constants and $D_1$, then the finite cutoff for \eqref{new}, then $K$, then $B,A,C_1,D_0$ and finally the lower cutoff on $w$. The fixed set of low heights lies below $J_0$.
+
+Thus each new error is paid where it is introduced, while existing ones are propagated with \eqref{goal}. Hilbert contraction is always an independent bound. This completes the induction.
+
+\sect{8. Summing the revised radii}
+
+Dividing \eqref{radius} by $T=2^j$ gives, for every height $n$,
+\begin{align}
+ \frac{R_n}{2^n}
+ &=\sum_{j=1}^n\frac{\Delta_j}{2^j}\notag\\
+ &\le C\left[1+\log w+w+
+     \eta\,(1+\log M_0)+
+     \sum_{2^j>M_0}(M_0/2^j)^{1/3}\right]\notag\\
+ &\le C'\left[w+w^{-(1+q)/2}(1+\log M_0)\right].
+ \label{sum}
+\end{align}
+There are $O(1+\log w)$ initial levels, a single increment of order $w$ per unit time, and a geometric final tail. The intermediate contribution improves \cite[Eq.~(48)]{v31} from an order $w^{-q/3}$ charge per level. We have not changed the number of levels by assumption.
+
+Choose
+\[
+ M_0=C_2\log(\e+r),\qquad
+ w=w_0(1+\log M_0)^{2/(3+q)}
+\]
+with fixed large $w_0,C_2$. The right side of \eqref{sum} is $O(w)$ since
+\begin{equation}\label{balance}
+        1-\frac{1+q}{2}\frac{2}{3+q}=\frac{2}{3+q}.
+\end{equation}
+At the least dyadic allowance $T$ above $c r/w$, with fixed small $c$, a root distance comparable to $r$ has $l\ge c' r$ for large $r$. Use the empty mark alone, so $E=0$, $M=M_0$. The root estimate is
+\[
+ \HS{Q_{x+d}U(t)P_x Z}
+   \le C\sqrt{\log(\e+r)/r}\,\HS Z+
+                        C r^{-4}\suf_*(Z).
+\]
+Indeed the root variable is at most $C T\sqrt{M_0}\,r^{-3/2}$ and $32^{j+1}\e^{-M_0}\le C r^{-4}$ for sufficiently large $C_2$. One can choose $C_2$ first since $T\le 2r$ at large distances.
+
+Apply the entry and exit comparison of \cite[Sec.~7]{v15}. The single-site input $A_x\Omega$ has bounded empty-prefix moment. At an entry cut a fixed fraction of $r$ to its right the discarded part has Hilbert norm $O(r^{-3/2})$. At a middle cut $i$ the projected output therefore satisfies $\HS{Q_iU(t)(A_x\Omega)}\le C r^{-1/4}$. For Hermitian contractions the thermally filtered exit bound is
+\[
+       C\e^{-c' L'}+C\e^{C L'}
+          \big(r^{-3/2}+\HS{Q_iU(t)(A_x\Omega)}\big).
+\]
+Take $L'=1+c''\log r$ for small $c''>0$ and use Hermitian parts for arbitrary contractions. Increase constants at bounded distances. This proves \eqref{physical} and Theorem~\ref{main} by \eqref{rule}. For \eqref{ising} choose $q<3$ once for the desired strict $\kappa$. The constants are not uniform as $q$ increases to three.
+
+\sect{9. A weaker sufficient magnetic test for constant speed}
+
+The same recursion gives a criterion for removing the entire loss. It is useful to state it separately because it is \emph{not} an unconditional conclusion. We give it for \eqref{ising}. Fix a sufficiently large speed $w$ independent of distance, $1<q<3$ as in Section 2, and $\epsilon>0$. For $j$ large put
+\begin{align}
+ T&=2^j,\qquad n=1+j,\qquad
+ \lambda_j=\frac{1}{n^2(1+\log n)^{2+2\epsilon}},\notag\\
+ D_j&=\lceil T\lambda_j\rceil,\qquad
+ L_j=\lceil T\lambda_j^{-1/q}\rceil .\label{criterion}
+\end{align}
+Start at $P_a Z$ and allow a history of at most $12n$ rotations, projections and complements with combined allowance $S\le2T$ as in \cite[Sec.~2]{v18}. Each projection or complement occurs at or after the mark $a+wS'$ at accumulated allowance $S'$. Call the terminal matrix $V$, let $b=\lfloor a+w S\rfloor$, and partition the next $L_j$ sites after $b$ into consecutive intervals of length $D_j$, stopping at the physical end and ignoring a final incomplete interval.
+
+\begin{theorem}\label{conditional}
+It suffices for \eqref{physical} with $\kappa=0$ in \eqref{ising} that for all sufficiently large $j$, all such histories with $\|V\|_2\ge T^{-20}\|Z\|_2>0$, and all full intervals $I$ in that partition,
+\begin{equation}\label{test}
+ \max_{W=V,V^*}
+     \frac{\|(\sum_{i\in I}\pa_i)W\|_2^2}{D_j^2\|V\|_2^2}
+               \le C\lambda_j^{1+1/q}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+First recover the sender bounds for $m(T)=KT\lambda_j$. Inside the indicated strip, an interval of length $d\le D_j$ has magnetic norm at most $d\|V\|_2$. For $D_j<d\le L_j$ use the full boxes and the two end pieces. In either orientation the result is at most
+\[
+      C(d\lambda_j^{(1+1/q)/2}+2D_j)\|V\|_2
+                     \le C'\sqrt{dD_j}\|V\|_2 .
+\]
+Here $L_j\lambda_j^{1+1/q}=O(D_j)$. Missing physical sites cause no cost.
+
+For sites after $b+L_j$, use \eqref{true} with faster speed $w'=\lambda_j^{-1/q}/4$ from the original cut. For large $j$ we have $T\ge(w')^{40}$. The new terminal mark lies before $b+L_j$. The faster mark can pass a projection position. In that case the bound at fixed tilt for $P_y$ before the mark follows from $\suf_y(P_y Z')\le C\|Z'\|_2$ and comparison to a later cut. For the latter, split the Gibbs state at that cut at bounded power cost, then discard the intervening register by Schatten interpolation between the Hilbert norm and the half-power order bound, as in \cite[Sec.~4]{v31}. The bound for $Q_y$ follows by subtraction. At zero tilt each projection or complement is contractive, so interpolation again costs $\exp(C\zeta_{w'})$ for the small tilt used in \eqref{true}. The fixed-tilt bounds hold on each orientation. Thus \eqref{true} still applies and gives $C T (w')^{-q}=O(D_j)$, which supplies the magnetic norm on the remaining interval. Combine the two parts by Cauchy--Schwarz. Nonsurvivors are handled as in Section 2. Since $D_j\to\infty$, the fixed $w$ terminal rotation correction also fits. This proves the required input to \eqref{base}.
+
+Now use $\eta_j=\sqrt{\lambda_j/w}$, $m(T)=KT\lambda_j$ and \eqref{refined} with these parameters. In \eqref{radius} start the intermediate range at a sufficiently large fixed $J_0$, keeping one transition level. The sole change in \eqref{children} at two consecutive intermediate heights is the extra factor
+\[
+      \eta_{j-1}/\eta_j=1+O_\epsilon(1/j)
+\]
+on $H(u')$. The newly recorded mark still uses the \emph{parent} threshold. At the first intermediate height the preceding child has no background term, so the old formal bound remains available. For large $j$,
+\[
+ \rz^{1/4}\ge c_w \lambda_j^{1/8}
+        =c_w n^{-1/4}(1+\log n)^{-(1+\epsilon)/4}
+        \gg 1/j .
+\]
+Consequently the extra amount on each $H(1)$ is at most $G r_0/100$ with $r_0=\rz^{1/4}$, absorbed in the saving $(2^{1/4}-1)G r_0/2$ per child. The pointwise bounds for the one-cut case also persist. For $H(31/32)$ the ratio to $Y$ is at most $32/31$ times $(2-r_0)/[2(2-r_0)]=16/31$, since $2(31/32)>1$. For $H(1/32)$ the margin before the extra factor is at least $8G$ prior to the fresh term. The static and additive comparisons use $\rz^{-3/4}=o(\sqrt T)$ and $G\ge C_1\eta_j/w\gg T^{-1}$, respectively. The ordinary large-gap comparison now needs $A\sqrt K\sqrt{\lambda_j}\,w^{-3/2}\le\tinyc$, valid on increasing $J_0$. For the finite initial heights use the stationary estimate with large fixed $K$ and the initial radii of Section 4. None of these choices requires $w$ to grow with the physical distance.
+
+Finally $\sum_{j\ge J_0}\eta_j<\infty$. Therefore \eqref{sum} gives a uniform bound on $R_n/2^n$. The root argument proves the conditional assertion.
+\end{proof}
+
+The box test of \cite[Thm.~1]{v18} used length of order $T/n^4$ and a normalized second moment of order $n^{-8}$ inside a strip of order $Tn^4$. Here the allowed normalized second moment is of order
+$n^{-2-2/q}(1+\log n)^{-(2+2\epsilon)(1+1/q)}$ on larger boxes in a shorter strip. For $q$ near three the power on $n$ approaches $8/3$ from above. The old box condition implies this one by subdivision into old boxes, bounding the two incomplete ends by their lengths. Indeed the new normalized first norm is then $O(n^{-4}+n^{-4}/\lambda_j)$, which is $O(\lambda_j^{(1+1/q)/2})$ for fixed $q>1$.
+
+\sect{10. Other routes and the limiting power}
+
+\paragraph{Two distinct optimizations.}
+The old transfer rule and \eqref{rule} use the same uniform entropy estimate. Changing its free exponent alone could not produce the new result. In the delayed-filter proof the excess of the transport exponent $\nu$ over $1/3$ contracts by a factor $3/4$ at each iteration. Its constants and the required scales depend on the number of iterations. Even infinitely many formal exponent substitutions in the old transfer would give only
+\[
+       \lim_{\nu\downarrow 1/3}\frac{3\nu}{1+3\nu}=\frac12 .
+\]
+Our two sender terms change the transfer itself to $2\nu/(1+3\nu)$, which tends to $1/3$. This still leaves the fresh charge $G$ at every intermediate height. In fact the radius chosen in \eqref{radius} spends $D_0\eta$ per such height. At fixed $w$ and constant $\lambda$ the sum of those chosen increments diverges with the cap. This is a property of this proof, not a lower bound on the propagation speed of the model.
+
+\paragraph{What a shared trajectory controls.}
+Equation \eqref{tree} lets one charge each discarded sender strip once on either sequence of outcomes using \cite[Eq.~(43)]{v31}. This gives a budget in expectation for a sequence of disjoint advances. Our use of \eqref{separate} is different. It allows repeated use of a site but lowers its weight once the slower cut passes it. In particular it applies to the static correction of an incompatible projection only through the old list. The refreshed estimate is used on the propagating branches. The fresh contribution could still be large on successive scales. A bound on expected entropy alone does not give the uniform postselection estimate of \eqref{test}. For example, a normalized child with probability $p$ may carry a conditional cost of order $1/p$ without violating a bounded expectation. The survival test includes probabilities as low as $T^{-40}$. The product-state example in \cite[Sec.~8]{v31} also rules out an argument based only on the impossibility of simultaneous magnetization on nested intervals. Its initial condition is outside the thermal mark test.
+
+\paragraph{Near-zero frequencies.}
+The independent current and spectral consequences of \cite[Eqs.~(50)--(53)]{v31} remain available. For clarity, on a narrow energy band and a long strip as specified there, with $d$ the conditional entropy cost per site and $G_0$ its resolution parameter, the averaged signed current obeys
+\[
+       |\av_z j_z|\le C_\nu(d^{1/(1+\nu)}+G_0^{-4}).
+\]
+The compact average of the imaginary part of the crossing amplitude has upper bound $C_\nu(d^{1/(1+\nu)}+G_0^{-4})/a_0$ at threshold width $a_0$. The target $O(G_0^{-3}/a_0)$ is still open. These tests use the entropy estimate, so changing the physical transfer does not automatically change their exponents.
+
+\paragraph{One-sided counts.}
+With the multiplicity law, grid size $n_{\rm en}$, normalized compressed energy difference $Y_{\rm en}$ and lower cutoff of \cite[Sec.~9]{v31}, the bounds remain
+\[
+ \Pr(|Y_{\rm en}|\ge u)\le\exp(-c n_{\rm en}u^{2+2\nu}),\qquad
+ \Pr(Y_{\rm en}\ge u)\le\exp(-c n_{\rm en}u^{1+\nu}).
+\]
+The second bound requires the tensor approximation of \cite[Eq.~(41)]{v28}. Its exponent can approach $4/3$ from above. Neither the approximation nor the frequency target is used for Theorem~\ref{main}. In particular taking the new physical exponent as a new transport input would be invalid.
+
+\sect{11. Verification and scope}
+
+\paragraph{Tests.}
+The accompanying script gives 1,096 rows in four tables.
+\begin{itemize}
+ \item In 144 tests we construct the dressed projections from the thermal transport equation of \cite[Sec.~2]{v14}, with the inverse five-halves power and either saturated Ising bonds or a mixture of two Pauli products. On chains of four and five sites, the sequential mass error in \eqref{tree} is below $5.8\cdot10^{-15}$, and the error in the complex cancellation of \eqref{gram} is below $1.4\cdot10^{-15}$. The real part of the accepted-channel cross term is positive in 124 cases and negative in 20. Both signs occur in each model. The static correction exceeds $0.1097$ in norm. Replacing the dressed projections by exactly nested ones would miss this effect.
+ \item A separate two-dimensional calculation tests 72 pairs of angles and signs. With the constructive sign the angular bound is attained to roundoff. Adding only squared norms underestimates the output on every constructive pair.
+ \item The 160 radius checks sum the increments through the transition and the cap, with up to 4,000 levels before the geometric tail. The balancing exponent is checked with rational arithmetic. The row $q=3$ tests the algebra only. It is not a transport input.
+ \item The 720 scalar checks use 170 decimal digits before rounding the recorded results. They cover both sides of the branch change in Sections 5 and 6, extreme ratios of the surplus to $wT$, and zero or nonzero earlier-group costs. The margin column uses the slack in \eqref{gain} after the short product in units $\theta z$ in the small case, and the fractional saving relative to $\Phi(z)$ in the one-cut case.
+\end{itemize}
+
+\paragraph{Limits.}
+The 27 added Lean statements cover parts of the split algebra, the Gram and scalar comparisons, power checks and the transfer exponent. The combined audit contains 871 auxiliary statements. The analytical induction, the inputs from the preceding notes and the full problem are outside this audit. The finite tests do not establish uniform estimates. In particular Theorem~\ref{conditional} does not prove \eqref{test}. A linear time window remains open in both cases of Theorem~\ref{main}.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{v14} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f81a766ac3bf6c7457a46aa292608c150c7fef7b/research/v14/output/pdf/suffix-moments-v14.pdf}{\emph{Thermal moments on subintervals and propagation in a spin chain}}, research note 14.
+\bibitem{v15} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/34995c8cbf43ea9acb771ccdf990696eb901c502/research/v15/output/pdf/moving-cuts-v15.pdf}{\emph{Optimal growth of thermal moments at a moving cut}}, research note 15.
+\bibitem{v18} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/829c6291bd99cc1fb20b0f81295ec782160475e8/research/v18/output/pdf/critical-magnetization-v18.pdf}{\emph{A magnetization test at exponent $5/2$ and removal of late projections}}, research note 18.
+\bibitem{v24} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/5dc97c6100ab53e2121c561203278655aee86073/research/v24/output/pdf/moving-cuts-v24.pdf}{\emph{Conditional entropy along a moving cut}}, research note 24.
+\bibitem{v28} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/444b9ee8131307556ec37b21e01476476da118d5/research/v28/output/pdf/entropy-current-v28.pdf}{\emph{Entropy currents and thermal propagation at the inverse five-halves power}}, research note 28.
+\bibitem{v31} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/0f9b8f85176140aa6c34eb6e875eee1ba6aca227/research/v31/output/pdf/delayed-transport-v31.pdf}{\emph{Delayed filters in thermal propagation}}, research note 31.
+\end{thebibliography}
+\end{document}

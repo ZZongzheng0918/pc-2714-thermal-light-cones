@@ -132,3 +132,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Delayed transport, 20 December 2026
 
 [Twenty-four auxiliary statements](../formal/src/Delay31.lean.inc) include a variance absorption inequality, telescoping of a common budget, and the strict power comparisons for the transport step. The Lean 4.35.0 audit with Mathlib covers 844 named auxiliary results. The analytic arguments of [note 31](../research/v31/README.md) and the physical induction are outside this audit. The registered theorem remains open.
+
+## Midpoint tests, 20 December 2026
+
+[Twenty-seven auxiliary statements](../formal/src/Sender32.lean.inc) check parts of the orthogonal branch algebra, interference bounds, the relative sizes of the two sender terms and the new transfer exponent. The combined audit in Lean 4.35.0 with Mathlib includes 871 named statements. The physical induction in [note 32](../research/v32/README.md) is analytic. The registered theorem remains open.

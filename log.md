@@ -117,3 +117,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## Delayed filters in thermal propagation, 20 December 2026
 
 [Note 31](research/v31/output/pdf/delayed-transport-v31.pdf) transports selected inputs under the true dynamics. It uses a variance estimate for a small positive power and a common decomposition of the input and its coherent remainder. The resulting physical bound holds for every loss power above one half in the saturated model. The [guide](research/v31/ProofGuide.md) explains the successive magnetic budget, the nested-interval example and the remaining sum. Four [tables](research/v31/records) give 258 finite checks. The full linear window remains open.
+
+## Separating old senders in thermal propagation, 20 December 2026
+
+[Note 32](research/v32/output/pdf/separated-senders-v32.pdf) uses the extra distance between a midpoint and a moving cut to reduce the charge for repeating a sending region. The resulting time divisor power at exponent $5/2$ is $1/2$ for general two-site interactions and every power above $1/3$ in the saturated Ising chain. The [guide](research/v32/ProofGuide.md) gives the remaining conditional magnetic test and its relation to the common entropy budget. Four [tables](research/v32/records) contain 1,096 finite checks. Constant speed remains open.
