@@ -39,7 +39,7 @@ for part in build.PARTS:
             names.append(".".join(ns+[name]))
     if ns:
         raise ValueError(part)
-if len(names)!=871 or len(set(names))!=871:
+if len(names)!=900 or len(set(names))!=900:
     raise ValueError("Theorem count mismatch")
 build.audit_log((root.parents[1]/"formal"/"records"/"lean.txt").read_text(encoding="utf8"),names)
 if a.challenge:

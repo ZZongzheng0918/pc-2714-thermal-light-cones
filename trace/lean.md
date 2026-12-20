@@ -136,3 +136,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Midpoint tests, 20 December 2026
 
 [Twenty-seven auxiliary statements](../formal/src/Sender32.lean.inc) check parts of the orthogonal branch algebra, interference bounds, the relative sizes of the two sender terms and the new transfer exponent. The combined audit in Lean 4.35.0 with Mathlib includes 871 named statements. The physical induction in [note 32](../research/v32/README.md) is analytic. The registered theorem remains open.
+
+## Conditional windows, 20 December 2026
+
+[Twenty-nine auxiliary statements](../formal/src/Windows33.lean.inc) verify finite sums, signed selection algebra and power estimates. The combined Lean 4.35.0 audit with Mathlib includes 900 named statements. The entropy transport proof in [note 33](../research/v33/README.md) is analytic. The registered theorem remains open.

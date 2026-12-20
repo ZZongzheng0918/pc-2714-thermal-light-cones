@@ -121,3 +121,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## Separating old senders in thermal propagation, 20 December 2026
 
 [Note 32](research/v32/output/pdf/separated-senders-v32.pdf) uses the extra distance between a midpoint and a moving cut to reduce the charge for repeating a sending region. The resulting time divisor power at exponent $5/2$ is $1/2$ for general two-site interactions and every power above $1/3$ in the saturated Ising chain. The [guide](research/v32/ProofGuide.md) gives the remaining conditional magnetic test and its relation to the common entropy budget. Four [tables](research/v32/records) contain 1,096 finite checks. Constant speed remains open.
+
+## Thermal transport with conditional windows, 20 December 2026
+
+[Note 33](research/v33/output/pdf/conditional-windows-v33.pdf) combines the basis-by-basis block construction from [Denis Titov's work](https://github.com/OpenRSI-Foundation/physics-commons/issues/851) with estimates for noncommuting currents, an information-dependent scale and fixed-power transport across a delay. At exponent $5/2$ the analytical draft gives every time divisor power above $3/10$ for general two-site interactions. The [guide](research/v33/ProofGuide.md) distinguishes this estimate from the open conditional window bound. Four [tables](research/v33/records) contain 2,706 finite checks. Constant speed remains open.
