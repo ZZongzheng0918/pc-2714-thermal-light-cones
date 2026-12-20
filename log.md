@@ -113,3 +113,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## Thermal localization by clipping magnetic tails, 20 December 2026
 
 [Note 30](research/v30/output/pdf/magnetic-localization-v30.pdf) separates the localization needed for a boundary differential from a bound on all inputs. Clipping the high magnetic tail in that comparison and treating the deleted interactions and moving filter on a common phase ensemble gives a physical threshold of $3(\sqrt{17}-1)/(5+3\sqrt{17})$ in the saturated model. The [proof guide](research/v30/ProofGuide.md) describes the sign test, spectral hypotheses and remaining loss. The [tables](research/v30/records) contain 278 finite checks. The fixed-speed estimate remains open.
+
+## Delayed filters in thermal propagation, 20 December 2026
+
+[Note 31](research/v31/output/pdf/delayed-transport-v31.pdf) transports selected inputs under the true dynamics. It uses a variance estimate for a small positive power and a common decomposition of the input and its coherent remainder. The resulting physical bound holds for every loss power above one half in the saturated model. The [guide](research/v31/ProofGuide.md) explains the successive magnetic budget, the nested-interval example and the remaining sum. Four [tables](research/v31/records) give 258 finite checks. The full linear window remains open.

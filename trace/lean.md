@@ -128,3 +128,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Magnetic localization, 20 December 2026
 
 [Twenty-four auxiliary statements](../formal/src/Clip30.lean.inc) include the noncommutative reordering, scalar spectral clipping, a summed outer-window estimate, the new contraction and the physical example. Lean 4.35.0 with Mathlib checked 820 named statements. The restricted-vector localization, entropy differential and operator induction in [note 30](../research/v30/README.md) still require independent review. The registered theorem remains open.
+
+## Delayed transport, 20 December 2026
+
+[Twenty-four auxiliary statements](../formal/src/Delay31.lean.inc) include a variance absorption inequality, telescoping of a common budget, and the strict power comparisons for the transport step. The Lean 4.35.0 audit with Mathlib covers 844 named auxiliary results. The analytic arguments of [note 31](../research/v31/README.md) and the physical induction are outside this audit. The registered theorem remains open.
