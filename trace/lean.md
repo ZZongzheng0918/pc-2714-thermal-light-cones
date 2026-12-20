@@ -116,3 +116,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Fixed perturbations, 20 December 2026
 
 [Twenty-four auxiliary statements](../formal/src/Shell27.lean.inc) address compression, rounding, the high power, scalar entropy bounds, the distance series and summation under given charge bounds. Lean 4.35.0 checked all 746 statements with Mathlib. The interval selection and the analytical operator arguments in the [paper](../research/v27/README.md) still require mathematical review. The registered theorem remains open.
+
+## Entropy currents, 20 December 2026
+
+[Twenty auxiliary statements](../formal/src/Flow28.lean.inc) address modular phases, a truncated block moment, the scalar current identity, drift, the threshold integral, the spectral cost and power balance. Lean 4.35.0 with Mathlib checked all 766 named statements. The operator arguments and the application of the physical induction in [note 28](../research/v28/README.md) require independent mathematical review. The registered theorem remains open.
