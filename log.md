@@ -109,3 +109,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## Thermal propagation from filtered entropy gains, 20 December 2026
 
 [Note 29](research/v29/output/pdf/filtered-transport-v29.pdf) estimates a signed perturbation of the spatially averaged gain. A broad filter moves with the trajectory and a narrower one resolves the instantaneous differential. Splitting the time interval and controlling the differential of the moving filter lowers the first threshold $1-1/\sqrt7$ to $3/5$ in the homogeneous model, improving $2/3$. The [proof guide](research/v29/ProofGuide.md) describes the assumptions behind the spectral counts and the bandwidth cost of the new compact average. The [four tables](research/v29/records) contain 196 finite checks. The linear window is still open.
+
+## Thermal localization by clipping magnetic tails, 20 December 2026
+
+[Note 30](research/v30/output/pdf/magnetic-localization-v30.pdf) separates the localization needed for a boundary differential from a bound on all inputs. Clipping the high magnetic tail in that comparison and treating the deleted interactions and moving filter on a common phase ensemble gives a physical threshold of $3(\sqrt{17}-1)/(5+3\sqrt{17})$ in the saturated model. The [proof guide](research/v30/ProofGuide.md) describes the sign test, spectral hypotheses and remaining loss. The [tables](research/v30/records) contain 278 finite checks. The fixed-speed estimate remains open.

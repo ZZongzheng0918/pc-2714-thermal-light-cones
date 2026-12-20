@@ -124,3 +124,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Filtered entropy gains, 20 December 2026
 
 [Thirty auxiliary statements](../formal/src/Filter29.lean.inc) include window budgets, recovery from a signed combination, both transport contractions, a two-time identity, power margins and the physical exponents. Lean 4.35.0 with Mathlib checked all 796 named statements. The mixed-state, spatial-average and operator-growth arguments of [note 29](../research/v29/README.md) need independent review. The registered theorem remains open.
+
+## Magnetic localization, 20 December 2026
+
+[Twenty-four auxiliary statements](../formal/src/Clip30.lean.inc) include the noncommutative reordering, scalar spectral clipping, a summed outer-window estimate, the new contraction and the physical example. Lean 4.35.0 with Mathlib checked 820 named statements. The restricted-vector localization, entropy differential and operator induction in [note 30](../research/v30/README.md) still require independent review. The registered theorem remains open.

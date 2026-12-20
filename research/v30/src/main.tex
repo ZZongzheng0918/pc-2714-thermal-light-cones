@@ -1,0 +1,832 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Thermal localization by clipping magnetic tails},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{16pt}\phantomsection\addcontentsline{toc}{section}{#1}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 20 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Magnetic localization}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000\raggedbottom\linespread{1.12}
+
+\newcommand{\wt}[1]{\langle #1\rangle}
+\newcommand{\h}[1]{\lVert #1\rVert_\rho}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sg}{\sigma}
+
+\newcommand{\Cs}{\mathcal C}
+\newcommand{\Ls}{\mathcal D}
+\newcommand{\pol}{\mathrm{pol}}
+\newcommand{\plus}{\boldsymbol{+}}
+\newcommand{\minus}{\boldsymbol{-}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Nq}{\mathcal N}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Frob}{\mathrm{HS}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SC}{\mathcal C}
+\newcommand{\Ncal}{\mathcal N}
+\newcommand{\var}{\vartheta}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\cut}{\mathsf{P}}
+\newcommand{\pa}{\mathsf Z}
+\newcommand{\px}{\mathsf X}
+\newcommand{\bR}{\mathcal R}
+\newcommand{\bD}{\mathcal D}
+\newcommand{\xH}{\mathsf H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\hh}[1]{\lvert #1\rvert_2}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ddotX}{\mathcal X''}
+\newcommand{\J}{\mathcal J}
+\newcommand{\bbE}{\mathbb E}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\LL}{\log(\e+r)}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\suf}{\mathcal M}
+\newcommand{\bud}{\mathcal E}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\ecrit}{b_*}
+\newcommand{\Mix}{\mathcal F}
+\newcommand{\avI}{\mathop{\mathrm{av}}}
+
+\newcommand{\de}{d_q}
+\newcommand{\Ralg}{\mathfrak R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Mtil}{\widetilde{\mathcal M}}
+\newcommand{\vk}{\kappa}
+\newcommand{\bc}{b_{\rm c}}
+
+\newcommand{\py}{\mathsf Y}
+\newcommand{\Ent}{\mathsf D}
+\newcommand{\vv}{\mathsf V}
+\newcommand{\qlo}{q_{\rm min}}
+\newcommand{\qhi}{q_{\rm max}}
+\newcommand{\muq}{\mathfrak m}
+\newcommand{\lam}{\lambda}
+
+\newcommand{\Dband}{\mathfrak D}
+\newcommand{\med}{\mathfrak m}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\avg}[1]{\langle #1\rangle}
+
+\newcommand{\zI}{M_I}
+\newcommand{\tc}{t_*}
+\newcommand{\wth}{\Lambda}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\Lop}{\mathsf L}
+\newcommand{\Rop}{\mathsf R}
+\newcommand{\dsp}{\mathop{\rm dist}}
+
+\usepackage{mathrsfs}
+\newcommand{\lc}{\lesssim_{\log}}
+\newcommand{\aG}{\overline G}
+\newcommand{\bE}{\mathcal E}
+\newcommand{\bA}{\mathcal A}
+\newcommand{\bK}{\mathcal K}
+\newcommand{\bY}{\mathcal Y}
+\newcommand{\Vh}{V_{\rm in}}
+\newcommand{\dr}{\partial}
+\newcommand{\pk}{\mathsf p}
+\newcommand{\gs}{\gamma_*}
+\newcommand{\DD}{\mathscr D}
+\newcommand{\Ve}{V_{\rm far}}
+\newcommand{\ut}{\widetilde U}
+\newcommand{\wtH}{\widetilde H}
+\newcommand{\vstar}{\nu_\star}
+\newcommand{\pstar}{\kappa_\star}
+\newcommand{\Er}{\mathcal R}
+\begin{document}
+\begin{center}
+{\sffamily\bfseries\color{ink}\Large Thermal localization by clipping magnetic tails}\\[8pt]
+{\sffamily\color{teal}A common perturbation of the moving entropy at exponent $5/2$}\\[9pt]
+Zongzheng Zhang \quad Tsinghua University\\[3pt]
+{\small PC-2714 \enspace$\cdot$\enspace Research note 30 \enspace$\cdot$\enspace Partial results}
+\end{center}
+
+\paragraph{Abstract.}
+Consider the finite open transverse-field Ising chain with fixed $h,J,\beta>0$ and every bond equal to $J|i-j|^{-5/2}$. We obtain polynomial decay of the symmetrically Gibbs-weighted single-site commutator for
+\[
+  |t|\le c r/(1+\log\log(\e+r))^\kappa,\qquad
+  \kappa>\frac{3(\sqrt{17}-1)}{5+3\sqrt{17}}=0.539417\ldots .
+\]
+In particular $0.54$ is admissible, improving the previous threshold $3/5$. The result does not use a tensor approximation. The constant-speed window remains open.
+
+The key step concerns where the finite-range argument is used. We need localization on two particular vectors to control a derivative. We alter the dynamics only in this comparison. On each dyadic pair of blocks we clip the diagonal interaction beyond a magnetic threshold. The induced velocities at scale $\ell$ are bounded, up to subpower factors, by $\min(\sqrt\ell,M/\sqrt\ell)$, where $M$ is the information width of the input. The error is estimated on the original dynamics. A common phase decomposition controls both the deleted interactions and the derivative of the filter, including bonds ending outside the reference box.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lcc@{}}
+\hline
+Estimate & Transport threshold & Time divisor threshold\\
+\hline
+Single-cut estimate \cite{v28} & $2/3$ & $2/3$\\
+Two time intervals \cite{v29} & $1/2$ & $3/5$\\
+Magnetic localization & $(\sqrt{17}-1)/8$ & $0.539417\ldots$\\
+\hline
+\end{tabular}
+\end{center}
+All three lines require strict inequalities. The thresholds refer to powers, with no comparison of finite-size constants. This paper supplements \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/935}{the partial submission}. Sections 3--5 give the localization proof. Sections 6--8 treat the true trajectory. Sections 9--10 give the physical and spectral consequences.
+\newpage
+
+\sect{1. Statement and proof strategy}
+On a finite open interval let
+\begin{equation}\label{ham}
+ H=h\sum_i\px_i+J\sum_{i<j}(j-i)^{-5/2}\pa_i\pa_j,\qquad
+ \gamma=\frac{\e^{-\beta H}}{\tr\e^{-\beta H}},\qquad h,J,\beta>0 .
+\end{equation}
+Here $\px,\py,\pa$ are Pauli matrices. All parameters are fixed. With either sign $\xi=\pm1$ use $\rho_t=\e^{\xi\ii t H}\rho\e^{-\xi\ii t H}$ and allow any finite passive memory $E$. At cut $x$ let $R_x$ be the suffix strictly after $x$, with clipping at the ends. Write $\gamma_I$ for the isolated Gibbs state on $I$. Use
+\begin{align*}
+ D_x(\rho)&=\Ent(\rho_{R_x E}\Vert\gamma_{R_x}\otimes\rho_E),\\
+ d(x,y)&=\Ent(\rho_{R_x E}\Vert\gamma_{(x,y]}\otimes\rho_{R_y E}),\qquad x\le y .
+\end{align*}
+Here $\Ent$ is quantum relative entropy. Since crossing strength is bounded,
+\begin{equation}\label{chain}
+       D_x-D_y=d(x,y)+O(1),\qquad
+       0\le d(x,y)\le C(1+y-x).
+\end{equation}
+The first comparison follows by splitting the reference in log norm and the second by the conditional entropy bounds on a finite register.
+
+\begin{theorem}\label{main}
+Set $\vstar=(\sqrt{17}-1)/8$ and $\pstar=3\vstar/(1+3\vstar)$. For $\vstar<\nu<1$, all sufficiently large $s$, integer displacements $l$ and $t\ge0$,
+\begin{align}
+ D_{x+l}(\rho_t)&\le D_x(\rho)+C(1+t/s)
+    &\text{if } l&\ge C(s^{9/4}+t s^\nu),\label{shift}\\
+ D_{x+l}(\rho_t)&\le D_x(\rho)+C(s^3+t/s)
+    &\text{if } l&\ge C t s^\nu .\label{straight}
+\end{align}
+For single-site contractions $A_x,B_y$ at distance $r\ge2$ and every $\kappa>\pstar$ there exist $c,C,\delta>0$ such that
+\begin{equation}\label{comm}
+ \HS{\gamma^{1/4}[\e^{\ii tH}A_x\e^{-\ii tH},B_y]\gamma^{1/4}}
+ \le C r^{-\delta},\qquad
+ |t|\le c r/(1+\log\log(\e+r))^\kappa .
+\end{equation}
+Constants may depend on the fixed parameters and strict powers, uniformly in volume and memory dimension.
+\end{theorem}
+
+Write $\cT(a)$ for the first two estimates including the auxiliary family described below. Theorem 6 of \cite{v29} supplies $\cT(0.51)$. The new step is
+\begin{equation}\label{step}
+ \cT(a)\Longrightarrow\cT(\nu),\qquad
+ F(a)=\frac{1+2a}{3+4a}<\nu<a,\qquad \vstar<a\le0.51 .
+\end{equation}
+The positive fixed point solves $4a^2+a-1=0$. For $a\ge\vstar$,
+\[
+ F(a)-\vstar=\frac{2(a-\vstar)}{(3+4a)(3+4\vstar)}
+                       \le (a-\vstar)/10 .
+\]
+Taking the midpoint of $F(a)$ and $a$ therefore contracts the excess by a factor at most $11/20$. Each desired exponent needs only finitely many iterations. Larger exponents are immediate.
+
+\paragraph{Auxiliary family.}
+Use the finite-depth family of \cite[Sec.~1]{v29}. One may fold once by pairing sites equidistant from a cut in outside-to-inside order. Each position has at most two spins. On the chosen line allow restriction to intervals, a fixed number of splits, and deletion of pairs whose grid blocks are neither equal nor adjacent, with bounded total removed strength per grid operation in the active region. Earlier grids are inherited. Each iteration requires only a bounded number of additional operations in its use of the preceding estimate. The depth is fixed in advance. The dyadic decomposition below introduces no grids in the induction hypothesis. It is used solely for comparison of particular rotations.
+
+\paragraph{What has to change.}
+The previous localization estimate required $b\gg s\sqrt L$ for a box of radius comparable to $b$ and interaction range of order $L$. Bounded total deleted strength required $bL^{-3/2}=O(1)$. Together these forced $b$ at least of order $s^{3/2}$. A joint calculation of the two differentials alone would leave this obstruction. We will retain a large $L$ and replace $\sqrt L$ in the long-time localization test by $\sqrt M$, where $M\ll L$. The filter defining $M$ is part of the true potential. Clipping the magnetic interaction is only an auxiliary construction for the boundary proof.
+
+\sect{2. Box, scales and input hypotheses}
+
+Fix $a,\nu$ as in \eqref{step}. Choose
+\begin{align}
+ F(a)<v<\min(\nu,0.41),\qquad
+ 0<e_0<\frac1{100}\min\{v-0.39,\,(3+4a)v-(1+2a)\}.\label{choose}
+\end{align}
+This is possible since $F(0.51)<0.401$. For large $s$ put
+\begin{align}
+ &L=2^{\lceil(6/5)\log_2 s\rceil},\quad b=L\lceil s^{1+v}/L\rceil,\quad k=b/L,
+     \quad N=s^{1.01},\quad M=s^{2v-e_0},\notag\\
+ &T=s^{3/8},\qquad h_0=s^{1/100},\qquad
+   r_1=2-4v+3e_0,\qquad R=s^{r_1},\qquad P_0=s^{1-r_1}.
+ \label{scales}
+\end{align}
+In particular $0.39<v<0.41$, $0.36<r_1<0.45$, $s^{0.78}<M<s^{0.82}$. We use $\lc$ to allow a fixed power of $1+\log s$ and $s^{o(1)}$ for subpower factors. All power comparisons used to absorb losses have strict slack.
+
+Take a grid of $L$ positions per block. For each center $x$ let $P$ and $P^+$ have radii $4b$ and $16b$, aligned with this grid centered at $x$. Clip at physical ends. Write $\av_z$ for the average over the $2b$ consecutive cuts $x-b\le z<x+b$. Let $H^0$ keep the field and only equal- or adjacent-block interactions on $P$. Let $H_+$ consist of $H^0$ plus the isolated Hamiltonians on the two wings of $P^+$, with no bonds between these three parts. Put
+\[
+ U_u=\e^{\xi\ii uH^0},\quad \gs=\e^{-\beta H_+}/\tr\e^{-\beta H_+},\quad
+ E_x(l)=1+d(x-l,x+l),\quad \mathcal B=E_x(16b)+\log s .
+\]
+The deleted strength within $P^+$ is $O(1+bL^{-3/2})=O(1)$. The extra operations are therefore allowed in $\cT(a)$.
+
+\paragraph{Fixed references on a true segment.}
+Purify the true trajectory on any segment of length at most $s^8$. Use the interaction picture of the isolated external systems, writing $F$ for the right exterior with the memory, $C$ for the left exterior with the purifier. Then $\dot\Psi=\xi\ii H(t)\Psi$ with $H(t)-H_+$ of bounded total product strength. The original suffix current always uses the true reference. Write
+\[
+ \Gamma=\gs\otimes\sigma_F,\qquad
+ X=-\log\gs-\log\sigma_F+\log\sigma_C,\qquad \Phi_t=\e^{\ii t X},
+\]
+with tensor identities suppressed. On rectangular matrices the rows are $P^+F$ and the columns are $C$, with the transposed density on the column index. For a unit vector $B$ let $\DD(B)=\Ent(\rho_{P^+F}^B\Vert\Gamma)$.
+
+We use the references of \cite[Lemma 2 and Sec.~3]{v29}. They are faithful and fixed in this picture over the segment. Both exterior marginals of $\Psi$ are dominated by their respective references times $s^{O(1)}$. For a rotated exterior Pauli $Q_j(t)$ at distance $j$ the norms after conjugating by either half power of its reference are at most $s^{O(1)}(1+j)$. The construction majorizes the trajectory marginal using the initial vector and the integral of the squared time derivative, then closes the reference under a summable mixture of the exterior actions. It uses bounded incident strength and $\|H(t)\|=O(b+1)$. In particular
+\begin{equation}\label{label}
+ \DD(\Psi)+\langle\Psi,|X|\Psi\rangle\le C\mathcal B,\qquad
+ \|\ad_X^j H(t)\|\lc 1\quad (j\ge1\text{ fixed}).
+\end{equation}
+The first bound uses purity, exterior domination and $\|H_{P^+}-H_+\|=O(1)$. For the second, conjugate each crossing product by $\exp(zX)$ on a circle of radius $c/\log(s(2+l))$ for diameter $l$. The small Gibbs powers are bounded by local imaginary-time expansion and the two exterior factors by interpolation. Sum Cauchy's estimates against $O(l^{-3/2})$ per distance. This also applies to any part of $H(t)-H_+$.
+
+\paragraph{Filters.}
+Fix a real smooth $g$ supported in $[-1/4,1/4]$ of $L^2$ norm one. Its autocorrelation $f$ is even, compactly supported, satisfies $f(0)=1$, and has representation $f(\lambda)=\int\e^{\ii w\lambda}\dd p(w)$ for a rapidly decaying probability density. Put
+\[
+             A_D=f(X/D)\Psi,\qquad B_D=f'(X/D)\Psi,\qquad D=M,N .
+\]
+By \cite[Secs.~3--5]{v29},
+\begin{align}
+ \|A_D\|_2&\le1,\qquad
+ \|A_D-\Psi\|_2^2+1-\|A_D\|_2^2+\|B_D\|_2^2\le C\mathcal B/D,\notag\\
+ \|A_D\|_2^2\DD(A_D/\|A_D\|_2)&\le C\mathcal B,\qquad
+        A_D A_D^*\preceq s^{C}\e^{C D}\Gamma .
+ \label{filtered}
+\end{align}
+Zero vectors contribute zero. The last inequality follows by writing $\Gamma^{-1/2}A_D$ as the Schur multiplier with symbol $\e^{x'/2}f(x'/D)$ on $\Psi\sigma_C^{-1/2}$. Fourier inversion costs $s^C\e^{CD}$ using two integrations by parts. The same proof works on a smaller label interval for smooth multipliers with polynomial derivative bounds. No lower bound on the smallest marginal eigenvalue enters.
+
+\sect{3. Localization on a class of input vectors}
+
+Fix an observed cut $z$. Let $H_{\rm sp}^0$ be $H^0$ with its crossings at $z$ removed and set
+\[
+ S_u=\e^{\xi\ii u H_{\rm sp}^0},\qquad W_u=S_u^* U_u .
+\]
+For fixed small $q>0$ and $k_q^{-1}=1/2-q$ let
+\[
+             \mathcal N_q(B)=\|\Gamma^{-q}B\|_{k_q}.
+\]
+The index denotes a Schatten norm on the rectangular matrices of Section 2. Each product acting separately on rows and columns costs the product of the appropriate multiplier norms.
+
+\begin{proposition}\label{loc}
+Fix any $C_1>0$ and sufficiently small $q>0$, and consider all vectors with
+\begin{equation}\label{class}
+              \|B\|_2\le C_1,\qquad \mathcal N_q(B)\le\e^{C_1 M}.
+\end{equation}
+For each $0\le u\le s$ there is one unitary $W_{u,\rm loc}$ supported within distance $b$ of $z$ such that
+\[
+       \|(W_u-W_{u,\rm loc})B\|_2\le C_A s^{-A}
+                       \quad\text{for every fixed }A>0 .
+\]
+The same unitary works for all such vectors. For $0\le u\le T$ the comparison holds on the entire Hilbert unit ball with a possibly different local unitary.
+\end{proposition}
+
+We give the proof in this section and the next. The order estimate in \eqref{filtered} implies \eqref{class} for $A_M$ by interpolation of $\Gamma^{-z}A_M$ between the Hilbert norm and the half-power operator norm. The class also contains $Q A_M$ with a larger fixed $C_1$ for any product $Q$ of a bounded number of single spins in $P^+$. Indeed $\|\Gamma^{-q}Q\Gamma^q\|\le C$ by the short imaginary-time estimate. At order $j$ in the commutator expansion the support increases by at most $j$, and the incident sum out of any site is bounded. This gives a convergent geometric majorant at sufficiently small $q$.
+
+\paragraph{Why Gibbs tails can be used on a path.}
+The norm $\mathcal N_q$ is invariant under $U_u$. It increases by at most a constant factor under $S_u$ or its inverse, for arbitrary $u$. To see this, split $\Gamma$ across $z$, without changing the passive factor. For the split reference $\Gamma_{\rm sp}$,
+\begin{equation}\label{power}
+   \|\Gamma^{-q}\Gamma_{\rm sp}^q\|+
+   \|\Gamma_{\rm sp}^{-q}\Gamma^q\|\le C .
+\end{equation}
+The crossings have bounded total strength. Integrating the product of the exponentials and using the preceding short-time bound on each crossing product proves \eqref{power}, including the bounded ratio of normalization factors. Since $S_u$ commutes with $\Gamma_{\rm sp}$ this proves the assertion. Thus a bounded number of such rotations is harmless.
+
+For any projection $P_1$ on the physical row, Schatten H\"older gives
+\begin{equation}\label{rare}
+     \|P_1 B\|_2\le (\tr\Gamma P_1)^q\mathcal N_q(B).
+\end{equation}
+Indeed $\|P_1\Gamma^q\|_{1/q}\le(\tr\Gamma P_1)^q$ by scalar Jensen on the eigenbasis of the compression of $\Gamma^{2q}$ to the range of $P_1$. We will apply this with probabilities smaller than $\exp(-C_2 M)$ for $q C_2>C_1+1$.
+
+\paragraph{Dyadic interaction rectangles.}
+Decompose $H^0$ and $H_{\rm sp}^0$ on aligned dyadic scales. Keep the on-site and nearest-position terms separately. For each $\ell=1,2,4,\ldots,L/2$ take pairs of $\ell$-blocks that are neither equal nor adjacent, but whose parent blocks are equal or adjacent. Their index distances are two or three. Each retained non-neighbor pair of positions occurs exactly once by taking the last scale where they are non-neighbors. Inherited grids, splits, the cut at $z$ and the arms in folded order require only bounded subdivision on one such pair. In detail a previous grid much smaller than $\ell$ deletes all the pairs. Otherwise it has only a bounded number of boundaries inside either block. Split both blocks there. Also split at $z$ so that removal of all crossing rectangles gives the split Hamiltonian.
+
+Write $V_{IJ}$ for such a diagonal interaction on two subintervals inside the two blocks. Each has diameter at most $4\ell$ in position order. There are $O(1)$ rectangles meeting any one $\ell$-block at this scale. If $m_I,m_J$ are the maximum absolute prefix or suffix spin sums on the respective subintervals in the common $\pa$ basis, then
+\begin{equation}\label{rect}
+     |V_{IJ}|\le C \ell^{-5/2}m_I m_J,\qquad
+     \|V_{IJ}\|\le C\ell^{-1/2}.
+\end{equation}
+For sites measured from the appropriate ends the physical separation is $d+i+j$ with $d\ge\ell$. This holds across arms as well. Use the positive Laplace representation of $(d+i+j)^{-5/2}$ with weight $u^{3/2}/\Gamma(5/2)$, then summation by parts on each exponential. Clipped terminal blocks only reduce the number of available spins.
+
+\paragraph{Magnetic clipping.}
+For a constant $K$ to be chosen, replace each $V_{IJ}$ by the spectral function
+\[
+       \widetilde V_{IJ}=\max(-d_\ell,\min(d_\ell,V_{IJ})),\qquad
+                     d_\ell=K M\ell^{-3/2}.
+\]
+The resulting Hamiltonians are $\wtH^0,\wtH_{\rm sp}^0$. This keeps each rectangle on the same support and preserves Hermiticity. The clipped norm is bounded by
+\begin{equation}\label{shell}
+ C_K\min(\ell^{-1/2},M\ell^{-3/2}).
+\end{equation}
+The discrepancy has support in the spectral projection $P_{IJ}$ where at least one squared spin maximum exceeds $c K M\ell$. Uniformly in the cut and the rectangle,
+\begin{equation}\label{tail}
+             \tr\Gamma P_{IJ}\le C s^C\e^{-c' K M}.
+\end{equation}
+Indeed the isolated interval Gibbs moment $\tr\gamma_I\exp(c(\sum_{i\in I}\pa_i)^2/|I|)\le C$ is the equilibrium input of \cite[Sec.~15]{v23} and \cite[Sec.~3]{v28}. For any tested subinterval, isolating it and restoring the undeleted bonds costs bounded strength, including in folded order by first isolating its physical arm. Use the small-power comparison \eqref{power} and \eqref{rare} on a purification of the Gibbs state, with the comparison reference in place of $\Gamma$. This changes the exponential constant. A union bound over prefixes and suffixes gives \eqref{tail}.
+
+\paragraph{Duhamel on the original trajectories.}
+Choose $K$ large depending on $C_1,q$ and the fixed family. Equations \eqref{rare} and \eqref{tail} show that the norm of every discrepancy on $U_t B$ or $S_t^* U_u B$ is at most $C\e^{-c M}$ for vectors in \eqref{class}. There are only polynomially many terms and the time is at most $s$. With tildes denoting clipped rotations, Duhamel's formula gives
+\begin{align}
+ \|(W_u-\widetilde S_u^*\ut_u)B\|_2
+ &\le \|(U_u-\ut_u)B\|_2+
+       \|(S_u^*-\widetilde S_u^*)U_u B\|_2
+ \le C\e^{-c M} .\label{duhamel}
+\end{align}
+For example the right factor in the second Duhamel integral is $S_t^* U_u B$ and the left factor is a unitary. This orders the comparison so that no Gibbs invariance or imaginary-time estimate for the clipped dynamics is needed.
+
+\sect{4. Propagating the clipped interactions}
+
+We supply the multiscale argument since clipping creates many-spin operators. The scale separation follows the interaction-picture strategy of \cite{tran} as used in \cite[Sec.~4]{v28}. No regularity of the clipping function is required.
+
+\begin{lemma}\label{lr}
+On an interval of length $O(b)$ suppose each dyadic scale $\ell\le L$ consists of terms supported on intervals of length at most $C\ell$, with at most $C$ terms meeting any $\ell$-block. Include bounded site terms and nearest neighbors. Let the term norms at scale $\ell$ be at most $a_\ell$ and suppose $\ell a_\ell\le C V_*$ for $V_*\ge1$. For every contraction on an interval, its rotation for $0\le u\le s$ can be restricted to the same interval enlarged on each side by at most
+\begin{equation}\label{radius}
+                  s^{o(1)}(L+u V_*)
+\end{equation}
+with operator norm error $O_A(s^{-A})$ for every fixed $A$. Here $b,L,V_*$ are polynomial in $s$ and the rotation is by the sum of these terms, with either sign.
+\end{lemma}
+
+\begin{proof}
+First, on blocks with range bounded by a constant in block units and incident norm sum at most $a$ per block, an enlargement of $k'$ blocks has error at most
+\[
+               C b\,\exp(C a u-c k').
+\]
+This holds for time-dependent terms as well. In the usual Duhamel commutator expansion against an exterior contraction, the first sum of intersecting terms costs $O(ba)$, later ones $O(a)$ since a term meets only a bounded number of blocks. A chain reaching the outside has length at least $c k'$ up to a fixed additive constant. Use the time simplex series weighted by the exponential of the chain length. Averaging over exterior unitaries gives the normalized partial trace approximation as a contraction. This proof has no dependence on block Hilbert dimensions.
+
+Set $Q=\log^2 s$ and choose dyadic $D_0$ between $\exp(\sqrt{\log s})$ and twice that number. Group scales into successive batches ending at $l_i=D_0^i$, with the last batch allowed to overshoot $L$. Start with $l_0=1$ and bounded range. There are $m=O(\sqrt{\log s})$ batches. Choose $v_0=C_0D_0^2 V_*$ and $v_i=Q^3 v_{i-1}$. We claim a radius $C_3 Q(l_i+u v_i)$ at stage $i$, with errors bounded by $\exp(-c_3Q)s^{C_4(i+1)}$ for fixed constants. The initial step follows from the bounded-range estimate. Both $v_m/V_*$ and $l_m/L$ are at most $s^{o(1)}$.
+
+For stage $i$, partition time into pieces of length at most $l_i/v_i$. On each piece the preceding radius is at most
+\[
+        C_3 Q l_i (D_0^{-1}+Q^{-3})=o(l_i).
+\]
+Use the interaction picture of the preceding generator on this piece. Each newly added term can therefore be restricted to its interval enlarged by $l_i$ on both sides. Normalized partial trace makes this choice continuous in time with error at most twice the preceding error times the term norm. On $l_i$-blocks the restricted terms have bounded range in block units. Their incident sum per block is at most
+\[
+ C\sum_{l_{i-1}<\ell\le l_i}
+          (1+l_i/\ell)a_\ell
+    \le C' V_* l_i/l_{i-1}^2
+    \le C'' v_i/l_i ,
+\]
+where the sum is dyadic. Consequently the interaction-picture enlargement is at most $C Q$ blocks per piece at error $C b\exp(-c Q)$, in addition to the replacement error. Composing with the preceding rotation costs another $o(l_i)$ sites. The total number of pieces is at most $1+u v_i/l_i$. Constants for the enlargement can be fixed independent of $i$ since the previous radius is $o(l_i)$ on a piece. The number of terms, their total norm and the number of pieces are bounded by fixed powers of $s$. Duhamel replacement and summing over the pieces thus cost at most a fixed polynomial times the previous error plus the new exponential error. This gives the claimed error after increasing $C_4$ and reducing $c_3$ if necessary. Since $m\log s=o(Q)$ the error is superpolynomially small. This proves \eqref{radius}.
+\end{proof}
+
+\begin{proof}[Completion of Proposition~\ref{loc}]
+Use \eqref{shell} and the elementary comparison
+\begin{equation}\label{crossover}
+  \ell \min(\ell^{-1/2},M\ell^{-3/2})
+     =\min(\sqrt\ell,M/\sqrt\ell)\le\sqrt M .
+\end{equation}
+The generator of $\widetilde S_u^*\ut_u$ is the clipped crossing at $z$ rotated by the split clipped dynamics, up to the time sign. All its original terms lie within $O(L)$ of $z$. Lemma~\ref{lr} gives an enlargement at most
+\[
+          s^{o(1)}(L+s\sqrt M)=o(b)
+\]
+because $s\sqrt M=s^{1+v-e_0/2}$. Use a partial trace onto radius $b$ for the generator and solve its unitary equation there. The total norm sum and elapsed time are polynomial, so Duhamel costs $O_A(s^{-A})$. Combine with \eqref{duhamel}. For $u\le T$ apply the lemma directly to the original split generator with $V_*=\sqrt L$. Now $L+T\sqrt L=O(s^{6/5})=o(b)$ with power slack. This proves the short-time assertion.
+\end{proof}
+
+\sect{5. The entropy differential at a box end}
+
+For an input vector $A$ let $G_{z,u}(A)$ denote the change under $U_u$ of the relative entropy on the row consisting of $P^+$ strictly after $z$ together with $F$. The reference is the Gibbs state of the isolated right part of $H_+$ times $\sigma_F$. Multiply the normalized gain by $\|A\|_2^2$, with value zero at zero. Set
+\[
+ G_u=\av_z G_{z,u},\quad \aG_t=t^{-1}\int_0^t G_u\dd u,\qquad
+ \partial_V G_u(A)=\left.\frac{\dd}{\dd\tau}G_u(\e^{\xi\ii\tau V}A)\right|_{\tau=0}.
+\]
+All passive reference contributions cancel in the gains. For a row density $\omega_z$ of the normalized vector and the row reference $\Gamma_z$, set $K_z=\log\omega_z-\log\Gamma_z$ on the vector, with the density log taken on its support. Write
+\[
+       Y_u(A)=\av_z [U_u^* K_z(U_u A)U_u A-K_z(A)A].
+\]
+The differential in direction $B$ is $2\Re\langle Y_u(A),B\rangle$. These formulas hold at deficient rank since the derivative of $r^2\log r^2$ vanishes at zero. For unit vectors we use the bounds from \cite[Eq.~(9)]{v29},
+\begin{align}
+ |G_{z,u}(A)|&\le C\min(u,1+\DD(A)),\notag\\
+ \|Y_u(A)\|_2&\le C\min(1+u,\sqrt{(1+u)(1+\DD(A))}).
+ \label{grad}
+\end{align}
+The same bound holds without averaging the gradient.
+
+\begin{proposition}\label{end}
+For a product $Q$ on a bond between adjacent blocks across either end of $P$,
+\[
+ |\partial_Q G_u(A_M)|=O_A(s^{-A})\quad (0\le u\le s)
+\]
+for every fixed $A>0$. On $\Psi$ and $A_N$ this holds up to $u=T$.
+\end{proposition}
+\begin{proof}
+The gain may equally be computed with $W_u=S_u^* U_u$ since $S_u$ preserves the row entropy and energy. The product $Q$ lies on one side of every observed cut and is disjoint from the radius-$b$ region. Let $B$ denote the input. Proposition~\ref{loc} on $B$ and $Q B$ gives
+\begin{equation}\label{return}
+     \|(W_u Q-Q W_u) B\|_2=O_A(s^{-A}).
+\end{equation}
+For the shifted initial entropy the derivative vanishes because $Q$ is on one side. In the output entropy derivative the direction $\xi\ii Q W_u B$ also gives zero. Their residual is generated at $W_u B$ by the Hermitian $W_u Q W_u^*-Q$, supported in $P^+$. Thus one can subtract the logarithm of the unchanged marginal on $F$, even with arbitrarily large memory.
+
+For clarity write $\rho$ for the normalized row density and $d_R$ for the dimension on the physical row. With $\sigma=(\id/d_R)\otimes\rho_F$ the inequality $\rho\preceq d_R^2\sigma$ follows by pinching the physical index. In the joint eigenvalue law of $\rho,\sigma$ the log ratio has negative exponential moment at one bounded by one and positive moment at one bounded by $d_R^2$. Integrating the two tails gives $\|(\log\rho-\log\sigma)W_u B\|_2\le C(1+\log d_R)\|B\|_2$. The entropy error is therefore bounded by $O(b)$ times \eqref{return}. This argument does not require continuity of the logarithm in operator norm.
+
+The same residual in the right energy costs $O(b)$ times \eqref{return}. It remains to compare the two expectations of $\xi\ii[H_{+,R},Q]$, where $H_{+,R}$ denotes the isolated right restriction. This commutator vanishes on the left. On the right only the field contributes since $Q$ is a product of $\pa$ operators. It is a bounded sum of products on the same two sites. Applying \eqref{return} to those products bounds the difference. The number and total strength of the end terms are polynomial, so summing preserves the assertion.
+\end{proof}
+
+\sect{6. One direction for the tail and the moving filter}
+
+Let $\Vh$ contain bonds omitted from $H^0$ that touch $P$, have both ends in $P^+$ and join nonadjacent blocks. Let $\Ve$ contain bonds from $P$ to outside $P^+$, with the exterior factor in the interaction picture. Set
+\[
+       V=\Vh+\Ve,\qquad Z=\xi\ii[X,H(t)],\qquad F_D=f(X/D).
+\]
+When one differentiates a filtered gain along the true path, two directions occur. Combine the deleted bonds and the entire filter defect as
+\begin{align}
+  J_D&=\xi\ii V A_D+\dot A_D-\xi\ii H(t)A_D\notag\\
+     &=\xi\ii\big(VF_D+[F_D,H(t)]\big)\Psi
+       =\xi\ii\big(F_D V+[F_D,H(t)-V]\big)\Psi .
+ \label{joint}
+\end{align}
+This is an exact cancellation of the two orders of the deleted generator. For example a matrix element of $V$ between labels $x'$ and $x''$ has coefficient $f(x'/D)+[f(x''/D)-f(x'/D)]$. It therefore sees the output multiplier. The remaining commutator cannot be discarded. We use the input expansion to keep all partners on the same initial label.
+\begin{align}
+   J_D&=\xi\ii V A_D+D^{-1} Z B_D+\Er_D,\qquad
+                     \|\Er_D\|_2\lc D^{-2} .
+ \label{expand}
+\end{align}
+To verify this, expand $\exp(\ii w X/D)H(t)\exp(-\ii w X/D)$ to first order before integrating with $\exp(\ii w X/D)\Psi$ on its right. The second commutator in \eqref{label} and the finite second moment of $p$ give the remainder. The resulting $f'$ acts on the input. We use no assumption about random phases.
+
+\begin{theorem}\label{jointthm}
+For $D=M$ and $0\le u\le s$, or $D=N$ and $0\le u\le T$,
+\begin{equation}\label{goal}
+              |\langle Y_u(A_D),J_D\rangle|\lc\mathcal B/s .
+\end{equation}
+\end{theorem}
+
+We prepare several estimates. Put $P_D=P_0$ for $D=M$ and $P_D=T$ for $D=N$. The spatial estimate of \cite[Sec.~6 and Eq.~(44)]{v29} gives for unit input $B$, $u\le s$ and admissible $R'$,
+\begin{equation}\label{gain}
+ |G_u(B)|\le C\left[1+u/R'
+       +(R'^{9/4}+u R'^a)(1+\DD(B))/b\right].
+\end{equation}
+Here $R'^{9/4}+u R'^a=o(b)$. Indeed apply $\cT(a)$ with shift of that order in the split box, using the right wing and $F$ as memory. The passive term is constant. Summing over $2b$ consecutive cuts leaves only endpoint differences, each bounded by $C(1+\DD(B))$ by splitting. Use the inverse rotation for the other sign. The full box cost is invariant.
+
+For $D=M$ choose $R'=R$. Then $R^{9/4}\le s R^a=o(b)$ and
+\begin{equation}\label{choice}
+       1+s/R+(R^{9/4}+s R^a)M/b\le C P_0 .
+\end{equation}
+The exponent of the last moving term is $a r_1+v-e_0$. It is smaller than $1-r_1=4v-1-3e_0$ by $(3+4a)v-(1+2a)>(2+3a)e_0$. For $D=N$ simply use $|G_u|\le C T$. This explains the two choices of $P_D$.
+
+\paragraph{Two magnetic estimates.}
+Use $Q_*$ for the sum over blocks in $P^+$ of the squared maximum absolute prefix or suffix magnetizations divided by $L$, splitting arms as needed. By \cite[Sec.~3]{v28} and \cite[Sec.~5]{v29} we have
+\begin{align}
+ |\Vh|&\le C L^{-3/2}Q_*,\quad Q_*\le C b,\qquad
+ \Pr_{\gs}(Q_*>C k\log s+t)\le C\e^{-c t} .\label{int}
+\end{align}
+The first bound uses the same summation by parts as \eqref{rect}, with summable block-separation kernel. The second tail uses the magnetic moment on isolated blocks, then the small-power comparison at $O(k)$ cuts. Each normalized input therefore has expectation of $(Q_*-C k\log s)_+$ at most $C(1+\DD)$ by measurement and the entropy inequality. In particular
+\begin{align}
+ \|\Vh\Psi\|_2&\lc L^{-3/2}(k+\sqrt{b\mathcal B}),\notag\\
+ \|\Vh\Phi_t A_D\|_2&\lc L^{-3/2}(k+\sqrt{D\mathcal B}) .
+ \label{inroot}
+\end{align}
+For the second line the large tail beyond $C'D$ is exponentially small by \eqref{filtered}, $k\log s=o(D)$, and invariance under $\Phi_t$. Use the first moment below that cutoff.
+
+For any unit input $B$ we also have
+\begin{equation}\label{far}
+       \|\Ve B\|_2\le C b^{-1}\sqrt{1+\DD(B)} .
+\end{equation}
+For each exterior point the mask restricts the inner sum to a bounded number of intervals per arm. Summation by parts and the Gibbs magnetic second moment give $C\sqrt{b(1+\DD(B))}$ for a weighted inner sum with monotone weights in $[0,1]$. The exterior Pauli is unitary and commutes with the inner sum. Summing the remaining weights costs $O(b^{-3/2})$. In particular this estimate costs $C b^{-1}\sqrt{\mathcal B}$ on $\Psi$ and $\Phi_t A_D$ by homogeneity. Pairing with the square-root-in-time gradient in \eqref{grad} directly would require $v\ge1/2$. Section 7 will use the information on each label interval before taking this product.
+
+\paragraph{Perturbing a vector of small weighted norm.}
+For $O=V,Z$ and fixed small $q>0$,
+\begin{equation}\label{weighted}
+   \mathcal N_q(O B)\le s^C\mathcal N_q(B),\qquad
+              \|\ad_X^j O\|\lc 1\quad (j\ge0\text{ fixed}).
+\end{equation}
+For $V$ use the product expansion. For $Z$ also differentiate on the same circle as in \eqref{label}. The additional conjugation by $\Gamma^{-q}$ costs at most $s^C(2+l)^{2q}$ on an exterior row factor by the half-power comparison. At most one such factor is present. Column factors have no extra weight. The resulting sum converges for $2q<1/2$. Interior powers stay in the short imaginary-time interval. This proves \eqref{weighted} as in \cite[Eq.~(48)]{v29}.
+
+\sect{7. The common phase estimate}
+
+\begin{proof}[Proof of Theorem~\ref{jointthm}]
+The last term of \eqref{expand} costs at most $O_{\log}(\sqrt{s\mathcal B}/D^2)$ by \eqref{filtered} and \eqref{grad}. Here $O_{\log}$ allows the same factors as $\lc$. We handle the other two terms in one comparison. Write $A=A_D$, $B=B_D$, and introduce the linear pair
+\[
+                 \mathcal J(C_1,C_2)=\xi\ii V C_1+D^{-1}Z C_2 .
+\]
+
+\paragraph{Changing both vectors together.}
+For $H'$ a fixed multiple of $h_0$ let $g_y=g(X/H'-y)$, $A_y=g_y A$, $B_y=g_y B$. Consider the pairs
+\[
+           (A_y,B_y)\dd y,\qquad
+           (\Phi_{w/H'} A,\Phi_{w/H'}B)\dd p(w).
+\]
+This notation indicates the respective integration measures. Their full two-by-two block matrices of outer products have the same integrals. In particular
+\begin{equation}\label{paired}
+  \int |B_y\rangle\langle A_y|\dd y
+    =\int |\Phi_{w/H'}B\rangle\langle\Phi_{w/H'}A|\dd p(w).
+\end{equation}
+Indeed both kernels on a pair of labels $x',x''$ give $f((x'-x'')/H')$. Consequently the integrals of $|\mathcal J(C_1,C_2)\rangle\langle C_1|$ agree as well, as do the integrals of $\|\mathcal J(C_1,C_2)\|_2^2$. This last assertion includes the cross term between the deleted bonds and the moving filter.
+
+Let $\omega$ be the normalized mixture of the first vectors, with $A=0$ handled separately by the zero gradient. Freeze the marginal logarithms at the marginals of $\omega$ and of $U_u\omega U_u^*$. The integrated complex pairing with $\mathcal J$ then agrees for the two decompositions. To undo this change, use the estimate of \cite[Eq.~(14)]{v29}. For any pure-state ensemble of $\omega$ with row marginals $\rho_i$ and mean $\bar\rho$,
+\[
+ \mathbb E_i\tr\rho_i(\log\rho_i-\log\bar\rho)^2
+                      \le C(1+\log\tr\sqrt\omega)^2 .
+\]
+It follows by the joint eigenvalue law and monotonicity of the Petz moment at order $3/2$ under partial trace. The averaged positive half moment is at most $\tr\sqrt\omega$ and the negative moment at one is at most one. Here $\tr\sqrt\omega$ is polynomial in $s$. In a purification using the translation register, its other marginal is a mixture of translates of $g$ on an interval of length $O(1+D/H')$. They have bounded derivative norm. Insert $(1-\Delta)^{-1/2}(1-\Delta)^{1/2}$ with Dirichlet boundary conditions in the trace of the square root and apply Hilbert--Schmidt Cauchy--Schwarz. The trace of the resolvent grows at most linearly in the interval length.
+
+Apply the log comparison at both endpoints with the actual squared lengths of the first vectors and use Cauchy--Schwarz on the second factors. The error for either decomposition is bounded by a logarithmic factor times the root mean square of $\mathcal J$, hence by \eqref{filtered}, \eqref{inroot}, \eqref{far} and \eqref{weighted} it is
+\begin{equation}\label{mix}
+ \lc L^{-3/2}(k+\sqrt{D\mathcal B})
+                   +b^{-1}\sqrt{\mathcal B}+D^{-3/2}\sqrt{\mathcal B}.
+\end{equation}
+Only here have we separated the norms for the two contributions. Equality of the two mixed matrices by itself would not imply equality for moving logarithms.
+
+\paragraph{Narrow windows.}
+Use masses before either filter and label widths
+\[
+       p_y^*=\|g_y\Psi\|_2^2,\qquad n_y=2H'(1+|y|).
+\]
+The contributing set has length $O(1+D/H')$ and $n_y\le C D$ there. Omit $p_y^*<s^{-50}$ for the estimate only, at integrated pairing cost $O(s^{-40})$ by \eqref{grad} and \eqref{weighted}. We have
+\begin{equation}\label{window}
+      \int p_y^*\dd y=1,\qquad
+      \int_{|y|>1} p_y^* n_y\dd y\le C\mathcal B
+\end{equation}
+by \eqref{label}, since on the indicated support $n_y\le C|x'|$.
+
+Write $U_y=A_y/\sqrt{p_y^*}$, $B'_y=B_y/\sqrt{p_y^*}$. Thus $\|U_y\|_2\le1$ and $\|B'_y\|_2\le C n_y/D$ by $f'(0)=0$. The smooth multipliers on these windows give the order estimate of \eqref{filtered} with $s^C\e^{C n_y}$ for both vectors. In particular
+\[
+ \|\Vh U_y\|_2\lc L^{-3/2}(k+n_y),\qquad
+ \|\Ve U_y\|_2\lc b^{-1}\sqrt{n_y}.
+\]
+The first follows by integrating \eqref{int} beyond $C'(k\log s+n_y)$ with the order bound. For the second, the mass-weighted full cost is at most $C(n_y+\log s)$, using $p|\log p|\le C$ for $0\le p\le1$, and we apply \eqref{far}. Hence the vector
+\begin{align}
+ W_y&=\mathcal J(U_y,B'_y)/r_y,\notag\\
+ r_y&=C(1+\log s)^C\left[
+       L^{-3/2}(k+n_y)+b^{-1}\sqrt{n_y}+n_y/D^2\right]
+ \label{cost}
+\end{align}
+has norm at most one. Its $\mathcal N_q$ norm is at most $s^C\e^{C n_y}$ by \eqref{weighted}, interpolation and the polynomial size of $1/r_y$. The same bound holds on $U_y$ and each $U_y+\alpha W_y$, $\alpha=\pm1,\pm\ii$. Thus every such vector $B'$ with mass $p'>0$ has
+\begin{equation}\label{polar}
+       \DD(B'/\sqrt{p'})\le C(n_y+\log s+|\log p'|).
+\end{equation}
+Here we used $\DD(B)\le q^{-1}\log\mathcal N_q(B)$ on unit inputs, by convexity of the log norm and its derivative at zero as in \cite[Sec.~2]{v24}.
+
+We claim
+\begin{equation}\label{min}
+ |\langle Y_u(U_y),W_y\rangle|\lc\min(n_y,P_D).
+\end{equation}
+For the first bound use \eqref{power} and the initial order bound on $U_y$, also valid for $U_u U_y$. In detail, after normalization at mass $p'$, their full densities $\rho'$ obey $\rho'\preceq s^C\e^{C n_y}\Gamma/p'$. At either endpoint, for small $q$,
+\[
+ \tr(\rho')^{1+2q}\Gamma_{\rm sp}^{-2q}
+       \le C\tr(\rho')^{1+2q}\Gamma^{-2q}
+       \le s^C\e^{C n_y}/(p')^{2q}.
+\]
+The last step uses operator monotonicity of the $2q$ power. Partial trace to the row decreases this moment. The negative moment at one is at most one. The root mean square of the row log ratio is therefore $O(n_y+\log s+|\log p'|)$, and restoring the length absorbs the last term. This gives the first bound.
+
+For the second use the normalized sum of the projectors on $U_y$ and $W_y$, with actual lengths, to freeze the logarithms at both endpoints. The error in the pairing is $O(1)$ by the log second moment under domination by $2/\|U_y\|_2^2$ and restoration of length. The frozen gain is a Hermitian quadratic form. On any of the four polarized vectors of mass $p'$ its value differs from the true gain by at most $2p'\log(4/p')$, by domination. The latter gain is $O(P_D)$ after restoring mass by \eqref{polar}, \eqref{gain} and \eqref{choice} for $M$, or by \eqref{grad} for $N$. Polarizing the quadratic form proves \eqref{min}, with zero vectors contributing zero. In particular we take the spatial average before taking absolute values.
+
+\paragraph{Integrated cost.}
+The outer contribution has a distinct power. Use
+\[
+           \sqrt n\min(n,P_D)\le n\sqrt{P_D}\qquad(n\ge0).
+\]
+Multiplying \eqref{min} by $p_y^* r_y$ and integrating by \eqref{window} gives
+\begin{align}
+ &\left|\int\langle Y_u(A_y),\mathcal J(A_y,B_y)\rangle\dd y\right|\notag\\
+ &\quad\lc L^{-3/2}(k+h_0)h_0+b^{-1}h_0^{3/2}
+           +h_0^2/D^2+s^{-40}\notag\\
+ &\qquad+\mathcal B\left[
+  L^{-3/2}(k+P_D)+b^{-1}\sqrt{P_D}+P_D/D^2\right].
+ \label{integral}
+\end{align}
+The first line of costs uses $|y|\le1$. On the rest apply the first bound to the $k$ term and the second to both terms linear in $n_y$. This avoids charging $h_0$ to the large-window part.
+
+\paragraph{Undoing the common phase average.}
+Equation \eqref{paired} and the log comparison transfer \eqref{integral} to the phase average up to \eqref{mix}. The covariance estimate of \cite[Eq.~(25)]{v29} is
+\[
+ \|Y_u(\Phi_t A)-\Phi_t Y_u(A)\|_2\le C(1+|t|)\|A\|_2 .
+\]
+Indeed $\Phi_t$ rotates by $H_+$ up to exterior factors and commutes with $U_u$. The discrepancy is a difference of two gradient vectors for the phase gain, each bounded by the linear estimate of \eqref{grad}. Thus moving the phase back costs at most \eqref{mix} up to logarithms. We are left with phase-averaged conjugations of $V$ and $Z$ in the same pairing.
+
+Use $501$ distinct fixed nodes $d_j$ in $[1,2]$, take $H'=h_0/d_j$, and interpolate at zero with real weights $c_j$ satisfying $\sum c_j d_j^i=\mathbf1_{i=0}$ for $0\le i\le500$. Taylor expansion with \eqref{weighted} leaves operator norm error $O_{\log}(h_0^{-501})$ for either generator. Multiplying by $C(1+s)$ from \eqref{grad} still costs $o(1/s)$. These coefficients need not be numerically well conditioned.
+
+Finally $k=O(s^{0.21})$, $L^{-3/2}\le s^{-1.8}$, $P_D\le s^{0.64}$, and $\sqrt N=s^{0.505}$. The largest outer exponent in \eqref{integral} after multiplication by $s$ is bounded by $0.32-v<0$. For the filter term $s P_0/M^2=s^{-e_0}$, and $s T/N^2=o(1)$. Both $s^{3/2}/M^2$ and $s/M^{3/2}$ vanish with power slack. These inequalities put the remainder in \eqref{expand}, the comparison \eqref{mix} and all of \eqref{integral} within the stated budget, proving \eqref{goal}.
+\end{proof}
+
+\sect{8. Closing the estimate on the true path}
+
+Define the potential of \cite[Eq.~(51)]{v29} with the new spatial and information scales,
+\begin{equation}\label{potential}
+ \bA_x=\av_z D_z(\rho)+\aG_1(\Psi)
+            +(\aG_T-\aG_1)(A_N)+(\aG_s-\aG_T)(A_M).
+\end{equation}
+It involves only unmodified rotations $U_u$. By \eqref{grad}, \eqref{filtered} and \eqref{chain},
+\begin{equation}\label{compare}
+       D_{x+16b}-C\mathcal B\le\bA_x\le D_{x-16b}+C\mathcal B .
+\end{equation}
+For clarity we give the terms of its derivative. Put $j_z=\dot D_z$ for the true physical current, $j_z^0$ for the truncated row current generated by $H^0$. The derivative under $H^0$ of $\aG_t$ is $G_t/t$ minus the initial averaged truncated current on that input. The initial currents cancel within each difference of time averages. With $H_{\rm rest}=H(t)-H^0-V$ the result is
+\begin{align}
+ \dot{\bA}_x
+ &=\av_z (j_z-j_z^0)(\Psi)+G_1(\Psi)-G_1(A_N)
+           +\frac{G_T(A_N)-G_T(A_M)}{T}+\frac{G_s(A_M)}s\notag\\
+ &\quad+\partial_{H(t)-H^0}\aG_1(\Psi)
+       +\partial_{H_{\rm rest}}(\aG_T-\aG_1)(A_N)
+       +\partial_{H_{\rm rest}}(\aG_s-\aG_T)(A_M)
+       +\mathcal E_J .
+ \label{path}
+\end{align}
+Here $\mathcal E_J$ is twice the real part of the two corresponding differences of time averages of $\langle Y_u(A_D),J_D\rangle$, bounded by \eqref{goal}. In particular the defect in \eqref{joint} includes $H_{\rm rest}$ in the commutator. Its ordinary direction on the filtered input still occurs on the second line of \eqref{path}.
+
+\paragraph{Matching gains.}
+By \eqref{filtered} and \eqref{grad}, $|G_s(A_M)|/s\le C\mathcal B/s$. We also have
+\begin{equation}\label{match}
+ |G_1(\Psi)-G_1(A_N)|+
+     T^{-1}\sum_{D=M,N}|G_T(\Psi)-G_T(A_D)|\lc\mathcal B/s .
+\end{equation}
+We recall the argument of \cite[Eqs.~(13),(46)]{v29} to identify the scale conditions. Form the mixture of $\Phi_{w/D}\Psi$ with probability $p(w)$. It dominates the projector on $A_D$ by Cauchy--Schwarz. Each phase shifts the initial time for the gain by $O(|w|/D)$ in addition to spectator rotations. Its effect is $O(|w|/D)$ by the bounded cut current. Changing from component gains to the mixed gain and extracting $A_D$ costs $O_{\log}(\mathcal B/D)$. Indeed the Holevo costs at the two endpoints are bounded by the entropy of the phase mixture, and by the binary entropy of its separation with remaining mass $p'\le C\mathcal B/D$. The phase entropy bound of \cite[Sec.~4]{v29} uses only $\int |x'|\dd P_X\le C\mathcal B$ and polynomial $D$, where $P_X$ denotes the label law on $\Psi$. In brief, the complementary mixture of translates of $g$ by $x'/D$ has unit-cell index entropy $O((\log D)\mathcal B/D)$ by comparison with weights $D^{-|j|}$. In the central cell the component perpendicular to $g$ has squared Sobolev norm $O((x'/D)^2)$. The entropy bound follows by using the Dirichlet energy with an additional $\log D$ penalty off $g$. Other cells have bounded conditional entropy.
+
+At duration one the remaining gain is $O(p')$. At duration $T$, if $p'>0$, the normalized remainder has full cost $\DD_{\rm rem}$ with $p'\DD_{\rm rem}\le C\mathcal B$ by the entropy of mixing. Apply \eqref{gain} with $R'=s^{1/4}$, purifying the remainder on the left. Its mass-weighted gain divided by $T$ is bounded by
+\[
+     C\mathcal B\left[
+       \frac1{M T}+\frac1{M R'}+
+       \frac{R'^{9/4}}{b T}+\frac{R'^a}{b}\right]=o(\mathcal B/s).
+\]
+All comparisons are strict since $M>s^{0.78}$, $v>0.39$ and $a\le0.51$. This proves \eqref{match}.
+
+\paragraph{Accounting for all bonds.}
+The unfiltered gain has duration at most one. Its omitted interactions $V$ cost $\lc L^{-3/2}(k+\sqrt{b\mathcal B})+b^{-1}\sqrt{\mathcal B}$ by \eqref{grad}, \eqref{inroot} and \eqref{far}. This fits $\mathcal B/s$ since $1+(1+v)/2<1.8$. The adjacent end terms in all three gains obey Proposition~\ref{end}. Terms disjoint from $P$ confined to a single side have zero gain differential. Terms joining the two exterior sides and the original current difference must still be included.
+
+Put $W=s^2$. We claim
+\begin{equation}\label{local}
+ |\dot{\bA}_x|\lc
+   \mathcal B/s+
+        \sum_{\substack{l=2^j b,\ j\ge0\\l\le W}}
+                       l^{-3/2} E_x(8l).
+\end{equation}
+Here are the estimates behind the remaining part of the claim. For a crossing product $A_1\otimes A_2$ of Hermitian factors the entropy rate is bounded by $C\|A_1\Psi\|_2\|A_2\Psi\|_2$, using $\sqrt{pq}|\log(p/q)|\le C(p+q)$ on Schmidt probabilities and Cauchy--Schwarz. This holds also on subnormalized vectors. For $j_z-j_z^0$ the retained bonds agree, as only the field contributes to the right energy commutator. There the right spin is replaced by a constant times $\py$. Group omitted bonds in dyadic rectangles at distances from $c L$ upward, as in \cite[Eq.~(14)]{v28}. If the cut does not coincide with a grid boundary, a missing pair is still separated by at least $L$. At distances comparable to $L$ one subdivides at a bounded number of boundaries. The separated sum estimate of \eqref{rect} and the equilibrium second moments of $\pa,\py$ give a cost $C l^{-3/2} E_x(8l)$ per scale $l\ge b$. For $l\le b$ the same argument costs a total $C L^{-3/2}\mathcal B$. Tails above $W$ cost $O(W^{-1/2})$ by absolute strength.
+
+For a product joining both exteriors of $P$ the gain contains a difference of entropy currents, with unchanged exterior magnetic moments under $U_u$. At distances of order $b$ with both ends inside $P^+$ use \eqref{filtered} and the second-moment estimate. For all other dyadic rectangles of scale $l\ge b$ use the corresponding rotated exterior sums $Z_l$ and
+\[
+      \|Z_l A_D\|_2\le\|Z_l\Psi\|_2+C l\sqrt{\mathcal B/D}
+\]
+from \eqref{filtered}, for monotone weights bounded by one. Squaring each side's bound before adding gives an additional total at most $C b^{-1/2}\mathcal B/M=o(\mathcal B/s)$. The original terms have the same dyadic bound as the true current. This proves \eqref{local}.
+
+\paragraph{Space and time integration.}
+For completeness put $F_*(x)=\sup_{y\ge x}D_{\lfloor y\rfloor}$ and use integer parts on $\bA$. Then $0\le F_*-D\le C$. With $\phi=(2W)^{-1}\exp(-|x|/W)$ put $P_*=\phi*\bA$ and $\mathcal M_*=\phi*(-\partial_x F_*)$. Translating $\phi$ by at most $16W$ changes it by at most a fixed factor. Thus the convolution of $E_x(l)$ is at most $C(1+l\mathcal M_*)$ on the required scales. Equations \eqref{compare} and \eqref{local} imply
+\begin{align*}
+ |\partial_t P_*|&\lc s^{-1}+(b/s+b^{-1/2})\mathcal M_* ,\\
+ |P_*-\phi*F_*|+ W|\partial_x P_*+\mathcal M_*|
+         &\le C(\log s+b\mathcal M_*) .
+\end{align*}
+For the derivative use $|\phi'|\le\phi/W$. Since $b/W=o(1)$, integrating with speed $C s^v(1+\log s)^C$ costs $O_{\log}(1/s)$ per time. Endpoint comparison costs $O(W)$ without a shift. For the shifted version translate $\phi*F_*$ by $C'b$ on either side, gaining at least $C'b\e^{-C'b/W}\mathcal M_*$ in the appropriate direction to absorb the local discrepancy. An additional shift $C''W\log s$ handles the convolution tail using the bounded increments in \eqref{chain}. This costs only $O_{\log}(1)$ at the endpoint.
+
+Restart the exterior references after each segment of duration $s^8$. Total displacement overhead in the shifted version is $O_{\log}(s^2(1+t/s^8))$ and error $O_{\log}(1+t/s)$. The straight version has error $O_{\log}(s^2+t/s)$, rounding cumulative displacements as in \cite[Sec.~8]{v29}. At prescribed scale $S$ choose $s=S^{1+\delta_0}$ with $2(1+\delta_0)<9/4$ and $(1+\delta_0)v<\nu$. This absorbs all logarithms for $t\ge s$. For shorter times in the shifted estimate use \cite[Thm.~1]{v28} directly with its $O(s^2\log s)$ offset and bounded error. This proves \eqref{step} and the transport part of Theorem~\ref{main}.
+
+\sect{9. From spatial transport to operator growth}
+
+We detail the change in the projection induction since the reciprocal transport exponent now exceeds two. Use the weighted row comparison of \cite{v24} and the marked histories of \cite[Secs.~4--5]{v18}. Scale separation for operator growth was also central in the Frobenius setting of \cite{chen}. Here the physical row is weighted by a different Gibbs factor as its cut moves.
+
+Fix $\nu>\vstar$ sufficiently close to $\vstar$, and write $q_1=1/\nu<3$. For speed $w$ above a fixed constant, height $j$, $t_j=2^j$, $n_j=1+j$, use
+\begin{equation}\label{mark}
+ D(j)=\min\{t_j,w^{34}+t_j w^{-q_1}\}.
+\end{equation}
+The first branch is stationary. On the second $t_j>w^{34}$. Let $Z_0$ be the matrix before insertion of the initial projection at this mark. A path involves at most $12 n_j$ projections, complements and rotations, with combined allowance at most $2t_j$, including the terminal rotation. Let $Y$ be the resulting matrix or its adjoint. Keep a path at this step if $\|Y\|_2\ge t_j^{-A}\|Z_0\|_2>0$ for fixed $A>7$. Use cumulative real displacement with rounding to define the advancing cuts.
+
+On the moving branch choose
+\[
+ s=(w/(2C_\nu))^{1/\nu},\qquad B_w=\lceil w^{12}\rceil,\qquad
+                           \zeta=c w^{-26}.
+\]
+Here $s$ refers to the final scale in \eqref{straight}. Divide rotations into pieces of allowance at most $B_w$. At a cut reshape the matrix with the physical suffix on rows and everything else on columns. The potential is $\zeta^{-1}$ times the log Schatten norm at index $(1/2-\zeta)^{-1}$ after left multiplication by $\gamma_{R_x}^{-\zeta}$, normalized by $\|Z_0\|_2$. By \cite[Thms.~1 and 3]{v24} the increment on a piece is at most the ordinary gain on a normalized input plus $C\zeta(1+w B_w)^2=O(1)$. The comparison is valid because $\zeta(1+wB_w)$ is small. The ordinary input may change between pieces, as \eqref{straight} holds for every density. Each projection or complement beyond the mark costs $O(1)$ by interpolation with contraction at zero weight. The initial projection allows the unweighted input. The terminal normalization costs at most $A\log(t_j)/\zeta$ once.
+
+It follows that the normalized terminal suffix divergence on the moving branch is at most
+\begin{equation}\label{history}
+ C_A\left[n_j w^{26}+
+      (n_j+t_j/B_w)(1+s^3)+t_j/s\right]
+           \le C'_A t_j w^{-q_1}.
+\end{equation}
+Indeed $s^4=O(B_w)$ and $(1+\log t_j)w^{26+q_1}/t_j$ is bounded on $t_j>w^{34}$. On the stationary branch use a fixed small weight at the initial cut and the bounded crossing rate for the weighted norm. This costs $O_A(t_j+n_j)=O_A(t_j)$ as in \cite[Sec.~10]{v28}.
+
+\paragraph{Magnetization along the histories.}
+For any interval $I$ beyond the terminal cut of the appropriate branch the signed two-point sum on retained paths satisfies
+\begin{equation}\label{signed}
+       \sum_{i,k\in I}\tr(YY^*\pa_i\pa_k)
+                \le C_A |I|D(j)\|Y\|_2^2 .
+\end{equation}
+Use \eqref{history}, splitting and the magnetic second moment. The omitted paths contribute at most $|I|t_j^{-A}\|Z_0\|_2$ in the norm of the magnetic sum. Summation by parts for a sending column in spatial order replaces $\sqrt{|I|}$ by a constant times its $\ell^2$ norm, and $|I|$ by its $\ell^1$ norm, as in \cite[Sec.~3]{v18}. The terminal rotation can move the cut back through at most $1+w|\tau|$ sites on the moving branch. Its recovery cost is absorbed by $\sqrt{D(j)}\ge w$ there and the exponentially decaying recovery times in \cite[Sec.~5]{v18}. There is no such motion on the other branch. The additive costs with branching factor at most $32$ are summable since $A>7$, with low heights covered by the fixed-weight estimate. These are the hypotheses of the scalar induction there.
+
+With cap $M_0=C_0\log(\e+r)$ the excess radius per unit time is at most a constant times
+\begin{align}
+ \sum_{j\ge1}\left(\frac{\min(M_0,C_1 D(j))}{2^j}\right)^{1/3}
+   &\le C\left[1+\log w+
+          w^{-q_1/3}\big(1+\log(M_0 w^{q_1})\big)\right].
+ \label{sum}
+\end{align}
+Split at $2^j=w^{34+q_1}$, then sum the geometric tail once $2^j>M_0 w^{q_1}$. Taking $w=w_0(1+\log M_0)^{3/(3+q_1)}$ gives $O(w)$. At the smallest dyadic allowance above $cr/w$ with sufficiently small $c$, the root gap remains a fixed fraction of $r$. The Hilbert coefficient is $O(\sqrt{M_0/r})$, and the additive error is polynomially small for large $C_0$. Entry and thermally filtered exit of \cite[Sec.~10]{v28} now give \eqref{comm}. This proves Theorem~\ref{main} since
+\begin{equation}\label{last}
+       \lim_{\nu\downarrow\vstar}\frac{3\nu}{1+3\nu}=\pstar .
+\end{equation}
+For example $\nu=391/1000$ gives $1173/2173<0.54$.
+
+\sect{10. Frequency and counting consequences}
+
+We retain the separate tests of \cite[Secs.~9--10]{v29}. No success on either test has been assumed in the proof of \eqref{comm}.
+
+\paragraph{Signed near-zero frequency.}
+For a state supported on an energy interval of width $\Omega$, suppose the strip length $r_0$ and $\Omega^{-1}$ grow faster than all powers of a parameter $G$. Put $d=d(x,x+r_0)/r_0$. For $\nu>\vstar$ sufficiently close to $\vstar$, write $\vartheta=1/(1+\nu)$. The signed current averaged over the middle half obeys
+\begin{equation}\label{freq1}
+           |\av_z j_z|\le C_\nu(d^\vartheta+G^{-4}).
+\end{equation}
+As in \cite[Eq.~(35)]{v29}, sum \eqref{shift} over the cuts for duration $G^{40}$ at scale $s=\max(s_0,(d+G^{-8})^{-\vartheta})$. Telescope the displacement terms, costing at most $C(s^{9/4}+G^{40}s^\nu)(d+1/r_0)$, and use both time signs. The difference between a current and its time average is at most $C(1+G^{40})\Omega$ by the gain gradient applied along the initial orbit with the energy center subtracted. This proves \eqref{freq1}. The mixed version for $p'\sigma\preceq K\rho$ follows at the same scale by the binary mixing inequality, bounding $p'$ times the left side on $\sigma$ by $K$ times the right side on $\rho$ up to constants.
+
+More explicitly, on the obstruction family of \cite[Eqs.~(37)--(39)]{v29} take
+\[
+ G=(1+\log B)(1+\log(1+\log B))^2,\quad
+ a_0=B^{-1}\lceil C_0(\log(2G))^{1+\epsilon}\rceil
+\]
+for fixed $\epsilon>0$. Let $C(x)=\tr\rho P_-(x)\mathcal L P_+(x)$ be its complex crossing at the rounded threshold, with $\mathcal L$ the frozen mean suffix log plus right energy specified there. The same compact probability kernel $k_{a_0}$ gives
+\begin{equation}\label{freq2}
+ \frac{c J_0}{a_0}
+    \le\sup_x |(k_{a_0}*\Im C)(x)|
+    \le \frac{C_\nu(d^\vartheta+G^{-4})}{a_0}.
+\end{equation}
+Indeed the four polarizations in the compact-kernel proof use only the mixed version of \eqref{freq1}. The stretched time density, rounded-wave and pinching errors are unchanged. The lower bound uses preservation of the signed integral on a support of length $O(a_0)$. The density power can therefore approach $1/(1+\vstar)=0.719223\ldots$ from below. The desired upper bound $O(G^{-3}/a_0)$ remains open, as does the pointwise sharp threshold question.
+
+\paragraph{Spectral counts.}
+Use the two widths, enlarged grid and multiplicity measure of \cite[Sec.~9]{v28}. Denote its normalized compressed energy difference by $Y_{\rm en}$ to distinguish it from the history matrix. Now $G=(1+\log r)(1+\log(1+\log r))^2$, $\eta=G^{-3}$ and $n=2\lceil r^2 G^{36}\rceil+1$. For $u\ge C\eta$ the two bounds are
+\begin{align}
+ \Pr(|Y_{\rm en}|\ge u)&\le \exp(-c n u^{2+2\nu}),\label{both}\\
+ \Pr(Y_{\rm en}\ge u)&\le \exp(-c n u^{1+\nu})
+            \quad\text{under \cite[Eq.~(41)]{v28}}.\label{positive}
+\end{align}
+The latter assumes approximation of the echo in operator norm to $O(\eta)$ by an operator of projective norm at most $\exp(Cr\eta)$. The proof of \cite[Sec.~9]{v29} uses \eqref{straight} on the folded family with $s\le r^{1/4}$, so $s^3+r/s=O(r/s)$. For the two-sided count take $s$ of order $u^{-2}$ with a lower cutoff in the energy square bound. For the positive count optimize the entropy cost $C(1/s+s^\nu d_1)$ in the pressure comparison there and use a positive test strength $c'u^\nu$. This gives the stated powers, approaching $2.780776\ldots$ and $1.390388\ldots$ from above. The conditional positive power is still greater than one.
+
+\sect{11. Limits of phase cancellation and checks}
+
+\paragraph{A sign test on the original Hamiltonian.}
+Equation \eqref{joint} is an exact algebraic cancellation, while the two directions in its first line need not interfere destructively. Here is a finite example. Use three spins, a one-site grid, trivial exterior factors, and $H^0=H-V$ with $V=J\,2^{-5/2}\pa_1\pa_3$. Thus $X=-\log\gamma^0$ for the Gibbs state of $H^0$. At the initial point $|i\rangle$ of an actual full orbit let $x_i$ be its label, with the initial point chosen from the eigenbasis of $X$. Since $[H^0,V]\ne0$ by the field, at least two distinct labels are joined by $V$. Write $e_i=|i\rangle$ and $f_i=f(x_i/D)$. The cross term in the squared norm of \eqref{joint} is
+\begin{equation}\label{signs}
+  2\Re\langle\xi\ii V F_D e_i,\xi\ii[F_D,H]e_i\rangle
+       =2 f_i\sum_j |V_{ji}|^2(f_j-f_i).
+\end{equation}
+All labels are positive. The autocorrelation has $f''(0)=-\|g'\|_2^2<0$. Choose $D$ large enough that the values are positive and strictly decreasing in the labels. Among basis vectors with matrix elements to distinct labels, a lowest-label choice gives a strictly negative result, and a highest-label choice gives a strictly positive one.
+
+\begin{proposition}\label{signgain}
+In the same finite example the two contributions to the real differential of the spatially averaged gain can also have either relative sign. For $h>2J$ and sufficiently small fixed $\beta>0$, their product averaged over the auxiliary rotation duration is strictly positive on an initial highest-energy eigenvector of $H^0$ and strictly negative on a lowest-energy eigenvector, for sufficiently large $D$.
+\end{proposition}
+\begin{proof}
+Use both internal cuts with equal weights. Any extra cuts outside the three spins have zero gain and only change normalization. Fix $\xi=1$ and let $e_i$ be either extremal eigenvector, real and normalized. Both eigenvalues are simple by comparison with $h\sum\px_j$, since the perturbation has norm at most $2J$ and the extreme gaps of the field term are $2h$. The vector has definite reflection and global $\px$ parity. Put $m=\langle\px_3\rangle_i=\langle\px_1\rangle_i$. At the top $m\ge1-2J/h>0$ by the trial state with all spins along the field and the bound on the perturbation. At the bottom $m\le-1+2J/h<0$.
+
+In the $\px$ basis the adjacent flips generated by the two bonds connect each parity sector. Perron--Frobenius after a scalar shift gives strict positivity of the highest vector within its sector. For the lowest one apply the same argument to $-\px_2 H^0\px_2$. The conjugation leaves $\px_1,\px_3,V$ unchanged. Thus $|m|<1$ and $\langle V\rangle_i>0$ in both cases, since $V$ flips the two ends with positive coefficient in this basis.
+
+On pure states the entropy of sites $2,3$ equals that of site $1$. At the extremal vector the end marginals equal $(\id+m\px)/2$ by parity and reflection. Consequently one can use the following field for the differential of the mean of the two row divergences, up to additive scalars.
+\[
+ K=\frac{\operatorname{arctanh}(m)}2(\px_1+\px_3)
+        +\frac{\beta}2(H_{\{2,3\}}+h\px_3).
+\]
+Here $H_{\{2,3\}}$ is the isolated two-site Hamiltonian. This substitutes the complementary entropy only, keeping the original right energy. The same field applies after $U_u$ since the input is an eigenvector. For each distinct energy $\lambda\ne E_i$ of $H^0$, write $P_\lambda$ for its projector,
+\[
+ a_\lambda=\langle e_i,K P_\lambda V e_i\rangle,\qquad
+ f_\lambda=f((\beta\lambda+\log\tr\e^{-\beta H^0})/D).
+\]
+The coefficients $a_\lambda$ are real and at least one is nonzero for small positive $\beta$. In fact at $\beta=0$ their sum is $-\operatorname{arctanh}(m)m\langle V\rangle_i\ne0$. This follows by simplicity and the vanishing of $\langle\px_j V\rangle_i$ for $j=1,3$ by real antisymmetry. Use continuity for each of the two vectors.
+
+Write $d_i(u),b_i(u)$ for the derivatives at $F_D e_i$ in directions $\ii V F_D e_i$ and $\ii[F_D,H]e_i$ respectively. The gain differential gives
+\begin{align*}
+ d_i(u)&=-2 f_i^2\sum_{\lambda\ne E_i}a_\lambda\sin((\lambda-E_i)u),\\
+ b_i(u)&=-2 f_i\sum_{\lambda\ne E_i}(f_\lambda-f_i)a_\lambda
+                                               \sin((\lambda-E_i)u).
+\end{align*}
+The nonzero gaps from an extreme all have one sign and are distinct after grouping energies. Thus
+\begin{equation}\label{signedtest}
+ \lim_{T'\to\infty}\frac1{T'}\int_0^{T'}d_i(u)b_i(u)\dd u
+         =2 f_i^3\sum_{\lambda\ne E_i}(f_\lambda-f_i)a_\lambda^2 .
+\end{equation}
+The strict monotonicity used for \eqref{signs} proves both claims.
+\end{proof}
+
+This is an average of a product over the auxiliary duration $u$ at a fixed input. The product of two separate averages has different cross-frequency terms. The test leaves open cancellation in a signed time integral along a long true orbit with the asymptotic parameter choices of Section 2.
+
+\paragraph{Numerical checks.}
+The accompanying script is deterministic. Its four tables contain 278 rows.
+\begin{itemize}
+ \item The 84 rectangle cases enumerate all spin patterns for sizes up to 16, with 1,049,472 pattern and grid combinations. Every retained non-neighbor pair appears once. Rebuilding the diagonal interaction costs less than $3.2\cdot10^{-15}$ in maximum error.
+ \item The 72 boundary cases use four to seven spins on a purified thermal input, with a test product on the two rightmost sites. The difference between the actual derivative and its residual plus energy terms is below $2.1\cdot10^{-15}$. Centered finite differences agree within $5.8\cdot10^{-10}$. These small boxes test the decomposition and the elementary Duhamel bound, not asymptotic localization.
+ \item The 96 joint cases use noncommuting references, one exterior qubit on each side and an even Gaussian multiplier for the Taylor check. The two orderings in \eqref{joint} agree within $5\cdot10^{-16}$ in vector norm. The interference in the squared norm is negative in 61 cases and positive in 35. The common discrete phase and translate block matrices agree within $3.3\cdot10^{-15}$. The analytical proof uses compact windows as well.
+ \item The power table checks 26 steps with rational margins. Separately, integer arithmetic verifies all 501 interpolation identities using the nodes $(500+j)/500$, $0\le j\le500$.
+\end{itemize}
+
+\paragraph{What remains.}
+Our proof transfers an input restriction to the boundary comparison only. It gives no dimension-independent operator norm approximation for arbitrary vectors at the improved radius. Within this method, take $M=s^m$ and bound the gain on large components by $s^p$. The localization test uses $m/2\le v$, while the filter derivative requires $1+p\le 2m$. The two terms in \eqref{gain} require $p\ge1-r_1$ and $p\ge a r_1+m-v$. Eliminating $p,m,r_1$ gives $v\ge F(a)$. Thus varying those powers alone cannot lower the fixed point of this proof. At a fixed speed the upper bound used in \eqref{sum} still grows with the number of intermediate scales. A joint estimate of magnetic contributions across the actual history, beyond adding independent scale bounds, would address a different loss.
+
+The Lean supplement adds 24 auxiliary statements including noncommutative rearrangements, scalar clipping bounds, the integrated outer-window inequality, the fixed point and power margins. The combined audit has 820 named statements. The analytical localization, entropy estimates and physical induction are not formalized here. The registered problem and the removal of the double logarithm at exponent $5/2$ remain open.
+
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{v18} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/829c6291bd99cc1fb20b0f81295ec782160475e8/research/v18/output/pdf/critical-magnetization-v18.pdf}{\emph{A magnetization test at exponent $5/2$ and removal of late projections}}, research note 18.
+\bibitem{v23} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/db1a68e34bfb3fc66804a58a3e18012e23cf834b/research/v23/output/pdf/return-channels-v23.pdf}{\emph{How much energy must leave an ordered sender?}}, research note 23.
+\bibitem{v24} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/5dc97c6100ab53e2121c561203278655aee86073/research/v24/output/pdf/moving-cuts-v24.pdf}{\emph{Conditional entropy along a moving cut}}, research note 24.
+\bibitem{v27} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/45312c6d4628ddc2dbc3538b2b68bafb3b0688df/research/v27/output/pdf/pressure-shell-v27.pdf}{\emph{A fixed perturbation of a signed energy current and a single spectral window}}, research note 27.
+\bibitem{v28} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/444b9ee8131307556ec37b21e01476476da118d5/research/v28/output/pdf/entropy-current-v28.pdf}{\emph{Entropy currents and thermal propagation at the inverse five-halves power}}, research note 28.
+\bibitem{v29} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/c795ea8bb44a37bbe9636f14b59897ccdb4d30ef/research/v29/output/pdf/filtered-transport-v29.pdf}{\emph{Thermal propagation from filtered entropy gains}}, research note 29.
+\bibitem{chen} C.-F. Chen and A. Lucas, \href{https://arxiv.org/abs/2105.09960}{\emph{Optimal Frobenius light cone in spin chains with power-law interactions}}, arXiv:2105.09960.
+\bibitem{tran} M. C. Tran, A. Y. Guo, C. L. Baldwin, A. Ehrenberg, A. V. Gorshkov and A. Lucas, \href{https://arxiv.org/abs/2103.15828}{\emph{The Lieb-Robinson light cone for power-law interactions}}, Phys. Rev. Lett. 127, 160401 (2021).
+\end{thebibliography}
+\end{document}
