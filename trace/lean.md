@@ -112,3 +112,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Signed work, 20 December 2026
 
 [Fourteen auxiliary statements](../formal/src/Work26.lean.inc) cover sums, spectral thresholds, the central interference estimate under orthogonality and contraction, and linear occupation under an assumed work bound. Lean 4.35.0 checked the combined 722 statements with Mathlib. The [paper](../research/v26/README.md) contains the analytical arguments. The registered theorem remains open.
+
+## Fixed perturbations, 20 December 2026
+
+[Twenty-four auxiliary statements](../formal/src/Shell27.lean.inc) address compression, rounding, the high power, scalar entropy bounds, the distance series and summation under given charge bounds. Lean 4.35.0 checked all 746 statements with Mathlib. The interval selection and the analytical operator arguments in the [paper](../research/v27/README.md) still require mathematical review. The registered theorem remains open.
