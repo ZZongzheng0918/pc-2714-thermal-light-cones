@@ -1,4 +1,4 @@
-f2c86fdfdcf58ccaf6d62ef67ac7b0e4cbb4ddd008c5c07dfc279cb717c8d22b  ConditionAudit.lean
+be5a3ee8eb43aab3f2d57f59b3de50e445dad890f1024c3f733100228c4dd4b2  DetectionAudit.lean
 Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 'ThermalCut.split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThermalCut.scalar_step' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -700,3 +700,11 @@ Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d
 'ConditionedHistory24.positive_deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConditionedHistory24.tail_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConditionedHistory24.velocity_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detection25.drift_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detection25.hit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detection25.likelihood_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detection25.measurement_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detection25.binary_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detection25.gain_from_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detection25.shift_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detection25.amplitude_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]

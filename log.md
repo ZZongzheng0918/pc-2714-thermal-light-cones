@@ -89,3 +89,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## Conditional entropy and the energy distribution, 20 December 2026
 
 [Note 24](research/v24/output/pdf/moving-cuts-v24.pdf) starts from Eq. (79) of note 23. We tested signed window overlaps and kept their interference. A conditional history estimate leads to the sustained current test. The equilibrium heat bound, a remote measurement and a slower internal cut isolate the current inside energy bins. [Finite checks](research/v24/records) include projected paths, passive degrees of freedom and grouped energy measurements. The [guide](research/v24/ProofGuide.md) lists assumptions and the remaining linear estimate. This is a partial update.
+
+## Fixed energy windows and rare measurements, 20 December 2026
+
+[Note 25](research/v25/output/pdf/energy-windows-v25.pdf) uses a doubly stochastic walk for spectral counting and testing curves for conditional entropy. We then derived a short-time estimate and filtered a second state to restore a narrow energy interval. The [finite checks](research/v25/records) include the signed propagation difference and its two energy changes. The [guide](research/v25/ProofGuide.md) identifies two unresolved estimates for the fully coupled chain. This is a partial result.

@@ -104,3 +104,7 @@ The new fragments cover [signed cells](../formal/src/Gates.lean.inc), [endpoint 
 ## Conditioned histories, 20 December 2026
 
 The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary results. A local Lean 4.35.0 build checked 700 names and the recorded axiom dependencies. The [scope](../research/v24/README.md) distinguishes the finite sums and scalar implications from the analytical current argument and the open registered theorem.
+
+## Detection probabilities, 20 December 2026
+
+[Eight new auxiliary implications](../formal/src/Detection25.lean.inc) cover the drift window, counts, likelihood mass, the measurement tail, binary rounding, two comparisons of gains and the amplitude margin. A local Lean 4.35.0 run checked all 708 declarations. The [analytical results](../research/v25/README.md) and the registered theorem are outside that audit.
