@@ -105,3 +105,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## Entropy currents and thermal propagation, 20 December 2026
 
 [Note 28](research/v28/output/pdf/entropy-current-v28.pdf) revisits the energy thresholds of note 27 and also uses a local correction to the moving entropy. In the homogeneous saturated model the physical time divisor improves from the power $3/4$ of the double logarithm to every power above $2/3$. The [proof guide](research/v28/ProofGuide.md) explains the separate sharp and smooth estimates and the condition for the positive spectral count. The [four tables](research/v28/records) include 185 finite checks. A linear window is still open.
+
+## Thermal propagation from filtered entropy gains, 20 December 2026
+
+[Note 29](research/v29/output/pdf/filtered-transport-v29.pdf) estimates a signed perturbation of the spatially averaged gain. A broad filter moves with the trajectory and a narrower one resolves the instantaneous differential. Splitting the time interval and controlling the differential of the moving filter lowers the first threshold $1-1/\sqrt7$ to $3/5$ in the homogeneous model, improving $2/3$. The [proof guide](research/v29/ProofGuide.md) describes the assumptions behind the spectral counts and the bandwidth cost of the new compact average. The [four tables](research/v29/records) contain 196 finite checks. The linear window is still open.

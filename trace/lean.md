@@ -120,3 +120,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Entropy currents, 20 December 2026
 
 [Twenty auxiliary statements](../formal/src/Flow28.lean.inc) address modular phases, a truncated block moment, the scalar current identity, drift, the threshold integral, the spectral cost and power balance. Lean 4.35.0 with Mathlib checked all 766 named statements. The operator arguments and the application of the physical induction in [note 28](../research/v28/README.md) require independent mathematical review. The registered theorem remains open.
+
+## Filtered entropy gains, 20 December 2026
+
+[Thirty auxiliary statements](../formal/src/Filter29.lean.inc) include window budgets, recovery from a signed combination, both transport contractions, a two-time identity, power margins and the physical exponents. Lean 4.35.0 with Mathlib checked all 796 named statements. The mixed-state, spatial-average and operator-growth arguments of [note 29](../research/v29/README.md) need independent review. The registered theorem remains open.
