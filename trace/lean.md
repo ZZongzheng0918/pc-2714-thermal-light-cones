@@ -108,3 +108,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Detection probabilities, 20 December 2026
 
 [Eight new auxiliary implications](../formal/src/Detection25.lean.inc) cover the drift window, counts, likelihood mass, the measurement tail, binary rounding, two comparisons of gains and the amplitude margin. A local Lean 4.35.0 run checked all 708 declarations. The [analytical results](../research/v25/README.md) and the registered theorem are outside that audit.
+
+## Signed work, 20 December 2026
+
+[Fourteen auxiliary statements](../formal/src/Work26.lean.inc) cover sums, spectral thresholds, the central interference estimate under orthogonality and contraction, and linear occupation under an assumed work bound. Lean 4.35.0 checked the combined 722 statements with Mathlib. The [paper](../research/v26/README.md) contains the analytical arguments. The registered theorem remains open.

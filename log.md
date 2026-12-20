@@ -93,3 +93,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## Fixed energy windows and rare measurements, 20 December 2026
 
 [Note 25](research/v25/output/pdf/energy-windows-v25.pdf) uses a doubly stochastic walk for spectral counting and testing curves for conditional entropy. We then derived a short-time estimate and filtered a second state to restore a narrow energy interval. The [finite checks](research/v25/records) include the signed propagation difference and its two energy changes. The [guide](research/v25/ProofGuide.md) identifies two unresolved estimates for the fully coupled chain. This is a partial result.
+
+## Signed energy currents and upward transfers, 20 December 2026
+
+[Note 26](research/v26/output/pdf/signed-work-v26.pdf) keeps the sign of the current difference and integrates over energy thresholds. Restoring the nonpositive loss in the central interval improved the required occupation from quadratic to linear in the current. We localized the sender observable by truncating the four propagators before comparing their generators. The [pressure test](research/v26/ProofGuide.md) retains the signed sum over positions. [Four sets of finite checks](research/v26/records) include checks of the variational identity on eight spins. The pressure and tensor bounds remain open.

@@ -1,4 +1,4 @@
-be5a3ee8eb43aab3f2d57f59b3de50e445dad890f1024c3f733100228c4dd4b2  DetectionAudit.lean
+86e6875989310d25ea928f6e70134947896b4db036da3d87c49c70eb8741cd11  WorkAudit.lean
 Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 'ThermalCut.split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThermalCut.scalar_step' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -708,3 +708,17 @@ Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d
 'Detection25.gain_from_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Detection25.shift_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Detection25.amplitude_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedWork26.integrated_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedWork26.layer_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedWork26.sum_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedWork26.weighted_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedWork26.coherent_and_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedWork26.transfer_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedWork26.gain_at_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedWork26.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedWork26.above_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedWork26.conditional_absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedWork26.finite_time_rms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedWork26.central_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedWork26.sector_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedWork26.linear_occupation' depends on axioms: [propext, Classical.choice, Quot.sound]
