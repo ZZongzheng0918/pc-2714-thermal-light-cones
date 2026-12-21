@@ -1,0 +1,896 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Thermal propagation across a moving buffer},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{16pt}\phantomsection\addcontentsline{toc}{section}{#1}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 21 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Thermal propagation}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000\raggedbottom\linespread{1.12}
+
+\newcommand{\wt}[1]{\langle #1\rangle}
+\newcommand{\h}[1]{\lVert #1\rVert_\rho}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sg}{\sigma}
+
+\newcommand{\Cs}{\mathcal C}
+\newcommand{\Ls}{\mathcal D}
+\newcommand{\pol}{\mathrm{pol}}
+\newcommand{\plus}{\boldsymbol{+}}
+\newcommand{\minus}{\boldsymbol{-}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Nq}{\mathcal N}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Frob}{\mathrm{HS}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SC}{\mathcal C}
+\newcommand{\Ncal}{\mathcal N}
+\newcommand{\var}{\vartheta}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\cut}{\mathsf{P}}
+\newcommand{\pa}{\mathsf Z}
+\newcommand{\px}{\mathsf X}
+\newcommand{\bR}{\mathcal R}
+\newcommand{\bD}{\mathcal D}
+\newcommand{\xH}{\mathsf H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\hh}[1]{\lvert #1\rvert_2}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ddotX}{\mathcal X''}
+\newcommand{\J}{\mathcal J}
+\newcommand{\bbE}{\mathbb E}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\LL}{\log(\e+r)}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\suf}{\mathcal M}
+\newcommand{\bud}{\mathcal E}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\ecrit}{b_*}
+\newcommand{\Mix}{\mathcal F}
+\newcommand{\avI}{\mathop{\mathrm{av}}}
+
+\newcommand{\de}{d_q}
+\newcommand{\Ralg}{\mathfrak R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Mtil}{\widetilde{\mathcal M}}
+\newcommand{\vk}{\kappa}
+\newcommand{\bc}{b_{\rm c}}
+
+\newcommand{\py}{\mathsf Y}
+\newcommand{\Ent}{\mathsf D}
+\newcommand{\vv}{\mathsf V}
+\newcommand{\qlo}{q_{\rm min}}
+\newcommand{\qhi}{q_{\rm max}}
+\newcommand{\muq}{\mathfrak m}
+\newcommand{\lam}{\lambda}
+
+\newcommand{\Dband}{\mathfrak D}
+\newcommand{\med}{\mathfrak m}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\avg}[1]{\langle #1\rangle}
+
+\newcommand{\zI}{M_I}
+\newcommand{\tc}{t_*}
+\newcommand{\wth}{\Lambda}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\Lop}{\mathsf L}
+\newcommand{\Rop}{\mathsf R}
+\newcommand{\dsp}{\mathop{\rm dist}}
+
+\usepackage{mathrsfs}
+\newcommand{\lc}{\lesssim_{\log}}
+\newcommand{\aG}{\overline G}
+\newcommand{\bE}{\mathcal E}
+\newcommand{\bA}{\mathcal A}
+\newcommand{\bK}{\mathcal K}
+\newcommand{\bY}{\mathcal Y}
+\newcommand{\Vh}{V_{\rm in}}
+\newcommand{\dr}{\partial}
+\newcommand{\pk}{\mathsf p}
+\newcommand{\gs}{\gamma_*}
+\newcommand{\DD}{\mathscr D}
+\newcommand{\Ve}{V_{\rm far}}
+\newcommand{\ut}{\widetilde U}
+\newcommand{\wtH}{\widetilde H}
+\newcommand{\vstar}{\nu_\star}
+\newcommand{\pstar}{\kappa_\star}
+\newcommand{\Er}{\mathcal R}
+\newcommand{\delay}{\mathfrak h}
+\newcommand{\dc}{\mathfrak d}
+\newcommand{\cost}{\mathscr C}
+\newcommand{\rom}{\mathcal U}
+\newcommand{\rz}{\varrho}
+\newcommand{\zzero}{\varepsilon_*}
+\newcommand{\tinyc}{\delta_*}
+\newcommand{\ee}{\mathfrak e}
+
+\newcommand{\bbx}{\mathfrak b}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\sqr}{\mathcal Q}
+
+\newcommand{\bs}{\mathfrak s}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\wtb}{\mathcal W}
+\newcommand{\paul}{\mathsf Z}
+\newcommand{\lgt}{\mathfrak l}
+\newcommand{\Tru}{\mathscr U}
+
+
+\begin{document}
+\begin{center}
+{\sffamily\bfseries\color{ink}\Large Thermal propagation across a moving buffer}\\[8pt]
+{\sffamily\color{teal}Small powers, conditional entropy and signed exchange on selected paths}\\[9pt]
+Zongzheng Zhang \quad Tsinghua University\\[3pt]
+{\small PC-2714 \enspace$\cdot$\enspace Research note 35 \enspace$\cdot$\enspace Partial analytical result}
+\end{center}
+
+\paragraph{Abstract.}
+We give a propagation estimate for inputs with a bounded small-power thermal norm on one side of a cut. At large speed $V$ it treats durations up to $V^{5-\epsilon}$, with a strict power margin in the input cost. Its proof uses two different Schatten exponents within each time block and a smooth approximation between blocks. A reference evolution depending on the remaining time removes the near interactions in a norm evaluated at the final cut. Only the far interactions need a small integrated coefficient.
+
+Applied to the entropy argument of notes 33 and 34, the new estimate gives polynomial decay of the symmetric thermal commutator for general two-site interactions of order $r^{-5/2}$ up to
+\[
+     |t|\le cr/(1+\log\log(\e+r))^\kappa,\qquad
+       \kappa>\frac{5-\sqrt{13}}6=0.23240812\ldots .
+\]
+The argument also uses the actual exterior marginals at a delayed insertion to control the entropy of both exterior strips.
+
+For the saturated transverse-field chain we return to the signed response in \cite[Eq.~(39)]{v34}. Conjugating the tests in the continuation removes every jump exactly. The new signed integral needs only crossing bonds shorter than $\lceil\eta_j^{-4}\rceil$, while the true input keeps the full dynamics and the original branch probability. A moving cut restricts the response further to the high part of the suffix likelihood. The long-time estimate on that part remains open.
+
+\paragraph{Status.}
+The proofs depend on earlier analytical estimates and require independent review. The auxiliary formal results do not verify the analytical theorems. We have no complete argument for a linear cone at the critical exponent or for the registered range $2<\alpha<3$.
+
+\smallskip
+\noindent\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/935}{Earlier submission}\quad
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/851}{Community solution}\quad
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2064}{Registered scope}
+\newpage
+\sect{1. Main results}
+
+Use finite intervals, bounded local dimension and fixed $\beta>0$. The Hamiltonian and thermal density satisfy
+\begin{equation}\label{spin}
+ H=\sum_i h_i+\sum_{i<k}h_{ik},\qquad
+ \|h_i\|\le J,\quad \|h_{ik}\|\le J(k-i)^{-5/2},\quad
+ \gamma=\e^{-\beta H}/\tr \e^{-\beta H}.
+\end{equation}
+The terms are Hermitian. Write $U(t)A=\e^{\ii tH}A\e^{-\ii tH}$. Use integer parts of cut positions, clipping to the chain. On a physical density $\rho$ with an arbitrary finite passive memory $E$ write
+\[
+ D_x(\rho)=D(\rho_{>x,E}\Vert\gamma_{>x}\otimes\rho_E),
+\]
+where the Gibbs reference with subscript denotes isolation. Write $d_\rho(x,y)$ for the corresponding divergence from $\gamma_{(x,y]}\otimes\rho_{>y,E}$. Splitting the reference at a cut changes its log by bounded norm, whence
+\begin{equation}\label{chain}
+    D_x-D_y=d_\rho(x,y)+O(1),\quad
+     0\le d_\rho(x,y)\le C(1+y-x),\qquad x\le y .
+\end{equation}
+
+\begin{theorem}\label{main}
+Let $\nu_*=(\sqrt{13}-2)/9$. For $\nu>\nu_*$, $\delta_0>0$, large $s$ and $\rho_t=U(\pm t)\rho$, $t\ge0$,
+\begin{align}
+ D_{x+l}(\rho_t)&\le D_x(\rho)+C(1+t/s)
+     &&(l\ge C(s^{2+\delta_0}+t s^\nu)),\label{move}\\
+ D_{x+l}(\rho_t)&\le D_x(\rho)+C(s^3+t/s)
+     &&(l\ge C t s^\nu).\label{plain}
+\end{align}
+For single-site contractions $A,B$ at distance $r\ge2$ and each $\kappa>(5-\sqrt{13})/6$ there are $c,C,\epsilon_0>0$ such that
+\begin{equation}\label{physical}
+   \HS{\gamma^{1/4}[U(t)A,B]\gamma^{1/4}}\le C r^{-\epsilon_0}
+     \quad \text{for } |t|\le cr/(1+\log\log(\e+r))^\kappa .
+\end{equation}
+Constants are uniform in length, positions and memory dimension, with the parameters and strict exponents fixed.
+\end{theorem}
+
+For a vector $Z$ put the physical suffix $>x$ on rows of $Z_x$, all other indices on columns. We allow arbitrary spectator columns. Put
+\begin{equation}\label{row}
+ N_{p,x}(Z)=\|\gamma_{>x}^{-p}Z_x\|_{k(p)},\qquad
+                   1/k(p)=1/2-p,\qquad 0\le p<1/2 .
+\end{equation}
+All matrix norms with numerical subscripts are Schatten norms using ordinary trace. The vector norm is the Hilbert norm $\HS{\cdot}$. We first prove the following estimate.
+
+\begin{theorem}[Moving buffer]\label{buffer}
+Fix $0<\epsilon<1/10$. There is a sufficiently small fixed $p_0>0$ such that for large $V$, $\HS Z\le1$ and
+\[
+       h=p_0^{-1}\log^+ N_{p_0,a}(Z)\le V^{2-4\epsilon},\qquad
+                      0\le t\le V^{5-4\epsilon},
+\]
+for every fixed $A>0$ there is $Z'$ of Hilbert norm at most one such that, with $b=a+Vt$,
+\begin{align}
+ \HS{\e^{\pm\ii tH}Z-Z'}&\le V^{-A},\notag\\
+ Z'_b(Z'_b)^*&\preceq \exp\{h+C_{\epsilon,A}(1+t/V^{3-2\epsilon})\log V\}\gamma_{>b}.
+ \label{carry}
+\end{align}
+The same holds for a smaller fixed starting power with changed constants. Any unitary on spectator columns can be appended.
+\end{theorem}
+
+The restriction on $h$ and the Hilbert error are essential to the argument. The uniform fixed-power comparison on unrestricted inputs in \cite[Thm.~2]{v15} pays $O(1+t/V)$ and admits a lower example with extensive input cost. Here the term $(1+t/V^{3-2\epsilon})\log V$ is for the stated finite duration and restricted inputs. Theorem~\ref{buffer} is used only within a delay, not on a path with arbitrarily many tests.
+
+\paragraph{Proof structure.}
+Sections 2--4 establish Theorem~\ref{buffer}. Sections 5--7 specify the changes to the local potential of \cite{v33,v34}, proving Theorem~\ref{main}. Sections 8--11 give separate results on signed exchange and rare branches. The block measurements from \cite{titov}, used in \cite{v33}, enter the clipping argument. The two exchange experiments follow \cite{v34} and draw on \cite{swap,quench}.
+
+\sect{2. Weighted multiplication}
+
+We list the precise inputs. All hold with changed fixed local strength bounds and for folded chains. A finite number of cuts, or deleting a set of interactions with bounded total strength, permits bounded comparisons of small Gibbs powers in either direction by \cite[Sec.~2]{v33}. Equivalently $\|\gamma_1^z\gamma_2^{-z}\|\le C$ for small real $|z|$. We use the same bound for the corresponding conjugations of single-site factors. For a Hamiltonian differing from the chosen reference by such a deletion, its real unitary conjugated by either small power is bounded uniformly in real time, by insertion of its own Gibbs powers.
+
+By \cite[Sec.~2]{v15}, $N_{p,y}\le C N_{p,x}$ for $y\ge x$ uniformly in small powers. The positive-test proof uses only the physical row marginal, so the extra columns do not change the inequality. During a true rotation of duration $u$ with advance $Vu$, its Theorem 2 gives
+\begin{equation}\label{coarse}
+                  N_{p,x+Vu}(\e^{\pm\ii uH}Z)
+                       \le C\exp(Cu/V)N_{p,x}(Z)
+\end{equation}
+for $V$ large and $u\ge1$. For $u<1$ use the stationary bound followed by discarding. The one-orientation estimate follows by the same positive tests, with no maximum over orientations required. The constants can be taken uniform for $0\le p\le p_0$ by interpolation at zero. For fixed input $N_{p,x}$ is log convex in $p$ by Schatten interpolation, with $N_{0,x}=\HS Z$. Also $\HS Z\le N_{p,x}$ by H\"older.
+
+Take
+\begin{equation}\label{parameters}
+   M=V^{2-\epsilon},\quad \delta=M^{-1},\quad
+   P=V^{\epsilon/100},\qquad t_0=V^{3-2\epsilon}.
+\end{equation}
+In this section $\Gamma$ denotes an isolated suffix Gibbs reference. For a row multiplier $B$ define
+\[
+     m_p(B)=\|\Gamma^{-p}B\Gamma^{p+\delta}\|_{1/\delta}.
+\]
+For a contraction $A$ on the column side, H\"older gives
+\begin{equation}\label{holder}
+     N_{p,x}(BZ_x A)\le m_p(B)N_{p+\delta,x}(Z).
+\end{equation}
+On the left we identify the indicated rectangular matrix with the underlying vector. In particular the lost power is $\delta$, not an absolute fraction of the tilt.
+
+\begin{lemma}\label{mult}
+Let $B$ be a real linear combination of centered Hermitian single-site contractions of one basis type on distinct sites, with coefficient vector $c$. For sufficiently small $p_0$ depending on $\epsilon$,
+\begin{equation}\label{linear}
+    m_p(B)\le C V^{1-\epsilon/2+\epsilon/20}\|c\|_2
+\end{equation}
+for $0\le p\le p_0$ if at most $V^6$ coefficients are used. Without the cardinality restriction one may use
+\[
+   C(\sqrt M\log V\,\|c\|_2)^{1-\theta}\|c\|_1^\theta,\qquad
+                         \theta=p/p_{\rm s}\le\epsilon/200 ,
+\]
+where $p_{\rm s}$ is a fixed small comparison power. Centering is at the full original Gibbs means, common to all deletions.
+\end{lemma}
+\begin{proof}
+The linear measurement bound in \cite[Sec.~3]{v33} gives a sub-Gaussian tail in $\Gamma$ at scale $\|c\|_2$. For every cardinality we use the trace inequality
+\[
+       \|B\Gamma^\delta\|_{1/\delta}
+        \le(\tr \Gamma |B|^{1/\delta})^\delta
+        \le C\sqrt M\|c\|_2 .
+\]
+For completeness, apply three lines to $|B|^{z/(2\delta)}\Gamma^{z/2}$ between $0$ and $1$ in the operator and Hilbert norms, at $z=2\delta$. Use the polar decomposition and restrict powers to the support. Integrating the sub-Gaussian tail proves the last inequality.
+
+On the line $\Re z=p_{\rm s}$ the expression $\Gamma^{-z}B\Gamma^{z+\delta}$ has norm of order $1/\delta$ at most $C\|c\|_1$ by the comparison for each term. On either boundary imaginary powers are isometric. Interpolating with the zero line proves both assertions, since $\|c\|_1\le V^3\|c\|_2$ in the first.
+\end{proof}
+
+
+\sect{3. A local approximation in the multiplier norm}
+
+Fix $1\le D\le t_0$, a cut $x$, and set
+\[
+       W=\lfloor VD/8\rfloor,\qquad L=\lfloor VD/P\rfloor .
+\]
+Work at sufficiently large $V$, so $L=o(W)$. Within $>x$ take the centered representation of \cite[Sec.~2]{v33}. Specifically, decompose in fixed Hermitian bases, subtract the full Gibbs mean on each site, expand all terms and retain the resulting one-site fields. Keep this convention on cutting and on deleting centered products. Let $K$ be the suffix Hamiltonian with products of length $\ge L$ touching the first $W$ sites removed. Let $K_0$ split $K$ after these $W$ sites. The change in fields from ordinary isolation has bounded total norm at the cut. The deleted products cost
+\begin{equation}\label{delete}
+                  C W L^{-3/2}=O(P^{3/2}(VD)^{-1/2})=o(1).
+\end{equation}
+Thus $K,K_0$ satisfy the comparisons of Section 2 with $\Gamma=\gamma_{>x}$. If the chain ends before $W$, take $K_0=K$.
+
+\begin{lemma}\label{near}
+For $|u|\le PD$, a one-site contraction $Q$ among the first $L$ sites, every fixed $A>0$ and $0\le p\le p_0$,
+\begin{equation}\label{loc}
+      m_p(\e^{\ii uK}Q\e^{-\ii uK}
+                      -\e^{\ii uK_0}Q\e^{-\ii uK_0})\le C_A V^{-A}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $G$ for the Hamiltonian induced by $K_0$ on the first $W$ sites. Use its own Gibbs reference $\Gamma_G$. Decompose its centered products into dyadic lengths $[\ell,2\ell)$ and aligned pairs of $\ell$-blocks separately for each pair of basis labels. Delete edges by masks as in \cite[Sec.~3]{v33}. For large $V$ clip the Hermitian pieces at $C_0 M\log^2 V\,\ell^{-3/2}$. Their measured tails have scale $\ell^{-3/2}$ with exponential decay up to polynomial factors, by that section. The bounded change of Hamiltonian transfers these tails to $\Gamma_G$. Write $G'$ for the clipped Hamiltonian and $B$ for the difference of one piece and its clipping. Then
+\[
+      \|B\|\le C,\qquad
+      \HS{B\Gamma_G^{1/2}}\le V^C\exp(-c M\log^2 V).
+\]
+Interpolating the family $B\Gamma_G^{z/2}$ from $0$ to $1$ at $2\delta$ gives
+\begin{equation}\label{weighted}
+    \|(G-G')\Gamma_G^\delta\|_{1/\delta}=O_A(V^{-A})
+\end{equation}
+for every $A$, by summing a polynomial number of terms. This is why we keep the extra $\log^2 V$ in the cutoff.
+
+The corresponding difference of the two evolutions of $Q$ is small in the same norm. To verify this, write $U=\e^{\ii uG}$ and $U'=\e^{\ii uG'}$. Split
+\[
+        U Q U^*-U' Q U'^*=(U-U')Q U^*+U'Q(U^*-U'^*).
+\]
+In both Duhamel formulas use the exact evolution on the right of $G-G'$. It commutes with $\Gamma_G^\delta$. Moving the weight through $Q U^*$ in the first term costs a constant by small imaginary time. The other factors on the left have operator norm at most one. Equation \eqref{weighted} absorbs the duration. No estimate of a Gibbs power of $G'$ is needed.
+
+Each clipped term at scale $\ell$ has norm at most $C\min(\ell^{-1/2},M\log^2 V\,\ell^{-3/2})$. There are boundedly many terms meeting a block at this scale. The interval propagation lemma in \cite[Sec.~4]{v30} gives operator norm localization of $U'Q U'^*$ within an enlargement
+\begin{equation}\label{cone}
+        V^{o(1)}(L+PD\sqrt M\log V)=o(W),
+\end{equation}
+with error $O_A(V^{-A})$ for every $A$. Indeed its velocity parameter is $C\sqrt M\log V$, and one can take a polynomial in $V$ as the scale parameter in that lemma. The clipped rotation therefore commutes to this accuracy with the boundary products of $K-K_0$, whose inner sites lie in the last $L$ sites. The replacement by the exact rotation in this commutator costs $O_A(V^{-A})$ in the weighted norm at $p=0$. For this statement tensor with the unused thermal factor and compare $\Gamma^\delta$ to the split Gibbs power. Right multiplication by a boundary product costs a constant after moving the weight through it. Sum with the bounded crossing strength.
+
+Finally the Duhamel formula comparing $K$ with $K_0$ conjugates these commutators by rotations of $K$. Right multiplication by these rotations also costs a constant at power $\delta$, since the $K$ and $\Gamma$ powers compare uniformly. This proves \eqref{loc} at $p=0$. At $p=p_{\rm s}$ the two exact evolved one-site factors have bounded conjugated norm by the same comparison. Interpolating on the strip as in Lemma~\ref{mult} proves the result. This interpolation is performed after returning to the exact rotations.
+\end{proof}
+
+\paragraph{Long products.}
+In the full chain cut at $x$, designate as far the crossing products of length $\ge L$ and the products in \eqref{delete}. Write $V_{\rm far}$ for their sum. We claim that
+\begin{equation}\label{farbound}
+ N_{p,x}(V_{\rm far} Z)
+   \le C V^{1-\epsilon/2+\epsilon/20}
+           (L^{-1}+W L^{-2}) N_{p+\delta,x}(Z).
+\end{equation}
+For a fixed site on the left, at distance $h$ from the cut, the coefficient norms of its right column are at most $C(L+h)^{-2}$ and $C(L+h)^{-3/2}$ in $\ell^2$ and $\ell^1$. Use the unrestricted interpolation estimate of Lemma~\ref{mult}. Summing over $h$ gives $C\sqrt M\log V\,L^{-1+\theta/2}$. For deleted products within the suffix choose one endpoint in the first $W$ sites, using each product once. Its other-end column has the same bounds with $h=0$. Multiply by the one-site factor on the row, with bounded conjugation at $p$. The total here is $C\sqrt M\log V\,W L^{-2+\theta/2}$. As $L\le V^4$ and $\theta\le\epsilon/200$, both fit \eqref{farbound}. A bounded number of basis types suffices. We use neither a common eigenbasis of different label pairs nor a finite-volume cutoff in the exterior sum.
+
+\sect{4. From a final cut to a whole time block}
+
+We prove Theorem~\ref{buffer}. Fix an incoming power $p_0$ and put $p=p_0/2$. Take an initial vector of Hilbert norm at most one with
+\begin{equation}\label{moderate}
+            p_0^{-1}\log^+N_{p_0,a}(Z)\le M .
+\end{equation}
+Let $\Psi(r)=\e^{\pm\ii rH}Z$ and $\mathcal F=\max(1,\sup_{0\le r\le t_0}N_{p,a+Vr}(\Psi(r)))$. For any $x\ge a+Vr$ the coarse estimate \eqref{coarse} implies
+\[
+   \log^+N_{p_0,x}(\Psi(r))\le C M .
+\]
+For \eqref{holder} we need an intermediate power.
+By log convexity between $p$ and $p_0$ and the bounded cost of a cut advance,
+\begin{equation}\label{middle}
+      N_{p+\delta,x}(\Psi(r))\le C\mathcal F\,\exp(C\delta M/(p_0-p))
+                          \le C_\epsilon\mathcal F .
+\end{equation}
+This uses a fixed gap $p_0-p$. We will restore the higher power by a separate smoothing step.
+
+\paragraph{Reference depending on the final time.}
+We claim for every $0\le t\le t_0$ that
+\begin{equation}\label{oneblock}
+       N_{p,a+Vt}(\Psi(t))\le C_\epsilon \max(1,N_{p,a}(Z)).
+\end{equation}
+For $t\le1$ this follows directly. For larger $t$ write $b=a+Vt$ and stop first at $t-1$. The final unit of time at the stationary cut $b$ costs a constant. Partition $0\le r\le t-1$ by the remaining time as
+\[
+    D\le t-r\le PD,\qquad D=1,P,P^2,\ldots,
+\]
+truncating the earliest piece at $r=0$. Adjacent endpoints have zero integration measure. There are at most $2+300/\epsilon$ pieces. On each piece set $x=a+V(t-D/2)$, with rounding understood, and use the suffix Hamiltonian $K$ of Section 3 at this cut, zero on the prefix. We have $x\ge a+Vr$. All later pieces have cuts at least $W$ sites past $x$ if the chain continues this far. Indeed the next gap before rounding is $VD(1-1/P)/2$. On clipping at the end the remaining reference acts trivially there.
+
+Let $L_r$ propagate by these piecewise reference Hamiltonians from $r$ to $t-1$, with the same time sign as the true rotation. By comparison to the Gibbs state of $K$, then discarding to the next cut, one has for every vector $B$
+\begin{equation}\label{ref}
+              N_{p,b}(L_r B)\le C_\epsilon N_{p,x}(B).
+\end{equation}
+The same holds at $p+\delta$. Each change of reference costs a constant and the number of pieces is bounded independently of $V$.
+
+For $\Omega_r=L_r\Psi(r)$ the derivative inside a piece is $\pm\ii L_r(H-K)\Psi(r)$. Decompose $H-K$ into the prefix Hamiltonian, near crossing products of length $<L$, and $V_{\rm far}$. The prefix term is a Hermitian generator on the final prefix applied to $\Omega_r$. In each near product conjugate the right factor by the current piece's remaining $K$ rotation. Replace that rotation on the factor by the $K_0$ rotation. Its support now ends before every later cut. All later reference rotations commute with this approximant. Thus the near terms after replacement also give a Hermitian generator on the final prefix, acting on $\Omega_r$.
+
+To bound the replacement error apply Lemma~\ref{near} to the difference on the partially rotated vector. Its $p+\delta$ norm at $x$ is at most $C_\epsilon\mathcal F$ by \eqref{middle} and the Gibbs comparison for $K$. Equations \eqref{holder} and \eqref{ref} and bounded total crossing strength give $O_A(V^{-A})\mathcal F$ in the final norm. The far contribution is bounded directly by \eqref{farbound}, \eqref{middle} and \eqref{ref}. These comparisons are made on the true state at time $r$. In particular the auxiliary rotations are not assumed to model the true hot part of that state.
+
+Remove the full final-prefix generator by a unitary interaction picture. It acts by right multiplication on the final row and is isometric at every power. A piece of duration at most $PD$ contributes at most $C_\epsilon\mathcal F$ times
+\[
+   PD\, V^{1-\epsilon/2+\epsilon/20}(L^{-1}+W L^{-2})
+      \le C P^3 V^{-\epsilon/2+\epsilon/20}=o(1).
+\]
+All near errors integrated over $t_0$ are negligible. At the initial time \eqref{ref} costs $C_\epsilon N_{p,a}(Z)$. Restoring the final unit of time and taking the supremum now gives
+\[
+   \mathcal F\le C_\epsilon\max(1,N_{p,a}(Z))+o(1)\mathcal F .
+\]
+This proves \eqref{oneblock}. The prefix generator is removed only after fixing the final cut. Bounding its absolute norm in the time integral would lose the conclusion.
+
+\paragraph{Restoration of the incoming power.}
+For clarity we prove the needed smoothing claim. Suppose a rectangular matrix $Y$ has $\HS Y\le1$ and $\|\Gamma^{-p}Y\|_{k(p)}\le\e^{p h'}$, $h'\ge0$. Set $\sigma=Y^*Y$ on its support. In the joint eigenbasis of left $\Gamma$ and right $\sigma$ let $X$ multiply matrix entries by $\log\sigma_j-\log\Gamma_i$. Then
+\[
+     \|\e^{pX}Y\|_2=\|\Gamma^{-p}Y\sigma^p\|_2
+          \le\e^{p h'}
+\]
+by Schatten H\"older. Choose a smooth real $0\le f\le1$ equal to one on $(-\infty,0]$ and zero on $[1,\infty)$. With $l=h'+B\log V$ put $Y'=f(X-l)Y$. We have
+\begin{equation}\label{reset}
+ \HS{Y-Y'}\le V^{-pB},\quad \HS{Y'}\le1,\qquad
+                  Y'(Y')^*\preceq C \e^l\Gamma .
+\end{equation}
+Indeed $\Gamma^{-1/2}Y'$ is the multiplier $\exp(X/2)f(X-l)$ applied to $Y\sigma^{-1/2}$, a partial isometry. The scalar function $\exp(u/2)f(u)$ has integrable Fourier transform. Its translates act as a bounded integral of left and right imaginary powers, proving the order estimate. Interpolation of this operator bound with the Hilbert norm gives $N_{p_0}(Y')\le\exp(p_0(l+C))$.
+
+Partition the desired time into at most $1+t/t_0$ consecutive blocks, advancing by $V$ times their lengths. Use \eqref{oneblock} then \eqref{reset} on each. Log convexity from zero gives the incoming $p$-bound with the same divided log as at $p_0$. Thus each block adds at most $C_{\epsilon,A}\log V$ to the divided log. Since
+\[
+    V^{2-4\epsilon}+C_{\epsilon,A}(1+V^{2-2\epsilon})\log V=o(M),
+\]
+\eqref{moderate} holds throughout. Choose $pB>A+4$. Unitary propagation of the discarded Hilbert errors costs at most the sum of their norms. The last order bound proves \eqref{carry}. For zero time apply \eqref{reset} directly. This proves Theorem~\ref{buffer}.
+
+\paragraph{Why an error was retained.}
+Interpolating between $p$ and $p+\delta$ would give a weight of order one at their midpoint, so the large coarse log would survive. Equation \eqref{middle} uses $p_0-p$ fixed. The reset recovers that fixed gap at the cost of an arbitrarily high inverse power in the Hilbert norm. We do not claim a fixed-power estimate on the exact vector over the longer duration.
+
+
+\sect{5. Replacing the exterior mass estimate}
+
+Return to the local entropy potential of \cite[Secs.~2--8]{v33}. We use its conventions and spell out the modifications. The large scale is $s$, the central interval $P$ has radius $4b$, its enlargements $P^+,P^{++}$ radii $16b,64b$, with $b\asymp s^B$. The symbol $P$ in Sections 5--7 refers to that interval. Write
+\[
+ E_x(l,t)=1+d_{\rho_t}(x-l,x+l),\qquad
+                 \BB_t=E_x(64b,t)+\log s .
+\]
+For a vector, the cost of an interval is its mass times one plus the conditional divergence on the normalized vector, including the right exterior and passive memory. It is zero at zero. We keep the instantaneous filters of \cite{v33} with their regularized exterior references. We change only the delayed filter.
+
+\paragraph{Exact marginals at the time of insertion.}
+Write $I=P^{++}$. At time $r$ of insertion use its split reference $\gamma_I^0$ as in \cite{v33}, and the actual marginals $\sigma_C,\sigma_F$ of the pure state $\Psi_r$, on the entire left exterior with purifier and the entire right exterior with memory, respectively. Order the factors as $C,I,F$. On the row $IF$ and column $C$ put
+\[
+   X=-\log(\gamma_I^0\otimes\sigma_F)+\log\sigma_C,
+   \quad A_r=f(X/s^m)\Psi_r,\quad A(t,r)=\mathcal U(t,r)A_r ,
+\]
+with column transpose implicit and $\mathcal U$ the true evolution. Here $f$ is the smooth compactly supported autocorrelation of \cite[Sec.~5]{v33}. Work on marginal supports. Dependence on $r$ need only be measurable: the time derivative for fixed $r$ acts on $\mathcal U$, and the moving average contributes endpoint values. The multiplier formula gives a measurable choice by spectral calculus. The estimates on insertion there hold with domination constant one. In particular
+\begin{align}
+  \|\Psi_r-A_r\|_2^2&\le C\BB_r/s^m,\qquad \HS{A_r}\le1,\notag\\
+  (A_r)_{IF} (A_r)_{IF}^*&\preceq \exp(Cs^m)(\gamma_I^0\otimes\sigma_F).
+  \label{ins}
+\end{align}
+The cost on $I$ for both $A_r$ and $\Psi_r-A_r$ is $O(\BB_r)$. Indeed the signed label mean is the conditional divergence and its negative exponential moment is bounded. Phase mixing dominates the filtered projector. The order bound is the Fourier multiplier argument of \eqref{reset} with a compact smooth cutoff. No derivative of either true marginal is used.
+
+\begin{lemma}\label{outside}
+Let $D_r=\Psi_r-A_r$. The cost on \emph{any} interval $I'$ containing $I$ satisfies
+\begin{equation}\label{extend}
+       \cost_{I'}(D_r)\le C(1+d_{\rho_r}(I')+\log s).
+\end{equation}
+Here $d_\rho(I')$ uses the endpoints of $I'$ in \eqref{chain}. The same holds for $A_r$.
+\end{lemma}
+\begin{proof}
+Each label phase is a tensor product on $C,I,F$ and preserves the marginals on $C$ and $F$. The Fourier measure of $f$ is a probability. By averaging the phase projectors and applying the vector Cauchy inequality, the reduced matrices of $A_r$ on $C,F$ are dominated by the respective true marginals. For $D_r$ the domination constant is four.
+
+Split $I'$ into the left addition, $I$ and the right addition. On the right the cost of the addition uses a marginal entirely in $F$. For the left addition $J$, with $C'$ the rest of $C$, purity expresses its conditional divergence as
+\begin{equation}\label{left}
+    -\tr\rho_J\log\gamma_J + S(J|C') .
+\end{equation}
+In particular the conditional entropy here has the plus sign. This function is nonnegative on any density on $JC'$ since $S(J|C')\ge-S(J)$. The right counterpart with the minus sign is also nonnegative.
+
+For either function the discrepancy between its value on a binary mixture and the corresponding mean is bounded by binary entropy. This follows by subtracting the mixing increments of the two von Neumann entropies. Extract one quarter of the subnormalized reduced matrix of $D_r$ from the true density and apply this inequality. The complementary density gives a nonnegative contribution. Thus each added mass-weighted cost is bounded by four times its true counterpart plus a constant. Add the middle estimate and split the true costs by \eqref{chain}. This proves \eqref{extend}.
+\end{proof}
+
+\paragraph{Transporting the estimate.}
+Suppose \eqref{move} holds at exponent $a$ and
+\begin{equation}\label{motion}
+         d>m,\qquad 2(d-m)<B,\qquad d+a(d-m)<B .
+\end{equation}
+For $0\le t-r\le s^d$, put $D_t'=\Psi_t-A(t,r)$. Apply \eqref{move} at scale $s^{d-m}$ with small endpoint slack to the normalized remainder at the left cut, and in reverse time at the right cut. Each displacement fits a constant multiple of $b$. Subtract the two suffix estimates and use \eqref{chain}. The added cost $C(1+s^m)$ is multiplied by the mass in \eqref{ins}. This gives, for $l\ge b$ and each fixed $C_0$,
+\begin{equation}\label{transported}
+   \cost_{[x-C_0l,x+C_0l]}(D_t')
+        \le C(E_x(C'l,r)+\log s)
+\end{equation}
+for a fixed enlarged $C'$. At a physical edge one extends the interval by empty sites. Apply the two-vector cost bound of \cite[Sec.~2]{v31} to add the true vector when estimating $A(t,r)$.
+
+This addresses the contribution of bonds joining the two exteriors of $P$ in \cite[Sec.~8]{v33}. In that calculation the energy terms cancel. At dyadic distance $l\ge b$ the sum of singular values of a coefficient matrix is $O(l^{-1})$ per basis pair. The two normalized singular observables have measured second moments bounded by the conditional cost of the enlarged interval by \cite[Sec.~3]{v33}. Their actions have the same norm after the truncated inner rotation since both are exterior. Hence the new contribution for the delayed vectors costs
+\begin{equation}\label{farcurrent}
+       C l^{-1}\big(E_x(C'l,t)+E_x(C'l,r)+\log s\big).
+\end{equation}
+For $l>s^2$ use the absolute strength bound for the entire tail. The instantaneous layers can keep the original remainder bound because their widths are larger. The earlier requirement $B/2+m>1$ for the delayed layer is removed.
+
+\paragraph{Compatibility with spatial averaging.}
+We retain the property in \cite[Eqs.~(6)--(7)]{v34} allowing fixed enlargements and the positive delayed average of \eqref{farcurrent} in the dyadic sum. In its Lemma 2 the estimate on average cost holds at each $r$ as well, so its proof is unchanged. For the integration along a moving line of \cite[Sec.~8]{v33}, the smoothing length is $s^2$. Shifts through a delay are $o(s^2)$ since $v+d<2$. The exponential kernel therefore changes by a bounded factor. After convolution the new sum is at most a log factor times $b^{-1}+\mathcal M(r)$, with $\mathcal M$ the negative spatial derivative of the smoothed nonincreasing envelope. This fits $(1+b\mathcal M(r))/s$. The time integration, including the initial atom, is thus covered by the same argument.
+
+\sect{6. Applying the buffer to the delayed vector}
+
+In addition to \eqref{motion} suppose that
+\begin{equation}\label{newroom}
+        m<2(B-d),\qquad d<5(B-d),\qquad d-3(B-d)<m .
+\end{equation}
+Fold the chain about the center so that the boxes $I$ and $P^+$ become suffixes. As in \cite[Sec.~5]{v33} the local dimension and interaction constants remain bounded. Trace out $F$ in \eqref{ins}, interpolate to the small starting power and compare the split Gibbs reference with the actual isolated one. This gives divided log $O(s^m)$ on the larger box. Apply Theorem~\ref{buffer} at $V=c s^{B-d}$ with a sufficiently small fixed $c$ so that the final row still contains $P^+$. The three strict inequalities in \eqref{newroom} permit a sufficiently small fixed $\epsilon>0$ in that theorem. In particular
+\[
+      (1+s^d/V^{3-2\epsilon})\log V=O(s^m).
+\]
+Discarding extra folded sites and changing the reference at small power, we obtain for every fixed $A>0$ an approximant $\widetilde A$ satisfying
+\begin{equation}\label{smoothcarry}
+ \HS{A(t,r)-\widetilde A}\le C_A s^{-A},\qquad
+ \|(\gamma_{P^+}^0)^{-p}\widetilde A_{P^+}\|_{k(p)}
+                                    \le\exp(C_A s^m)
+\end{equation}
+at a sufficiently small fixed $p>0$.
+
+We check where the exact-vector estimate in \cite[Eq.~(17)]{v33} was used. The ordinary cost, matching, delayed derivatives and the exterior comparison are all applied to the exact vector. The stronger physical row estimate has two uses.
+\begin{enumerate}
+\item In the end localization of \cite[Sec.~6]{v33}, compare the exact relative unitary to its localized approximant on $\widetilde A$ and on the fixed local multiples of $\widetilde A$. Return to $A(t,r)$ by Hilbert contraction and \eqref{smoothcarry}. The commutators needed there are therefore small to any prescribed inverse power. The conditional log vector estimate costs only a polynomial in the box size. No continuity of an unbounded entropy differential in a new input is needed.
+\item For the long perturbation estimate in \cite[Sec.~7]{v33}, the sole use is to cap the Hilbert norm of the deleted interactions on a resolved window. Normalize the exact input and keep the windows of mass at least $s^{-50}$ after discarding inputs of mass below $s^{-30}$, as there. Apply the same window multiplier to $\widetilde A$ with the \emph{exact} normalizations. The error is $O_A(s^{40-A})$ in Hilbert norm and the small-power estimate persists by the phase representation, at polynomial extra cost. Each phase is a product on the row and columns and commutes on the row with the physical weight. The deleted interactions have bounded norm. Their Hilbert action thus has the cap from $s^m$ up to negligible errors. The separate cap from the label $n$ remains on the exact input. All polarizations and phase freezing use the exact input.
+\end{enumerate}
+This verifies the substitution. In particular the approximating vectors are never differentiated in either time.
+
+
+\sect{7. Closing the transport iteration}
+
+We give the exponents explicitly. Keep the local property of \cite[Sec.~2]{v34}, extended as at the end of Section 5. It is available at $a=0.262$ by \cite[Thm.~1 and Prop.~3]{v34}. For an incoming exponent $a$ put
+\begin{equation}\label{map}
+   f(a)=\max\left\{\frac{1+3a}{7+9a},\frac{1+2a}{6+9a}\right\}.
+\end{equation}
+In the first step use $v=1/5>f(0.262)$ and record the result at $a'=0.201$. Subsequently use $\nu_*<a\le0.201$, $f(a)<v<\min(a,1/5)$, and record the result at any $a'$ between $v$ and $a$.
+
+\begin{proposition}\label{step}
+Each such step proves \eqref{move}, \eqref{plain} at $a'$ and retains the local property at $a'$.
+\end{proposition}
+\begin{proof}
+Use $B=1+v$, the grid exponent $\lambda=1.16$ and $\theta=1/(1+a)$. For the choice of parameters first set $m=2v$. Choose the delay exponent $d$ at the midpoint of
+\begin{equation}\label{interval}
+     2-2v-\frac{1-v}{1+a}<d<\frac{1+5v}{2}.
+\end{equation}
+The first fraction in \eqref{map} gives exactly the positive length of this interval. The upper bound implies $2(d-m)<B$, $d<1$, $d<5(B-d)$ and $d-3(B-d)<m$ for $v\le1/5$. For the last two use $6d<3+15v\le5+5v$ and $4d<2+10v<3+5v$. Also $d+a(d-m)<B$ since $d<1$, $v>0.178$, $a\le0.262$ and $m=2v$. Thus \eqref{motion} and \eqref{newroom} hold strictly. For $m<2(B-d)$ use $d<1$.
+
+Take the following small perturbations with a fixed $\xi>0$ sufficiently small depending on the step:
+\begin{align}
+   m=2v-\xi,\qquad \tau=1-v+\xi,\qquad n_0=4v-4\xi,\notag\\
+   N_0=s^{1.01},\quad T_0=s^{0.34},\quad N=s^{n_0},\quad T=s^\tau .
+   \label{layers}
+\end{align}
+Keep $d$ fixed. The first layer uses width $N_0$, the second $N$, and the delayed width is $s^m$. These are the roles of the three filters in \cite[Eq.~(25)]{v33}. The potential, in that notation, is
+\begin{align*}
+ \bA_x(t)={}&\av_z D_z(\rho_t)+\aG_1(\Psi_t)
+       +(\aG_{T_0}-\aG_1)(A_{N_0})\\
+ &+(\aG_T-\aG_{T_0})(A_N)
+       +\mathfrak A_t(\aG_s-\aG_T)(A(t,r)).
+\end{align*}
+Here $z$ ranges over $2b$ central cuts, $\aG_u$ is the gain for the truncated inner Hamiltonian averaged in time over $[0,u]$, and $\mathfrak A_t$ averages the delay up to $s^d$ with the atom at the initial time. The current and all gain differentials are as in \cite[Secs.~2--3]{v33}.
+
+\paragraph{Matching the delayed vector.}
+For duration $s^\omega$ and a label of cost $n$, the preceding local estimate gives the majorant
+\[
+   g_\omega(n)\lc \min\{n,1+s^\omega(n/b)^\theta\}
+\]
+for $1\le n\le c b$, by \cite[Lemma~2 and Eq.~(10)]{v34}. For larger labels use the unsimplified infimum there, whose ratio to $n$ is nonincreasing. Thus up to log factors the two bounds on $g_\omega$ at $n\le s^m$ and $n\ge s^m$ are $s^{h_\omega}\sqrt n$ and $s^{h_\omega-m/2}n$, respectively, if
+\[
+      h_\omega>\max(0,\omega-\theta(B-m)-m/2).
+\]
+Choose $h_1=1-\theta(B-m)-m/2+\xi$ and $h_\tau=\xi/4$. The latter is valid because $1-2v-(1-v)/(1+a)<0$. This inequality is equivalent to $a<v/(1-2v)$, verified separately at the first step and in the range $a\le0.201$. At $\xi=0$, $h_1=(1-v)a/(1+a)$ lies strictly between zero and $v$. Hence for sufficiently small $\xi$,
+\begin{equation}\label{match}
+  h_1<v,\qquad 1+h_1-m/2<d,\qquad
+                  1+h_\tau-m/2<\tau .
+\end{equation}
+The last margin is $\xi/4$. The common-resolution argument in \cite[Sec.~5]{v33} requires the two-vector cost bound and the mass of the delayed remainder. These follow from \eqref{ins} and \eqref{transported}. Its proof takes fresh marginal dominators at the time of comparison. Thus the matched gain error is at most a log factor times $(\BB_t+\BB_r)s^{h_\omega-m/2}$. Dividing by the delay or by $T$ gives the required local bound at both junctions.
+
+\paragraph{Localization and the long perturbation.}
+The spatial exponents besides $\lambda$ are $1+m/2,\ \tau+n_0/2,\ 0.34+1.01/2$, all below $B$. In particular $\tau+n_0/2=B-\xi$. Section 6 supplies the smooth replacement in the long layer. The long perturbation bounds of \cite[Sec.~7]{v33} require
+\[
+  1+B-5\lambda/2+h_1+m/2<0,\qquad B-2\lambda<-1 .
+\]
+Both follow from $v\le0.2$. The central windows there have exponents $B-5\lambda/2+0.02$ and $-B+0.015$ below $-1$.
+
+\paragraph{The shorter instantaneous layer.}
+Use the cost cap $s^{p_N}$ on $n\le C N$, where
+\[
+                p_N=\tau-\theta(B-n_0)+\xi .
+\]
+At zero perturbation the requirement $1+p_N<2n_0$ is
+\begin{equation}\label{junction}
+   1+(1-v)-\frac{1-3v}{1+a}<8v .
+\end{equation}
+This is exactly the second restriction of \eqref{map}. It persists for sufficiently small $\xi$. Also $0<p_N<0.51$, so $1+B-5\lambda/2+p_N<0$.
+
+It is important to refine the exterior factor in the instantaneous estimate of \cite[Sec.~7]{v33}. On each noncentral window the far term costs $b^{-1}\sqrt n\,g_\tau(n)$ up to logarithms. Integrate against the window probabilities using their first moment. The needed exponent in addition to $-B$ is any
+\begin{equation}\label{exterior}
+       h'>\max\{0,\tau-\theta(B-n_0)-n_0/2\}.
+\end{equation}
+At zero perturbation the second term is $(1-3v)a/(1+a)<v$ in both parameter ranges. Thus $h'<v$ is possible. This avoids replacing the quotient $g_\tau(n)/\sqrt n$ by $\sqrt{s^{p_N}}$. For the $N_0$ layer the old duration bound suffices since $0.34/2<v$.
+
+The Taylor remainder at width $N$ uses the actual duration $T$, giving exponent $\tau/2-2n_0<-1$, as $(1-v)/2-8v<-1$ for $v>0.178$. The additional root mean square costs $N^{-3/2}$ with $3n_0/2>1$. The central term satisfies $0.02-2n_0<-1$. The terms at $N_0$ have larger width and shorter duration. These are all changes to the instantaneous perturbation proof. The exterior comparison of Section 5 is needed only for the delayed vector, since $B/2+n_0>1$.
+
+\paragraph{Integration.}
+At the $T_0$ junction use the preceding averaged estimate at $R=s^{0.30}$ for the remaining mixture as in \cite[Sec.~8]{v33}. The four decay exponents after division by $T_0$ are
+\[
+     n_0+0.34,\quad n_0+0.30,\quad
+     B+0.34-0.30(1+a),\quad B-0.30 a .
+\]
+All exceed one for sufficiently small $\xi$. At duration one use $N_0>s$. The delayed derivative is the true derivative with $r$ fixed, plus the two ends of the delay average. Equation \eqref{match} bounds the latter with the atom included. The last gain divided by $s$ uses the actual cost bound. Together with \eqref{farcurrent} this yields the extended local property of Section 5. The log factors on the spatial speed are absorbed by $a'>v$ in \cite[Sec.~8]{v33}, using $v+d<2$ and the same short-time comparison there. This proves the proposition.
+\end{proof}
+
+\paragraph{Limit and physical time window.}
+The fractions in \eqref{map} are increasing and each equals $a$ exactly when $9a^2+4a=1$ for $a>0$. After the entry step take $a'=(a+f(a))/2$, with $v$ strictly between $f(a)$ and $a'$. These choices have $v<1/5$ and converge to $\nu_*$. Only finitely many steps are needed at any strict exponent. No equality at the limit is claimed.
+
+Take $q=1/\nu<2+\sqrt{13}$ sufficiently close to this endpoint. In the history argument of \cite[Sec.~9]{v33} use speed $w$, time pieces of length at most $w^{24}$, tilt $c w^{-50}$ and transition at $T\ge w^{70}$. The error per piece in the divided log is $O(w^{-50}(1+w^{25})^2)=O(1)$. The scale in \eqref{plain} is $(w/(2C_\nu))^q$. The old inequalities become $4q<24$, $50+q<70$. In the scalar argument of \cite[Secs.~4--8]{v32}, the background and the intermediate ratio are bounded below by constants times $w^{-5}$, since $w^{-(3+q)/2}\ge w^{-5}$. Thus the static cost factor is at most $Cw^{15/4}\ll\sqrt T$ and the new errors still fit the slack. The radius per unit time is at most
+\[
+     C[w+w^{-(1+q)/2}(1+\log M_0)],\qquad M_0=C_2\log(\e+r).
+\]
+Balancing the two terms yields the limiting power
+\begin{equation}\label{threshold}
+             \lim_{q\uparrow 2+\sqrt{13}}\frac2{3+q}
+                   =\frac{5-\sqrt{13}}6 .
+\end{equation}
+The empty-mark error and the physical comparisons are those of \cite[Sec.~9]{v33}. This proves Theorem~\ref{main}. For instance $q=5.6$ yields $10/43<0.233$. The power in \cite{v34} was $1-1/\sqrt2$. The separate near-frequency and counting consequences there admit the same substitution of $\nu$ with the original extra hypotheses retained.
+
+
+\sect{8. Exchange in a common terminal direction}
+
+Consider now the separate constant-speed criterion of \cite[Thm.~4]{v34} for
+\[
+ H=h\sum_i X_i+J\sum_{i<k}(k-i)^{-5/2}Z_i Z_k,
+                              \qquad h,J>0 .
+\]
+Use the actual histories of its Section 4, in either orientation. Briefly, $P_a$ denotes the dressed Hilbert projection at $a$, $Q_a=1-P_a$. The input before $P_a$ is normalized, $T=2^j$, the total allowance is $S\le2T$, and the number of operations after insertion is at most $12(1+j)$ including terminal recovery. A rotation consumes at least its absolute time as allowance. The mark moves by $w$ per unit of allowance with $w$ a fixed large constant. Each test is at or ahead of the mark. Denote the surviving terminal matrix by $Y$ with $p_{\rm br}=\HS Y^2\ge T^{-40}$.
+
+Put $\eta_j=((1+j)(1+\log(1+j))^{1+\epsilon_1})^{-1}$ for fixed $\epsilon_1>0$. Split the sites after the terminal mark into cells of length $H_c=\lceil T\eta_j^2\rceil\lfloor\eta_j^{-1/2}\rfloor$. A window $W$ contains $\lfloor T/H_c\rfloor$ consecutive cells in the partition, with a shorter last window allowed. Ignore the last incomplete cell. Write $z$ for the cut immediately before this window, $y_0$ for its distance past the mark, and put
+\begin{align}
+ \mathcal B&=(T H_c)^{-1}\sum_{I\in W}\left(\sum_{i\in I}Z_i\right)^2,
+ & b_W&=\langle Y,\mathcal B Y\rangle/p_{\rm br},\notag\\
+ F&=\mathcal B\,\mathbf1_{\{\mathcal B>K\eta_j^2\}}\otimes1 .
+ \label{observable}
+\end{align}
+As in \cite[Sec.~8]{v34}, $0\le\mathcal B\le1$ and for $u\ge K\eta_j^2$
+\begin{equation}\label{net}
+      \Pr_\gamma(\mathcal B>u)\le C\exp(-c T u).
+\end{equation}
+This uses the thermal linear measurement bound on a half-net of the cell coefficients, with the cardinality absorbed since $T\eta_j^2\gg \#W$.
+
+Use a second copy initially in $G=\gamma^{1/2}$, rotated in parallel and never tested. Let $\Xi_s$ be the unnormalized pair at a time $s$ in the true selected history. It is a product with $G$ before inserting a swap. Let $L_s$ be its remaining contraction, and $S_z$ the swap of the two physical row prefixes through $z$, leaving the columns fixed. Set
+\[
+                   Z(s)=F^{1/2} L_s S_z\Xi_s.
+\]
+Its terminal squared norm lies between $p_{\rm br}(b_W-K\eta_j^2)$ and $p_{\rm br} b_W$. At a rotation with skew generator $\mathcal K$ on the two copies and at a test $J_y$ on the first, respectively,
+\begin{align}
+     \dot Z(s)&=F^{1/2}L_s[S_z,\mathcal K]\Xi_s,\label{cont}\\
+      [Z]_i&=F^{1/2}L_{i+}[S_z,J_y]\Xi_{i-}.\label{jump}
+\end{align}
+All these vectors are in the same final space. Fix the unit direction $e$ of $Z$ at the end, or zero if the end vector vanishes. The signed increments are the real inner products with this single $e$. They telescope to the final norm less the signed initial value. In \eqref{cont} only crossing bonds remain. For $i\le z<k$ the row Hamiltonian difference after conjugation is
+\[
+ -J(k-i)^{-5/2}(Z_i^{(1)}-Z_i^{(2)})(Z_k^{(1)}-Z_k^{(2)}).
+\]
+The commutator multiplies this by the signed imaginary unit and by the exchange on the right. The uniform fields cancel here but affect $\Xi_s,L_s$. The jump for $Q_y$ has the opposite operator sign to the jump for $P_y$. Neither the trajectories after the choice nor their normalizations are identified.
+
+\paragraph{A caution about a unitary expansion.}
+Every test may be expanded as $(1\pm(2P_y-1))/2$. The signed coefficients have absolute sum one, and the reflections are unitary. This removes intermediate normalization costs. It does not bound the cancellation in the final denominator. Equations \eqref{cont}--\eqref{jump} retain that denominator and use a common output direction.
+
+\sect{9. Which jumps can contribute?}
+
+For a physical interval $I$ write $N_{p,I}$ as in \eqref{row}, with only $I$ on the row, using its isolated Gibbs density. For the empty interval set $N_{p,\varnothing}=\HS{\cdot}$. The full row on the first copy, with all donor indices on columns, is denoted by $N_{p,\rm all}$.
+
+\begin{lemma}[The interval between the two cuts]\label{strip}
+For a test at $y$ let $I=(z,y]$ if $y>z$, and otherwise let $I$ be empty. For sufficiently small fixed $p>0$, either map
+\[
+       D_1 B=S_z((P_y B)\otimes G),\qquad
+       D_2 B=(P_y\otimes1)S_z(B\otimes G)
+\]
+satisfies $N_{p,\rm all}(D_iB)\le C N_{p,I}(B)$ and is a Hilbert contraction.
+\end{lemma}
+\begin{proof}
+We give details for the use of dressed projections. For a projection at $y$ the bare map $E_y$ contracts the suffix against its isolated Gibbs vector and tensors that vector back. The dressed projection is
+\[
+ P_y=\mathcal G E_y
+ \big(E_y\mathcal G^*\mathcal G E_y+1-E_y\big)^{-1} E_y\mathcal G^* ,
+\]
+where $\mathcal G$ is left and right multiplication by the thermal transport, as in \cite[Lemma~2]{v14}. On a row interval ending at $y$, $E_y$ acts on columns only. The same estimates there give uniform bounds for $\mathcal G,\mathcal G^*$ and their inverses on an interval row: split at its two ends instead of one. The sum of crossing strengths is still bounded, so rotated local multipliers cost $C\exp(Cp|t|)$ by separating the rotations, then interpolating with the Hilbert isometry. This is integrable against the transport kernel at small $p$. The inverse in parentheses is bounded by interpolating its Hilbert-norm contracting Neumann step with the bounded step at a larger small power. These arguments are unchanged with spectators. Hence $P_y$ is bounded on the row $(z,y]$ and on the row $\le y$.
+
+On its range we can add the entire suffix $>y$ to either of those rows at bounded cost. Undo $\mathcal G$, tensor the isolated Gibbs vector, then restore $\mathcal G$ in the larger row. Tensoring costs one by the Schatten product formula and separating the two reference factors costs a constant. For $y\le z$, $P_y$ alone starts the suffix at $y$ at bounded cost times the incoming Hilbert norm, after which one can discard up to $z$.
+
+For $D_1$ the first row density after exchange is a product of the donor prefix marginal and the $>z$ marginal of $P_y B$. The donor prefix has bounded thermal norm by discarding from $G$ in the reversed direction. The previous paragraph bounds the second factor. For $D_2$ consider the first prefix through $y$ just after the swap. It is entirely a donor marginal when $y\le z$. Otherwise it is a product of the donor prefix through $z$ and the interval marginal of $B$. Thus its prefix norm is bounded by $C N_{p,I}(B)$. Apply $P_y$ on this prefix norm, then add the suffix as above. Both product comparisons use bounded changes at a single cut. This proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{jumpbound}
+For the original input $B$ immediately before a test, write $p_i=\HS B^2$, $\rho_I$ for its normalized physical marginal on $I$, and $D_I=D(\rho_I\Vert\gamma_I)$, zero if $I$ is empty. For either outcome,
+\begin{align}
+ \|[Z]_i\|_2&\le C\exp(C(1+j)-cT\eta_j^2)\,N_{p,I}(B),\label{jump1}\\
+ \|[Z]_i\|_2^2&\le C p_i\left(\frac{1+D_I}{T}
+                                    +\exp(-cT\eta_j^2)\right).\label{jump2}
+\end{align}
+In particular there is $c_0>0$ such that every test satisfying
+\begin{equation}\label{zone}
+                      y\le z+c_0 T\eta_j^2
+\end{equation}
+has jump $O(\exp(-c'T\eta_j^2))$ uniformly in its time. The sum of these errors remains smaller than every inverse power of $T$ after division by $\sqrt{p_{\rm br}}$.
+\end{proposition}
+\begin{proof}
+The remaining $L_{i+}$ costs at most $\exp(C(1+j))$ on the full first row by \cite[Lemma~6]{v34}. Apply Lemma~\ref{strip} and weighted H\"older to \eqref{net} for the two orders, then subtract, using the complement sign for a rejection. This proves \eqref{jump1}. On an interval of length $l$ the inverse Gibbs power costs at most $\exp(Cp l)$ by the dimension and strength bounds, and the Schatten norm without the weight is bounded by the Hilbert norm. This gives \eqref{zone} for small $c_0$.
+
+For \eqref{jump2} normalize $B$ to one and write $\sigma=B_I^*B_I$ in the interval reshape. Measure $X=\log\sigma-\log\gamma_I$ on entries as in Section 4, using the squared matrix entries as probabilities. Then
+\[
+          \av X=D_I,\qquad \av\e^{-X}\le1,\qquad
+                                 \av X_+\le D_I+1 .
+\]
+The second inequality follows by summing over nonzero singular columns, which become orthonormal after division by the square roots of their respective eigenvalues. Their range projection is dominated by the identity. For $u\ge K\eta_j^2$ low-pass filter at $l=\epsilon_2 T u$ using the smooth cutoff of \eqref{reset}. The high part has squared Hilbert norm at most $\Pr(X>l)$ and the low part has $N_{p,I}$ at most $C\exp(p l)$ by the order proof there. Lemma~\ref{strip} and \eqref{net} for the low part and contraction on the high part show that the squared output above level $u$ for either order is at most
+\[
+           C\exp(-cTu)+C\Pr(X>\epsilon_2 T u)
+\]
+for sufficiently small $\epsilon_2$. To integrate the truncated score, include the lower-end term $u_0\Pr(\mathcal B>u_0)$ for $u_0=K\eta_j^2$ as well as the integral from $u_0$ to one, interpreting output probabilities as squared norms. The label terms together cost at most $C\av X_+/T$. The exponential terms are negligible. Add the two orders, square with a factor two and restore $p_i$.
+\end{proof}
+
+
+\paragraph{An initial interval and later restarts.}
+Write $s_*$ for the elapsed allowance at a chosen intermediate point, $l=z-a$ and $1<q<2+\sqrt{13}$ close to the upper limit. If
+\begin{equation}\label{startzone}
+    s_*^{1+q}\le l^q T\eta_j^2,
+\end{equation}
+then $\HS{Z(s_*)}$ is smaller than every inverse power of $T$. Indeed take $u=\min(\eta_j^{-2/q},l/s_*)$ for $s_*>0$. Here $l$ includes integer rounding, so one may increase it by one and discard that site at bounded cost. The mark speed can be taken at least $w$ by this convention. The prefix argument of \cite[Sec.~9]{v33}, with the new powers of Section 7 and before normalization, gives at tilt $\zeta=c u^{-50}$ the divided log bound
+\begin{equation}\label{prefix}
+ C[(1+j)u^{50}+(1+j+s_*/u^{24})(1+u^{3q})+s_*u^{-q}]
+                  =O(T\eta_j^2).
+\end{equation}
+If this speed passes a test, use the initial suffix estimate of that projection and discard to the faster mark. Subtract from identity for a complement, interpolating with contraction at power zero as in \cite[Sec.~7]{v34}. After swapping, the first physical row is the product of the donor prefix marginal and the actual suffix marginal. Thus the full row has the same divided log bound up to a constant. Remaining rotations preserve it and the tests add $O(1+j)$ by interpolation. Equation \eqref{net} gives an error $\exp(-c\zeta T\eta_j^2)$ after increasing $K$. The initial point uses the initial projection estimate directly.
+
+There is another restart at any selected $P_y$ in \eqref{zone}: its $Z$ value just after the test is precisely the first order in Lemma~\ref{strip} with the remaining contraction. Equation \eqref{jump1}'s proof bounds it exponentially. Therefore one can omit the whole preceding signed sum through that point. Both kinds of restart retain cancellations among all intervening integrals and jumps. For $l$ comparable to $T$ the guaranteed initial allowance in \eqref{startzone} is of order $T\eta_j^{2/(q+1)}$. We make no claim that this is a fixed fraction of $T$.
+
+\paragraph{Combining the two controls.}
+Take the latest available restart, or just the initial point. Sum the real projections onto $e$ in \eqref{cont} after this point and include \eqref{jump} only for $y>z+c_0 T\eta_j^2$. Denote this real sum by $\mathcal J$. All estimates use the original branch, so $p_i$ is its probability just before test $i$. The preceding arguments give for every $A>0$
+\begin{equation}\label{answer}
+ \left|\frac{\HS{Z(\mathrm{end})}}{\sqrt{p_{\rm br}}}
+            -\frac{\mathcal J}{\sqrt{p_{\rm br}}}\right|
+                   \le C_A T^{-A}.
+\end{equation}
+At each remaining test its unsigned contribution after normalization is at most
+\[
+     C\sqrt{\frac{p_i}{p_{\rm br}}}\,
+                     \sqrt{\frac{1+D_I}{T}+\e^{-cT\eta_j^2}} .
+\]
+The interval divergence can be bounded by its conditional cost with the right exterior and memory by data processing. Thus it can use the signed budget up to this time, for example at the ordinary moving mark followed by removal up to $z$ when $z$ is ahead. It can also be bounded by the actual marginal if that is smaller. The estimate retains the possible amplification from subsequent selection.
+
+To specify the open estimate, let $\mathcal L$ be the right side of \cite[Eq.~(28)]{v34}: initial suffix divergence plus the actual signed rotation gains, the sum of $(1-p_i^{\rm cond})(d_i^+-d_i^-)$ at tests and the bounded cost per operation. Here $p_i^{\rm cond}$ is the conditional probability of the chosen outcome, and $d_i^+,d_i^-$ are the child divergences at the same admissible cut. By its (29), \eqref{observable} and \eqref{answer}, it suffices that
+\begin{equation}\label{open}
+     \min\left\{\frac{\mathcal L+1+\#W}{T},\
+                      \frac{|\mathcal J|^2}{p_{\rm br}}\right\}
+                   \le C(1+y_0/T)^2\eta_j^2 .
+\end{equation}
+This form uses a single coherent amplitude in place of the difference of probabilities in \cite[Eq.~(39)]{v34}. The two forms agree on the final large-event contribution up to negligible errors. Neither incurs a further factor equal to the number of operations on the signed sum. Passing to amplitudes alone cannot prove \eqref{open}.
+
+The automatic far region in \cite[Prop.~5]{v34} now starts, for $1+y_0/T\ge2$, at
+\[
+       1+y_0/T\ \ge C(S/T)^{(q+1)/(q+2)}\eta_j^{-2/(q+2)}
+\]
+with $2/(q+2)$ approaching $2/(4+\sqrt{13})$. The finite spatial criterion of that paper is unchanged. At elapsed allowance comparable to $T$ and $y_0=O(T)$, \eqref{prefix} at constant speed still allows extensive entropy. The jumps farther to the right can involve an extensive interval and the later signed crossing integral lacks an estimate on the scale $\sqrt{p_{\rm br}}\eta_j$. The next two sections remove the explicit jumps and narrow the integral without changing the actual input path.
+
+
+
+\sect{10. Eliminating every jump by changing the continuation}
+
+There is a way to retain the same hot path while removing \emph{all} jump terms, including the ones far to the right. Change the maps used after the variable insertion time. The new integral includes the effect of the jumps. In particular a small bound for each original jump is unnecessary.
+
+Set $D=T\eta_j^2$ and $R=\lceil\eta_j^{-4}\rceil$. On a rotation decompose the skew generator $\mathcal K$ of Section 8 into three parts. Use $\mathcal K_{<}$ for the two copies' physical row bonds crossing $z$ of length $<R$, $\mathcal K_{\ge}$ for the other crossing row bonds and $\mathcal K_0$ for the rest. The latter includes the columns and commutes with $S_z$. In the continuation only, use
+\begin{equation}\label{newgen}
+ \widehat J=S_z J S_z,\qquad
+ \widehat{\mathcal K}=\mathcal K_0+\mathcal K_{<}+S_z\mathcal K_{\ge}S_z .
+\end{equation}
+Use the original time signs. Write $\widehat L_s$ for the resulting contraction to the end. As before $\Xi_s$ is the \emph{original} pair before any exchange. Define
+\[
+   \widehat Z(s)=F^{1/2}\widehat L_s S_z\Xi_s .
+\]
+The final direction $e$ and denominator $p_{\rm br}$ are unchanged.
+
+\begin{theorem}[Continuous response]\label{unjump}
+For a sufficiently large fixed $K$ in \eqref{observable}, on every surviving path define
+\begin{equation}\label{shortresponse}
+ \mathcal I_z=\sum_{\rm rotations}\int
+   \Re\langle e,F^{1/2}\widehat L_s[S_z,\mathcal K_{<}]\Xi_s\rangle\,\dd s .
+\end{equation}
+Here $s$ increases in actual absolute rotation time with the sign in the generator. Then
+\begin{align}
+       [\widehat Z]_i&=0 \quad\text{at every test},\notag\\
+ \left|\HS{Z(\mathrm{end})}-\mathcal I_z\right|&\le C\e^{-cD},\qquad
+ \left|b_W-\mathcal I_z^2/p_{\rm br}\right|
+                       \le K\eta_j^2+C\e^{-c'D}.\label{nojump}
+\end{align}
+One can also set $\widehat{\mathcal K}=\mathcal K$ and use all crossing bonds in \eqref{shortresponse}. For either choice the signed integral differs from the original integral \emph{plus} all the original signed jumps by at most $C\e^{-cD}$.
+\end{theorem}
+
+\begin{proof}
+At a test use $\widehat J S_z=S_z J$ on the entire space. Between tests use
+\[
+      S_z\mathcal K-\widehat{\mathcal K}S_z
+                                     =[S_z,\mathcal K_{<}] .
+\]
+Telescoping therefore gives $\HS{Z(\mathrm{end})}-\mathcal I_z
+=\Re\langle e,\widehat Z(0)\rangle$. This argument alone would be empty if the new initial term were large.
+
+We show that each $\widehat J$ has bounded norm in the full first thermal row, at a small fixed $p$. Under the permutation $S_z$ this is the row consisting of the donor prefix through $z$ and the first suffix after $z$. Its reference can be split at $z$ at bounded cost. On this row $J$ acts on the first copy only. A passive weighted row factor causes no loss: its weight commutes through the map, and the proofs with rectangular Schatten matrices apply with an identity on this extra row. More explicitly, free rotations still act by isometries, local terms have the same multiplier bounds, and the Hilbert endpoint of the Neumann step in Lemma~\ref{strip} is unchanged. In the bare projection argument the extra factor stays in the rectangular test matrix on taking the dual pairing.
+
+For $y\ge z$ the projection at $y$ thus uses \cite[Lemma~2]{v14} on the suffix from $z$. For $y<z$ the bare projection pairs the block $>y$ with its isolated Gibbs vector and reinserts it. In its rectangular reshape let $M$ denote that unit vector with only $>z$ on rows. Then
+\[
+ \|\gamma_{>z}^{-p}M\|_{k(p)}\le C,\qquad
+ \|\gamma_{>z}^{p}M\|_{k(p)'}\le1 .
+\]
+The first follows by discarding the strip through $z$, the second by H\"older since $1/k(p)'=1/2+p$. The contraction and insertion are therefore bounded by dual testing and tensoring, also with the extra row. Dressing and the inverse in the projection formula use exactly the rotation and interpolation argument in Lemma~\ref{strip}, at the weight cut $z$. For the complement subtract from the identity. This verifies the claim for both cut orders without any assumption on the state of the donor during the continuation.
+
+The ordinary paired rotations are isometries of the full first thermal row. The generator difference in \eqref{newgen} is a sum of one-site products on the two copies with total strength bounded by
+\[
+                 C\sum_{l\ge R} l\,l^{-5/2}\le C R^{-1/2}.
+\]
+Each normalized product has bounded multiplier cost by the small-power comparison. Thus the new propagators cost at most $\exp(C T/\sqrt R)$ in total, by the interaction picture. This is at most $\exp(CD)$. The tests cost $\exp(C(1+j))$. The initial swapped row has bounded norm by the initial projection estimate, as in the proof of \eqref{prefix}. Consequently \eqref{net} gives
+\[
+    \HS{\widehat Z(0)}\le C\exp(C(1+j+D)-cpKD)\le C\e^{-c'D}
+\]
+after choosing $K$. The same reasoning applies when the original rotations are retained. Use the terminal truncation inequality and $p_{\rm br}\ge T^{-40}$ to obtain \eqref{nojump}. Subtracting the two telescoping identities for the original and changed continuations proves the last assertion. This subtraction also works at vector level before projection onto $e$.
+\end{proof}
+
+The rotations and tests on the input side of \eqref{shortresponse} have never been changed. In particular there is no probability for a fictitious branch in the denominator. The theorem transfers the interference between tests and rotations to the later evolution of the integrand. It asserts no commutation of the original projections with the swap.
+
+
+\sect{11. A moving cut and the signed entropy budget}
+
+There is also a one-copy formula which allows the comparison cut to move. It gives more freedom in applying the entropy bound. Write $B_s$ for the actual unnormalized matrix on the first copy, $p_s=\HS{B_s}^2$ and $F_1$ for the first factor of $F$. Thus $B_{\rm end}=Y$. Choose any nondecreasing step function $x(s)$ between $a$ and $z$, with at most $C_0 D$ changes. Here $C_0$ is fixed before choosing $K$. One may change cuts just before or after tests. The schedule may depend on the whole path.
+
+For the continuation use all original tests. On a rotation write $\mathcal A$ for the true one-copy generator. Subtract only the signed physical row multiplications $\mathcal V_x$ by bonds crossing $x$ of length $<R$, including the imaginary unit in the sign. All column rotations can be kept intact. On any chosen union of time intervals of total length at most $C_0D$ one can instead set $\mathcal V_x=0$. Write $M_s$ for the continuation with generator $\mathcal A-\mathcal V_x$, and put
+\[
+       W(s)=F_1^{1/2} M_s B_s,\qquad
+       e_1=\frac{F_1^{1/2}Y}{\HS{F_1^{1/2}Y}}
+\]
+with the zero convention. The terminal direction is common to all schedules.
+
+\begin{proposition}\label{movingresponse}
+At each rotation time put $\rho_s=(B_s B_s^*/p_s)_{>x(s)}$,
+$d_s=D(\rho_s\Vert\gamma_{>x(s)})$. In the suffix reshape of $B_s/\sqrt{p_s}$, let $\sigma_s$ be its column density. Measure
+$X_s=\log\sigma_s-\log\gamma_{>x(s)}$ on matrix entries as in Proposition~\ref{jumpbound}. Define $B_s^{\rm hi}$ by multiplying the entries of the unnormalized matrix by $1-f(X_s-D)$ with the smooth cutoff of \eqref{reset}. It is supported on $X_s>D$. Then, uniformly over the schedules,
+\begin{align}
+  \mathcal I[x]&=\sum_{\rm rotations}\int
+         \Re\langle e_1,F_1^{1/2}M_s\mathcal V_{x(s)} B_s^{\rm hi}\rangle\,\dd s ,
+                                              \label{hot}\\
+  \left|\mathcal I[x]-\mathcal I_z\right|
+              &\le C\e^{-cD},\qquad
+    \HS{B_s^{\rm hi}}^2\le p_s\min\{1,(1+d_s)/D\} . \label{comparehot}
+\end{align}
+The norms of the primitives satisfy, at any intermediate point $u$ including either side of a test,
+\begin{equation}\label{primitive}
+ \HS{W(u)}^2\le C p_u\left(\frac{1+d_u}{T}+\e^{-cD}\right).
+\end{equation}
+Here $d_u$ uses the current cut. The signed integral in \eqref{hot} up to $u$ equals $\Re\langle e_1,W(u)\rangle$ up to $C\e^{-cD}$.
+\end{proposition}
+\begin{proof}
+The reference maps are contractions in Hilbert norm. The primitive is continuous through all tests and changes of cut since the tests agree and changes of cut insert no operation. Its derivative is exactly $F_1^{1/2} M_s\mathcal V_{x(s)}B_s$. On a fixed segment with cut $x$ the split row rotation is isometric for $N_{p,x}$. The retained long crossings have total norm sum $O(1/\sqrt R)$, and on the exceptional time intervals the full crossing sum costs $O(1)$ per unit time. The argument of Theorem~\ref{unjump} bounds the tests at both cut orders, now without the extra row. Each forward change of cut costs a fixed factor. Thus, for a sufficiently small fixed $p$,
+\begin{equation}\label{continuation}
+             N_{p,z}(M_s B)\le C\exp(C(1+j+D))N_{p,x(s)}(B).
+\end{equation}
+The final discard to $z$ costs one more fixed factor. Also $\mathcal V_x$ has bounded multiplier norm by the bounded sum of crossing strengths. The tail estimate \eqref{net} holds on the isolated suffix after $z$ as well, by the same spin symmetry and linear measurement estimate. This proves $\HS{W(0)}\le C\e^{-cD}$ from the initial projection. The same bound holds after a positive test at $y\le x(s)$ using the starting estimate and discarding.
+
+For the entry restriction, first split $B_s$ by the smooth filter of \eqref{reset}, equal to one below $D$ and zero from $D+1$ onwards. More precisely use $f(X_s-D)$ there. This low part has $N_{p,x(s)}$ at most $C\sqrt{p_s}\exp(pD)$, so its contribution is exponentially small by \eqref{continuation} and \eqref{net} with $K$ large. The remaining part has the bound in \eqref{comparehot} by $\av(X_s)_+\le1+d_s$, and does not require any control of the dimension. No derivative of the label or of the filter enters the identity. Integrating the low term over at most $2T$ costs a negligible error. This proves the primitive identity and the comparison to \eqref{shortresponse}, because both terminal norms are exactly $\HS{F_1^{1/2}Y}$.
+
+For \eqref{primitive} use the level argument of Proposition~\ref{jumpbound} with the same small cutoff coefficient $\epsilon_2$ and with \eqref{continuation} in place of the test bound. For $v\ge K\eta_j^2$ the term $C D$ in the exponential is absorbed by $cTv$ on increasing $K$. The label integral costs $C(1+d_u)/T$ as before. This gives \eqref{primitive}.
+\end{proof}
+
+\paragraph{Signed cost at every intermediate time.}
+Let $\mathcal L_u[x]$ denote the signed budget up to $u$ on this schedule. Start with the actual normalized suffix divergence after insertion. Use the exact signed changes on rotations and cut advances, and at each test add
+\[
+               C+(1-r)(d^+-d^-)
+\]
+with $r$ the selected conditional probability and $d^+,d^-$ the two child costs at the same cut. Set a missing sibling cost to zero. Then $d_u\le\mathcal L_u[x]$. Indeed, at either cut order the map to the direct sum of the two outputs has bounded norm at small power and is isometric at zero. Interpolating and differentiating the log norm at zero on a normalized input gives
+\[
+      r d^++(1-r)d^- - H_2(r)\le d_{\rm in}+C .
+\]
+Here $H_2$ is binary entropy. The derivative follows by differentiating the Schatten trace of the two diagonal blocks, whose row densities are weighted by their probabilities. Zero eigenvalues contribute zero. This is the two-output argument in \cite[Sec.~8]{v31}. Absorb $H_2(r)\le\log 2$, add the signed correction and telescope. This also justifies using the budget when the comparison cut overtakes a test.
+
+In particular each signed prefix in \eqref{hot} is bounded, up to exponentially small errors, by $C\sqrt{p_u(1+\mathcal L_u[x])/T}$. For a subinterval use both endpoint bounds or the integral of $C\sqrt{p_s\min(1,(1+\mathcal L_s[x])/D)}$, whichever is smaller. These statements keep the preselection masses. The replacement of $p_u$ by $p_{\rm br}$ at an intermediate time is unjustified.
+
+\paragraph{Remaining estimate.}
+Since \eqref{comparehot} holds before taking absolute values, one can take any probability average of \eqref{hot} over allowed schedules. The original terminal entropy bound alone can also be used. It suffices to show
+\begin{equation}\label{last}
+       \min\left\{\frac{1+\mathcal L_{\rm end}[x]+\#W}{T},\
+           \frac{|\av_{x'}\mathcal I[x']|^2}{p_{\rm br}}\right\}
+                         \le C(1+y_0/T)^2\eta_j^2 .
+\end{equation}
+Indeed one may discard from the last cut to $z$, then use the cell budget of \cite[Sec.~7]{v34}, or apply \eqref{nojump} and \eqref{comparehot}. The rotations of the true path in \eqref{hot} still include all long bonds. What remains is a bound for a signed integral of short crossing terms on the high part of the actual suffix. Even after removing every jump, neither the entropy estimate nor the pointwise norm estimate controls this integral at the required scale on long, rare branches.
+
+\sect{12. Verification and limitations}
+
+The auxiliary checks cover 24 steps of the strict parameter iteration with rational arithmetic, 96 finite matrix tests of multiplication and smoothing, 64 exterior entropy tests and 96 paired evolutions on three or four spins. The smoothing test uses a finite differentiability taper. The exterior test uses a Gaussian phase mixture to isolate domination and the left conditional entropy sign. The exchange experiments include both cut orders, a uniform nonzero field, a dressed projection and both possible outcomes at a later test. The terminal operator for this identity check uses the fraction of suffix magnetization squared above $0.24$. The continuous vector is integrated by ten-node Gauss--Legendre quadrature on each rotation. The largest vector discrepancy is below $5.6\cdot10^{-13}$, and the largest discrepancy in the common terminal direction after division by the branch amplitude is below $4.9\cdot10^{-14}$. Among the 96 samples the continuous and jump terms have opposite signs in 35. With all crossing bonds in the integral, the conjugated continuation gives zero jump residual in every sample. Its maximum vector error is below $5.5\cdot10^{-13}$. The difference of the two integrated vectors, with the original jump included, matches the difference of initial values within $3.3\cdot10^{-14}$. We also check the generator identity with the split at bond length two. No sign rule or large-system bound follows.
+
+The 36 new Lean statements check selected scalar inequalities, cancellation identities, normalization and fixed-point calculations. They bring the combined auxiliary audit to 964 theorems. The paper's assertions about thermal operator norms, the local entropy argument and the physical recursion require independent mathematical review. No complete registered proof is supplied.
+
+Zongzheng Zhang is the sole listed human contributor. OpenAI Codex assisted with derivations, verification and drafting.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{titov} D. Titov, \href{https://github.com/DTitovAI/physics-commons-research/blob/ea269344961d01b05a53e80e4d3777d1271d53d9/pc-2714-thermal-propagation/proof.md}{\emph{Propagation at arbitrary fixed temperature in a power-law spin chain}}, Physics Commons \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/851}{\#851}, especially Sections 3--5.
+\bibitem{v14} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f81a766ac3bf6c7457a46aa292608c150c7fef7b/research/v14/output/pdf/suffix-moments-v14.pdf}{\emph{Thermal moments on subintervals and propagation in a spin chain}}, research note 14.
+\bibitem{v15} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/34995c8cbf43ea9acb771ccdf990696eb901c502/research/v15/output/pdf/moving-cuts-v15.pdf}{\emph{Optimal growth of thermal moments at a moving cut}}, research note 15.
+\bibitem{v30} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/4ca50a3ba981b2c2f7f44b4e2a3edbb4252b3d2a/research/v30/output/pdf/magnetic-localization-v30.pdf}{\emph{Thermal localization by clipping magnetic tails}}, research note 30.
+\bibitem{v31} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/0f9b8f85176140aa6c34eb6e875eee1ba6aca227/research/v31/output/pdf/delayed-transport-v31.pdf}{\emph{Delayed filters in thermal propagation}}, research note 31.
+\bibitem{v32} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/85999d79f0b504400a5f8aff84574dfab372d239/research/v32/output/pdf/separated-senders-v32.pdf}{\emph{Separating old senders in thermal propagation}}, research note 32.
+\bibitem{v33} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/bdbc61367772f004bdd07f5b02f7bb6e28afe517/research/v33/output/pdf/conditional-windows-v33.pdf}{\emph{Thermal transport with conditional windows}}, research note 33.
+\bibitem{swap} D. Titov, \href{https://github.com/DTitovAI/physics-commons-research/blob/375aa194f409d6adb56c4b31b17056114d361b63/pc-8325-exterior-swap/proof.md}{\emph{An exterior-swap criterion and a local speed limit for the bare thermal encoder}}, Physics Commons \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/3882}{\#3882}, Sections 3--4.
+\bibitem{quench} D. Titov, \href{https://github.com/DTitovAI/physics-commons-research/blob/a69467c6aad49d8ba4f3d824e530bd85f4d3d44a/pc-11318-thermal-front/proof.md}{\emph{From thermal commutator tails to the entropy velocity of an individual quench}}, Physics Commons \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/3925}{\#3925}, Section 2.
+\bibitem{v34} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/9257eb0587decbc0f21ea469c353ab547cd18956/research/v34/output/pdf/local-gains-v34.pdf}{\emph{Local entropy gains and a two-copy test}}, research note 34.
+\end{thebibliography}
+\end{document}

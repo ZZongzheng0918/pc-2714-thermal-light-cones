@@ -144,3 +144,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Local gains and exchange, 21 December 2026
 
 [Twenty-eight auxiliary statements](../formal/src/Swap34.lean.inc) verify finite averaging, the transport fixed point, independent centered exchange and scalar estimates. The combined Lean 4.35.0 audit with Mathlib includes 928 named statements. The main analytical arguments in [note 34](../research/v34/README.md) need independent review. The registered theorem remains open.
+
+## Thermal propagation and conjugated tests, 21 December 2026
+
+[Thirty-six auxiliary statements](../formal/src/Buffer35.lean.inc) cover cancellation at conjugated tests, the difference between two continuations, scalar estimates and the transport fixed point. The combined Lean 4.35.0 audit with Mathlib includes 964 named statements. The analytical arguments in [note 35](../research/v35/README.md) need independent review. The registered theorem remains open.

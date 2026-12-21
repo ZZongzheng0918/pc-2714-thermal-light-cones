@@ -129,3 +129,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## Local entropy gains and a two-copy test, 21 December 2026
 
 [Note 34](research/v34/output/pdf/local-gains-v34.pdf) averages the local entropy differential before moving a cut, obtaining every time divisor exponent above $1-1/\sqrt{2}$ at $\alpha=5/2$. A separate test in the saturated model uses larger cells and a prefix exchange against a thermal donor. The response retains the signed projection jumps. The [guide](research/v34/ProofGuide.md) explains the open inequality (39). The four [tables](research/v34/records) have 160 data rows including 64 finite doubled evolutions.
+
+## Thermal propagation across a moving buffer, 21 December 2026
+
+[Note 35](research/v35/output/pdf/thermal-buffer-v35.pdf) gives a new strict threshold $(5-\sqrt{13})/6$ at $\alpha=5/2$. It uses a small-power thermal estimate with a controlled Hilbert error and a bound on both exterior strips of the delayed filter. An independent calculation in the saturated chain changes the continuation after exchange. It removes all explicit jumps and leaves a signed integral of short crossing terms. The [guide](research/v35/ProofGuide.md) describes the open inequality (55). The four [tables](research/v35/records) have 280 data rows including 96 paired evolutions.
