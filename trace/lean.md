@@ -164,3 +164,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Opposite resolvents and common cut currents, 21 December 2026
 
 [Twenty-seven auxiliary statements](../formal/src/Packet39.lean.inc) include the resolvent pairing and its filtered version in a noncommutative ring, cancellation within a degenerate block, and scalar inequalities for normalization and selection. Lean 4.35.0 and Mathlib checked 1083 named statements in the shared supplement. The spectral estimates and simultaneous choice of a packet in [note 39](../research/v39/README.md) require mathematical review. The registered theorem remains open.
+
+## Cut motion and variational selection, 21 December 2026
+
+[Twenty-eight auxiliary statements](../formal/src/Drift40.lean.inc) cover noncommutative projection identities, a variational gain inequality, estimates on a selected interval and scalar bounds for localization and transfer. Lean 4.35.0 and Mathlib checked 1111 named statements in the shared supplement. The asymptotic profile and current form in [note 40](../research/v40/README.md) require independent analysis. The registered theorem remains open.

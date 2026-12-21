@@ -149,3 +149,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 21 December 2026 · A common current across thermal cuts
 
 [Note 39](research/v39/output/pdf/common-current-v39.pdf) pairs resolvents from the actual input and the detected output. Theorems 1 and 2 relate transport to the least current across a fixed interior interval on a single spectrally localized vector. Sections 6 and 7 restrict input mismatch and control later thermal tests. Section 9 sums integer spacings with the signed spatial multiplier in (43). Equation (45) is an open sufficient bound on a positive time integral. The power loss in (47) persists. [Six tables](research/v39/records) give 576 finite checks of current, Fourier and grid identities.
+
+## 21 December 2026 · Nearly complete transfer from excess thermal motion
+
+[Note 40](research/v40/output/pdf/translation-v40.pdf) addresses the positive test in note 39. Section 6 controls all its times by one band velocity. Sections 7 to 9 derive almost complete transfer from excess motion and explain the limitation of counting singular directions. Sections 10 and 11 select one center and exact band, obtain a limiting spatial profile and identify the cross current between separated spectral intervals. Section 12 tracks the conditional thermal costs of both filters. The bound in (51) and the endpoint remain open. [Eight tables](research/v40/records) provide 740 finite checks of the identities and limiting model.

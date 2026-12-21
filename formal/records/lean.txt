@@ -1,4 +1,4 @@
-aa84c3fc7fd957f70fbcb7566caf1ed3c72684d43f3f41747d34adce9b380a54  ShellMotion.lean
+1984f4749ed68dd113b5bde3465cbc7bf1a4deef00415b791573ba12f5ec2666  ShellMotion.lean
 Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 'ThermalCut.split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThermalCut.scalar_step' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1083,3 +1083,31 @@ Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d
 'Packet39.low_zero' does not depend on any axioms
 'Packet39.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Packet39.near_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift40.cut_defect' depends on axioms: [propext]
+'Drift40.reverse_defect' depends on axioms: [propext]
+'Drift40.phase_cut' depends on axioms: [propext]
+'Drift40.phase_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift40.product_expansion' does not depend on any axioms
+'Drift40.variation_identity' depends on axioms: [propext]
+'Drift40.discrete_commutator' depends on axioms: [propext]
+'Drift40.packet_difference' depends on axioms: [propext]
+'Drift40.translated_edge' depends on axioms: [propext, Quot.sound]
+'Drift40.telescoping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift40.small_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift40.rayleigh_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift40.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift40.cutoff_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift40.high_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift40.positive_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift40.small_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift40.overlap_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift40.normalize_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift40.integrated_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift40.parallel_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift40.split_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift40.grid_travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift40.overlap_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift40.high_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift40.rounding_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift40.lower_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift40.ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
