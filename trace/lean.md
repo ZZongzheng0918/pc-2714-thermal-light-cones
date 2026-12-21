@@ -184,3 +184,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Ordered magnetic returns, 21 December 2026
 
 [Seventeen auxiliary statements](../formal/src/Return44.lean.inc) cover truncation, prefix and adjoint algebra, two-time returns, rare events and counting. Lean 4.35.0 and Mathlib checked 1182 named auxiliary theorems. The spatial transfer estimate, high-order returns and chain decomposition in [note 44](../research/v44/README.md) remain analytical arguments for independent review. The registered claim remains unproved.
+
+## Signed displacement, 21 December 2026
+
+[Note 45](../research/v45/README.md) includes a [standalone supplement](../research/v45/formal/Outgoing45.lean) and a [Lean 4.35.0 compilation record](../research/v45/formal/Outgoing45.lean.log). Its 18 auxiliary statements include the phase alignment of finite complex sums and a scalar projection inequality. The shared 1182-theorem module is unchanged. The thermal, operator and asymptotic arguments still require mathematical review. There is no complete formal proof of the registered statement.

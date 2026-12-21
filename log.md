@@ -169,3 +169,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 21 December 2026 · Ordered returns of a magnetic response
 
 [Note 44](research/v44/output/pdf/return-v44.pdf) revisits the signed difference in note 43 on the single-site orbit. Section 5 controls the full matrix of transfers outside a scale-dependent cone. Sections 6–7 and 11 extract ordered real returns on short intervals and across the full observation time. Sections 8–9 restrict both spectral tests to frequencies compatible with these returns. Sections 12–14 give a separate representation of the sampled one-time weights by chains. Their long-time speed bound retains a double logarithm. No bound on the coherent contribution of persistent slow responses is claimed. [Eleven tables](research/v44/records) contain 1082 finite cases.
+
+## 21 December 2026 · Magnetic response of a signed displacement
+
+[Note 45](research/v45/output/pdf/current-v45.pdf) returns to signed propagation on the original orbit in the saturated positive Ising chain. Equations (6) and (9) combine two time orientations with a uniform magnetic estimate on each outgoing sum. Section 10 identifies low-response tests on a hypothetical sequence of fast single-site orbits. Section 11 treats all the allowed measurements at once and bounds absolute errors in individual pairings. Section 12 gives a common time interval for the two retained trajectories. Input vectors in (40) are still unrestricted by this test. [Six tables](research/v45/records) contain 1042 finite cases.
