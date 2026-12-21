@@ -1,4 +1,4 @@
-0f1120b310c674aaa5693bf1ad6e994e4a117878642fe6ba75cdfc7789ab84e3  ShellMotion.lean
+7e2e0d3ff368f884c74afb41a0e447a03270eaca330cc4d775dcbf803e20851c  ShellMotion.lean
 Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 'ThermalCut.split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThermalCut.scalar_step' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1132,3 +1132,21 @@ Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d
 'Receiver41.receiver_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Receiver41.scale_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Receiver41.endpoint_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resonance42.averaged_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resonance42.two_time' depends on axioms: [propext]
+'Resonance42.input_exchange' depends on axioms: [propext]
+'Resonance42.spare_cut' depends on axioms: [propext]
+'Resonance42.commutator_split' depends on axioms: [propext]
+'Resonance42.balance_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resonance42.signed_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resonance42.signed_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resonance42.vanished_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resonance42.signed_disintegration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resonance42.light_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resonance42.heavy_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resonance42.sign_flip' depends on axioms: [propext]
+'Resonance42.derivation_bracket' depends on axioms: [propext]
+'Resonance42.root_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resonance42.positive_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resonance42.geometric_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resonance42.positive_sum_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

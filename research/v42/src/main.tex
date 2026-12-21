@@ -1,0 +1,656 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Thermal transport and the bulk magnetic spectrum},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{16pt}\phantomsection\addcontentsline{toc}{section}{#1}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 21 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Magnetic resonance and propagation}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000\raggedbottom\linespread{1.12}
+
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\J}{\mathsf J}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+
+\newcommand{\Vel}{\mathsf V}
+\newcommand{\W}{\mathsf W}
+\newcommand{\aaa}{\mathsf a}
+\newcommand{\cs}{\mathsf c}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\adH}{\mathcal H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\jj}{\mathcal J}
+\begin{document}
+\begin{center}
+{\sffamily\bfseries\color{ink}\Large Thermal transport and the bulk magnetic spectrum}\\[6pt]
+{\sffamily\color{teal}A signed resonance estimate for a uniform transverse-field chain}\\[8pt]
+Zongzheng Zhang \quad Tsinghua University\\[3pt]
+{\small PC-2714 \enspace$\cdot$\enspace Research note 42 \enspace$\cdot$\enspace Partial analytical result}
+\end{center}
+
+\paragraph{Abstract.}
+We study the chain with all Ising bonds positive and exactly proportional to distance to the power $-5/2$. A time average of the signed cut displacement cancels the leading Gibbs transport corrections. The remaining terms couple a filtered spin sum on the left to the zero-momentum magnetic spectrum of the equilibrium chain. They retain the relative sign between left and right matrix multiplication. Within a block of distance scales only one spectral measure is needed. This gives a sufficient logarithmic concentration bound on a single bulk measure for a linear propagation window. No assumption about eigenvalue spacings of finite chains enters the criterion.
+
+We prove that the measure has infinite support for fixed nonzero interaction and field. A failure of linear propagation would require an equilibrium peak, a spatially averaged spin oscillation and many site responses on a common branch, at the same frequency. See Theorem~\ref{coincidence} and Proposition~\ref{macro}. Infinite support alone does not give the required concentration bound. The uniform model and the full registered problem remain open. The analytical estimates here and the inputs from earlier notes need independent review.
+
+\sect{1. Result for the homogeneous chain}
+On finite open intervals take Pauli matrices with
+\begin{equation}\label{H}
+ H=h\sum_i X_i+J_0\sum_{i<y}(y-i)^{-5/2}Z_i Z_y ,
+       \qquad h,J_0,\beta>0 \quad\text{fixed}.
+\end{equation}
+Put $\Gamma=\e^{-\beta H}/\tr\e^{-\beta H}$, $\Omega=\sqrt\Gamma$, $\tau_u=\exp(\ii u[H,\cdot])$, $\HH=\sigma[H,\cdot]$ and $U_s=\tau_{\sigma s}$, with $\sigma=\pm1$. Use Hilbert--Schmidt space, linear in the second argument. On an isolated chain of $m$ sites let
+\begin{equation}\label{measure}
+ M_m=m^{-1/2}\sum_{i=1}^m Z_i,\qquad
+ \mu_m(F)=\HS{\one_F([H_m,\cdot])M_m\Omega_m}^2 .
+\end{equation}
+All spectral measures below are finite positive measures, with no division by the total mass. Section 2 constructs the weak limit $\mu$ along dyadic $m$. Write $\check\mu(F)=\mu(-F)$ and
+\[
+ \lambda=\mu+\check\mu,\qquad
+ q(T)=\sup_{x\in\R}\lambda([x-1/T,x+1/T]).
+\]
+
+For $n$ consecutive physical cuts $I$ let $P_j$ be the dressed Gibbs projection of \cite[Sec.~2]{v41}, $Q_j=1-P_j$,
+\[
+ A_I=\sum_{j\in I}Q_j,\qquad
+ L_I(t)=U_t^*A_IU_t-A_I,\qquad J_j=\ii[Q_j,\HH].
+\]
+The cuts can be anywhere in the chain. Write $D=2^J$ with $J$ running over powers of two. In each block $D\le d<D^2$ use dyadic spacings $d$ through $n$. For a sufficiently small fixed $\epsilon>0$ set $T_J=2^{\epsilon J}$.
+
+\begin{theorem}\label{main}
+For every $t\ge1$,
+\begin{equation}\label{result}
+ \|L_I(t)\|\le C n^{1/3}+Ct
+       \left(1+\sum_{J:\ 2^J\le n}\sqrt{J q(T_J)}\right).
+\end{equation}
+For unit inputs $X,Y$ in one generator band $[\omega-1/t,\omega+1/t]$ and $n\le t^2$,
+\begin{equation}\label{near}
+  |\langle Y,L_I(1)X\rangle|\le
+   C\left(1+\sum_{J:\ 2^J\le n}\sqrt{J q(T_J)}\right).
+\end{equation}
+There is also a signed test on individual inputs in Section 7.
+\end{theorem}
+
+\begin{theorem}\label{support}
+For the parameters of \eqref{H}, $\mu$ has moments of every order and infinite support. In particular every finite Hankel matrix of its moments is positive definite.
+\end{theorem}
+
+\paragraph{Sufficient criterion.}
+If $\sum_J\sqrt{J q(T_J)}<\infty$, then the fixed-tolerance linear propagation conclusion holds for \eqref{H}. A sufficient condition is, for some $\eta>0$,
+\begin{equation}\label{criterion}
+    q(T)\le C(1+\log T)^{-1-\eta},\qquad T\ge1 .
+\end{equation}
+Indeed the first bound then gives $\|L_I(t)\|\le C(n^{1/3}+t)$. Use a middle interval of order $r$ cuts at separation $r$. For a single-site contraction $A$ the vector $A\Omega$ has $\|Q_j A\Omega\|_2=o(1)$ there. Some cut has squared leakage at most $o(1)+C|t|/r$. Bounded times use the unit-step bound of \cite[Thm.~1]{v41}. By \cite[Sec.~7]{v15} the symmetric commutator norm for Hermitian probes is bounded by
+\[
+ C\e^{-cR}+C\e^{C R}\left(r^{-3/2}+\HS{Q_j U_t(A\Omega)}\right).
+\]
+Fix $R$ and then the ratio $|t|/r$ for the tolerance. Reflect the chain, split into Hermitian parts and handle bounded distances by bounded incident strength. Thus no inverse-theorem input is needed for this implication.
+
+Under the same criterion the separated-frequency test \cite[Eq.~(51)]{v40} holds at all sufficiently large times, for either sign. Indeed the compressed current comparison \cite[Eq.~(4)]{v41} gives
+\begin{equation}\label{compare}
+ \frac{t}{n}\sum_{j\in I}\Rea\langle Y,J_jX\rangle
+     \le \frac{t}{n}|\langle Y,L_I(1)X\rangle|+2/t .
+\end{equation}
+Set $n=2\lfloor wt\rfloor+1$ and choose $w$ large and fixed. Some scaled real current is at most $0.08$, or any other fixed positive threshold with the corresponding choice of $w$. This uses only the common band, without a thermal norm bound.
+
+Theorem~\ref{support} does not imply \eqref{criterion}. A measure with infinitely many atoms can have a fixed positive mass at a single point. Even a continuous measure can concentrate too slowly. We do not claim a general improvement over \cite{v36}.
+
+\sect{2. A single bulk measure for all receiving cells}
+
+We list the analytical inputs. The polynomial real-time commutator bound of \cite[Sec.~4]{v4} uses kernel $(1+|i-j|)^{-5/2}$ and allows the removal or interpolation of bonds. The weighted measured Gaussian bound of \cite[Sec.~12]{v4} in particular gives a bounded covariance operator for the $Z_i$. Their expectations vanish by the global spin flip, also in isolated and partially disconnected chains. We use interval clustering in the form $C(1+l)^{-1/4}$ times the two norms at gap $l$, from \cite[Thm.~1, Eq.~(19)]{kk} as in \cite[Sec.~3]{v4}. Constants below can depend on the fixed parameters. Write $\pp(u)=C(1+|u|)^C$ with possibly enlarged exponents.
+
+\begin{lemma}\label{bulk}
+Let $m$ be dyadic. In any open chain of length at least $m$, take $B=m^{-1/2}\sum_{y\in C} Z_y$ for the first $m$ sites, optionally deleting at most $C_0\sqrt m$ sites. For the measure $\mu_B$ defined as in \eqref{measure} on this chain, some $\delta>0$ gives
+\begin{equation}\label{bulkerr}
+     |\widehat\mu_B(u)-\widehat\mu(u)|
+              \le \pp(u)m^{-\delta},
+       \qquad \widehat\mu(u)=\int \e^{\ii u\nu}\dd\mu(\nu).
+\end{equation}
+This also holds for the reflected measures and the measures multiplied by $\e^{-\beta\nu/2}$.
+\end{lemma}
+
+\begin{proof}
+The transform is $\langle B\tau_u(B)\rangle_\Gamma$. Deleting the specified sites costs $O(m^{-1/4})$ by covariance, stationarity and Cauchy--Schwarz. To compare with an isolated $m$-site chain, remove a margin of order $\sqrt m$ at the right edge as well. Clip the remaining normalized observable to $[-\log^2(2m),\log^2(2m)]$ before rotation. The Gaussian bound makes the two errors in the correlation smaller than any power for large $m$. Call the clipped observable $B_0$.
+
+For a bounded interval observable at distance $l$ from a cut, splitting its evolution at that cut costs at most $\pp(u)l^{-1/2}$ times its norm. The same bound localizes a real rotation to an $l$-neighborhood. For localization, rotate an exterior one-site test backwards, discard its tail on the interval by averaging one site at a time and sum the two-site kernel over opposite sides of the gap. For splitting, apply Duhamel to the crossing terms. Their incident weights decay as $(1+\text{distance to cut})^{-3/2}$. The convolution with the two-site kernel, summed over the support of the observable, has tail $O(l^{-1/2})$. Thus the clipped product can be evaluated using a common observable supported at distance $c\sqrt m$ from the split, with error at most $\pp(u)m^{-1/4}\log^4(2m)$.
+
+We detail the change of state for this fixed product. Turn on the crossing $K$ by a parameter $v\in[0,1]$. Differentiating the normalized Gibbs density gives the centered anticommutator with
+\[
+ -\frac{\beta}{2}\int g_\beta(s)\tau_s^{H(v)}(K)\dd s,\qquad
+ \widehat g_\beta(x)=\tanh(\beta x/2)/(\beta x/2).
+\]
+Here centering subtracts the expectation of this multiplier. The formula follows by divided differences as for \cite[Sec.~2]{v41}, now for the density. The kernel has an exponential moment. Restrict $K$ to a small fraction of the margin around the cut at ordinary norm cost $O(m^{-1/4})$. Localize the rotated terms to twice this region by the preceding estimates, integrate, and use clustering on the two ordered intervals. This gives a bound $\pp(u)m^{-1/8}\log^4(2m)$ for the change, including localization errors. The comparison holds at either end by reflection.
+
+In the chain of length $2m$, split the normalized sum into its two half sums, each with factor $1/\sqrt2$. The two diagonal correlations have just been compared. For the cross correlations remove the central margins, clip and localize. The clipped observables remain odd, so their means vanish before localization. Interval clustering gives the same power bound. It follows that
+\[
+ |\widehat\mu_{2m}(u)-\widehat\mu_m(u)|\le \pp(u)m^{-\delta}
+\]
+for some $\delta>0$. Dyadic summation gives a continuous limit on compact time intervals. The measures are bounded in mass by covariance and tight by the second moment bound below. This proves weak convergence and \eqref{bulkerr}.
+
+In the energy basis $\dd\check\mu_B(\nu)=\e^{-\beta\nu}\dd\mu_B(\nu)$. This passes to the limit on compact sets. The mixed measure $\e^{-\beta\nu/2}\mu_B$ equals $\left(2\cosh(\beta\nu/2)\right)^{-1}(\mu_B+\check\mu_B)$. The scalar multiplier has a rapidly decaying Fourier transform, so convolution proves the last assertion. The same calculation applies to $\mu$.
+\end{proof}
+
+\paragraph{Moments.}
+In a finite volume the energy-basis identity for $k=0,1,\ldots$ reads
+\[
+ \left\langle [M_m,\ad_{H_m}^{2k+1} M_m]\right\rangle
+     =2\int_0^\infty \nu^{2k+1}(1-\e^{-\beta\nu})\,\dd\mu_m(\nu).
+\]
+The norm on the left is at most $C_k$. Each nested word must overlap the previous support at each step. Starting from a single root, the total absolute strength of words is bounded at fixed order by bounded incident strength, and at most $2k+2$ sites can occur in the last commutator with the spin sum. The root count cancels the two normalizations. The same argument works for $B$ above. Detailed balance and the mass bound therefore give uniform integrability for every fixed power, proving the assertion used for tightness and convergence of all moments.
+
+\sect{3. Why finitely many frequencies cannot suffice}
+
+We prove Theorem~\ref{support}. This part concerns the particular chain \eqref{H}. We include the symmetry argument, since a nonzero finite-volume Pauli coefficient by itself gives no lower bound on a thermodynamic Gibbs variance.
+
+Suppose $\mu$ has finite support and choose a nonzero real even polynomial $p$ vanishing there. Write
+\[
+ B_m=p(\ad_{H_m})\sum_{i=1}^m Z_i .
+\]
+It is Hermitian, and moment convergence gives $\langle B_m^2\rangle/m\to0$. For each fixed local observable $A$, take $A^{(m)}$ to be the sum of its translates wholly inside the interval. Then
+\begin{equation}\label{varlocal}
+       \langle |A^{(m)}-\langle A^{(m)}\rangle|^2\rangle
+                                                \le C_A m .
+\end{equation}
+Indeed take Hermitian parts, partition the anchors into residue classes of the support length and block that many sites together. The site dimension and all interaction constants are fixed at this step. The block Hamiltonian still has the required two-site envelope, so \cite[Sec.~3]{v4} applies. The same bound holds for the adjoint. Thus
+\[
+                 m^{-1}\langle[B_m,A^{(m)}]\rangle\longrightarrow0 .
+\]
+
+\paragraph{Passing to the infinite chain.}
+Use any subsequential local limit $\varphi$ of the Gibbs states averaged over choices of the origin in these intervals. One may extend by a product state outside. Boundary terms have zero limiting density. Let $B$ be the formal translation-invariant sum obtained from the same polynomial on the whole line. It generates a derivation $\delta_B A=\ii[B,A]$ on local observables. Indeed every word has bounded support size and the sum of norms of terms incident to any fixed site is bounded. To see the latter, sum the nested words at one root as in Section 2, then translate each of the boundedly many sites of the word to the specified site. The sum of weights of incident words reaching beyond distance $R$ tends to zero. Truncating first these words and then letting $R$ tend to infinity proves
+\begin{equation}\label{inv}
+                         \varphi(\delta_B A)=0 .
+\end{equation}
+
+For precision, the infinite-chain real evolutions for $B$ and $H$ exist by the local series argument. For a support of size $l$, a generator with term size at most $k$ and incident norm $b$ has $n$-fold commutator sum bounded by
+\[
+             \|A\|(2b)^n\prod_{j=0}^{n-1}(l+j k).
+\]
+For each fixed order the finite-volume limit is absolutely convergent. The series converge at sufficiently small time independently of $l$, and iteration using the isometry on the norm closure gives the real groups. The same estimate applies to mixed words. Equation \eqref{inv} extends to each iterated commutator by absolute summation on bounded-size terms. It follows by the series and iteration that the state is invariant under the group for $B$. It is invariant under the group for $H$ by finite-volume stationarity.
+
+\paragraph{Thermal uniqueness of the time group.}
+Here is a direct form of the usual modular argument. In the cyclic representation of $\varphi$ denote the vector of an observable by $[A]$, and write $\e^{\ii s L}[A]=[\tau_s A]$. For local $A$ the spectral measure of $[A^*]$ is the reflection of the measure of $[A]$ multiplied \emph{before reflection} by $\e^{-\beta\nu}$. This follows from finite-volume detailed balance for the two observables, tested against compactly supported continuous functions. The real correlations converge by the local series and averaging just described, hence the finite measures converge weakly. The relation passes to all observables in the norm closure by approximation on compact frequency sets. Taking total masses gives
+\begin{equation}\label{core}
+           \|\e^{-\beta L/2}[A]\|^2=\|[A^*]\|^2 .
+\end{equation}
+These vectors are a core for $\e^{-\beta L/2}$. Indeed Gaussian smearing in real time sends $[A]$ to $\e^{-\epsilon L^2}[A]$ and preserves the observable space by norm integration. These operators approximate the identity in graph norm on the domain, and for fixed $\epsilon>0$ map Hilbert norm continuously to graph norm.
+
+The state-preserving group for $B$ acts unitarily on this space and respects adjoints. By \eqref{core} it preserves the closed quadratic form of $\e^{-\beta L}$, hence commutes with its spectral resolutions and with $\e^{\ii s L}$ since $\beta>0$. The two observable groups therefore commute in the representation by their action as implementing unitaries. The representation is faithful, since it is isometric on each simple local matrix algebra and these have dense union. Differentiating the commuting groups on local observables using the mixed series yields
+\begin{equation}\label{bracket}
+                   [[H,B],A]=0\qquad\text{for all local }A .
+\end{equation}
+
+\paragraph{A noncancelling coefficient.}
+Let $k=\deg p+1$. The highest term in $[H,B]$ has order $k$ in $\ad_H$. In a word of that order reaching $k$ distinct sites the first commutator must use the transverse field on the root. Each later step must add a new site. Every such step acts on the root, since all other spins so far carry $Z$. Thus for any root $i$ and $k-1$ prescribed distinct leaves $y$, the coefficient on $Y_i\prod_y Z_y$ for odd $k$ has modulus
+\begin{equation}\label{star}
+   |\operatorname{lc}(p)|\,2^k h (k-1)!
+                             \prod_y J_0 |i-y|^{-5/2} .
+\end{equation}
+All orders of the leaves agree, other roots have a different non-$Z$ site, and lower powers cannot reach this support. The empty product covers $k=1$. Commuting with $Z_i$ gives a nonzero local Pauli coefficient, extractable by the product trace because the incident expansion is absolutely summable. This contradicts \eqref{bracket}. Finally, a singular Hankel matrix would give a nonzero polynomial of zero squared integral and hence finite support. This finishes the proof.
+
+The two hypotheses $h\ne0$ and $J_0\ne0$ are essential here. For $h=0$ the measured spin sum is conserved. For $J_0=0$ the single-spin transitions lie at $\pm 2h$.
+
+\sect{4. Averaging the signed displacement before taking norms}
+
+We use the following estimates of \cite[Secs.~2--7]{v41}. At a cut $a$ the Gibbs transport $G_a$ restores crossing bonds by a bounded invertible congruence. The range of $P_a$ is $G_a$ applied to arbitrary prefix matrices tensored with the isolated suffix Gibbs square root. For $b>a$,
+\begin{align}
+ \|Q_bP_a\|&\le C(b-a)^{-3/2},&
+ \|Q_b U_sP_a\|&\le C(1+|s|)^2/(b-a),\label{pass}\\
+ \sum_j\HS{[U_s,P_j]X}^2&\le C(1+|s|)^2\HS X^2 .\label{comm}
+\end{align}
+For the second estimate of \eqref{pass} divide into $\lceil |s|\rceil+1$ steps and insert cuts at equal distances using the unit-step bound. When rounding makes the division impossible the estimate follows from the norm bound one.
+
+Add formal projections $0,1$ to the list $I$. At width $d$ group its $n+1$ unit differences by the integer part of (index plus translation) divided by $d$, with the translation uniform modulo $d$. Use the same translation from the largest dyadic grid by reduction at smaller widths. For consecutive groups use
+\[
+ D_k=P_{h_k}-P_{l_k},\qquad A_k=P_{h_k}Q_{l_k}.
+\]
+As in \cite[Eq.~(10)]{v41}, the arrays of $D_k,A_k$ have bounded Hilbert norm on each unit input. Replacing one by the other costs $O(d^{-3/2})$ in array norm. By \eqref{comm}, for each of these arrays $F_k$,
+\begin{equation}\label{arraycomm}
+  \left(\avg_{\rm grid}\sum_k\HS{[U_s,F_k]X}^2\right)^{1/2}
+       \le C(1+|s|)d^{-1/2}\HS X .
+\end{equation}
+Indeed each physical endpoint occurs with probability $1/d$ and multiplicity at most two in the difference array.
+
+For $l=2,3$ use only occupied pairs $k,k+l$. Write $a=h_k$, $b=l_{k+l}=a+(l-1)d$, $e=h_{k+l}$, allowing $e=+\infty$. For these two physical cuts put
+\[
+ S_{a,y}=J_0\sum_{i\le a}(y-i)^{-5/2}Z_i,\qquad
+ E_{ab}=\sum_{y>b} S_{a,y} Z_y .
+\]
+The norm of $E_{ab}$ is at most $C/\sqrt d$. Either multiplication by $\tau_u(E_{ab})$ on $P_{a+\lfloor d/3\rfloor}$ costs at most $\pp(u)/d$. This is the restricted column estimate in \cite[Sec.~5]{v41}. More explicitly, commute the receiver spins through the transport there and split their rotations at that cut. For each receiver the error is $O(\pp(u)(y-a)^{-3/2})$ by the incident profile and Duhamel. In the product without the error, the rotated sender can also be split and commuted through the transport at the same total accuracy $O(\pp(u)d^{-3/2})$, by summing over its sites at distance at least $d/3-O(1)$. The suffix covariance bound then gives $C(\sum_{y>b}(y-a)^{-3})^{1/2}$. Bounded widths use the ordinary bound.
+
+Define an oriented form for unit $X,Y$,
+\begin{equation}\label{form}
+ f_{d,l}(X,Y)=d\avg_{\rm grid}\sum_k
+  \langle D_{k+l} U_1 Y,U_1 D_k X\rangle .
+\end{equation}
+The opposite term is its counterpart with input $U_1Y$, test $U_1X$, step $-1$, followed by conjugation. Subtract that term. The sum of the differences with weights $2,1$ for $l=2,3$ over all $d$ equals $\langle Y,L_I(1)X\rangle$ up to a bounded adjacent term by \cite[Eq.~(20)]{v41}. Each oriented form is bounded by a constant by replacing the two differences by $P_a Q_{l_k}$ and $Q_b P_e$ and using \eqref{pass}.
+
+\begin{lemma}\label{time}
+For $T\ge1$ the average of \eqref{form} on $U_r X,U_rY$, $-T\le r\le T$, equals
+\begin{equation}\label{average}
+ \ii\sigma d\,\avg_{\rm grid}\sum_k\left\langle D_{k+l}Y,
+    \av_{|u|\le T}[\tau_u(E_{ab}),A_k X]\right\rangle
+       +O(T^{-1}+\pp(T)d^{-1/2}).
+\end{equation}
+The opposite oriented form before conjugation gives the same expression with $X,Y$ exchanged and $-\ii\sigma$. All time averages have total mass one.
+\end{lemma}
+
+\begin{proof}
+For the forward form, \cite[Lemma~6 and Eq.~(21)]{v41} replaces the propagated source by
+\[
+  \mathcal D(E_{ab})U_{1+r} A_k X,\qquad
+  \mathcal D(E)=\int_0^\sigma \ii[\tau_v(E),\cdot]\dd v
+                              +U_1 K_E U_{-1}-K_E ,
+\]
+after commuting the source projection through $U_r$ as justified next. Here $K_E=-\tfrac{\beta}4\int g(v)\{\tau_v(E),\cdot\}\dd v$ with the probability kernel of \cite[Eq.~(5)]{v41}. The original replacement before commutation has total error $O(d^{-1/2})$, with test $D_{k+l}U_{1+r}Y$ and source $U_1 A_k U_r X$.
+
+To commute on the source, take the difference $U_1(A_k U_r-U_r A_k)X$. It costs $O(\pp(T)d^{-1/2})$ in mean square-root array norm by \eqref{arraycomm}. Insert $P_{a+\lfloor d/3\rfloor}$ on it. The rejected part costs $O(\pp(T)/d)$ by \eqref{pass} on the two terms separately and the array bound for $A_k$. Apply the restricted $1/d$ bound on the retained part and the ordinary $1/\sqrt d$ bound on the rejected part. Both give $O(\pp(T)d^{-1/2})$ after the weight. The test commutation costs the same by \eqref{arraycomm}, using the restricted estimate with the same insertion on the propagated source. The kernel shifts cost only moments of $g$.
+
+Move the common $U_{1+r}$ from both vectors to the multiplier. All insertions now have argument $v-\sigma(1+r)$, with a further shift $\sigma$ for the first transport correction. Uniform boundedness of the resulting weighted pairings for every shift $u$, up to $O(\pp(u)d^{-1/2})$, follows from the restricted column proof above, where the main covariance bound is independent of $u$. Consequently shifting a time average by $s$ costs
+\[
+       C|s|/T+O(\pp(T+|s|)d^{-1/2})
+\]
+by the two end intervals. Integrate this estimate against $g$. The two transport corrections cancel after alignment and the real integral gives \eqref{average}. For the reverse form both final rotations are $U_r$ and the real integral has upper limit $-\sigma$. This proves the signs.
+\end{proof}
+
+For common-band inputs the time average changes each original form by $O(T/t)$ since both vectors are within $|r|/t$ of the same phase times their initial values. For general vectors average instead along $X_s=U_sX,Y_s=U_sY$ for $0\le s\le t$. Inserting a further symmetric time average changes each time-integrated form divided by $t$ by at most $CT/t$ by translation of the two endpoints. The left side averaged over this orbit differs from $\langle Y,L_I(t)X\rangle/t$ by at most $C\sqrt{1+\log(2+n)}/t$ by telescoping and \cite[Thm.~1]{v41}. This argument uses no band projection of the physical orbit.
+
+\sect{5. One receiving cell for many sending distances}
+
+Use a block $D=2^J\le d<D^2$ and $T=T_J$. Only sufficiently large $J$ matter. Put $m=2^{\lfloor J/8\rfloor}$. Partition the chain into cells $(c,c+m]$ on a fixed grid, with a possible final short cell. Keep full cells inside the target $(b,e]$ and omit a margin $\lceil\sqrt m\rceil$ at each end of every kept cell. If $e=+\infty$, the target ends at the physical end for this operation. Write $y_c=c+m$, $N=y_c-a$, and
+\[
+ V_{kc}^{L}(u)=\tau_u(S_{a,y_c})A_kX,\qquad
+ V_{kc}^{R}(u)=A_k X\tau_u(S_{a,y_c}).
+\]
+Their dependence on $d$ is implicit. Define
+\[
+ E_{a,d}=P_{a+\lfloor d/4\rfloor}-P_{a-2d}
+\]
+using zero below for the first source group, as in \cite[Eq.~(24)]{v41}. For a fixed grid realization put
+\begin{equation}\label{Vc}
+    V_c^{L,R}(u)=\sum_{d,k:\ c\ {\rm kept}}
+                          d\sqrt m\, E_{a,d} V_{kc}^{L,R}(u).
+\end{equation}
+For the fixed offset $l$ at most one $k$ occurs at each $d$. In sums over $d$ it is understood that $d\le n$.
+
+\begin{lemma}\label{cell}
+The sum of the leading forms \eqref{average} over this block, with the factor $\ii\sigma$ suppressed, equals the grid mean of
+\begin{align}
+ \sum_c\Big\langle (P_{c+m}-P_c)Y,\ G_c\,\av_{|u|\le T}\big[
+ & F_c V_c^L(u)\otimes\tau_u^{>c}(B_c)\Omega_{>c}\notag\\
+ {}-&F_c V_c^R(u)\otimes\Omega_{>c}\tau_u^{>c}(B_c)
+                         \big]\Big\rangle \label{cellform}
+\end{align}
+up to $O(J\pp(T)D^{-\delta})$ for some $\delta>0$. Here $B_c$ is the trimmed sum divided by $\sqrt m$ from Lemma~\ref{bulk}, in the suffix after $c$. The bounded map $F_c$ is the prefix coordinate of $G_c^{-1}P_c$ on the bare range. The same $F_c$ and $G_c$ work for both sides, every $d$ and every time in the block.
+\end{lemma}
+
+\begin{proof}
+We give the error estimates with $u$ fixed. Denote the receiver multiplication by $\tau_u(Z_y)$ on the chosen side by $M_y(u)$, and the analysis maps of \cite[Sec.~4]{v41} by $\mathcal B_y(u)$. The term before localization is
+\[
+  d\sum_k\sum_{y>b}\langle D_{k+l}Y,M_y(u)V_{ky}(u)\rangle ,
+\]
+where $V_{ky}$ uses the actual $y$. All $\pp(u)$ losses below are independent of the grid and of $n$. In particular,
+\begin{equation}\label{mass}
+ \HS{V_{ky}(u)}\le C(y-a)^{-3/2}\HS{A_kX},\qquad
+             d^2\sum_{k,y>b}\HS{V_{ky}(u)}^2\le C .
+\end{equation}
+
+\paragraph{Restricting the receiver.}
+The replacement proof in \cite[Sec.~6, Eqs.~(21)--(24)]{v41} applies at time $u$ with the source rotation set to the identity. It gives, up to $O(\pp(u)d^{-\delta})$ per scale,
+\begin{equation}\label{localized}
+ d\sum_k\sum_{b<y\le e}
+       \langle\mathcal B_y(u)^*Y,E_{a,d} V_{ky}(u)\rangle .
+\end{equation}
+In detail, insert a cut at $a+\lfloor d/4\rfloor$ on $V_{ky}$ by the upper-edge bound there. Use receiver substitution on shells of $y-a$ and the window estimate with margin of order $d^{1/4}$. For the lower end of $E_{a,d}$ one can also use
+\begin{equation}\label{cutmult}
+       \|[P_i,\mm(\tau_u(S_{a,y}))]\|
+                 \le \pp(u)(y-a)^{-2}
+\end{equation}
+for either multiplication $\mm$ and any cut. Indeed, on the bare input split the rotation at $i$ and commute through the transport. The maximum coefficient is $O((y-a)^{-5/2})$, and the incident weights across $i$ have bounded sum. The split prefix multiplication preserves the range and the split suffix contribution costs its Euclidean coefficient norm by covariance and spin flip. Use adjoints. Then $P_{a-2d}A_k$ has array norm $O(d^{-3/2})$ by the static estimate and the ordered error bounds of \cite[Eq.~(10)]{v41}, or by inserting $P_{l_k}$ as in its Eq.~(23). These estimates give the claimed localization.
+
+Discarded sites at the ends of the target and physical chain number at most $C m$ per target. The internal margins remove at most $C\sqrt m$ sites per $m$. Their combined cost in \eqref{localized} is at most
+\[
+            \pp(u)\left(\sqrt{m/d}+m^{-1/4}\right)
+\]
+by \eqref{mass}, summing the decreasing weights $(y-a)^{-3}$ on each run of $m$ sites, and the bounded analysis on $Y$. This includes an arbitrarily long final target. On the retained sites replace $Y$ in \eqref{localized} by $(P_{c+m}-P_c)Y$ using the window estimate \cite[Eq.~(14)]{v41} now at width $m$ with its parameter $G$ comparable to $m^{1/4}$. The cost is $O(\pp(u)m^{-\delta})$. Using $y_c$ in the sender afterwards costs $O(\pp(u)m/d)$ by the derivative of the kernel, the bound on the difference array and bounded analysis separately on each cell test.
+
+\paragraph{Restoring ordinary multiplication.}
+For each cell apply \cite[Eq.~(13)]{v41} in reverse to replace the analysis maps by $M_y(u)$ in the pairing. The distance to the input edge is comparable to $N$. One may first insert $P_{a+\lfloor d/3\rfloor}$ on $E_{a,d}$, with error $O(d^{-3/2})$ by the static bound. Removing it with ordinary multiplication costs at most a further $\sqrt m$ on the cell coefficient norm. The substitution itself costs $C\pp(u)N^{-\delta}$ times that norm. Indeed the norm before weighting is at most $C\sqrt m N^{-3/2}\HS{A_k X}$. The estimate
+\begin{equation}\label{cellmass}
+   \sum_{k,c:\ c\ {\rm kept}} d^2 m N^{-3}\HS{A_kX}^2\le C
+\end{equation}
+and Cauchy--Schwarz against the cell tests justify summation. There is at most one source per cell at this width.
+
+Insert $P_c$ on $E_{a,d}$ with the same static error or smaller. Write $P_c v=G_c(F_c v\otimes\Omega_{>c})$. At distance $r=y-c$ the error of commuting the receiver through $G_c$ and splitting its rotation is at most $\pp(u)r^{-3/2}$ in operator norm. This follows by the cut incident profile as in \cite[Sec.~3]{v41}. After the normalization by $\sqrt m$ the summed error is bounded by $C\pp(u)\sqrt m(\sqrt m)^{-3/2}$. Sum again by \eqref{cellmass}. The remaining two multiplications give \eqref{cellform}. All positive powers saved here are fixed independently of the time averaging length.
+\end{proof}
+
+\paragraph{Why the sender sum stays quadratic.}
+For fixed $c$, the projections in $E_{a,d}$ delimit intervals at distances comparable to $d$ to the left of $y_c$ clipped at the last cut in $I$. Their distances are between $3d/4$ and $5d$ up to rounding. This is also true for the last target after clipping. First sources with a formal lower end occur at boundedly many widths for a fixed cell, by distance from the first cut. As in \cite[Sec.~6]{v41}, separate the dyadic indices modulo four. Products between separated differences cost $C\max(d,d')^{-3/2}$ by the static estimate. The Gram row sums are bounded, giving for arbitrary vectors
+\begin{equation}\label{orth}
+            \HS{\sum_{d,k:\ c\ {\rm kept}} E_{a,d} w_{dk}}^2
+                      \le C\sum_{d,k:\ c\ {\rm kept}}\HS{w_{dk}}^2 .
+\end{equation}
+This use of spatial separation will be made \emph{after} the time filter and the signed subtraction, at each individual frequency.
+
+\sect{6. The signed spectral estimate}
+
+Write
+\[
+  S_{a,y}^{T}(\nu)=\av_{|u|\le T}\e^{\ii\nu u}\tau_u(S_{a,y}),\qquad
+  \mathcal R_{a,y}^{T}(\nu)v
+      = S_{a,y}^{T}(\nu)v-\e^{-\beta\nu/2}v S_{a,y}^{T}(\nu).
+\]
+The sign of $\nu$ selects sender transitions near $-\nu$. Define, for a Borel set $F$,
+\begin{equation}\label{score}
+ R_J(X;F)=\avg_{\rm grid}\sum_{D\le d<D^2}
+     \sum_k d^2\sum_{y>h_k+d}
+       \int_F\HS{\mathcal R_{h_k,y}^T(\nu) A_k X}^2\,\dd\mu(\nu).
+\end{equation}
+Use zero for formal upper ends and write $R_J(X)$ for $F=\R$. The score includes both matrix orientations in one difference.
+
+\begin{lemma}\label{res}
+For each block and each forward offset $l$, the absolute value of the sum of the leading forms \eqref{average} is at most
+\begin{equation}\label{signed}
+     C\sqrt{R_J(X)}+C J\pp(T)D^{-\delta}.
+\end{equation}
+For the reverse forms replace $X$ by $Y$.
+\end{lemma}
+\begin{proof}
+Apply Cauchy--Schwarz against the cell tests in \eqref{cellform} and use boundedness of $G_c$. In a suffix energy basis, at frequency $\nu=E_i-E_j$ the $(i,j)$ entry of $\Omega_{>c} B_c$ equals that of $B_c\Omega_{>c}$ times $\e^{-\beta\nu/2}$. The square of the norm inside the congruence is therefore
+\begin{equation}\label{disintegrate}
+ \int\left\| F_c\sum_{d,k:\ c\ {\rm kept}}d\sqrt m\,E_{a,d}
+          \mathcal R_{a,y_c}^T(\nu) A_k X\right\|_2^2
+                                              \dd\mu_{B_c}(\nu).
+\end{equation}
+This identity includes the interference term. The block grid is fixed here. Drop $F_c$ by its norm and use \eqref{orth}. For each resulting square replace the measure by $\mu$. To see the absolute error, open the time averages. The three kernels are transforms of $\mu_{B_c},\check\mu_{B_c}$ and $\e^{-\beta\nu/2}\mu_{B_c}$ at time differences at most $2T$. Hence Lemma~\ref{bulk} and \eqref{cellmass} bound the summed error in the squared estimate by $C J\pp(T)m^{-\delta}$. There is no cost from the exponential multiplier at negative frequencies.
+
+Restore the actual $y$ in place of $y_c$ by repeating each cell term on its $m$ sites. In square-root norm this costs at most $C\sqrt J m/D$, by the derivative bound and the finite masses of $\mu,\check\mu$. Extend the nonnegative sum to all $y>a+d$. Take the grid mean, using Jensen's inequality. This proves \eqref{signed} after decreasing $\delta$.
+\end{proof}
+
+For a finite positive measure $\rho$ let $q_\rho(T)$ be the largest mass in an interval of radius $1/T$, using a supremum. For any Hilbert-valued function $v$ on $[-T,T]$ put $f(\nu)=\av_{|u|\le T}\e^{\ii\nu u}v(u)$. Then
+\begin{equation}\label{fourier}
+    \int\|f\|^2\dd\rho\le C q_\rho(T)\av_{|u|\le T}\|v(u)\|^2 .
+\end{equation}
+Indeed partition the line into intervals of length $1/T$. On each, the supremum of $\|f\|^2$ is bounded by the integral there of $2T\|f\|^2+2T^{-1}\|f'\|^2$ by the fundamental theorem of calculus. Sum and use Plancherel, with $|u|\le T$. This argument allows arbitrary pure point components.
+
+Put $q_F(T)=q_{\one_F\lambda}(T)$. Applying \eqref{fourier} on the two sides separately gives
+\begin{align}
+ R_J(X;F)&\le C q_F(T)\, H_J^T(X),\label{gain}\\
+ H_J^T(X)&=\av_{|u|\le T}\avg_{\rm grid}
+   \sum_{d,k} d^2\sum_{y>h_k+d}\sum_{\mm=L,R}
+       \HS{\mm(\tau_u(S_{h_k,y})) A_k X}^2\le C J.\label{rough}
+\end{align}
+Here $\mm$ denotes ordinary left or right multiplication. The last inequality uses \eqref{mass}. There is one factor $\sqrt J$ in \eqref{signed} after using \eqref{gain} and \eqref{rough}. Taking absolute values of the individual widths before forming the shared cell would give a factor $J$.
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+Choose $\epsilon>0$ sufficiently small that every error of the form $J\pp(T_J)D^{-\delta}$ is summable, also for the comparisons in Section 7. This is possible since the exponents of $T$ in all spatial errors are fixed. Take $\epsilon<1/8$. The time-averaging errors $J/T_J$ are summable as well. The total boundary cost satisfies
+\[
+       \sum_{2^J\le n}J T_J/t\le C n^{1/3}/t.
+\]
+Apply Lemmas~\ref{time} and \ref{res} and \eqref{gain} to the forward and reverse forms in Section 4. The bounded adjacent term and finitely many small widths cost a constant. In the common band the boundary cost is bounded for $n\le t^2$. For the orbit take the time average and then the supremum over unit inputs. The extra telescoping cost is absorbed in $Cn^{1/3}/t$. This proves both assertions.
+\end{proof}
+
+\paragraph{A fixed total cost outside narrow intervals.}
+For each $J$ partition the real axis into half-open intervals of length $1/T_J$, anchored at zero. Fix $\eta>0$. Let $F_J$ be the union of the intervals of $\lambda$-mass greater than $J^{-1-\eta}$. Then
+\begin{equation}\label{heavy}
+ \#\{\text{retained intervals at }J\}\le \lambda(\R)J^{1+\eta},
+ \qquad \sum_J\sqrt{R_J(X;F_J^c)}\le C_\eta .
+\end{equation}
+Indeed on the complement $q_{F_J^c}(T_J)\le 4J^{-1-\eta}$. The sum is over powers of two. This estimate holds without any concentration hypothesis, uniformly for every unit input, even a different one at each $J$. The retained sets are determined entirely by the equilibrium chain. They need not be nested. Their total lengths are summable. One must still bound charges on moving sets of small Lebesgue length, since $\mu$ may put appreciable mass there.
+
+\sect{7. The remaining frequencies on one terminal branch}
+
+Use the coupled grid from Section 4. Split a vector at every occupied binary split using $P_i,Q_i$ at the common boundary $i$. A single child inherits the vector. Sample a unit-width leaf $z$ with probability $p_z=\|X_z\|_2^2$, and put $x_z=X_z/\sqrt{p_z}$ for positive mass. Write $\mathbb E_X$ for both the grid and leaf average. Let $a_d(z)$ be the upper boundary of the width-$d$ ancestor, omitting formal upper ends. Define
+\begin{align}
+ \mathcal L_J(X;F)&=\mathbb E_X\sum_{d}d^2
+      \sum_{y>a_d(z)+d}\int_F
+         \HS{\mathcal R_{a_d(z),y}^T(\nu)x_z}^2\dd\mu(\nu),\label{leaf}\\
+ H_d(z)&=d^2\sum_{y>a_d(z)+d}\sum_{\mm=L,R}
+                   \HS{\mm(S_{a_d(z),y})x_z}^2 .\label{static}
+\end{align}
+The width sum in \eqref{leaf} is in the specified block. All blocks use the same leaf distribution for $X$.
+
+\begin{proposition}\label{terminal}
+For arbitrary unit $X$ and every Borel set $F$,
+\begin{equation}\label{replace}
+       |R_J(X;F)-\mathcal L_J(X;F)|\le C J\pp(T) D^{-\delta}.
+\end{equation}
+For $X$ in the band of Theorem~\ref{main},
+\begin{equation}\label{joint}
+ R_J(X;F)\le C q_F(T)\mathbb E_X\sum_d H_d(z)
+       +CJ\big(\pp(T)D^{-\delta}+T/t\big).
+\end{equation}
+The second bound holds also after averaging the two input-dependent sides on the orbit $X_s$ over $[0,t]$.
+\end{proposition}
+
+\begin{proof}
+At each width \cite[Eq.~(27)]{v41} replaces $A_k X$ by the actual tree vectors with square-root array error $O(d^{-3/2})$. By \eqref{mass} and finite total masses this changes the score by $O(d^{-3/2})$. For a single summand normalize the signed operator by $(y-a)^{3/2}$. Its norm is at most $C(1+\e^{-\beta\nu/2})$, and its commutator with each projection is bounded by this expression times $\pp(T)(y-a)^{-1/2}$ by \eqref{cutmult}. At a split with entering vector $v$ the change in the sum of squared outputs of an operator $R$ is bounded by $2\|R\|\|[R,P_i]\|\|v\|^2$ by taking the off-diagonal part of $R^*R$. Integrate, restore the normalization and sum $d^2\sum_{N>d}N^{-7/2}\le Cd^{-1/2}$. Each subsequent level preserves total mass, and there are $\log_2 d$ such levels. This proves \eqref{replace}.
+
+For \eqref{joint} apply \eqref{gain} first. At width $d$ in \eqref{rough}, removing the rotation on the multiplier amounts to acting on $A_k X$ by $U_{-\sigma u}$. Commute it past $A_k$ using \eqref{arraycomm} and the coefficient bound in \eqref{mass}. This costs $C(1+T)d^{-1/2}$ in the squared score by the uniform bound on its two square roots. Remove the common phase on $X$ at cost $C T/t$. On the orbit use translation of the time interval at this stage, with the same cost. Pass the static score to the leaf as above with time zero. This proves the result for the two types of inputs.
+\end{proof}
+
+\paragraph{The thermal cutoff.}
+Take the thermal norm $\NN$ of \cite[Sec.~1]{v40}, the maximum of $\|\Gamma^{-p}X\|_k$ and $\|X\Gamma^{-p}\|_k$ for a fixed small $p>0$ and $1/k=1/2-p$. Assume $\log\NN(X)\le B$. The same bound holds everywhere on its orbit. Put $D_*=1+B+\log(2+n)$. As in \cite[Eq.~(31)]{v41}, an individual leaf has log norm at most $B+C\log(2+n)+\frac12\log(1/p_z)$. For \eqref{leaf} one may first use Jensen in $u$ and bound the two sides separately. Each rotated spin sum has the same measured Gaussian tail by stationarity. The expected cost of the last logarithm is at most $\log(n+1)$. Consequently the contribution at each $d$ to \eqref{leaf}, and also $\mathbb E_X H_d(z)$, is at most
+\begin{equation}\label{cost}
+                          C\min(1,D_*/d).
+\end{equation}
+For more detail, the coefficient Euclidean norm is $O((y-a)^{-2})$. The measured second moment on the normalized leaf is bounded by its square times $C(1+\log\NN(x_z))$ by Schatten H\"older on spectral tails and integration, on either side. Sum $d^2\sum_{N>d}N^{-4}\le C/d$.
+Summing square roots of block costs for $d>D_*$ costs $O(1)$, even by the sum of the individual geometric square roots.
+
+\begin{theorem}\label{failure}
+Fix $\eta>0$ and the sets $F_J$ of \eqref{heavy}. Suppose $t,w\to\infty$, $n=2\lfloor wt\rfloor+1\le t^2$. Suppose that the scaled real current between the two unit band inputs is greater than $0.08$ at every cut of $I$. Use a common $B$ for them. For one of these inputs $V$ both lower bounds hold, with a common positive constant for large enough $w$:
+\begin{align}
+  \sum_J\sqrt{\mathcal L_J^{\le D_*}(V;F_J)}&\ge c w,\label{necessary}\\
+  \sum_J\sqrt{q_{F_J}(T_J)\,\mathbb E_V\!\!
+       \sum_{d\le D_*\,\text{in block }J}H_d(z)}&\ge c w .\label{necessary2}
+\end{align}
+The superscript restricts only the widths. No lower bound on the mass of an individual frequency is claimed.
+\end{theorem}
+
+\begin{proof}
+Equation \eqref{compare} forces a matrix element of size at least $c_0 w$. Apply the bounds of Sections 4--6 without replacing $R_J$ by its rough estimate. The light intervals cost a constant by \eqref{heavy}. Select the input with larger sum of square roots of the remaining $R_J$. For this same sum use \eqref{replace} and \eqref{joint} separately, then \eqref{cost}. All square-root errors sum to a constant, including $\sum_J\sqrt{JT_J/t}$ since $n\le t^2$ and $\epsilon<1/8$.
+\end{proof}
+
+The rank-one limit of \cite[Thm.~9]{v40} would give the hypothesis on a slowly growing sequence of $w$, since $9/(32\pi)>0.08$. For those inputs with the choice $T_{\rm old}=r^{1/6}$ it suffices to use $D_*\le C(1+\sqrt{1+\log\log t})\log t$. The static scores \eqref{static} are jointly measurable in the spin basis on each side as in \cite[Eq.~(33)]{v41}. The signed frequency tests \eqref{leaf} use the same terminal state, but their operators need not commute. We make no simultaneous classical measurement claim for those tests.
+
+\paragraph{Physical consequence of the signed test.}
+A uniform bound on the sum in \eqref{necessary} on actual single-site orbits, with each $\mathcal L_J$ averaged over $[0,t]$ \emph{inside} its square root, suffices for a fixed-tolerance linear window. Indeed apply the orbit version of Section 4 with identical inputs, use \eqref{signed}, Jensen, \eqref{heavy}, \eqref{replace} and \eqref{cost}, and finish as in Section 1. For a nonunit input $A\Omega$ of a contraction one can discard arbitrarily small initial Hilbert norms at the fixed tolerance. Otherwise the normalized initial thermal norm is uniformly bounded by the one-site estimate of \cite{v14}. In particular the physical test only needs $D_*=O(1+\log(2+n))$.
+
+\sect{8. Removing the thermal factor without losing the sign}
+
+We give an alternative version of the signed test. This step uses the actual thermal square root and works even if the test vector has arbitrarily small singular values. Replace the uniform average of radius $T$ throughout Sections 4--7 by the Gaussian density $g_T(u)=(2\pi T^2)^{-1/2}\exp(-u^2/(2T^2))$. Write $S^G(\nu)$ for the corresponding transform of $S=S_{a,y}$ and $\mathcal R^G(\nu)$ for the signed operator with this filter.
+
+All the bounds remain true with new constants. In Lemma~\ref{time} a shift by $s$ has cost $C|s|/T$ from the $L^1$ norm of the density derivative. All polynomial errors integrate against Gaussian moments and any extra kernel shifts against the exponential tail. The orbit truncation costs the first absolute moment divided by $t$. In \eqref{fourier} use Plancherel with
+\[
+        (T+u^2/T) g_T(u)^2\le C g_T(u).
+\]
+The same time variables are used on both sides in the proof of \eqref{disintegrate}. Thus this replacement also works for the branch test.
+
+\begin{proposition}\label{modular}
+For every matrix $v$ write $B_v=v\Omega^{-1}$. Then uniformly in all real $\nu$ and $T\ge1$,
+\begin{equation}\label{contour}
+ \HS{\mathcal R^G(\nu)v-[S^G(\nu),B_v]\Omega}
+    \le C_\beta T^{-1}\e^{-\beta\nu/2}\|S\|\HS v .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Put $b=\beta/2$. The left side is the norm of
+$v(\Omega^{-1}S^G(\nu)\Omega-\e^{-b\nu}S^G(\nu))$. In finite volume conjugation of the integrand changes $\tau_u$ to $\tau_{u-\ii b}$. Shift the integration line back to the real axis, obtaining exactly
+\[
+  \Omega^{-1}S^G(\nu)\Omega
+     =\e^{-b\nu}\int_\R g_T(u+\ii b)\e^{\ii\nu u}\tau_u(S)\dd u .
+\]
+The Gaussian kills both vertical ends for each finite Hamiltonian. On the real line the $L^1$ distance between the shifted and original Gaussian is bounded by
+\[
+  \e^{b^2/(2T^2)}-1+\e^{b^2/(2T^2)} b\,\int |u|g_T(u)\dd u/T^2
+        \le C_\beta/T.
+\]
+Real rotations preserve the operator norm. No bound on $\|\Omega^{-1}\|$ enters.
+\end{proof}
+
+Consequently in \eqref{leaf} one may use
+\begin{equation}\label{commtest}
+                \HS{[S_{a_d(z),y}^G(\nu),\,x_z\Omega^{-1}]\Omega}^2
+\end{equation}
+as the integrand in the Gaussian version of the necessary condition \eqref{necessary} and in the sufficient orbit test. Indeed the difference of the two square roots for any retained subset of frequencies and widths is at most $C\sqrt J/T_J$ by Minkowski, \eqref{contour}, \eqref{mass} and $\int\e^{-\beta\nu}\dd\mu=\check\mu(\R)$. These costs sum to a constant. The same argument applies directly to $v=A_k X$ before refinement.
+
+This removes a specific obstruction to using the two orientations. For example, on $v=\Omega$ the commutator in \eqref{commtest} vanishes for every frequency, however concentrated the receiver spectrum may be. More generally the leading contribution vanishes on any branch whose $B_v$ commutes with the filtered senders on the retained frequencies. The physical input $U_s(A\Omega)$ has $B_v=\tau_{\sigma s}(A)$ before projection. It is essential to use the actual $x_z\Omega^{-1}$ after a projection. We have no bound replacing it by an unconditioned local operator.
+
+\paragraph{An equilibrium test using only real times.}
+The condition in Theorem~\ref{main} can be checked without spectral bins in principle. Put
+\[
+ Q(T)=\sup_{x\in\R}
+   \int_\R g_T(u)\e^{-\ii ux}\widehat\lambda(u)\dd u .
+\]
+The expression being maximized is real and nonnegative. Fourier inversion gives an integral of $\exp(-T^2(\nu-x)^2/2)$ against $\lambda$. It is at least $\e^{-1/2}$ times the mass within $1/T$ of $x$. Partition into successive strips of width $1/T$ on either side of $x$ for the converse. Thus $\e^{-1/2}q(T)\le Q(T)\le C q(T)$. In particular failure of the fixed-tolerance linear window for this chain would force, for every $\zeta>0$,
+\begin{equation}\label{necessarybulk}
+  \limsup_{J=2^j\to\infty}
+      J(1+\log J)^{2+\zeta} Q(T_J)=\infty .
+\end{equation}
+Otherwise $\sqrt{Jq(T_J)}$ would be summable in $j$. This is a restriction on the unperturbed equilibrium dynamics alone. Bounded support size of an exceptional frequency set cannot be inferred from it.
+
+\paragraph{A necessary coincidence at one frequency.}
+Define the Gaussian filtered spin $Z_i^G(\nu)$ as above with $S=Z_i$, and use the normalized quantity
+\[
+    f_i(v,\nu)=\frac{\HS{[Z_i^G(\nu),v\Omega^{-1}]\Omega}^2}
+                       {1+\e^{-\beta\nu}},\qquad \HS v=1 .
+\]
+Proposition~\ref{modular} gives $0\le f_i\le C_\beta$ independently of dimension, even at large negative frequencies.
+
+\begin{theorem}\label{coincidence}
+Suppose the fixed-tolerance linear window fails in \eqref{H}. Fix $\zeta>0$ and set
+\[
+             \theta_J=\frac1{J(1+\log J)^{2+\zeta}} .
+\]
+For arbitrarily large $J$ there exist a physical single-site orbit as above, a dyadic $D\le d<D^2$ with $d\le C(1+\log(2+n))$, and a frequency $|\nu|\le C_\zeta(1+\log J)$ satisfying both of the following.
+\begin{enumerate}
+\item The interval of radius $1/T_J$ centered at $\nu$ has $\lambda$-mass at least $\theta_J$.
+\item Sample time uniformly on the orbit segment, then the common tree and leaf at that time. With probability at least $c\theta_J$ there are at least $c\theta_J d$ distinct sites $i\le a_d(z)$ for which $f_i(x_z,\nu)\ge c\theta_J$.
+\end{enumerate}
+All the sites in one outcome use the same frequency and leaf. One can restrict them to $a_d(z)-i\le C d\,\theta_J^{-2/3}$.
+\end{theorem}
+
+\begin{proof}
+Use the Gaussian physical test after \eqref{commtest}. One can raise the mass threshold defining $F_J$ to $\theta_J$, since $\sum_J\sqrt{J\theta_J}<\infty$. If the time-averaged signed commutator score restricted to the new $F_J$ and $d\le D_*$ were at most $J\theta_J$ for all sufficiently large $J$ and all the physical tests, it would give a linear window. Each fixed block is uniformly bounded. Thus on arbitrarily large blocks this bound is exceeded. Here the time averages of scores precede the square roots, and the constants in $D_*$ are uniform after discarding small initial norms at the failing tolerance.
+
+Fix such a block. In the squared commutator for $S_{a,y}^G$ use weighted Cauchy--Schwarz on the site sum. After division by $1+\e^{-\beta\nu}$, the sum with weights $d^2$ over $y>a+d$ is at most
+\[
+   C\sum_{i\le a}w_i f_i(x_z,\nu),\qquad
+   w_i=d^2\sum_{N>d}N^{-3/2}(N+a-i)^{-5/2}.
+\]
+Use zero on a formal end. We have $\sum w_i\le C$, $w_i\le C/d$, and for $R\ge1$, $\sum_{a-i>Rd} w_i\le C R^{-3/2}$ by summing the tail first. In the integral the divisor changes the measure to $\lambda$. There are at most $J$ widths and the mass is finite. Consequently one width and one frequency in the retained bins give an expected weighted site sum at least $c\theta_J$. This frequency meets the mass requirement. Moreover the moment proof of Section 2 bounds the odd absolute moment of order $k$ by $C^{k+1}(k+1)!$ for odd $k$, since the support grows by at most one at each commutation. For $|\nu|\ge1$ use $1-\e^{-\beta|\nu|}\ge 1-\e^{-\beta}$. Thus $\lambda$ has an exponential tail by the moment bound or by optimizing Markov's inequality. The claimed frequency range follows.
+
+Choose $R=C'\theta_J^{-2/3}$ to discard at most half the lower bound. Boundedness of the remaining sum gives probability at least $c'\theta_J$ of a value at least $c'\theta_J$ after decreasing constants. Sites below a sufficiently small constant times $\theta_J$ contribute at most half this much. The remaining number follows from $w_i\le C/d$ and the uniform bound on $f_i$.
+\end{proof}
+
+This conclusion excludes a bounded number of isolated large site responses as the only obstruction on these blocks. It leaves open many sites with weak but coherent response. No individual site is required to be exceptional on a fixed positive fraction of times.
+
+\paragraph{A second bulk observable at the same frequency.}
+One can strengthen the coincidence in Theorem~\ref{coincidence} by using a spatial average in operator norm. Take $\ell_J=\lfloor D^{1/4}\rfloor$. In the infinite chain of Section 3 define
+\[
+ b_J(\nu)=\left\|\int g_{T_J}(u)\e^{\ii \nu u}
+              \tau_u\left(\ell_J^{-1}\sum_{i=1}^{\ell_J}Z_i\right)\dd u\right\|.
+\]
+This sum uses the spatial mean, in contrast to the fluctuation normalization in \eqref{measure}. The norm tests arbitrary states. Define $F_J'$ by the bin rule of Theorem~\ref{coincidence} with threshold $\theta_J$.
+
+\begin{proposition}\label{macro}
+The frequency in Theorem~\ref{coincidence} can also be chosen with $b_J(\nu)^2\ge c\theta_J$. Moreover a second sufficient condition for a linear window is
+\begin{equation}\label{macrotest}
+            \sum_J\left(J\int_{F_J'} b_J(\nu)^2\dd\lambda(\nu)\right)^{1/2}
+                  <\infty .
+\end{equation}
+\end{proposition}
+\begin{proof}
+First, uniformly for $y>a+d$, $N=y-a$, one has
+\[
+   \|S_{a,y}^G(\nu)\|\le C N^{-3/2}
+       \left(b_J(\nu)+\ell_J/N+\pp(T_J)\ell_J^{-1/2}\right).
+\]
+Discard spins within a distance $\ell_J$ of either physical end, and tile the remaining prefix with full intervals of length $\ell_J$, losing at most another $\ell_J$ sites. The discarded coefficients sum to $O(\ell_J N^{-5/2})$. Freeze the weights at one endpoint per interval. Monotonicity bounds the total error by $\ell_J$ times their total variation, again $O(\ell_J N^{-5/2})$. Replace each rotated interval mean by its infinite-chain rotation by splitting at the two physical boundaries as in Lemma~\ref{bulk}. The polynomial time cost integrates against the Gaussian. Translation invariance now gives the estimate.
+
+On a unit leaf the commutator in \eqref{commtest}, divided in norm by $(1+\e^{-\beta\nu})^{1/2}$, is at most
+\[
+        C\|S_{a,y}^G(\nu)\|+C T_J^{-1}N^{-3/2}
+\]
+by Proposition~\ref{modular} and the two ordinary multiplication norms. After squaring and summing at one width with weights $d^2$, the result is bounded by $C(b_J(\nu)^2+D^{-\delta})$, decreasing $\epsilon$ first if needed. The criterion \eqref{macrotest} now follows from the physical test and summability of the discarded errors. In Theorem~\ref{coincidence} select the width and frequency at the level of the original normalized squared commutator sum, before its site Cauchy--Schwarz bound. Its expectation is at least $c\theta_J$, so the same argument yields the asserted additional lower bound. Then apply the site argument at that choice.
+\end{proof}
+
+Thus the two bulk tests separate a thermal fluctuation peak from the ability of a long block to sustain a directed oscillation of its mean spin. A bound on their overlap would be sufficient even when one estimate separately is weak. We have no proof of such a bound for \eqref{H}.
+
+\newpage
+\linespread{1.05}\selectfont
+\sect{9. Verification and open questions}
+
+The eight tables contain 877 finite cases. In 144 tests of the isolated cell identity \eqref{disintegrate} we compared full matrix quadrature with energy-basis evaluation for Gibbs, single-site and general inputs. The largest absolute error was below $4\cdot10^{-17}$. Relative to the sum of the two separate squared terms the interference changed the result by percentages ranging from about $-99.7\%$ to $+45.5\%$. The largest suppression occurred on the Gibbs input. This range is not a bound on the physical orbit.
+
+For $J_0=1$, $h=0.82$, $\beta=0.73$ the table shows the largest interval mass of $\mu_m+\check\mu_m$ at two fixed radii. Masses are unnormalized.
+\begin{center}
+\begin{tabular}{c|rrrrrr}
+Sites $m$ & 4 & 5 & 6 & 7 & 8 & 9\\ \hline
+$0.1$ & .13466 & .09699 & .07900 & .06646 & .05440 & .04810\\
+$0.01$ & .13310 & .09442 & .06835 & .05041 & .03720 & .02786
+\end{tabular}
+\end{center}
+This finite-size comparison does not evaluate \eqref{necessarybulk}, which takes the bulk limit before narrowing the window.
+
+A separate finite check pairs a Gaussian spectral window with the operator norm of a filtered spin mean at the same frequency on chains up to eight sites. It does not substitute a finite measure for either limit in \eqref{macrotest}. Additional tests cover Fourier sampling, nested commutators through order five, Gaussian contour translation, the time-averaging identities and binary refinements. The shared supplement adds 18 auxiliary Lean theorems. The analytical arguments are not formalized.
+
+Important checks for independent review include uniformity of the splitting estimate in Section 2, the local-limit derivation in Section 3, the restricted-input error in Lemma~\ref{time} and the order of the cell and distance summations in Sections 5--6. We have not proved \eqref{criterion} or a uniform upper bound on \eqref{necessary}. The latter can hold even in the presence of a large equilibrium peak if the two matrix orientations cancel at its frequency. The general problem also includes arbitrary interactions for $2<\alpha<5/2$.
+
+\smallskip\noindent
+Zongzheng Zhang is the sole listed human contributor. OpenAI Codex assisted with analysis, drafting, formalization and numerical verification.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{kk} Y. Kimura and T. Kuwahara, \href{https://arxiv.org/abs/2403.11431}{\emph{Clustering theorem in 1D long-range interacting systems at arbitrary temperatures}}, Theorem 1, Eq.~(19).
+\bibitem{v4} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/e168ad7c59521595060740281bce2ea9d5ecb49c/research/v4/output/thermal-cuts-v4.pdf}{\emph{Thermal light cones from dressed cuts in long-range quantum spin chains}}, research note 4.
+\bibitem{v14} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f81a766ac3bf6c7457a46aa292608c150c7fef7b/research/v14/output/pdf/suffix-moments-v14.pdf}{\emph{Thermal moments on subintervals and propagation in a spin chain}}, research note 14.
+\bibitem{v15} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/34995c8cbf43ea9acb771ccdf990696eb901c502/research/v15/output/pdf/moving-cuts-v15.pdf}{\emph{Optimal growth of thermal moments at a moving cut}}, research note 15.
+\bibitem{v36} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/d8a82aaf9b7b4c922d47b24b62269a221fd4a1aa/research/v36/output/pdf/small-powers-v36.pdf}{\emph{Thermal propagation with arbitrarily small double-logarithmic powers}}, research note 36.
+\bibitem{v40} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/e168ad7c59521595060740281bce2ea9d5ecb49c/research/v40/output/pdf/translation-v40.pdf}{\emph{Nearly complete transfer from excess thermal motion}}, research note 40.
+\bibitem{v41} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/e53d41d38f3c8973a9c09ae84fa113c3077d0226/research/v41/output/pdf/receiver-v41.pdf}{\emph{A square sum for thermal cut currents}}, research note 41.
+\end{thebibliography}
+\end{document}

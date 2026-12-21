@@ -157,3 +157,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 21 December 2026 · A square sum for thermal cut currents
 
 [Note 41](research/v41/output/pdf/receiver-v41.pdf) addresses equation (51) of note 40. Sections 2 to 5 separate the direct Gibbs transport, build a common receiver on all scales and derive the first variation. Section 6 retains the signed mixed displacement. Section 7 passes all widths to a common translated tree. Proposition 8 gives a coefficient condition local in space for a fixed-tolerance linear cone. Section 8 combines the rank-one limit of note 40 and conditional heat to isolate a possible small-scale magnetic obstruction. Section 9 gives saturated examples and an obstruction on unrestricted matrices. The uniform same-sign endpoint is open. [Eight tables](research/v41/records) provide 512 finite checks.
+
+## 21 December 2026 · Thermal transport and the bulk magnetic spectrum
+
+[Note 42](research/v42/output/pdf/resonance-v42.pdf) studies the fully positive homogeneous transverse-field Ising model at exponent 5/2. Sections 2 and 3 construct the zero-momentum measure and exclude finite support. Sections 4 to 6 average the signed cut displacement and identify a detailed-balance factor after grouping the receiving cells. Sections 7 and 8 give a common terminal test, a Gaussian contour estimate and a necessary simultaneous response on the physical orbit. The uniform overlap bound in (42) is open. [Eight tables](research/v42/records) provide 877 finite cases.

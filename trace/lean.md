@@ -172,3 +172,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Thermal cut currents and a common tree, 21 December 2026
 
 [Twenty-one auxiliary statements](../formal/src/Receiver41.lean.inc) cover algebraic identities for the projection errors, scalar square-sum estimates, averaging and the numerical margin in the separated-band test. Lean 4.35.0 and Mathlib checked 1132 named statements in the shared supplement. The analytical estimates for the receiver and the common measurement in [note 41](../research/v41/README.md) require independent review. The registered theorem remains open.
+
+## Signed frequency estimates, 21 December 2026
+
+[Eighteen auxiliary statements](../formal/src/Resonance42.lean.inc) cover boundary differences, algebraic cancellations, signed squares, counting of frequency intervals and commutator identities. The shared supplement now has 1150 named statements checked with Lean 4.35.0 and Mathlib. The infinite-volume argument, the signed estimate and the conditional propagation criteria in [note 42](../research/v42/README.md) require independent review. The registered theorem remains open.
