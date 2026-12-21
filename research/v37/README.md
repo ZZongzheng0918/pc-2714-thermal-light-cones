@@ -20,6 +20,8 @@ For $\alpha=5/2$, Theorem 7 replaces $m$ in the concentration bound by the numbe
 
 Theorem 10 bounds **coherent sums** of all histories with $k$ deviations from a specified schedule, with a common detector. A finite register may be acted on at the deviations. The loss in (35) is $2^k$, independent of the number of possible records and the dimension of the register. For one deviation (36) bounds the sum of absolute amplitudes in a common direction. For multiple deviations (37) controls the trace norm of the amplitude matrix across any split of the ordered indices. Equation (39) constructs one backward projection for a coherent coefficient. These estimates use the full count $m$.
 
+[Two adaptive trees](TwoTrees.md) extends the local survival estimate to a family of inputs. A different continuation may be chosen for each. Equations (A3) and (A4) account for repeated requests on compatible trees. Equation (A5) gives a signed expansion for two sequences stopped at their first exceptional results.
+
 ## Limits
 
 **Partial analytical result.** The old survival test is relative to a late insertion. The input can already be very small at that time. Equation (31) quantifies this gap. A coherent sum of comparison calls need not be an orthogonal probability tree. The separation hypothesis still contains a positive double-logarithmic power. The unrestricted linear window at $2<\alpha\le5/2$ and the registered Lean problem remain open here.
@@ -28,7 +30,7 @@ Proposition 9 gives a sharpness example for the single-test hypotheses. It uses 
 
 ## Reproduction
 
-With NumPy and SciPy installed, run `python -I -B reproduce.py` in this directory. It checks file digests, the names in the combined Lean audit and the seven tables.
+With NumPy and SciPy installed, run `python -I -B reproduce.py` in this directory. It checks file digests, the names in the combined Lean audit and the seven main tables and one additional table.
 
 | Table | Rows | Test |
 | --- | ---: | --- |
@@ -39,6 +41,7 @@ With NumPy and SciPy installed, run `python -I -B reproduce.py` in this director
 | [Projection sequences](records/compression.csv) | 80 | Both orders of deletion and all 3968 binary words of the selected lengths |
 | [Two orientations](records/triangles.csv) | 120 | Triangular multipliers, low labels and the joint projection error |
 | [Coherent histories](records/coherent.csv) | 96 | Direct expansion, register polynomial, Fourier extraction, phases and trace duality |
+| [Adaptive trees](records/frontiers.csv) | 128 | Grafted continuations, mass, trace bound and the signed expansion in the addendum |
 
 The finite tests check identities and inequalities. They do not establish a uniform asymptotic constant. The fixed-power comparison and the analytical propagation results used in the paper require independent review.
 

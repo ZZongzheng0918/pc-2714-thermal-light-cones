@@ -6,11 +6,13 @@ Zongzheng Zhang · Tsinghua University · 21 December 2026
 
 ## Rare signals on thermal projection histories · 21 December
 
-[Research note 37](research/v37/output/pdf/rare-histories-v37.pdf) · [中文证明导读](research/v37/ProofGuide.md) · [Reproduction guide](research/v37/README.md) · [Finite checks](research/v37/records)
+[Research note 37](research/v37/output/pdf/rare-histories-v37.pdf) · [中文证明导读](research/v37/ProofGuide.md) · [Reproduction guide](research/v37/README.md) · [Finite checks](research/v37/records) · [Adaptive trees](research/v37/TwoTrees.md)
 
 For a physical single-site input, the proposed estimate for a detector supported on a Gibbs event of probability at most $e^{-D}$ is $C\exp[-c\min(D,D^2/(1+m))]$ in **unnormalized amplitude** after $m$ selected dressed tests. The proof gives a quadratic cost at small thermal powers. Theorem 6 constructs global backward projections at every time. At $\alpha=5/2$ the earlier analytical crossing estimates permit removal of well-separated steps subject to (23). Equation (31) identifies a remaining issue with inputs already small at insertion.
 
 Theorem 10 controls coherent sums with $k$ deviations from a prescribed schedule, with an additional factor $2^k$ and no binomial factor. It also bounds the trace norm of the amplitude matrix in (37). The fixed schedule and common detector are important. The general radius recursion uses different schedules. The unconditional time window remains that of note 36. Independent review is needed.
+
+The [addendum](research/v37/TwoTrees.md) treats local survival on two independent adaptive trees. It bounds the combined mass of problematic inputs even when each chooses its own later experiment. Weighted repetitions are allowed on compatible trees. Equations (A2) and (A4) control the coherent pairing with a reverse tree. Equation (A5) keeps the terms at different stopping indices in an exact two-boundary expansion. Depth and multiplicity relative to the local scale remain important.
 
 ## Arbitrarily small double-logarithmic powers · 21 December
 

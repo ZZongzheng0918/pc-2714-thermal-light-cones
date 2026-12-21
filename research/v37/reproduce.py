@@ -50,6 +50,7 @@ if a.challenge:
     subprocess.run(cmd,check=True)
 if not a.skip_numeric:
     subprocess.run([sys.executable,"-I","-B",str(root/"checks"/"verify.py")],check=True)
+    subprocess.run([sys.executable,"-I","-B",str(root/"checks"/"frontiers.py")],check=True)
 if a.tex:
     target=root/"tmp"/"rebuild"
     target.mkdir(exist_ok=True,parents=True)
