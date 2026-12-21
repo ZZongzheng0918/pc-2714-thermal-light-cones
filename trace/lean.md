@@ -140,3 +140,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Conditional windows, 20 December 2026
 
 [Twenty-nine auxiliary statements](../formal/src/Windows33.lean.inc) verify finite sums, signed selection algebra and power estimates. The combined Lean 4.35.0 audit with Mathlib includes 900 named statements. The entropy transport proof in [note 33](../research/v33/README.md) is analytic. The registered theorem remains open.
+
+## Local gains and exchange, 21 December 2026
+
+[Twenty-eight auxiliary statements](../formal/src/Swap34.lean.inc) verify finite averaging, the transport fixed point, independent centered exchange and scalar estimates. The combined Lean 4.35.0 audit with Mathlib includes 928 named statements. The main analytical arguments in [note 34](../research/v34/README.md) need independent review. The registered theorem remains open.

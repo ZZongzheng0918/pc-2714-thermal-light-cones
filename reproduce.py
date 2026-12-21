@@ -8,7 +8,7 @@ for line in (root/"SHA256SUMS").read_text(encoding="utf-8").splitlines():
     expected, filename = line.split("  ", 1)
     if hashlib.sha256((root/filename).read_bytes()).hexdigest() != expected:
         raise SystemExit("Hash mismatch " + filename)
-for ver in ("v4","v5","v6","v7","v8","v9","v10","v11","v12","v13","v14","v15","v16","v17","v18","v19","v20","v21","v22","v23","v24","v25","v26","v27","v28","v29","v30","v31","v32","v33"):
+for ver in ("v4","v5","v6","v7","v8","v9","v10","v11","v12","v13","v14","v15","v16","v17","v18","v19","v20","v21","v22","v23","v24","v25","v26","v27","v28","v29","v30","v31","v32","v33","v34"):
     folder=root/"research"/ver
     subprocess.run([sys.executable,"-I","-B",str(folder/"reproduce.py")],cwd=folder,check=True)
 for script in ("examples.py", "transport_checks.py"):

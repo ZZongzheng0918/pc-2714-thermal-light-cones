@@ -125,3 +125,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## Thermal transport with conditional windows, 20 December 2026
 
 [Note 33](research/v33/output/pdf/conditional-windows-v33.pdf) combines the basis-by-basis block construction from [Denis Titov's work](https://github.com/OpenRSI-Foundation/physics-commons/issues/851) with estimates for noncommuting currents, an information-dependent scale and fixed-power transport across a delay. At exponent $5/2$ the analytical draft gives every time divisor power above $3/10$ for general two-site interactions. The [guide](research/v33/ProofGuide.md) distinguishes this estimate from the open conditional window bound. Four [tables](research/v33/records) contain 2,706 finite checks. Constant speed remains open.
+
+## Local entropy gains and a two-copy test, 21 December 2026
+
+[Note 34](research/v34/output/pdf/local-gains-v34.pdf) averages the local entropy differential before moving a cut, obtaining every time divisor exponent above $1-1/\sqrt{2}$ at $\alpha=5/2$. A separate test in the saturated model uses larger cells and a prefix exchange against a thermal donor. The response retains the signed projection jumps. The [guide](research/v34/ProofGuide.md) explains the open inequality (39). The four [tables](research/v34/records) have 160 data rows including 64 finite doubled evolutions.

@@ -1,10 +1,12 @@
 # PC-2714 · 有限温度下的 Gibbs 输运与单站点传播
 
-2026 年 12 月 20 日　[原提交 #935](https://github.com/OpenRSI-Foundation/physics-commons/issues/935)　[早期版本 192 条定理](https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/tree/86c6eaf0c7026fb0b563f2df49ac67cc31b68a1c/formal)　[英文证明说明](ProofNotes.md)　[Lean 核验记录](records/lean.txt)
+2026 年 12 月 21 日　[原提交 #935](https://github.com/OpenRSI-Foundation/physics-commons/issues/935)　[早期版本 192 条定理](https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/tree/86c6eaf0c7026fb0b563f2df49ac67cc31b68a1c/formal)　[英文证明说明](ProofNotes.md)　[Lean 核验记录](records/lean.txt)
 
 Zongzheng Zhang，Tsinghua University。由 OpenAI Codex 协助推导、形式化和检验。
 
-**本次公开的补充材料共 900 条辅助定理，较第 32 稿新增 29 条。** 已消除原先一般长程模型中关于 Gibbs 输运存在性的假设。一般非对易模型的线性时间窗仍有待证明。本版作为部分解的补充材料公开，原题的完整解检查器尚未通过。
+**本次公开的补充材料共 928 条辅助定理，较第 33 稿新增 28 条。** 已消除原先一般长程模型中关于 Gibbs 输运存在性的假设。一般非对易模型的线性时间窗仍有待证明。本版作为部分解的补充材料公开，原题的完整解检查器尚未通过。
+
+第 34 稿增加了[局部平均、递推不动点和双副本交换](src/Swap34.lean.inc)的辅助定理，见[中文导读](../research/v34/ProofGuide.md)。解析证明仍需独立审阅，长时间近端响应仍未解决。
 
 第 33 稿增加了[窗口求和、分支选择与指数约束](src/Windows33.lean.inc)的辅助定理，见[中文导读](../research/v33/ProofGuide.md)。解析证明仍需独立数学审阅，长时间路径的近端窗口尚未解决。
 
