@@ -1,0 +1,658 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Thermal displacement from two projection trees},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{16pt}\phantomsection\addcontentsline{toc}{section}{#1}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 21 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Two projection trees}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000\raggedbottom\linespread{1.12}
+
+\newcommand{\wt}[1]{\langle #1\rangle}
+\newcommand{\h}[1]{\lVert #1\rVert_\rho}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sg}{\sigma}
+
+\newcommand{\Cs}{\mathcal C}
+\newcommand{\Ls}{\mathcal D}
+\newcommand{\pol}{\mathrm{pol}}
+\newcommand{\plus}{\boldsymbol{+}}
+\newcommand{\minus}{\boldsymbol{-}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Nq}{\mathcal N}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Frob}{\mathrm{HS}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SC}{\mathcal C}
+\newcommand{\Ncal}{\mathcal N}
+\newcommand{\var}{\vartheta}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\cut}{\mathsf{P}}
+\newcommand{\pa}{\mathsf Z}
+\newcommand{\px}{\mathsf X}
+\newcommand{\bR}{\mathcal R}
+\newcommand{\bD}{\mathcal D}
+\newcommand{\xH}{\mathsf H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\hh}[1]{\lvert #1\rvert_2}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ddotX}{\mathcal X''}
+\newcommand{\J}{\mathcal J}
+\newcommand{\bbE}{\mathbb E}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\LL}{\log(\e+r)}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\suf}{\mathcal M}
+\newcommand{\bud}{\mathcal E}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\ecrit}{b_*}
+\newcommand{\Mix}{\mathcal F}
+\newcommand{\avI}{\mathop{\mathrm{av}}}
+
+\newcommand{\de}{d_q}
+\newcommand{\Ralg}{\mathfrak R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Mtil}{\widetilde{\mathcal M}}
+\newcommand{\vk}{\kappa}
+\newcommand{\bc}{b_{\rm c}}
+
+\newcommand{\py}{\mathsf Y}
+\newcommand{\Ent}{\mathsf D}
+\newcommand{\vv}{\mathsf V}
+\newcommand{\qlo}{q_{\rm min}}
+\newcommand{\qhi}{q_{\rm max}}
+\newcommand{\muq}{\mathfrak m}
+\newcommand{\lam}{\lambda}
+
+\newcommand{\Dband}{\mathfrak D}
+\newcommand{\med}{\mathfrak m}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\avg}[1]{\langle #1\rangle}
+
+\newcommand{\zI}{M_I}
+\newcommand{\tc}{t_*}
+\newcommand{\wth}{\Lambda}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\Lop}{\mathsf L}
+\newcommand{\Rop}{\mathsf R}
+\newcommand{\dsp}{\mathop{\rm dist}}
+
+\usepackage{mathrsfs}
+\newcommand{\lc}{\lesssim_{\log}}
+\newcommand{\aG}{\overline G}
+\newcommand{\bE}{\mathcal E}
+\newcommand{\bA}{\mathcal A}
+\newcommand{\bK}{\mathcal K}
+\newcommand{\bY}{\mathcal Y}
+\newcommand{\Vh}{V_{\rm in}}
+\newcommand{\dr}{\partial}
+\newcommand{\pk}{\mathsf p}
+\newcommand{\gs}{\gamma_*}
+\newcommand{\DD}{\mathscr D}
+\newcommand{\Ve}{V_{\rm far}}
+\newcommand{\ut}{\widetilde U}
+\newcommand{\wtH}{\widetilde H}
+\newcommand{\vstar}{\nu_\star}
+\newcommand{\pstar}{\kappa_\star}
+\newcommand{\Er}{\mathcal R}
+\newcommand{\delay}{\mathfrak h}
+\newcommand{\dc}{\mathfrak d}
+\newcommand{\cost}{\mathscr C}
+\newcommand{\rom}{\mathcal U}
+\newcommand{\rz}{\varrho}
+\newcommand{\zzero}{\varepsilon_*}
+\newcommand{\tinyc}{\delta_*}
+\newcommand{\ee}{\mathfrak e}
+
+\newcommand{\bbx}{\mathfrak b}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\sqr}{\mathcal Q}
+
+\newcommand{\bs}{\mathfrak s}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\wtb}{\mathcal W}
+\newcommand{\paul}{\mathsf Z}
+\newcommand{\lgt}{\mathfrak l}
+\newcommand{\Tru}{\mathscr U}
+
+
+
+\begin{document}
+\begin{center}
+{\sffamily\bfseries\color{ink}\Large Thermal displacement from two projection trees}\\[7pt]
+{\sffamily\color{teal}A signed current with two tests per spatial interval}\\[9pt]
+Zongzheng Zhang \quad Tsinghua University\\[3pt]
+{\small PC-2714 \enspace$\cdot$\enspace Research note 38 \enspace$\cdot$\enspace Partial analytical result}
+\end{center}
+
+\paragraph{Abstract.}
+A direct use of the two-tree argument of \cite{add} in a time recursion is problematic. Different calls can make incompatible tests on the same input. We change the expansion of the observable. At both ends of each time step start again from the true physical trajectory. Use a binary search in space, retain both outcomes and pair the leaves with an exact contraction. A random translation of the spatial grouping gives a formula for the change of the mean cut position. Doubling the group width adds only the signed pairings at offsets two and three.
+
+At $\alpha=5/2$ the earlier analytical crossing bound removes the large offsets. For a step of duration at most $L$ and a grid of spacing $L$ it suffices to keep the adjacent pairing at a single width $KL$, averaged over translations. Here $K$ is dyadic and of order $(1+\log\log(\e+r))^\kappa$ for any fixed $\kappa>0$. The two trees can then be replaced to controlled error by exactly two projections per interval, independent of the observation distance $r$. The proof allows the dressed projections to be nonnested.
+
+At $L=\lfloor\sqrt r\rfloor$ the number of pairs per translation is $O(L)$, the sum of the products of the two input lengths is at most $1+o(1)$, and the local histories can be tested against arbitrary later rare signals. The remaining question is an upper bound of order $1/K$ on a signed adjacent current. We give a necessary condition for failure in terms of normalized transitions on separated intervals, and an example showing why a contraction estimate alone cannot give the missing factor. Averaging the two time signs further restricts the response to two nonzero frequency scales. Exact degeneracy drops out even for complex Hamiltonians.
+
+\paragraph{Status.}
+The analytical estimates require independent review. We obtain a reduction of the endpoint problem. The best unconditional physical time window used here is that of \cite{v36}. The unrestricted linear window at $2<\alpha\le5/2$ and the registered Lean theorem remain open in this work.
+
+\smallskip\noindent
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/935}{Original submission}\qquad
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2064}{Registered scope}
+\newpage
+\sect{1. Physical input and the quantity to estimate}
+
+Consider a finite open chain of fixed site dimension with Hermitian Hamiltonian
+\[
+ H=\sum_x h_x+\sum_{x<y} h_{xy},\qquad
+ \norm{h_x}\le J,\qquad \norm{h_{xy}}\le J|x-y|^{-5/2}.
+\]
+The terms are supported on the indicated sites. Put $\Gamma=\e^{-\beta H}/\tr\e^{-\beta H}$ at fixed $\beta>0$, $\Omega=\Gamma^{1/2}$ and $U(t)Z=\e^{\ii tH}Z\e^{-\ii tH}$. Use the Hilbert--Schmidt space with inner product linear in the second argument. For a Hermitian single-site contraction $A_x$ and a direction $\sigma\in\{-1,1\}$ use the \emph{original} trajectory
+\[
+                z(s)=U(\sigma s)(A_x\Omega),\qquad s\ge0.
+\]
+No earlier comparison call is included in $z(s)$. Reflect the chain if necessary to put a second Hermitian single-site contraction $B_y$ at $y=x+r$.
+
+Use the Hilbert orthogonal projection $P_c$ onto the space of matrices
+$S_c(Y\otimes\gamma_{>c}^{1/2})S_c^*$ with arbitrary prefix matrix $Y$, as in \cite[Sec.~2]{v14}. Here $\gamma_{>c}$ is the isolated suffix Gibbs density and $S_c$ is the cut transport restoring the bonds across $c$. Write $Q_c=1-P_c$. We use the following previous inputs.
+
+\begin{enumerate}
+\item The time-zero inclusion estimate of \cite[Sec.~4]{v7} gives
+\begin{equation}\label{static}
+                \norm{Q_bP_a}_{2\to2}\le C/(b-a),\qquad a<b .
+\end{equation}
+\item For small fixed $p>0$ set $1/k_p=1/2-p$ and
+$\mathcal N_p(Z)=\max\{\|\Gamma^{-p}Z\|_{k_p},\|Z\Gamma^{-p}\|_{k_p}\}$.
+Then $\mathcal N_p(z(s))\le C$ at all times. Each test $P_c,Q_c$ costs at most a fixed factor in this norm \cite[Sec.~1]{v37}.
+\item The entry and filtered exit bounds of \cite[Sec.~7]{v15} imply, uniformly for $x+r/4\le c\le x+3r/4$ and $M\ge1$,
+\begin{align}
+ \HS{Q_c z(0)}&\le C r^{-3/2},\notag\\
+ \HS{\Gamma^{1/4}[U(\sigma t)A_x,B_y]\Gamma^{1/4}}
+   &\le C\e^{-c_0 M}+ C\e^{C M}(r^{-3/2}+\HS{Q_c z(t)}).
+ \label{exit}
+\end{align}
+\item We use the empty-prefix crossing estimate of \cite[Secs.~4--8]{v32} with \cite[Sec.~8]{v36}. Its parameters and its role in the proof are stated in Section 5. This is the only propagation estimate needed for the long separations.
+\end{enumerate}
+
+Let $\Lambda=1+\log(\e+r)$. Take an integer $L$ in
+\begin{equation}\label{range}
+               \Lambda^3\le L\le\sqrt r .
+\end{equation}
+All statements with this choice are for large $r$. Take the consecutive grid cuts
+$c_i=\lceil x+r/4\rceil+(i-1)L$, $1\le i\le n$, up to $x+3r/4$, so $n\asymp r/L$. In grid indices write $P_i=P_{c_i}$, $P_0=0$, $P_{n+1}=1$, $Q_i=1-P_i$. Define
+\begin{align}
+ D_i&=P_{i+1}-P_i\quad(0\le i\le n),&
+ \mathcal X(z)&=\sum_{i=1}^n\HS{Q_i z}^2
+        =\sum_{i=0}^n i\,\Re\langle z,D_i z\rangle .\label{score}
+\end{align}
+The last equality telescopes. The $D_i$ need not be positive.
+
+If the commutator in \eqref{exit} is at least a fixed $\varepsilon>0$, choose $M$ large depending on $\varepsilon$. For large $r$, every cut then has $\HS{Q_i z(t)}\ge c_\varepsilon$. Thus
+\begin{equation}\label{trip}
+             \mathcal X(z(t))-\mathcal X(z(0))\ge c'_\varepsilon n .
+\end{equation}
+Estimating a signed change, with the absolute value taken only where necessary, suffices.
+
+\sect{2. Grouping translated intervals}
+
+Fix one step of length $0\le u\le L$. Write $z=z(s)$, $U=U(\sigma u)$ and $w=Uz=z(s+u)$. For any integer $k\ge1$ choose a translation $a$ uniformly from $\{0,\ldots,k-1\}$. Group the cell indices $i=0,\ldots,n$ by
+\[
+ I_b=\{i:\lfloor(i+a)/k\rfloor=b\},\quad
+ l_b=\min I_b,\quad h_b=1+\max I_b .
+\]
+In this formula and below cell indices are restricted to the stated finite grid. Ignore empty groups and set missing vectors to zero. Only the two end groups can be short. The interior boundaries are spaced by $kL$. Use
+\begin{equation}\label{effects}
+ D_b^{[k,a]}=P_{h_b}-P_{l_b},\qquad
+ A_b=P_{h_b}Q_{l_b},\qquad C_b=Q_{l_b}P_{h_b}=A_b^* .
+\end{equation}
+Use the bracketed superscript on $D$ only when necessary to distinguish it from the fine differences. For a pair of arrays $X_b,Y_b$ define
+\begin{equation}\label{pair}
+ \mathcal J_h(Y,X)=\Re\sum_b\big(
+      \langle Y_{b+h},U X_b\rangle-\langle Y_b,U X_{b+h}\rangle\big).
+\end{equation}
+Denote by $J_h(k)$ its translation mean with $X_b=D_b^{[k,a]}z$, $Y_b=D_b^{[k,a]}w$. Use $J_h^{(2)}(k)$ with $X_b=A_bz$, $Y_b=C_bw$. In particular each input to the second formula is formed using at most two projection outcomes on a true trajectory.
+
+\begin{theorem}\label{main}
+Fix any $\kappa>0$. With constants depending only on $\kappa$ and the model bounds, let $K$ be the least power of two at least $C_\kappa(1+\log\Lambda)^\kappa$. Then uniformly in the start time, step and grid of \eqref{range},
+\begin{align}
+ \big|\mathcal X(w)-\mathcal X(z)-K J_1^{(2)}(K)\big|
+ &\le C_\kappa\left(\sqrt{\frac{\Lambda}{KL}}+
+                           \frac{\Lambda^2}{L}+r^{-2}\right).
+ \label{mainbound}
+\end{align}
+The same holds with $J_1^{(2)}$ replaced by the compatible tree pairing of Section 4. The right hand side is $o(1)$ per step. All bounds use absolute units, including for extremely short steps.
+\end{theorem}
+
+The parameter $K$ is chosen once per observation distance. At $L=\lfloor\sqrt r\rfloor$, all bounds on counts and depths can be written solely in terms of $L$. The theorem leaves a factor $K$ outside the signed current. The square root in \eqref{mainbound} concerns the approximation error and does not multiply this current.
+
+\sect{3. An exact signed expansion}
+
+For the fine cells put $m_{ji}=\Re\langle D_j w,U D_i z\rangle$. The row sum is $\Re\langle D_j w,w\rangle$ and the column sum is $\Re\langle z,D_i z\rangle$. This uses $w=Uz$, unitarity and $\sum_iD_i=1$. Consequently
+\begin{equation}\label{matrix}
+        \mathcal X(w)-\mathcal X(z)=\sum_{ji}(j-i)m_{ji}.
+\end{equation}
+This identity keeps the different-index terms which occur in (A5) of \cite{add}. It works on the physical vector at each end of a single step. It does not identify the incompatible descendants of the old time recursion.
+
+Let $\varphi(v)=(1-|v|)_+$ and $\psi(v)=\varphi(v-1)-\varphi(v+1)$. The relative group index of $i,j$ is the integer part of $(j-i)/k$ or the next integer. Its probabilities are given by linear interpolation because $(i+a)\bmod k$ is uniform. In particular
+\begin{align}
+ k J_1(k)&=\sum_{ji}k\psi((j-i)/k)m_{ji},\notag\\
+ 2kJ_1(2k)-kJ_1(k)&=k[2J_2(k)+J_3(k)] .\label{spline}
+\end{align}
+To see the second identity, for real $v$ use
+\[
+ 2\psi(v/2)-\psi(v)=2(\varphi(v-2)-\varphi(v+2))
+                           +\varphi(v-3)-\varphi(v+3).
+\]
+Both sides are odd, piecewise linear with integer knots, and take the values $0,0,2,1,0$ at $0,1,2,3,4$, vanishing beyond four. Because $k\psi(d/k)=d$ for $|d|\le k$, telescoping proves for dyadic $K$
+\begin{equation}\label{exact}
+ \boxed{\mathcal X(w)-\mathcal X(z)
+     =KJ_1(K)+\sum_{K\le k<n,\ k\ \mathrm{dyadic}} k[2J_2(k)+J_3(k)].}
+\end{equation}
+There is no boundary correction. Cells clipped at either end keep their original integer labels. One may take $K=1$ and then use all the separated terms, or take a larger $K$ and estimate just the terms to its right.
+
+\paragraph{Why change the recursion?}
+A time bisection can ask for an input twice, once unmodified and once after a test. The sum of the two masses can reach twice the mass of the input. For example this happens whenever the test retains that input exactly. In \eqref{exact} every offset is a matching. For the cost of a matching we will use each spatial packet once on each side. Both orientations in \eqref{pair} are needed.
+
+\sect{4. Two compatible trees and a two-test replacement}
+
+Fix $k,a$ and put $G=kL$. Relabel the group boundaries in increasing order as $E_0=0,E_1,\ldots,E_m=1$, where $m$ is the number of groups. Thus $E_b=P_{l_b}$ and $E_{b+1}=P_{h_b}$. The interior boundaries, including the first and last interior ones, are separated by multiples of $G$. By \eqref{static},
+\begin{equation}\label{inclusion}
+ \|(1-E_j)E_i\|_{2\to2}\le C/[G(j-i)]\qquad (i<j).
+\end{equation}
+This is automatic at the formal endpoints. Write $D_b^g=E_{b+1}-E_b$.
+
+Use a balanced binary search on group indices. To split the consecutive group list $[p,q)$ at $s$ send $E_s$ to the left and $1-E_s$ to the right. Here and below this means applying the displayed operators to the incoming vector. Split into sizes differing by at most one. Write $B_b$ for the ordered product along the path to leaf $b$, and
+\[
+ \mathcal B v=(B_bv)_b,\qquad M_b=B_b^*B_b,\qquad d=\lceil\log_2 m\rceil.
+\]
+Then $\mathcal B^*\mathcal B=\sum_b M_b=1$. Orthogonality at each binary test proves the assertion. No commutation of different $E_s$ has been used.
+
+\begin{lemma}\label{forest}
+For every Hilbert vector $v$, with $\|\cdot\|_{\op}$ on maps of the Hilbert space, we have
+\begin{align}
+ \left(\sum_b\HS{(D_b^g-M_b)v}^2\right)^{1/2}
+      &\le C(1+d)G^{-1}\HS v,\label{tree}\\
+ \left(\sum_b\HS{(D_b^g-A_b)v}^2\right)^{1/2}
+ +\left(\sum_b\HS{(D_b^g-C_b)v}^2\right)^{1/2}
+      &\le C(1+d)G^{-1}\HS v .\label{two}
+\end{align}
+In particular each of the difference and two-test arrays has length at most $(1+C(1+d)/G)\HS v$.
+\end{lemma}
+\begin{proof}
+At a split $s$ let $F_b=E_s$ for $b<s$ and $F_b=1-E_s$ for $b\ge s$. Then
+\[
+   \|D_b^g(1-F_b)\|_{\op}\le \frac{C}{G(1+|b-s|)}.
+\]
+On the left expand $(E_{b+1}-E_b)(1-E_s)$ and use the adjoint of \eqref{inclusion}. When $b+1=s$ the first term vanishes. On the right expand $(E_{b+1}-E_b)E_s$ by subtracting $E_s$ from each product and use \eqref{inclusion}. When $b=s$ the second difference vanishes. Hence $D_b^g-F_bD_b^g F_b$ has at most twice the displayed norm by self-adjointness. Squaring and summing over the children gives a vector error at most $C\HS v/G$ for this split.
+
+For a subtree, the effects from its two children are obtained by sandwiching their effects between the corresponding $F_b$'s. The inner error is therefore at most the maximum child error constant times $(\HS{E_s v}^2+\HS{(1-E_s)v}^2)^{1/2}$. At a singleton the effect is the identity. There is a small boundary issue here: $D_b^g$ need not be close in operator norm to the identity. To give the induction precisely, use the following boundary terms.
+
+For $[p,q)$ compare with its own local differences, using zero at $p$ and identity at $q$, and keeping all interior $E_j$ unchanged. The singleton now has zero error. At a split the differences inside the children change only at the touching endpoints. On the last left cell the extra term is $1-E_s$, killed by sandwiching with $E_s$. On the first right cell the extra term is $E_s$, killed by $1-E_s$. Thus the split bound just proved applies to the local differences with the same constants. Summing $C/G$ along a path proves \eqref{tree}.
+
+For \eqref{two} the individual errors are, up to sign,
+$K_b=(1-E_{b+1})E_b$ and $K_b^*=E_b(1-E_{b+1})$. Their norms are at most $C/G$. We prove that for $J_b=K_b$ or $K_b^*$,
+\[
+                 \|J_b(1-F_b)\|_{\op}\le C/[G(1+|b-s|)] .
+\]
+On the left use $E_b(1-E_s)$ for $K_b$. For $K_b^*$ write $E_b(1-E_s)-E_bE_{b+1}(1-E_s)$. On the right for $K_b$ expand
+$(1-E_{b+1})E_s-(1-E_{b+1})(1-E_b)E_s$.
+For $K_b^*$ use $(1-E_{b+1})E_s$. Adjacent equal-index terms again vanish. The squared sum of the discarded terms at a split is at most $C\HS v^2/G^2$. Apply the child estimates to the two selected inputs, this time retaining the original $J_b$ at every level. At a leaf use the individual $C/G$ bound. This proves \eqref{two}. Finally $\sum_b\HS{M_bv}^2\le\HS v^2$ since $0\le M_b\le1$ and $\sum_bM_b=1$.
+\end{proof}
+
+\paragraph{Pairing with a single contraction.}
+Define $J_h^{\rm tr}(k)$ as in \eqref{pair} with arrays $M_b z,M_b w$, averaged over translations. For fixed translation the forward leaves are $\xi=\mathcal B z$ and the reverse leaves are $\chi=\mathcal B w$. Put
+\[
+         \mathcal V=\mathcal B U\mathcal B^*,\quad
+         \mathcal V_{ji}=B_j U B_i^*,\quad
+         \chi=\mathcal V\xi,\quad \xi=\mathcal V^*\chi .
+\]
+In particular $\|\mathcal V\|_{\op}\le1$. The first matching is the real part of
+$\sum_b\langle\chi_{b+h},\mathcal V_{b+h,b}\xi_b\rangle$. Each term is the original signed matrix element. Its absolute sum is at most one by Cauchy--Schwarz on the leaf masses. The opposite matching has the same bound. This is the unit-weight case of the pairing principle of \cite[Eq.~(A4)]{add}, with a contraction at each matched pair. The depth per side is $d$, and the number of pairs per sign is at most $m$. In the original problem the reverse leaves are available on a true input because the position change is quadratic.
+
+For any of the three arrays the translation-averaged matching incurs
+\begin{equation}\label{replace}
+ |J_h(k)-J_h^{(2)}(k)|+|J_h(k)-J_h^{\rm tr}(k)|
+               \le C\Lambda/(kL),\qquad h\ge1 .
+\end{equation}
+Indeed replace each side in turn and use Lemma~\ref{forest} and Cauchy--Schwarz. Here $1+d\le C\Lambda$ and $\Lambda/L=o(1)$. In particular the scale multiplier $k$ still leaves a cost $O(\Lambda/L)$.
+
+\sect{5. Removing the separated matchings}
+
+It is useful to orient both spatial jumps from left to right. For each translation put
+\begin{align}
+ j_h^+(k,a)&=\Re\sum_b\langle C_{b+h} w,U A_bz\rangle,\notag\\
+ j_h^-(k,a)&=\Re\sum_b\langle C_{b+h} z,U^* A_bw\rangle,\qquad
+ \widetilde J_h(k)=\av_a(j_h^+-j_h^-).
+ \label{oriented}
+\end{align}
+Thus in the negative term the true trajectory is traversed backwards. By \eqref{two} this change of the two test orders costs $O(\Lambda/(kL))$ compared with $J_h(k)$ or $J_h^{(2)}(k)$. In particular no assumption on thermal control of an arbitrary backward vector is needed.
+
+Here is the precise consequence of the previous propagation argument used in this section. For $G\ge K L$, $b-a\ge G$ and $|v|\le L$, one has
+\begin{equation}\label{cross}
+ \HS{Q_b U(v)P_a V}\le C_\kappa L\sqrt{\Lambda}\,G^{-3/2}\HS V
+                               + C_\kappa r^{-10}\mathcal N_{p_*}(V).
+\end{equation}
+Indices in \eqref{cross} refer to physical cuts. To check this use the least dyadic allowance $T\ge L$, hence $T<2L$, and the empty threshold $M_0=C_2\Lambda$ in \cite[Secs.~4,8]{v32}. In \cite[Sec.~8]{v36} choose a fixed $q\ge3$ with $2/(3+q)<\kappa$. The radius including the base displacement is at most
+\[
+ C_q T\big[w_0'+(w_0')^{-(1+q)/2}(1+\log M_0)\big],
+ \qquad w_0'=c_q(1+\log M_0)^{2/(3+q)}
+\]
+with sufficiently large $c_q$. The empty threshold is at least a fixed multiple of the height plus one. The inherited error $C32^{1+\log_2 T}\exp(-M_0)$ is at most $C r^{-10}$ for sufficiently large $C_2$. Choose the constant in $K$ last. Then the crossing has excess at least $G/2$ and ordinary argument at most $C T\sqrt{M_0}\,G^{-3/2}$. The nonlinear majorant is bounded by a constant multiple of its argument here. This proves \eqref{cross} with the fixed power of the empty mark. We do not apply a single-site commutator estimate to an arbitrary packet.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $h=2,3$ a nonempty pair in \eqref{oriented} has a full intervening group. The physical distance between $h_b$ and $l_{b+h}$ is at least $G=kL$. Their cuts are interior. In the forward direction $A_bz$ is in the range of $P_{h_b}$ and $C_{b+h}w$ is in the range of $Q_{l_{b+h}}$. Equation \eqref{cross} on $V=A_bz$ therefore bounds each pairing by
+\[
+ \HS{C_{b+h}w}
+ \left(C_\kappa L\sqrt{\Lambda}\,(kL)^{-3/2}\HS{A_bz}
+       + C_\kappa r^{-10}\right).
+\]
+We used the two fixed-power test bounds, once for each selection. The sum of products of lengths is at most $(1+C\Lambda/(kL))^2$. At most $O(r)$ terms contribute to the second cost. The reverse direction is identical with $w,z$ exchanged and time reversed. Thus for $k\ge K$,
+\begin{equation}\label{long}
+ |J_h(k)|\le C_\kappa\left(
+       \sqrt{\Lambda/L}\,k^{-3/2}+\Lambda/(kL)+r^{-9}\right)
+          \qquad(h=2,3).
+\end{equation}
+Multiply by $k$ and sum the dyadic series in \eqref{exact}. The first term is geometric, the second occurs $O(\Lambda)$ times, and $\sum k\le2n$. The endpoint replacement \eqref{replace} costs only $C\Lambda/L$. This proves \eqref{mainbound}, including the tree version. It also holds with $\widetilde J_1$.
+\end{proof}
+
+\paragraph{Cost at one local scale.}
+For the remaining matching at $L=\lfloor\sqrt r\rfloor$ the depth of each balanced tree is $O(1+\log L)$ and the number of pairs per sign is at most $2+n/K=O(1+L/K)$. An average over $K$ possible translations thus involves $O(L)$ pairs in total. Each translation has total absolute coefficient in the average equal to its multiplicity divided by $K$ before applying the factor $K$ in \eqref{mainbound}. The useful bound is on the paired mass, at most one per sign in the trees, independently of the number of leaves. No tree requires a test from the previous time step. An equivalent formula up to the stated error needs only the two tests in \eqref{effects}. The change from time bisection to a displacement identity is important. We have not shown that the full list of old recursive calls has a polynomial cover by compatible trees.
+
+\sect{6. What the local inputs can and cannot detect}
+
+We use $\widetilde J_h$ for the following claims. Fix any constant $b_0\ge 6$. In each matching retain a pair only if both of its two-test vectors have length at least $r^{-b_0}$. Denote by $\widetilde J_h^{\,\circ}$ the resulting mean. Terms involving a discarded vector have total absolute contribution at most $C r^{1-b_0}$ per offset, by counting and contraction. Over all the weighted dyadic offsets in \eqref{exact} this costs at most $C r^{2-b_0}$. Applied at the single remaining offset this also suffices.
+
+\begin{theorem}\label{local}
+Let $V$ be either retained two-test vector, in either matrix orientation. It is an actual path from the physical input. For every continuation of at most $l$ additional dressed tests with arbitrary real rotations, let $Y$ denote its unnormalized output. Let $F$ be any row detector $0\le F\le1$ supported on an event of Gibbs probability at most $\e^{-D}$. If
+\[
+       \HS Y^2\ge s_0\HS V^2,\qquad
+       \HS{F^{1/2}Y}\ge a_0\HS Y,\qquad 0<a_0,s_0\le1 ,
+\]
+then, putting $H_0=1+b_0\log r+\log(1/a_0)+\tfrac12\log(1/s_0)$,
+\begin{equation}\label{exclude}
+                 D\le C\big(H_0+\sqrt{(l+3)H_0}\big).
+\end{equation}
+This is simultaneous in the choice of continuation, time and detector. In particular for $L=\lfloor\sqrt r\rfloor$ only $\log L$ is needed in place of $\log r$ up to absolute constants.
+\end{theorem}
+\begin{proof}
+Theorem 1 of \cite{v37} applies with $m\le2+l$ because the input before these tests is the true rotation of the original single-site input. For the adjoint, use preservation of adjoints and the corresponding initial norm bound. Thus
+\[
+ a_0\sqrt{s_0}\,r^{-b_0}\le\HS{F^{1/2}Y}
+         \le C\exp[-c\min\{D,D^2/(l+3)\}] .
+\]
+Taking logarithms yields \eqref{exclude}. The estimate is deterministic with no union cost. Alternatively, on the compatible trees one can use the grafting argument in \cite[Claim A]{add} to bound total exceptional mass, with depth $O(\Lambda)$ and the reverse products $B_b^*$ included in the continuation.
+\end{proof}
+
+\paragraph{Saturated chain with a fixed nonzero transverse field.}
+For $H=h_0\sum_i X_i+J_0\sum_{i<j}(j-i)^{-5/2}Z_iZ_j$ with fixed $h_0,J_0>0$, use a magnetic scale $S=2^j$ independent of the slot duration. For fixed $\epsilon>0$ let
+\[
+ \eta_j=\frac1{(1+j)(1+\log(1+j))^{1+\epsilon}},\quad
+ D_j=S\eta_j^2,\quad H_c=\lceil D_j\rceil\lfloor\eta_j^{-1/2}\rfloor.
+\]
+On a window of at most $\lfloor S/H_c\rfloor$ consecutive disjoint cells $I$ of length $H_c$, take
+\[
+  \mathcal M=\frac1{SH_c}\sum_I\left(\sum_{i\in I}Z_i\right)^2 .
+\]
+The tail input from \cite[Sec.~8]{v35} used in \cite[Sec.~7]{v37} gives $D\ge cD_j$ for $F=\mathcal M\mathbf1_{\{\mathcal M>K_0\eta_j^2\}}$ with $K_0$ a large fixed constant. If the normalized score is at least $(K_0+1)\eta_j^2$, the detector amplitude fraction is at least $\eta_j$. Thus, on either side of every retained pair, such a score with survival $s_0=S^{-40}$ is impossible at sufficiently large scales satisfying
+\begin{equation}\label{window}
+ \Lambda+j=o(D_j),\qquad
+             (l+3)(\Lambda+j)=o(D_j^2).
+\end{equation}
+For instance this holds for $L=\lfloor\sqrt r\rfloor$, $S\ge L^\nu$ and $l\le S^{2-\delta}$ with arbitrary fixed $\nu,\delta>0$. For the shorter list $l=O(1+j)$ it suffices that $S\eta_j^2/\Lambda\longrightarrow\infty$. The conclusion also holds for the retained tree effects with the depth $O(\Lambda)$ added to $l$. This excludes a later large magnetic signal on a whole class of locally conditioned inputs. It leaves open the effect of smaller scales inside a slot.
+
+\sect{7. A necessary family of fast, thermally regular transitions}
+
+For $t>0$ split the true time interval into $N=\lceil t/L\rceil$ equal steps of length $u=t/N$. Use $s=0,u,\ldots,(N-1)u$ in the preceding formulas. Write an overline for the mean over the steps. Keep the sign inside every mean. Put
+\[
+                         V=\frac{r}{t+L}.
+\]
+Every estimate below holds for a single value of $\kappa>0$ fixed in advance.
+
+\begin{theorem}\label{inverse}
+Suppose there is a sequence of physical inputs with commutator norm at least $\varepsilon>0$, $r\to\infty$ and $t/r\to0$. For each choice of $L$ in \eqref{range} one has $V\to\infty$ and
+\begin{equation}\label{near}
+       K\overline{\widetilde J_1^{\,\circ}(K)}
+                       \ge c_\varepsilon V .
+\end{equation}
+Moreover there are a dyadic $k$ and an offset $h\in\{2,3\}$ such that
+\begin{align}
+  c_\varepsilon' V\le k<K,\qquad
+  \overline{\widetilde J_h^{\,\circ}(k)}
+       \ge \frac{c_\varepsilon'' V}
+                        {k(1+\log(k/(c_\varepsilon' V)))^2} .\label{necessary}
+\end{align}
+All constants can be chosen uniformly over the allowed $L$. Both assertions are for sufficiently large members of the sequence.
+\end{theorem}
+\begin{proof}
+By \eqref{trip} the mean position change per step is at least $c_\varepsilon n/N\ge c_1 V$. Apply \eqref{mainbound} with \eqref{oriented} and the deletion in Section 6 to prove \eqref{near}. For any $k$ the absolute matching bound gives $|\widetilde J_h^{\,\circ}(k)|\le 2(1+C\Lambda/(kL))^2\le 3$. Thus $K\ge c_2V$.
+
+Choose a sufficiently small constant $b>0$ depending on $c_1,c_2$, and let $k_0$ be the least power of two at least $b V$. Then $k_0<K$ and $3k_0\le c_1 V/4$. Apply \eqref{exact} starting at $k_0$. In the terms below $K$ make the replacements of Sections 4--6, with total error $O(\Lambda^2/L+r^{2-b_0})$. The sum from $K$ onwards is $o(1)$ by \eqref{long}. Consequently
+\[
+ \sum_{k_0\le k<K,\ k\ \mathrm{dyadic}}
+ k\left(2\overline{\widetilde J_2^{\,\circ}(k)}
+                      +\overline{\widetilde J_3^{\,\circ}(k)}\right)
+                     \ge c_1 V/2 .
+\]
+The sum of $(1+\log(k/(bV)))^{-2}$ on this dyadic list is bounded by an absolute constant. If \eqref{necessary} failed for every pair with $c_\varepsilon'=b$ and sufficiently small $c_\varepsilon''$, this would contradict the last inequality.
+\end{proof}
+
+\paragraph{Reading \eqref{necessary} on the actual vectors.}
+For each surviving term in either direction take the real pairing with its prescribed sign and divide by the product of the two lengths. Write $a$ for the resulting number and $\mu$ for that product divided by $Nk$, including the time and translation averages. Then $|a|\le1$, $\sum\mu\le3$. If the right hand side of \eqref{necessary} is $b_*>0$,
+\begin{equation}\label{mass}
+       \sum_{a\ge b_*/6}\mu\ge b_*/2 .
+\end{equation}
+Indeed the other terms can contribute at most $b_*/2$. Thus the necessary current cannot come entirely from a single arbitrarily small contribution. Each such pairing is on a step of length at most $L$ between two intervals separated by at least $kL$. For the forward term its incoming vector after normalization is $A_b z/\HS{A_bz}$, its tested direction is $C_{b+h}w/\HS{C_{b+h}w}$, and the reverse term exchanges $w,z$ with the time and sign changes of \eqref{oriented}. All these vectors satisfy Theorem~\ref{local} before normalization. In particular \eqref{window} is available on the saturated chain.
+
+\paragraph{A sufficient one-sided test.}
+At $L=\lfloor\sqrt r\rfloor$ it suffices to bound $\overline{\widetilde J_1^{\,\circ}(K)}$ from above by $C/K$ throughout $0<t\le r$. A different sufficient condition is the following. In the oriented pairings at $h=2,3$ and dyadic $1\le k<K$, suppose the normalized signed real parts satisfy
+\begin{equation}\label{test}
+          a\le\frac{C}{k(1+\log k)^{1+\varepsilon_1}},
+                         \qquad \varepsilon_1>0
+\end{equation}
+for all the retained pairs, or suppose this bound directly on their weighted sum $\sum\mu a$. Indeed the absolute mass sum is bounded by three. The sum of $k$ times the resulting bound converges on dyadic $k$. Equation \eqref{exact}, the bounded width-one term and the same error estimates then give a uniform upper bound on mean displacement. Either condition contradicts Theorem~\ref{inverse} in the event of failure. To see that this gives the fixed-tolerance statement, failure at one tolerance would give a sequence with $|t|/r\to0$. The uniform incident-strength bound on $\|[H,A_x]\|$ rules out bounded distances. This proves the reduction.
+
+The weighted version permits cancellation between the two time directions, different positions, translations and observation times. It asks for no bound on a general hot matrix. It is stronger than necessary in requiring a specified decay profile at each offset. Neither sufficient test has been proved here.
+
+\sect{8. Only nearly equal nonzero frequencies are needed}
+
+Here is a second reduction of the signed current. The same physical evolution appears at the two times in every summand. We can therefore average a continuum of step lengths and restrict both projection products to narrow frequency bands. We do this \emph{before} deleting any terms on the basis of length, since a time-dependent deletion would mix frequencies.
+
+Write $U_s=U(\sigma s)=\exp(\ii s\mathcal H)$, with $\mathcal H$ self-adjoint on the Hilbert space of matrices. For an operator $D$ on this space define
+\[
+ \mathcal T_s(D)=U_{-s}DU_s,\qquad
+ D[f]=\sum_{\lambda,\mu} f(L(\lambda-\mu))\,E_\mu D E_\lambda ,
+\]
+where $E_\lambda$ are the spectral projections of $\mathcal H$. We use the frequency convention $\widehat f(\nu)=\int f(u)\exp(\ii u\nu)\,\dd u$. Choose a nonnegative smooth probability density $g$ supported in $(1/2,1)$, set $\bar v=\int vg(v)\,\dd v$, and take
+\[
+       m(x)=\int g(v)(\e^{\ii vx}-\e^{-\ii vx})\,\dd v .
+\]
+This function is imaginary, odd, rapidly decreasing and has a simple zero at the origin. Choose a smooth even cutoff $\chi$ equal to one on $[-1,1]$ and zero outside $[-2,2]$. For integer $k\ge2$ put
+\begin{align}
+   m_k(x)&=m(x)\big[\chi(x/k)-\chi(k^2 x)\big],\notag\\
+   n_k(x)&=\chi(x/(4k))-\chi(4k^2x).\label{symbols}
+\end{align}
+Fix a nonnegative Schwartz probability density $\rho$ with Fourier support in $[-1,1]$. For example take the normalized squared modulus of the inverse Fourier transform of a nonzero smooth function supported in $(-1/2,1/2)$. At observation time $t>0$ set
+\begin{equation}\label{res}
+ \mathcal R_h(k)=\av_{a,s,\tau}\Re\sum_b
+   \left\langle C_{b+h}[m_k]\,z(s+\tau),\
+                  A_b[n_k]\,z(s+\tau)\right\rangle ,
+\end{equation}
+where the three independent averages are over grid translations, $s$ uniform on $[0,t]$, and $\tau$ with density $\rho(\tau/H_k)/H_k$, $H_k=Lk^4$. The physical trajectory is defined for both time signs outside the observation interval. The two operators are the two-test products of \eqref{effects} at this same $k,a$.
+
+\begin{theorem}\label{spectral}
+Every term surviving the frequency expansion of \eqref{res} has scaled frequencies $\nu_C,\nu_A$ on its two factors satisfying
+\begin{equation}\label{support}
+ k^{-2}\le|\nu_C|\le2k,\quad
+ |\nu_A-\nu_C|\le k^{-4},\quad
+ (4k^2)^{-1}\le|\nu_A|\le 8k .
+\end{equation}
+In particular their signs agree. For $K$ as in Theorem~\ref{main} and $K\ge2$,
+\begin{align}
+ \left|\frac{\bar v L}{t}(\mathcal X(z(t))-\mathcal X(z(0)))
+                  - K\mathcal R_1(K)\right|
+  \le C_\kappa\left(\sqrt{\frac{\Lambda}{KL}}+
+            \frac{\Lambda^2}{L}+r^{-2}+\frac1K+\frac{K^5 L}{t}\right).
+ \label{resmain}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+For $h=1,2,3$ take the oriented current of \eqref{oriented} with $u=vL$, and average over $s\in[0,t]$ and $g(v)\dd v$, denoting the result by $G_h(k)$. In the first summand move $U_{vL}$ onto the first argument. This gives
+$\langle\mathcal T_{vL}(C_{b+h})z(s), A_bz(s)\rangle$.
+In the second use the starting vector $z(s+vL)$ and $\mathcal T_{-vL}$. Shifting the interval for the latter back to $[0,t]$ costs $O(L/t)$ after summation, by the uniform mass estimate in Lemma~\ref{forest}. Thus the difference replaces $C_{b+h}$ by $C_{b+h}[m]$ up to this error. The formula uses the imaginary multiplier on the \emph{first} argument of the complex inner product.
+
+Here are the dimension-independent costs for the two frequency restrictions. If the array $D_j$ has $\sum_j\HS{D_j y}^2\le C^2\HS y^2$ for every $y$, then the same array with symbol $f$ has bound $C\|\check f\|_1$ on its length by Fourier inversion and the triangle inequality, where $\check f$ is the inverse transform. Indeed each $\mathcal T_s$ is a common pair of isometries on the output and input. Moreover
+\[
+ \|\check{(m-m_k)}\|_1\le C k^{-2}.
+\]
+To see this, on the low part rescale to $m(y/k^2)\chi(y)$, whose value and first two derivatives have $L^1$ norms $O(k^{-2})$. On the high part $m(y)(1-\chi(y/k))$ the same norms decrease faster than any inverse power of $k$. Two integrations by parts bound the inverse-transform $L^1$ norm by a constant times the sum of the original $L^1$ norms of orders zero and two. This norm is invariant under dilation of the symbol. Thus replacement by $m_k$ costs $O(k^{-2})$ in the whole pairing, with no count of eigenvalues or packets.
+
+The resulting integrand summed over $b$ is uniformly bounded. Replacing $s$ by $s+\tau$ in the interval average costs $O(H_k/t)$ by translation and the finite first absolute moment of $\rho$. In the spectral expansion the two factors share an output eigenspace by orthogonality. The residual phase is $\exp(\ii(s+\tau)(\nu_A-\nu_C)/L)$. The $\tau$ average kills it unless $|\nu_A-\nu_C|\le k^{-4}$. On the support of $m_k$ this implies $1/(2k^2)\le|\nu_A|\le4k$, so inserting $n_k$ changes nothing. This proves \eqref{support} and
+\begin{equation}\label{resapprox}
+                  |G_h(k)-\mathcal R_h(k)|
+                         \le C(k^{-2}+Lk^4/t).
+\end{equation}
+
+Finally, Theorem~\ref{main} gives $|\mathcal X(z(s+w'))-\mathcal X(z(s))|\le C K$ uniformly for $0\le w'\le L$. The integral of a step difference from $0$ to $t$ equals the integral of $\mathcal X$ over $[t,t+vL]$ minus that over $[0,vL]$. After division by $t$ the difference from $vL(\mathcal X(z(t))-\mathcal X(z(0)))/t$ costs $O(KL/t)$. Average in $v$, apply \eqref{mainbound} in its oriented version and use \eqref{resapprox} at $K$. This proves \eqref{resmain}.
+\end{proof}
+
+\paragraph{A separated frequency test.}
+Along any putative failure sequence of Theorem~\ref{inverse}, \eqref{resmain} forces $K\mathcal R_1(K)\ge c_\varepsilon r/t$, because $K^5 L/r\to0$. There is also a separated pair of scales as in \eqref{necessary}, with $\mathcal R_h(k)$ in place of the discrete mean and possibly different constants. Indeed average \eqref{exact} from the same $k_0$ as in Theorem~\ref{inverse} with $b$ sufficiently small and use \eqref{resapprox} for $k_0\le k<K$. The extra error after multiplication by $k$ and summation is at most $C(1/k_0+LK^5/t)=o(r/t)$. Use the same summable weights. Hence a one-sided bound as in \eqref{test} on the averaged filtered pairing $\mathcal R_h(k)$ for $2\le k<K$, $h=2,3$, also suffices. For the adjacent version it suffices that $\mathcal R_1(K)\le C/K$.
+
+This test removes the exact zero frequency of the cut product and keeps a neighborhood shrinking in physical frequency as $K/L$. It imposes no gap condition on the Hamiltonian. The filtered operators are linear combinations of time translates. Theorem~\ref{local} applies to the original two-test vectors, not automatically to arbitrary normalized linear combinations of them.
+
+
+\sect{9. Two nonzero frequency scales for general Hermitian chains}
+
+The preceding test permits exactly equal frequencies. We can exclude equality as well. Use the same Hamiltonian, probes, grid and initial vector for both time signs. Write $\mathcal X_\pm(t)=\mathcal X(z(\pm t))$ in the original sign convention and $\mathcal X_0=\mathcal X(z(0))$. The elementary inequality
+\begin{equation}\label{even}
+  \mathcal X_+(t)-\mathcal X_0
+         \le \mathcal X_+(t)+\mathcal X_-(t)-2\mathcal X_0+\mathcal X_0
+\end{equation}
+uses only positivity of the reverse score. On a failure sequence the sum of the two changes is still at least $c_\varepsilon n$ by \eqref{exit}--\eqref{trip}. A real Hamiltonian or a simple spectrum is unnecessary.
+
+Define the odd imaginary function and its cutoff by
+\begin{align}
+ d(y)&=\int_0^1(\e^{\ii uy}-\e^{-\ii uy})\,\dd u
+       =2\ii(1-\cos y)/y,\quad d(0)=0,\notag\\
+ d_k(y)&=d(y)[\chi(y/k^2)-\chi(k^2 y)] .\label{odd}
+\end{align}
+For each offset define $\mathcal D_h(k)$ directly on the initial vector $z_0=z(0)$. Sum over all spectral values $\lambda,\lambda',\mu$ of $\mathcal H$ with
+$\nu_C=L(\lambda-\mu)$, $\nu_A=L(\lambda'-\mu)$ and $y=t(\lambda'-\lambda)$. In this paragraph $y$ denotes the scaled frequency difference. Set
+\begin{align}
+ \mathcal D_h(k)=\av_a\Re\sum_{b,\lambda,\lambda',\mu}
+  &\overline{m_k(\nu_C)}\,n_k(\nu_A)\,d_k(y)\,
+           \widehat\rho\big(k^4(\nu_A-\nu_C)\big)\notag\\[-2pt]
+  &\quad\cdot\langle E_\mu C_{b+h}E_\lambda z_0,\
+                       E_\mu A_b E_{\lambda'} z_0\rangle .\label{joint}
+\end{align}
+The conjugation on the first multiplier matters. Equivalently this formula retains a real signed combination of the real parts of the matrix elements for real even cutoffs and even $\rho$, which we choose here.
+
+\begin{theorem}\label{double}
+In addition to \eqref{support}, all nonzero contributions to \eqref{joint} satisfy
+\begin{equation}\label{difference}
+             \frac{1}{k^2t}\le|\lambda'-\lambda|\le\frac{2k^2}{t}.
+\end{equation}
+For $K$ as before, with $K\ge2$,
+\begin{align}
+ &\left|\frac{\bar v L}{t}\big(\mathcal X_+(t)+\mathcal X_-(t)-2\mathcal X_0\big)
+                  -K\mathcal D_1(K)\right| \notag\\
+ &\hspace{24mm}\le C_\kappa\left(\sqrt{\frac{\Lambda}{KL}}+
+         \frac{\Lambda^2}{L}+r^{-2}+\frac1K+\frac{K^5L}{t}\right).
+ \label{doublebound}
+\end{align}
+A failure sequence must obey $K\mathcal D_1(K)\ge c_\varepsilon r/t$ at all large members. It must also satisfy \eqref{necessary} with $\mathcal D_h(k)$ on the left and possibly different constants.
+\end{theorem}
+\begin{proof}
+Reverse the time sign in \eqref{resmain}. In the original spectral coordinates this negates $m_k$, preserves $n_k$ and changes $s+\tau$ to $-s-\tau$. The sum of the two time averages has multiplier $d(y)\widehat\rho(k^4(\nu_A-\nu_C))$ on each remaining pairing, by evenness of $\rho$. In particular exact input degeneracy cancels, even for large eigenspaces.
+
+We give the error estimate for replacing $d$ by $d_k$. Its inverse transform is applied to the common translation of both vectors. The integrand before averaging is uniformly bounded by the array norm estimates of Section 8, so the cost is at most $C\|\check{(d-d_k)}\|_1$. For the low part rescale as in Section 8 and use $d(0)=0$ to get $O(k^{-2})$. For the high part the inverse transform of $d$ is the signed density $q=\mathbf1_{(0,1)}-\mathbf1_{(-1,0)}$. Therefore
+\[
+  \|\check{(d(1-\chi(\cdot/k^2)))}\|_1
+    \le\int|\check\chi(u)|\,\|q-q(\cdot-u/k^2)\|_1\,\dd u
+    \le C k^{-2}
+\]
+by the finite variation of $q$ and $\chi(0)=1$. These are bounds for the whole sum. Termwise absolute summation in the energy basis need not give them.
+
+Now \eqref{difference} follows by support, and adding the two estimates \eqref{resmain} proves \eqref{doublebound}. Since $K^5L/r=o(1)$, the last error can be absorbed compared with $r/t$ on a failure sequence. For the separated claim use \eqref{exact} for the sum of the two time directions before selecting the scale. The initial $k_0$ term is bounded by $6k_0$ and can be absorbed by decreasing $b$ in the proof of Theorem~\ref{inverse}. The same dyadic error sum as in Section 8 covers the additional $O(k^{-2})$ per matching. The remaining sum is positive of order at least $r/t$, so the same weighted argument applies.
+\end{proof}
+
+\paragraph{The unresolved estimate.}
+It suffices to prove $\mathcal D_1(K)\le C/K$ at $L=\lfloor\sqrt r\rfloor$, or the one-sided profile \eqref{test} for $\mathcal D_h(k)$ at offsets two and three. The first condition controls a single average over translated neighboring intervals. The second concerns intervals separated by at least $kL$. The frequencies here are differences of eigenvalues of the generator on the space of matrices, so degeneracies of energy gaps are included. Equation \eqref{difference} removes precisely zero mismatch. It does not forbid two nonzero frequencies in \eqref{support} from differing by order $1/t$. No estimate of their signed sum of the required size is known from this argument.
+
+
+\sect{10. What unitarity alone permits}
+
+Consider an abstract Hilbert space with coordinate flag and basis $e_0,\ldots,e_n$, so $D_i$ projects onto $e_i$. Let $U$ be a permutation sending an interior $e_i$ to $e_{i+b}$ with $1\le b\le K$ and let $z=e_i$. On this input the exact change of position is $b$. All three versions of the packet formulas coincide. The translated adjacent matching is
+\begin{equation}\label{shift}
+                  J_1(K)=b/K .
+\end{equation}
+It counts exactly the $b$ translations for which the two coordinates are in neighboring groups. For $k\ge K$ the separated terms in \eqref{exact} vanish on this input. At $b=K$ a unit matching and a displacement of size $K$ coexist. One can even take $U$ to interchange just the two coordinates, in which case it has no entries beyond distance $K$ on any input. This shows that the factor $K$ cannot be removed by a general improvement to the algebra of the two trees and their contraction. The construction makes no claim about a local spin Hamiltonian implementing this step. For comparison, equal contributions from a shift and its reverse have zero signed mean while their absolute contributions add.
+
+\paragraph{Which dependence has been removed?}
+For $L=\lfloor\sqrt r\rfloor$, the expansion restarts from the physical orbit at every slot. The two depths in a pair can each be taken to be two, the mass bound is uniform, and $K$ can be written using only $L$ with changed constants. The number of previous time intervals and of rejected branches does not enter any of these bounds. The displacement per pair still carries its spatial scale, and the current in \eqref{necessary} may in principle be positive. The counterexample to a purely algebraic argument in \eqref{shift} is one reason to study the signed overlap for the physical Hamiltonian inside a slot. A bound on the charges of rare outcomes is insufficient on its own.
+
+\sect{11. Verification and scope}
+
+The Python checks compare alternative evaluations of the same expressions. The physical tests use the transport differential equation from \cite{v14} with the implementation in \cite{v37}, on three and four sites with either saturated bonds and a uniform transverse field, or mixed noncommuting bonds. They test the finite algebra and do not probe the large-volume regime of \eqref{range}.
+
+\begin{enumerate}
+ \item 96 physical cases compare the position change with \eqref{matrix}. The largest discrepancy is below $4\cdot 10^{-15}$. They check both directions of the leaf contraction and the effect formula.
+ \item 100 examples perturb nested flags by independent unitary rotations. They compare the two ordered tests and the balanced tree with the difference operators. The coordinate perturbations are artificial.
+ \item 140 signed matrix examples check translation averaging, dyadic refinement and the terminal scale. The largest refinement discrepancy is below $5\cdot10^{-15}$.
+ \item 60 shift examples check the adjacent current and signed cancellation in Section 10.
+ \item 132 frequency examples use repeated, nearly repeated and randomly spaced eigenvalues, including 24 three-site cases in an energy basis. They compare step quadrature with the odd multiplier and check the common-output restriction, time reversal and the two simultaneous frequency conditions.
+\end{enumerate}
+
+The Lean supplement includes 27 additional auxiliary statements, among them the piecewise linear refinement for all real arguments, the finite displacement identity and the scalar matching budget. It does not formalize the operator estimates, the analytical propagation proof or the registered theorem. The previous inputs used in Section 1 require independent mathematical review, as does this note.
+
+\smallskip\noindent
+Zongzheng Zhang is the sole listed human contributor. OpenAI Codex assisted with analysis, drafting, formalization and numerical verification.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{v7} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/b9a67888ccf9be92540968111c7b81c89c834f7c/research/v7/output/pdf/thermal-current-v7.pdf}{\emph{Instantaneous flow across thermal cuts in quantum spin chains}}, research note 7.
+\bibitem{v14} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f81a766ac3bf6c7457a46aa292608c150c7fef7b/research/v14/output/pdf/suffix-moments-v14.pdf}{\emph{Thermal moments on subintervals and propagation in a spin chain}}, research note 14.
+\bibitem{v15} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/34995c8cbf43ea9acb771ccdf990696eb901c502/research/v15/output/pdf/moving-cuts-v15.pdf}{\emph{Optimal growth of thermal moments at a moving cut}}, research note 15.
+\bibitem{v32} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/85999d79f0b504400a5f8aff84574dfab372d239/research/v32/output/pdf/separated-senders-v32.pdf}{\emph{Separating old senders in thermal propagation}}, research note 32.
+\bibitem{v35} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/88aa4eb2b02aea267c9bab28846b91e3e2405abe/research/v35/output/pdf/thermal-buffer-v35.pdf}{\emph{Thermal propagation across a moving buffer}}, research note 35.
+\bibitem{v36} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/d8a82aaf9b7b4c922d47b24b62269a221fd4a1aa/research/v36/output/pdf/small-powers-v36.pdf}{\emph{Thermal propagation with arbitrarily small double-logarithmic powers}}, research note 36.
+\bibitem{v37} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/b9a67888ccf9be92540968111c7b81c89c834f7c/research/v37/output/pdf/rare-histories-v37.pdf}{\emph{Rare signals on thermal projection histories}}, research note 37.
+\bibitem{add} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/b9a67888ccf9be92540968111c7b81c89c834f7c/research/v37/TwoTrees.md}{\emph{Late survival on two adaptive projection trees}}, addendum to note 37.
+\end{thebibliography}
+\end{document}

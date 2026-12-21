@@ -156,3 +156,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Selected thermal histories, 21 December 2026
 
 [Twenty-nine auxiliary statements](../formal/src/Selection37.lean.inc) cover scalar estimates on mass, mismatch, projection error and the depth required for detection. The combined Lean 4.35.0 audit with Mathlib covers 1029 named statements. The operator bounds including the coherent sums in [note 37](../research/v37/README.md) require mathematical review. The registered theorem remains open.
+
+## Two projection trees, 21 December 2026
+
+[Twenty-seven auxiliary statements](../formal/src/Current38.lean.inc) cover odd piecewise linear weights, the doubling rule, finite transport and scalar estimates for matching and deletion. The combined Lean 4.35.0 audit with Mathlib covers 1056 named statements. The operator estimates and spectral reductions in [note 38](../research/v38/README.md) require mathematical review. The registered theorem remains open.
