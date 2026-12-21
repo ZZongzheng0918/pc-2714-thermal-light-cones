@@ -165,3 +165,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 21 December 2026 · A variational test for magnetic spectral overlap
 
 [Note 43](research/v43/output/pdf/overlap-v43.pdf) addresses the overlap and commutator in note 42. Sections 3–5 move the choice of sending state outside the frequency integral and retain a signed difference on a common measurement outcome. Sections 6–9 give a converse on globally conjugated spins even with fixed imaginary-time and commutator bounds. Sections 10–11 compare the overlap with a finite-time spectrum and prove that the central norm cannot decay at weak field. The needed spectral summability and the physical-orbit bound are open. [Ten tables](research/v43/records) contain 926 finite cases.
+
+## 21 December 2026 · Ordered returns of a magnetic response
+
+[Note 44](research/v44/output/pdf/return-v44.pdf) revisits the signed difference in note 43 on the single-site orbit. Section 5 controls the full matrix of transfers outside a scale-dependent cone. Sections 6–7 and 11 extract ordered real returns on short intervals and across the full observation time. Sections 8–9 restrict both spectral tests to frequencies compatible with these returns. Sections 12–14 give a separate representation of the sampled one-time weights by chains. Their long-time speed bound retains a double logarithm. No bound on the coherent contribution of persistent slow responses is claimed. [Eleven tables](research/v44/records) contain 1082 finite cases.

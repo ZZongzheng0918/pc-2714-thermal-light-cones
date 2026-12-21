@@ -180,3 +180,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Magnetic spectral overlap, 21 December 2026
 
 [Fifteen auxiliary statements](../formal/src/Overlap43.lean.inc) address the two orientations of a magnetic response, variance inequalities, the duplicate-spin algebra and the transfer of a first energy moment. Lean 4.35.0 and Mathlib checked 1165 named auxiliary theorems. The joint measurement, the converse and the extremal-state argument in [note 43](../research/v43/README.md) require analytical review. The registered claim remains unproved.
+
+## Ordered magnetic returns, 21 December 2026
+
+[Seventeen auxiliary statements](../formal/src/Return44.lean.inc) cover truncation, prefix and adjoint algebra, two-time returns, rare events and counting. Lean 4.35.0 and Mathlib checked 1182 named auxiliary theorems. The spatial transfer estimate, high-order returns and chain decomposition in [note 44](../research/v44/README.md) remain analytical arguments for independent review. The registered claim remains unproved.

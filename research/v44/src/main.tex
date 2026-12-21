@@ -1,0 +1,733 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Ordered returns of a magnetic response},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{16pt}\phantomsection\addcontentsline{toc}{section}{#1}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 21 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Ordered magnetic returns}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000\raggedbottom\linespread{1.12}
+
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\J}{\mathsf J}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+
+\newcommand{\Vel}{\mathsf V}
+\newcommand{\W}{\mathsf W}
+\newcommand{\aaa}{\mathsf a}
+\newcommand{\cs}{\mathsf c}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\adH}{\mathcal H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\TI}{\mathfrak S}
+\newcommand{\Lat}{\mathbb Z}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\score}{\mathfrak C}
+\newcommand{\state}{\varrho}
+\newcommand{\osc}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\kk}{\mathsf K}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\const}{\mathsf C}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\MM}{\mathsf M}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\VV}{\mathsf V}
+\newcommand{\WW}{\mathsf W}
+\newcommand{\zz}{\mathsf z}
+\newcommand{\HHH}{\mathscr H}
+\newcommand{\bb}{\mathcal B}
+\begin{document}
+\begin{center}
+{\sffamily\bfseries\color{ink}\Large Ordered returns of a magnetic response}\\[6pt]
+{\sffamily\color{teal}A dynamical restriction on the branch test for thermal propagation}\\[8pt]
+Zongzheng Zhang \quad Tsinghua University\\[3pt]
+{\small PC-2714 \enspace$\cdot$\enspace Research note 44 \enspace$\cdot$\enspace Partial analytical result}
+\end{center}
+
+\paragraph{Abstract.}
+We study a one-dimensional Ising chain with all positive bonds at exponent $5/2$ and a uniform transverse field. An earlier sufficient test for a linear propagation window involved a sum of magnetic responses on projected branches. We isolate its large signed component by a linear operator on Hilbert--Schmidt space. Between two such observations we prove a spatial tail estimate in operator norm, exponentially small in a power of the observation scale and uniform in the chain length. The estimate holds over a time interval longer than that scale by any fixed logarithmic power.
+
+A resolvent argument turns a large time average into ordered products of responses on the original single-site orbit. The number of factors can exceed any prescribed power of the logarithm of the spatial scale. Their time gaps are long and each step obeys a velocity restriction. On the full propagation interval a second bound allows a vanishing fraction of unrestricted long gaps. The lower bounds concern coherent integrals of products. The bounds survive deleting exponentially many positions at every time. A separate argument represents all sampled response weights as exact marginals on chains with a speed bound at every separation. The long-time speed bound still grows with volume. We do not exclude the remaining returns, so the linear window is open. The analytical arguments and earlier estimates need independent review.
+
+\sect{1. The dynamical question}
+On a finite open chain take
+\begin{equation}\label{model}
+ H=h\sum_i X_i+J_0\sum_{i<j}(j-i)^{-5/2}Z_iZ_j,\qquad
+ h,J_0,\beta>0
+\end{equation}
+with Pauli matrices $X_i,Y_i,Z_i$. Write $\Gamma=\e^{-\beta H}/\tr\e^{-\beta H}$, $\Omega=\sqrt\Gamma$, $\tau_s=\exp(\ii s[H,\cdot])$, $U_s=\tau_{\sigma s}$, $\sigma=\pm1$. Use the Hilbert space of matrices with ordinary Hilbert--Schmidt norm and inner product linear in the second slot. The physical input and orbit are
+\begin{equation}\label{orbit}
+ V=A_x\Omega/\HS{A_x\Omega},\qquad V_s=U_s V .
+\end{equation}
+Here $A_x$ is a single-site Hermitian contraction and we assume $\HS{A_x\Omega}\ge c_0>0$. The lower cutoff can depend on the fixed tolerance by \cite[Sec.~7]{v42}. Take $n\asymp r$ consecutive middle cuts between probes at distance $r$, each at distance at least $c r$ from $x$ to its right. Reflection is allowed.
+
+We use the symmetrized equilibrium fluctuation spectrum $\lambda$ of \cite[Sec.~2]{v42}. More explicitly, for $M_b=b^{-1/2}\sum_{i=1}^b Z_i$ on the isolated $b$-site chain take the weak limit along dyadic $b$ of the spectral measures of $M_b\Omega_b$ for $[H_b,\cdot]$. Call it $\mu$. Then
+\[
+             \lambda=\mu+\check\mu,\qquad
+    \dd\check\mu(\nu)=\e^{-\beta\nu}\dd\mu(\nu),\qquad
+              \check\mu(E)=\mu(-E).
+\]
+These are finite measures. The scale parameters are
+\begin{equation}\label{scales}
+ J=1,2,4,\ldots,\quad D=2^J,\quad D\le d<D^2,\quad
+ T=D^\epsilon,\quad \theta_J=\frac{1}{J(1+\log J)^{2+\zeta}} .
+\end{equation}
+Here $d$ is dyadic, $\zeta>0$ is fixed and $\epsilon>0$ is sufficiently small as in \cite{v42,v43}. Retain bins of width $1/T$ on the grid anchored at zero with $\lambda$-mass exceeding $\theta_J$, and their reflections. In particular a retained frequency lies within $1/T$ of a bin's entire mass.
+
+\begin{theorem}\label{main}
+Suppose fixed-tolerance linear propagation fails in \eqref{model}. Fix any integer $P\ge1$ and any $\eta>0$. For arbitrarily large $J$ one can choose a physical orbit \eqref{orbit}, a width $d$, a retained frequency $\nu$, a distance $d<N\le dJ^2$ and one translated grid at width $d$ so that the following hold. Use the operators $\FF_k$ of \eqref{detector} below and $p=J^P$.
+\begin{enumerate}
+\item On a collection of disjoint observation intervals of length $L=d p J^{10}$ occupying a fraction at least $c\theta_J$ of the tested time, each interval satisfies
+\begin{equation}\label{mass}
+           \av_s\sum_k\HS{\FF_k V_s}^2\ge c\theta_J .
+\end{equation}
+Both $n$ and the tested time are at least $\exp(c d/J^2)$.
+\item On each such interval, after any measurable removal of at most $\exp(c d/J^2)$ positions at each time, there is an integer $p\le m\le C p/\theta_J$ with
+\begin{equation}\label{mainret}
+                |\Rea\,\mathcal R_m|\ge (c\theta_J)^{m+1}.
+\end{equation}
+The return $\mathcal R_m$ is defined in \eqref{path}. It uses $m+1$ time-ordered observations with consecutive gaps at least $dJ^6$. Every step from position $a$ to $a'$ in time $u$ has $|a'-a|\le J^\eta u$.
+\end{enumerate}
+All choices preceding the removal are common to the observation intervals. The order $m$ may depend on the interval and the removal.
+\end{theorem}
+
+For example, an estimate $|\Rea\,\mathcal R_m|^{1/(m+1)}=o(\theta_J)$ uniformly over the indicated orders and data, for even one choice of $P,\eta$, would suffice for a linear window. The statement is conditional on the earlier reductions and follows by contraposition. We prove no such estimate here. The full-interval version is Theorem~\ref{global}. Theorem~\ref{chains} gives a different conclusion for nonnegative weights.
+\sect{2. A linear detector of the signed response}
+Use the dressed orthogonal projections $P_i$ of \cite[Sec.~2]{v41} and $Q_i=1-P_i$. For clarity, split $H=H^0+K$ at $i$ by removing crossing terms. The range of $P_i$ consists of
+$S(1)(B\otimes\Omega_{>i})S(1)^*$ for arbitrary prefix matrices $B$ and the isolated suffix Gibbs square root. The defining transport is
+\[
+ S'(z)=-\frac\beta4\int g(u)\tau_u^{H^0+zK}(K)\dd u\, S(z),\qquad
+ S(0)=1,\qquad \widehat g(y)=\frac{\tanh(\beta y/4)}{\beta y/4}.
+\]
+In particular the transport and its inverse are bounded uniformly and $P_i\Omega=\Omega$.
+
+Adjoin formal cuts with projections $0$ and $1$ at the two ends of the tested list. Group consecutive differences with indices $0,\ldots,n$ by $\lfloor(i+q)/d\rfloor$ with $q$ uniform modulo $d$. Retain groups $k$ whose upper endpoint $a_k$ is physical. Denote their lower endpoints by $l_k$. Put $A_k=Q_{l_k}P_{a_k}$. These upper endpoints have spacing $d$. The first group may be shorter. Use only physical $y=a_k+N$, with the corresponding detector set to zero if this site is missing.
+
+The full normalized spin sum and its restriction are
+\begin{align}
+ B_{k,N}^{\rm all}
+   &=C_0^{-1} N^{3/2}J_0\sum_{i\le a_k}(a_k+N-i)^{-5/2} Z_i,\nonumber\\
+ B_{k,N}&=B_{k,N}^{\rm all}\ \text{restricted to }a_k-R<i\le a_k,
+                 \qquad R=\lceil dJ^5\rceil .\label{sender}
+\end{align}
+Take $C_0$ large enough that the coefficient sum is at most one. Their maximum is at most $C/N$ and the sum of their squares is at most $C/d$. Let $\mm_L,\mm_R$ denote left and right multiplication. With $b=\tanh(\beta\nu/4)$ define the self-adjoint map
+\begin{equation}\label{sign}
+ S_\nu(B)=\frac{\mm_L(B)-\mm_R(B)}2+
+                 b\,\frac{\mm_L(B)+\mm_R(B)}2 .
+\end{equation}
+This is the signed multiplier with coefficients $1,-\e^{-\beta\nu/2}$ divided by $1+\e^{-\beta\nu/2}$. Its norm is at most one for either spin sum. Define $f_J(u)=u\one_{\{|u|>1/J\}}$. For the Gaussian density $g_T$ of variance $T^2$ set
+\begin{equation}\label{detector}
+ \FF_k=\int_{|v|\le JT}g_T(v)\e^{\ii\nu v}
+       \tau_v f_J(S_\nu(B_{k,N}))\tau_{-v} A_k\dd v .
+\end{equation}
+The functional calculus is on the Hilbert space of matrices. It is applied before the time integral. All maps $\FF_k$ are linear and independent of the physical input. In particular,
+\begin{equation}\label{array}
+ \sum_k\HS{\FF_k Z}^2\le\sum_k\HS{A_k Z}^2\le C\HS Z^2
+\end{equation}
+by the group bound of \cite[Sec.~4]{v42}. The spectral cutoff is made on the \emph{difference with its sign}. At $\nu=0$ the detector has support only where the two unfiltered magnetizations differ by more than $2/J$. For $|\nu|\le C/T$ the common component costs at most $C_\beta/T$ before thresholding. If the cutoff retains an eigenpair in this window, the difference is at least $2/J-O(1/T)$.
+
+\paragraph{Definition of the return.}
+Write $F_k(s)=\FF_k$ at retained positions and zero at removed positions. Put $M_k(s)=F_k(s)^*F_k(s)$, and use the normalized uniform time measure on an interval of length $L$. Let $s_0<\cdots<s_m$ be the order statistics of $m+1$ independent times with that law. For $u_i=s_i-s_{i-1}$, allow a path of group indices if
+\begin{equation}\label{steps}
+ u_i\ge dJ^6,\qquad |a_{k_i}-a_{k_{i-1}}|\le J^\eta u_i,\qquad 1\le i\le m .
+\end{equation}
+With all operator products in chronological order from right to left put
+\begin{equation}\label{path}
+ \mathcal R_m=\avg\!\sum_{\rm allowed}
+ \left\langle V_{s_m},M_{k_m}(s_m)U_{u_m}\cdots
+             M_{k_1}(s_1)U_{u_1}M_{k_0}(s_0)V_{s_0}\right\rangle_2 .
+\end{equation}
+For $m=0$ this means the averaged squared score after removal. The sum in \eqref{path} precedes the absolute value. The sign of its real part may depend on the order. These are coherent matrix elements, with no claim that actual intermediate measurements preserve the orbit.
+\sect{3. From the physical commutator to one detector}
+We specify where the physical input enters. Write $\G_{T,\nu}$ for the Gaussian transform in \cite[Eq.~(2)]{v43}. Before truncation, the normalized multiplier is
+\[
+       \widehat F_{k,N,\nu}=
+          \int_\R g_T(v)\e^{\ii\nu v}
+                      S_\nu(\tau_v B_{k,N}^{\rm all}) A_k\dd v .
+\]
+It uses the full relative sign, including the thermal factor. Let $E_J$ be the heavy set in Section 1 and write $\avg_q$ for the grid average at the indicated width.
+
+\begin{lemma}\label{reduce}
+If the window fails, for arbitrarily large $J$ there are data as in Section 1 and a time $t$ with
+\begin{equation}\label{single}
+             \frac1t\int_0^t\sum_k\HS{\FF_k V_s}^2\dd s
+                     \ge c\theta_J .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We use the group factors in the order $Q_{l_k}P_{a_k}$ so that $\FF_k^*$ has range in $P_{a_k}$. Switching from $P_{a_k}Q_{l_k}$ costs $O(d^{-3/2})$ in root array norm by the two comparisons with the difference array in \cite[Eq.~(10)]{v41}. This is summable. With this switch the signed sum in \cite[Eq.~(9)]{v43} at one block, squared and time-averaged, is
+\begin{equation}\label{raw}
+ C_0^2\sum_d\avg_q\sum_{N>d}d^2N^{-3}
+    \int_{E_J} (1+\e^{-\beta\nu/2})^2
+         \av_{0\le s\le t}\sum_k\HS{\widehat F_{k,N,\nu} V_s}^2\,\dd\mu .
+\end{equation}
+Use widths through $n$. By \cite[Secs.~4--8]{v42} and \cite[Eqs.~(7)--(10)]{v43}, a uniform bound on the sum of the square roots of \eqref{raw} suffices for the linear window. Specifically the light bins cost at most $C\sqrt{J\theta_J}$ per block by the Fourier sampling bound, the group and terminal tests differ by $O(D^{-\delta})$, and the Gaussian contour shift comparing the terminal multiplier with the relative commutator costs $O(\sqrt J/T)$. These errors sum. The cut displacement bound then gives a middle cut with squared leakage $o(1)+C|t|/r$, sufficient by \cite[Sec.~7]{v15}. This is the route to \cite[Eq.~(19)]{v43} before the common measurement. In particular we retain the physical vector throughout the time integral.
+
+The weight $(1+\e^{-\beta\nu/2})^2\dd\mu$ is at most $2\dd\lambda$. The tail $N>dJ^2$ costs $O(J^{-4})$ per width in the squared estimate by \eqref{array}. For the other $N$ the discarded spin weights have sum at most $C(N/R)^{3/2}\le C J^{-9/2}$. Removing the Gaussian tails costs $C\e^{-J^2/2}$, and replacing the signed multiplier by $f_J$ of that multiplier costs at most $1/J$ by spectral calculus. Thus in the root estimate these changes cost at most $C\sqrt J/J$ per block by the second part of \eqref{array}. This is summable. The remaining root is at most $C\sqrt J$ times the supremum of the square root in \eqref{single}, since $d^2\sum_{N>d}N^{-3}\le C$. As $\sum_J\sqrt{J\theta_J}<\infty$, a uniform bound by $C\theta_J$ on the left of \eqref{single} would suffice. Any fixed finite list of blocks costs a constant. The lemma follows.
+\end{proof}
+
+\paragraph{Local thermal price.}
+Here and below we use $C,c$ for positive constants independent of $n,d,t$ and the positions. The global thermal norm for small fixed $p_0>0$ is
+\[
+ \NN(Z)=\max\{\|\Gamma^{-p_0}Z\|_k,\|Z\Gamma^{-p_0}\|_k\},
+                         \qquad 1/k=1/2-p_0 .
+\]
+It is invariant under $U_s$, bounded on \eqref{orbit} and increased by at most a constant factor under either projection at a cut, by the estimates recalled in \cite[Sec.~7]{v42}. Boundedness on the single site also follows by the short imaginary-time series.
+
+In a common eigenbasis of the two multiplications in \eqref{sign}, the filter $f_J$ can be nonzero only if one of the two spin means has absolute value above $1/(2J)$. The measured Gaussian estimate of \cite[Sec.~12]{v4} gives
+\begin{equation}\label{gauss}
+   \tr\gamma\,\one_{\{|B_{k,N}|>1/(2J)\}}\le C\e^{-c d/J^2}
+\end{equation}
+both for $\gamma=\Gamma$ and for an isolated suffix Gibbs state containing all the retained sites. Indeed the means vanish by spin flip. For a projection $E$,
+$\HS{EZ}\le(\tr\gamma E)^p\|\gamma^{-p}Z\|_{1/(1/2-p)}$
+by Schatten H\"older and Jensen in the spectral basis of $E\gamma^{2p}E$ on its range. This also applies to a rectangular row or to the adjoint. Therefore
+\begin{equation}\label{rare}
+             \HS{\FF_k V_s}\le C\e^{-c d/J^2}
+\end{equation}
+at every time, by rotating back inside the integral. This proves the assertion about deletion at the level of the squared mass, with a smaller exponent in the number deleted.
+\begin{lemma}\label{length}
+Under \eqref{single} one has $n,t\ge\exp(c d/J^2)$ for all large scales.
+\end{lemma}
+\begin{proof}
+The bound on $n$ follows from \eqref{rare}. For a physical lower endpoint $l_k$ in the middle interval we have
+\[
+   \HS{A_k V_s}\le\HS{Q_{l_k}V_s}+\HS{Q_{a_k}V_s}\le C(1+s)^2/r .
+\]
+Indeed insert $P_b$ halfway from the source to the first tested cut at time zero. Its rejected part is $O(r^{-3/2})$ by commuting the site through the transport as in \cite[Sec.~2]{v43}. Use the arbitrary-input passage bound
+\begin{equation}\label{pass}
+       \|Q_j U_sP_b\|\le C(1+|s|)^2/(j-b),\qquad j>b ,
+\end{equation}
+recalled in \cite[Sec.~4]{v42}. The one group with formal lower endpoint obeys \eqref{rare}. Summing the squares costs at most $C(1+t)^4/r+C\e^{-c d/J^2}$, proving the time bound with a smaller constant.
+\end{proof}
+
+Partition $[0,t]$ into intervals of length $L$ and a final shorter interval. The shorter one costs $O(L/t)$ by \eqref{array}. The same bound on the integrand and \eqref{single} show that intervals with average at least $c'\theta_J$ occupy at least a fraction $c''\theta_J$. The loss from removing $\exp(c d/J^2)$ positions per time is negligible on every one of them by \eqref{rare}. In particular we may remove the first group.
+
+\sect{4. Earlier prefix inputs cannot give a large response}
+Here is the main estimate on one row. Take $P,\eta$ as in Theorem~\ref{main}. All constants may depend on them. Let
+\[
+                  w=J^{\eta/2},\qquad L=d J^{P+10}.
+\]
+\begin{lemma}\label{cold}
+Uniformly for $|u|\le L$ and a physical cut $b_0$ with
+\begin{equation}\label{earlier}
+            b_0+w(|u|+JT)+3\le a_k-R ,
+\end{equation}
+one has
+\begin{equation}\label{one}
+             \|\FF_k U_u P_{b_0}\|_{2\to2}\le C\e^{-d^{1/2}} .
+\end{equation}
+The input to $P_{b_0}$ is unrestricted.
+\end{lemma}
+\begin{proof}
+We recall the precise moving thermal estimate used here. At a cut $z$ reshape a matrix as a row with physical sites $>z$ on the row index and all other indices on columns. Take the Schatten norm of the row after multiplication by $\gamma_{>z}^{-\omega}$ on the left, with $1/k=1/2-\omega$. Also use the same expression for the adjoint. Denote their maximum by $N_{\omega,z}$. Choose a fixed integer $q_0\ge3$ so large that $\eta q_0/2>P+16$ and set
+\[
+ b_*=4q_0+2,\quad a_*=2(b_*+1),\qquad \omega=c_{q_0}w^{-a_*}.
+\]
+By the path estimate of \cite[Sec.~8]{v36}, for a bounded number of cut projections or complements and rotations of total absolute time $S$, from $P_{b_0}Z$ with $\HS Z=1$ to a mark $z\ge b_0+w S$ up to rounding,
+\begin{equation}\label{budget}
+ \log N_{\omega,z}(\text{output})\le
+ C_{q_0}\omega\left[(1+S/w^{b_*})(1+w^{3q_0})+S w^{-q_0}\right].
+\end{equation}
+This input concerns unnormalized vectors. The initial bound on the range follows from the isolated suffix square root and the bounded cut transport at a fixed small power, interpolated with the Hilbert estimate. Each of the two tests in $A_k$ is allowed even behind the moving mark, by the projection and discard estimates in that path argument. Negative rotation times use the same bound.
+
+In \eqref{detector} apply this with output $\tau_{-v} A_k U_u P_{b_0}Z$, $S=|u|+|v|$ and final mark $a_k-R$. Condition \eqref{earlier} ensures the suffix contains the whole spin sum. The bracket in \eqref{budget} is
+\[
+       O_{q_0}(1+w^{3q_0}+dJ^{P+10}w^{-q_0})=o(d/J^2).
+\]
+The power $w^{3q_0}$ may be large but is fixed as a power of $J$. On the suffix apply \eqref{gauss} and the two row inequalities from Section 3 with $p=\omega$. The support inclusion for $f_J$ implies a bound by $C\exp(-c\omega d/J^2)$ in Hilbert norm, uniformly in $v$. Since $d\ge2^J$, this implies \eqref{one} after integration.
+\end{proof}
+\sect{5. A bound independent of the number of positions}
+We need an operator estimate for the entire matrix of transfers between observations. Throughout this section operator norms on arrays use the Hilbert direct sum over the grid.
+
+\begin{theorem}\label{cone}
+For $dJ^6\le|u|\le L$ form
+\[
+     K(u)_{ij}=\FF_i U_u\FF_j^* .
+\]
+Let $K_{\rm out}(u)$ retain just the entries with $|a_i-a_j|>J^\eta |u|$, setting all others to zero. Uniformly in the length of the cut list,
+\begin{equation}\label{outside}
+            \|K_{\rm out}(u)\|\le C\exp(-c\sqrt d).
+\end{equation}
+One may delete arbitrary rows and columns independently. Also $\|K(u)\|\le C$.
+\end{theorem}
+\begin{proof}
+The last bound is immediate from \eqref{array}. Treat $a_i>a_j$ first. Since $\FF_j^*=P_{a_j}\FF_j^*$, the gap implies \eqref{earlier} with $b_0=a_j$. Indeed $w=J^{\eta/2}$ and $R\le 2dJ^5$, and the minimum time gap is $dJ^6$. Hence each retained entry has norm at most $C\e^{-\sqrt d}$. Up to distance $H_0=\lceil\exp(\sqrt d/4)\rceil$ each row and column contains at most $C H_0$ such entries. The ordinary Schur bound is enough there.
+
+For the rest consider a dyadic shell $H'\le a_i-a_j<2H'$ starting at $H_0$. For large $d$, $H_0$ dominates all the polynomial scales, including $J^\eta L$. For a fixed row put $Y=\sum_{j\ {\rm in\ shell}}\FF_j^* y_j$. Let $b$ be the cut at $a_i-\lfloor H'/2\rfloor$ when the row is nonempty. This is a physical cut and is left of $l_i$. By \eqref{array} and the static estimate $\|Q_b P_{a_j}\|\le C H'^{-3/2}$ of \cite[Sec.~2]{v41},
+\[
+ \HS Y\le C\|y_{\rm shell}\|,\qquad
+ \HS{Q_bY}\le C\sqrt{H'/d}\,H'^{-3/2}\|y_{\rm shell}\| .
+\]
+Equation \eqref{pass} at $l_i,a_i$ and $Q_{l_i}P_{a_i}=Q_{l_i}-Q_{l_i}Q_{a_i}$ give
+\[
+      \|\FF_i U_u P_b\|\le C(1+|u|)^2/H' .
+\]
+In summing squared row estimates every $j$ occurs at most $C H'/d$ times. Thus the shell operator norm is at most
+\begin{equation}\label{shell}
+ C\sqrt{H'/d}\left((1+|u|)^2/H'+\sqrt{H'/d}\,H'^{-3/2}\right).
+\end{equation}
+This is summable over the dyadic shells starting at $H_0$, at cost $C\e^{-c\sqrt d}$. The other orientation is the adjoint at time $-u$. Row and column deletions are contractions on the resulting array.
+\end{proof}
+
+An estimate on individual entries alone would have allowed an arbitrary volume factor. The split at $b$ is what allows the distant input vectors in one row to be combined before applying the passage estimate.
+
+\paragraph{A comparison on the actual orbit.}
+There is also a direct one-time consequence of Lemma~\ref{cold}. Let $I_k=(l_k,a_k]$ run over full groups with physical ends. For an integer $b\ge R+w(|u|+JT)+3$ take
+\[
+      Y_k=U_u P_{a_k-b}Q_{l_k-b}V_{s-u},\qquad |u|\le L .
+\]
+Clip moved cuts below the tested list to the formal zero. The following estimate uses the actual two times $s-u,s$, with the orbit extended by the group if needed:
+\begin{equation}\label{fit}
+ \left(\sum_k\HS{\FF_k V_s}^2\right)^{1/2}
+ \le \left(\sum_k\HS{A_k V_s-Y_k}^2\right)^{1/2}
+                +C\e^{-c\sqrt d}.
+\end{equation}
+In this display only the indicated full groups occur.
+Indeed write $\FF_k=G_k A_k$, where $G_k$ is the filtered integral preceding $A_k$. Lemma~\ref{cold} also holds with $G_k$ in place of $\FF_k$, by omitting the two tests. Since the moved groups are still disjoint grid groups with only a possible shorter initial group, their $P Q$ array has bounded norm by \cite[Eq.~(10)]{v41}. Applying the single-row estimate to these inputs proves \eqref{fit}. The use of a translated difference instead would entail another $O(d^{-3/2})$ by the same comparison. The two partial end groups in the full score cost $O(\exp(-c d/J^2))$ by \eqref{rare}. Thus a sufficiently accurate translation of the actual cut components over even one qualifying lag suppresses this signed response. No such translation is assumed for Theorem~\ref{cone}.
+\sect{6. Ordered returns for a positive observation}
+The use of an ordered time integral is important. A direct power of an average of positive operators mixes all permutations. A lower bound on that power need not select a chronological product. The next lemma works directly with the lower triangular part of an integral operator.
+
+\begin{lemma}\label{causal}
+On a finite time interval with normalized Lebesgue measure let $\DD$ map a Hilbert space $\cH$ boundedly to $L^2$ of the interval with values in another Hilbert space. Let $\VV$ be the strictly causal part of $\DD\DD^*$, with $\VV+\VV^*=\DD\DD^*$. Let $\WW$ be a causal integral operator with kernel bounded in operator norm by $C_1$, zero for output time no later than input time. For a unit vector $X$ set $h_0=\DD X$ and $a=\|h_0\|^2>0$. If $p\ge1$ is integral and
+\begin{equation}\label{smallpert}
+                   \|\WW-\VV\|\le a/(256p),
+\end{equation}
+then for some integer $p\le m\le C(1+C_1)p/a$,
+\begin{equation}\label{moment}
+     (m+1)!\,|\Rea\langle h_0,\WW^m h_0\rangle|
+                      \ge (c a)^{m+1} .
+\end{equation}
+Here we take $C_1\ge1+\|\DD\|^2$, which is allowed by increasing the kernel bound. Both numerical constants are absolute.
+\end{lemma}
+
+\begin{proof}
+Use the complex inner product linear in the second argument. Iterated time integration and the Schur bound give
+$\|\WW^j\|\le C_1^j/j!$ for every $j\ge1$. For example, fixing the last time, the volume of the available ordered $j$-tuple is at most $1/j!$. The other endpoint is the same. Thus
+\[
+       f(z)=\langle h_0,(1+z\WW)^{-1} h_0\rangle
+       =\sum_{j=0}^\infty(-z)^j\langle h_0,\WW^j h_0\rangle
+\]
+is entire. Put $x=(1+z\WW)^{-1}h_0$ and $\delta=\|\WW-\VV\|$. Since
+\[
+        \Rea\langle x,\WW x\rangle
+       \ge \tfrac12\|\DD^*x\|^2-\delta\|x\|^2
+       \ge \tfrac12|\langle x,h_0\rangle|^2-\delta\|x\|^2 ,
+\]
+taking the real part of $\langle x,z^{-1}h_0\rangle$ gives
+\begin{equation}\label{disk}
+         |f(z)|\le 2/|z| \quad \text{if }\ \Rea(1/z)\ge\delta .
+\end{equation}
+This holds for $z\ne0$. It also holds for $f_{\rm r}(z)=(f(z)+\overline{f(\bar z)})/2$, whose coefficients are real.
+
+Consider the circle with real center $b=32(p+1)/a$ and radius $r_0=32p/a$. On it $32/a\le |z|\le 96p/a$ and $\Rea(1/z)\ge 1/(b+r_0)$. The last fact follows by mapping the disk with diameter $[0,b+r_0]$ under inversion. By \eqref{smallpert} and \eqref{disk}, $|f_{\rm r}|\le a/16$ there. Let $P_{p-1}$ be its Taylor polynomial through degree $p-1$. The maximum modulus principle applied to the polynomial
+$w^{p-1}P_{p-1}(b+r_0/w)$ at $w=-r_0/b$ gives
+\[
+  \max_{|z-b|=r_0}|P_{p-1}(z)|
+       \ge a(r_0/b)^{p-1}\ge a/\e .
+\]
+The terms of degree at least $p$ must therefore have absolute sum greater than $a/4$ somewhere on the circle.
+
+Write $M=\lceil 1000(1+C_1)p/a\rceil$. The sum of all terms past $M$ is at most $a\sum_{j>M}(96\e C_1p/(aj))^j<a/16$. If every $p\le j\le M$ satisfied
+\[
+      |\Rea\langle h_0,\WW^j h_0\rangle|
+         <(a/16)(a/(192p))^j ,
+\]
+the sum from $p$ to $M$ would also be at most $a/16$. Thus one coefficient reaches this lower bound. Since $m!\ge(m/\e)^m$ and $m\ge p$, it gives \eqref{moment}, for example with $c=1/1024$.
+\end{proof}
+
+The perturbation allowance in \eqref{smallpert} is polynomial in $1/p$ at fixed mass. Subtracting the forbidden steps from each coefficient of the series after taking powers would have required errors comparable with a very small high moment.
+\sect{7. Proof of the ordered return theorem}
+On one of the intervals from Section 3 write $\FF(s)$ for the column of maps $F_k(s)$ after removal. With normalized time measure define
+\[
+    (\DD Y)(s)=\FF(s)U_sY,\qquad h_0=\DD V,\qquad
+    a=\|h_0\|^2\ge c\theta_J .
+\]
+The unrestricted kernel of $\DD\DD^*$ is $\FF(s)U_{s-u}\FF(u)^*$. Its strictly causal part $\VV$ is obtained by keeping $s>u$. Since time measure has no atoms, $\VV+\VV^*=\DD\DD^*$ exactly. Define $\WW$ by keeping in $\VV$ only the entries satisfying \eqref{steps}. The kernel of $\WW$ is bounded uniformly by \eqref{array} and Theorem~\ref{cone}. By the time Schur estimate,
+\begin{equation}\label{pert}
+ \|\WW-\VV\|\le C dJ^6/L+C\e^{-c\sqrt d}
+             \le C/(p J^4)+C\e^{-c\sqrt d} .
+\end{equation}
+Here the first term removes the thin time strip. The second removes the distant positions \emph{simultaneously} on every remaining time slice. The loss is $o(\theta_J/p)$ for each fixed $P,\eta,\zeta$.
+
+Expanding $\langle h_0,\WW^m h_0\rangle$ gives precisely the ordered integral with normalized time measure before multiplying by $(m+1)!$. That factorial converts the integral over the simplex into expectation over sorted independent times. In particular the first and last vectors in \eqref{path} are the very same physical orbit as in \eqref{single}. The two observations at each intermediate time contract into $M_k(s)$ with their order fixed. Lemma~\ref{causal} now proves \eqref{mainret}. Together with Lemmas~\ref{reduce} and \ref{length} this proves Theorem~\ref{main}.
+
+\paragraph{A spatial consequence.}
+For any one interval the conclusion entails exponentially many disjoint spatial regions with nonzero ordered amplitudes. Indeed each path lies within distance $J^\eta L$ of its initial position by telescoping \eqref{steps}. A nonzero return yields at least one such path with nonzero real amplitude for a set of ordered times of positive measure, by finiteness of the grid. Remove all positions within $3J^\eta L+2d$ of the initial position at every time and repeat. Each deletion costs $O(1+J^\eta L/d)$ grid positions. Thus we can choose at least $\exp(c' d/J^2)$ paths with disjoint enclosing intervals, after decreasing $c'$. The orders and time sets may differ. We do not infer a separate lower bound of the size in \eqref{mainret} for any one path.
+
+\paragraph{Why the exclusions matter.}
+At $p=1$ the elementary identity
+\[
+ 2\Rea\langle h_0,\VV h_0\rangle
+            =\|\DD^*h_0\|^2\ge a^2
+\]
+already forces a return. For increasing $p$ the difference between an arbitrary product order and the order in \eqref{path} becomes substantial. The argument is stable under deletions of positions because we define $\DD$ \emph{after} deletion. Only the subsequent time and distance restrictions are treated as perturbations. Neither a classical history distribution nor positivity of the individual amplitudes is invoked.
+\sect{8. Equilibrium peaks that also pass the return test}
+There is a useful strengthening of the choice of frequency in Theorem~\ref{main}. For the infinite chain let $\TI$ be its spatially translation invariant states and define, following \cite[Eq.~(3)]{v43},
+\begin{align}
+ a_T(\rho,\nu)&=\int g_T(v)\e^{\ii\nu v}\rho(\tau_v Z_0)\dd v,\nonumber\\
+ \kk(T;E)&=\max_{\rho\in\TI}\int_E |a_T(\rho,\nu)|^2\dd\lambda(\nu).
+ \label{overlap}
+\end{align}
+For each fixed orbit, width, grid and $N$ define the Borel set
+\begin{equation}\label{active}
+ E_*=\left\{\nu\in E_J:
+    \frac1t\int_0^t\sum_k\HS{\FF_k(\nu)V_s}^2\dd s\ge\theta_J\right\}.
+\end{equation}
+Here the argument $\nu$ emphasizes the dependence in \eqref{sign}--\eqref{detector}. All conclusions following \eqref{single} apply separately at every frequency of $E_*$. In particular the allowed observation intervals may depend on $\nu$.
+
+\begin{proposition}\label{both}
+Under the failure assumption one can choose the data at arbitrarily large scales with
+\begin{equation}\label{massboth}
+              \kk(T;E_*)\ge c\theta_J .
+\end{equation}
+Consequently there is a single $\rho\in\TI$ for which a subset of $E_*$ of $\lambda$-mass at least $c'\theta_J$ satisfies $|a_T(\rho,\nu)|^2\ge c'\theta_J$ throughout.
+\end{proposition}
+\begin{proof}
+In fact the proof of Lemma~\ref{reduce} permits the choice with
+\[
+       \int_{E_J}\av_{0\le s\le t}\sum_k
+                \HS{\FF_k(\nu)V_s}^2\dd\lambda(\nu)
+                      > (2+\lambda(\R))\theta_J .
+\]
+Otherwise the tail of the block sum would be bounded by a constant times $\sum_J\sqrt{J\theta_J}$. The part outside $E_*$ costs at most $\lambda(\R)\theta_J$. On $E_*$ restore $\widehat F$ from Section 3 at $O(J^{-1})$ cost in the square root, which is $o(\sqrt{\theta_J})$.
+
+For a fixed $k$ and any vector $Y$, the spatial approximation of \cite[Secs.~4--5]{v43} gives
+\begin{equation}\label{point}
+ \int_E\left\|\int g_T(v)\e^{\ii\nu v}
+              S_\nu(\tau_v B_{k,N}^{\rm all})Y\dd v\right\|_2^2
+                 \dd\lambda(\nu)
+      \le C\big(\kk(T;E)+D^{-\delta}\big)\HS Y^2 .
+\end{equation}
+We recall the uniformity needed here. On a unit $Y$, sample both multiplication orientations of the rotated mean on the finite time mesh of that proof. Their pairwise commutators have norm at most $\pp(JT)/d$ by locality and the maximum weight. The sequential Gaussian measurement there approximates the squared norm by the posterior squared expectation with error $O(D^{-\delta})$ uniformly in frequency, since the absolute coefficients of \eqref{sign} sum to one. Tiling the prefix into intervals of length $\lfloor D^{1/4}\rfloor$ gives two spatially invariant states on each posterior, common to all frequencies. The posterior signed square is at most twice the sum of their separate squared responses, up to a further $O(D^{-\delta})$. This works for nonsymmetric $E$ and without averaging the grid. Apply \eqref{point} to $Y=A_k V_s$ and sum by \eqref{array}. This proves \eqref{massboth}. Compactness and continuity give a maximizer. The final assertion follows from $|a_T|\le1$ and finiteness of $\lambda$.
+\end{proof}
+
+In particular it suffices to prove $\kk(T;E_*)\le C\theta_J$ uniformly in the physical data for all sufficiently large $J$. The proof just given works with any fixed constant in the integrated bound, so even this big-$O$ estimate suffices. Only frequencies which can support the repeated observations on a common physical orbit have to be considered.
+\sect{9. Two remaining spectral alternatives}
+The set in \eqref{active} can be enlarged using just the ordered return calculation. Use no spatial removals and partition the tested time as in Section 3. Let $E_{\rm ret}\subset E_J$ consist of frequencies at which at least one whole interval has
+\begin{equation}\label{retset}
+ \max_{p\le m\le C p/\theta_J}|\Rea\,\mathcal R_m|^{1/(m+1)}
+                   \ge c\theta_J .
+\end{equation}
+Choose the constants as in Theorem~\ref{main} for the threshold in \eqref{active}. Put $E_{\rm ret}=\varnothing$ if no whole interval exists. By Sections 3--7, $E_*\subset E_{\rm ret}$ for sufficiently large $J$. The latter uses only long, spatially restricted returns. It is Borel since there are finitely many integrals of bounded Borel functions. In particular a uniform bound $C\theta_J$ on $\kk(T;E_{\rm ret})$ would suffice.
+
+\paragraph{Finite-time two-spectrum test.}
+For $R_0>0$ put
+\[
+ \dd\sigma_{R_0,\rho}(\xi)=
+ \left|\int\sqrt{g_{R_0}(s)}\rho(\tau_s Z_0)\e^{-\ii s\xi}\dd s\right|^2
+                  \frac{\dd\xi}{2\pi}.
+\]
+By \cite[Eq.~(35)]{v43}, for the \emph{same} frequency set $E$ on both sides,
+\begin{equation}\label{double}
+ \kk(2R_0/\sqrt3;E)
+ \le\sqrt{3/2}\max_\rho
+     \int_E\int\e^{-R_0^2(\nu+\xi)^2}
+          \dd\sigma_{R_0,\rho}(\xi)\dd\lambda(\nu)
+ \le\kk(\sqrt{2/3}\,R_0;E).
+\end{equation}
+Indeed that proof uses Gaussian convolution only in time and integrates the pointwise comparisons in $\nu$. Take $E=E_{\rm ret}$ and $R_0=\sqrt3 T/2$. A bound by $C\theta_J$ on the middle expression at these radii is sufficient. An absence of common atoms gives no quantitative control of this expression at moving frequencies.
+
+\paragraph{Weak fields and the central bin.}
+If $0<h<J_0$, the ordered state of \cite[Thm.~9]{v43} gives, for every $E\subset[-b_0/T,b_0/T]$ with $b_0$ fixed,
+\begin{equation}\label{zero}
+ (1-h^2/J_0^2)\e^{-b_0^2}\lambda(E)\le\kk(T;E)\le\lambda(E).
+\end{equation}
+Thus the central part of the restricted overlap test asks for a bound on the receiver mass at frequencies also passing \eqref{retset}. This is a smaller set than the full central window in \cite[Eq.~(38)]{v43}, allowing equality. The distinction is relevant even for an atom. For instance a zero atom would force a fixed contribution to the older bulk test, whereas it contributes to this restricted test only when the signed difference records the required sequence of returns. We do not assert such an atom exists.
+
+There is also a direct way to preserve the zero-frequency cancellation at finite resolution. In $|\nu|\le b_0/T$ one can redefine \eqref{detector} with $f_J$ applied solely to $(\mm_L-\mm_R)/2$, retaining the phase $\e^{\ii\nu v}$. Compare both definitions to the same unthresholded signed map. Their difference is bounded by $2/J+C_{\beta,b_0}/T$ before multiplication by $A_k$. All truncation estimates in Section 3 therefore survive, and the same support argument gives \eqref{one}--\eqref{outside}. For this version each time integrand vanishes whenever the rotated branch $\tau_{-v}A_kY$ commutes with the unrotated spin sum. No continuity of a sharp spectral projection in $\nu$ is needed.
+\sect{10. A test without products of many observations}
+The same argument implies an obstruction stated in terms of real nonnegative functions on the actual orbit. On an observation interval use any of the permitted removals and put $a=\av_s\sum_k\HS{F_k(s)V_s}^2$. Partition physical positions into consecutive cells $B$ of length $\lceil J^\eta L\rceil$. Define
+\[
+      m_B(s)=\sum_{a_k\in B}\HS{F_k(s)V_s}^2,\qquad
+      r_B=\frac{(\av_s\sqrt{m_B(s)})^2}{\av_s m_B(s)} .
+\]
+Set $r_B=0$ if the denominator vanishes. The number $r_B\in[0,1]$ is at most the fraction of the interval on which the cell has nonzero activity. It can be small even without exact zeros.
+
+\begin{proposition}\label{residence}
+On every interval provided by Theorem~\ref{main},
+\begin{equation}\label{res}
+              \sum_B(\av_s m_B(s))r_B\ge c a^2 .
+\end{equation}
+Cells with $r_B\ge c'a$ account for at least $c'a^2$ of the average activity. There must be at least $\exp(c'' d/J^2)$ such cells.
+\end{proposition}
+\begin{proof}
+In Section 7, without using powers, we have
+\[
+  a^2\le 2\Rea\langle h_0,\WW h_0\rangle
+                       +2\|\WW-\VV\|a .
+\]
+The last term is $o(a^2)$ by \eqref{pert}. A pair of cells linked by $\WW$ must coincide or be adjacent, and each corresponding block at fixed times has norm at most $C$ by Theorem~\ref{cone} and \eqref{array}. Bound the pairing by the sum over ordered neighboring cell pairs of
+$C(\av_s\sqrt{m_B(s)})(\av_u\sqrt{m_{B'}(u)})$, enlarging the time integral to the full square. Each cell occurs a bounded number of times. This proves \eqref{res}. The cells below threshold contribute at most $c'a^2$. Each remaining cell contributes at most $C(1+J^\eta L/d)\exp(-c d/J^2)$ by \eqref{rare}. As $a\ge c\theta_J$, the count follows.
+\end{proof}
+
+Thus a description in which the response is carried by many cells, each active only for a very short fraction of the time, has a quantitative test. The bound uses normalized temporal persistence in a cell, in addition to the small probability of that cell at a single time. It allows cells with roughly constant tiny responses. Those are an important remaining case.
+\sect{11. Returns on the full propagation interval}
+The preceding argument allowed a fixed logarithmic power in the observation time. On the same data one can instead force a sequence of observations extending over a substantial part of the original time interval, with a small fraction of unrestricted long gaps.
+
+\begin{theorem}\label{global}
+Use the data in \eqref{single} with the deletion allowance of Theorem~\ref{main}. Fix any integer $B\ge1$ and define
+\[
+  p_*=\left\lfloor\frac{t}{dJ^{10}}\right\rfloor,\quad
+  u_0=\delta_0\theta_J dJ^{10},\qquad u_1=dJ^{10+B},
+\]
+where $\delta_0>0$ is a sufficiently small fixed constant. Define $\mathcal R_m^{\rm full}$ by \eqref{path} on $[0,t]$. Require every gap $u$ to be at least $u_0$. Require $|a'-a|\le J^\eta u$ when $u\le u_1$, and allow every displacement when $u>u_1$. For all sufficiently large selected scales some $p_*\le m\le C p_*/\theta_J$ satisfies
+\begin{equation}\label{globalreturn}
+          |\Rea\,\mathcal R_m^{\rm full}|^{1/(m+1)}
+                             \ge c\theta_J .
+\end{equation}
+Every contributing sequence spans at least $\delta_0\theta_J t/2$. At most a fraction $2J^{-B}$ of its steps have unrestricted displacement. Moreover $p_*\ge\exp(c' d/J^2)$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{length} gives the last assertion after reducing $c'$. Apply the construction of Section 7 on the full interval, with its normalized measure. The initial mass $a$ is at least $c_1\theta_J$ by \eqref{single} and \eqref{rare}. For all large $J$, $u_0\ge dJ^6$. Theorem~\ref{cone} with the fixed power $B$ in place of $P$ therefore applies from $u_0$ to $u_1$. The kernel at greater lags is left intact and has bounded operator norm by \eqref{array}. The new time Schur estimate is
+\begin{equation}\label{globalpert}
+   \|\WW-\VV\|
+    \le C u_0/t + C(u_1/t)\e^{-c\sqrt d}
+    \le \frac{C}{p_*}
+            \left(\delta_0\theta_J+J^B\e^{-c\sqrt d}\right).
+\end{equation}
+Choosing $\delta_0$ small enough gives \eqref{smallpert} with $p=p_*$. It is essential to keep $u_1/t$ in the second term since $t$ has no upper bound in terms of $d$. Lemma~\ref{causal} proves \eqref{globalreturn}. There are at most $t/u_1$ unrestricted gaps since their lengths add to at most $t$. The total span is at least $p_*u_0$, which gives the other claims.
+\end{proof}
+
+The fraction bound counts \emph{steps}. The unrestricted gaps may still carry much of the elapsed time or distance. In particular the theorem gives no bound on the total distance traveled. The lower bound in \eqref{globalreturn} is also normalized by the order. Its unnormalized counterpart may be extremely small.
+
+For the spectral test one may intersect $E_{\rm ret}$ with the frequencies passing \eqref{globalreturn} on the full interval, using the threshold in \eqref{active} and no deletions. The resulting set still contains $E_*$. This imposes both tests at one frequency, one grid and one physical preparation, without identifying a local path with part of any selected full-interval path.
+\sect{12. Exact marginals on the whole time interval}
+
+Here is a different way to use the spatial estimate. We retain the full weight of the single observations. The price for doing so is that we lose the complex amplitudes linking them. The argument also gives a speed restriction at \emph{every} separation.
+
+Keep the horizon $L=dJ^{P+10}$ from Theorem~\ref{main}. Set the time spacing to $h_0=dJ^6$ and define
+\[
+ M_n=1+\log(1+\log(\e+n)),\qquad
+ v_0=J^\eta,\qquad v_1=C_*(M_n+v_0).
+\]
+The field $h$ is unrelated to $h_0$. Take any finite set of times $s$ in a translate of $h_0\mathbb Z$. A point is a pair $(s,k)$, with weight
+\[
+                  w(s,k)=\HS{\FF_k U_s V}^2 .
+\]
+A chain is a subsequence in increasing time, with at most one position per time, such that any pair of its points with time separation $u>0$ satisfies
+\begin{equation}\label{link}
+ |a_k-a_{k'}|\le
+ \begin{cases}v_0 u& u\le L,\\ v_1 u& u>L.\end{cases}
+\end{equation}
+This defines a partial order since the speed is nondecreasing with separation. A set with no two comparable points is called an antichain.
+
+\begin{theorem}\label{chains}
+For sufficiently large $C_*$ and $J$ there are nonnegative numbers $b_\pi$ on chains such that
+\begin{equation}\label{exact}
+      \sum_{\pi\ni(s,k)} b_\pi=w(s,k),\qquad
+      \sum_\pi b_\pi\le C .
+\end{equation}
+The constant is independent of the time list, the volume and the physical input in \eqref{orbit}. The result holds for any unit input with uniformly bounded global thermal norm, and for arbitrary point deletions. On a time interval of length $L$ it holds for \emph{every} unit input.
+\end{theorem}
+
+The short-time part uses Theorem~\ref{cone}. The long-time part needs an estimate on a graph of different observation times at different cuts. We prove that estimate next, then combine the two. No failure hypothesis is needed for this theorem.
+
+\paragraph{The local argument.}
+On any antichain of time diameter at most $L$,
+\begin{equation}\label{localanti}
+               \sum_{(s,k)}\HS{\FF_k U_s Y}^2\le C\HS Y^2 .
+\end{equation}
+Indeed form the analysis map with these rows. In its product with its adjoint the diagonal time blocks have norm at most $C$ by \eqref{array}. Each off-diagonal time block is a compression of $K_{\rm out}$, since all the corresponding pairs violate the short-time bound. There are at most $1+L/h_0$ blocks per row. Theorem~\ref{cone} and Schur's estimate prove \eqref{localanti}. This argument by itself would permit arbitrary changes of position after time $L$.
+
+\sect{13. A current estimate with a different time at every cut}
+
+Relabel the tested cuts $1,\ldots,n$, extending by $0$ to the left and $1$ to the right for $P_i$. Denote the generator of $U_s$ by $\mathcal L$ and set
+\[
+ I_i=[\mathcal L,P_i],\qquad
+ D_{i,g}=P_{i+g}-P_{i-g},\qquad C_{i,g}=1-D_{i,g}.
+\]
+Thus $I_i$ is self-adjoint and is the derivative observable for $Q_i$. Let $\gamma$ range over real functions on the integers with Lipschitz constant at most $\kappa$. Put $Y_i=U_{\gamma_i}V$ and use a fixed lower radius $g_0$, chosen sufficiently large. Define
+\[
+ A=\sup_\gamma\sum_i|\langle Y_i,I_iY_i\rangle|,\qquad
+ B=\sup_{\gamma,\,g\ge g_0}\frac1g\sum_{i\in\mathbb Z}\HS{D_{i,g}Y_i}^2 .
+\]
+Radii are integers. Both suprema are finite for each $n$. The sum for $B$ has at most $n+2g$ nonzero terms.
+
+\begin{lemma}\label{graph}
+If $\kappa\le c/M_n$, then $B\le C$ and $A\le C M_n$. Moreover for disjoint subsets $S_b$ of physical cuts and arbitrary $|\alpha_i|\le1$,
+\begin{equation}\label{dual}
+ \left(\sum_b\left\|\sum_{i\in S_b}\alpha_i I_iY_i\right\|_2^2\right)^{1/2}
+                       \le C M_n .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give details of the summation since the projections are not nested. The following elementary expansion will be used several times. At a fixed center suppress $i$, double radii from $g$ up to the first $r$ for which $D_r=1$ and put
+\[
+             T_r=C_g C_{2g}\cdots C_{r/2},\qquad T_g=1 .
+\]
+The empty product convention gives $1=\sum_r T_r D_r$. For $s\le r/2$,
+\[
+                    \|(C_s-1)C_r\|\le C r^{-3/2}
+\]
+by the static estimate of \cite[Sec.~2]{v41} at the separated endpoints, writing $C_r=P_{i-r}+Q_{i+r}$. Telescoping in product order gives
+\begin{equation}\label{products}
+ T_{2r}=C_r+\sum_{s<r} T_s(C_s-1)C_r .
+\end{equation}
+In particular $\|T_r\|\le C$ by induction, since $(1+\log(r/g))r^{-3/2}$ is uniformly small when $g_0$ is large. More generally if $\|E\|\le K g^{-p}$ and $\|E C_r\|\le K r^{-p}$ for $r\ge g$, $p=1$ or $3/2$, then $\|E T_r\|\le C K r^{-p}$. Indeed multiply \eqref{products} on the left by $E$ and use $\sum_{s\ge g}s^{-p}\le C_p g^{-p}$ on dyadic radii to absorb the inductive constant. A fixed change of scale in the hypotheses just changes $K$. The same argument works for $E^*$. This expansion avoids treating the differences $D_r$ as projections.
+
+First we show $B\le C(1+\kappa A)$. In
+\[
+        D_{i,g}^2=D_{i,g}+E_i+E_i^*,\qquad
+                      E_i=P_{i-g}Q_{i+g},
+\]
+the signed term sums to at most $2g+2g\kappa A$. To see this, shift the two indices to a common cut $j$. The boundary gives $2g$ from the formal identity projections. The two times $\gamma_{j-g},\gamma_{j+g}$ differ from $\gamma_j$ by at most $g\kappa$ each. Integrate the current between these times, majorizing by its absolute value on $\gamma_j+u$, $|u|\le g\kappa$, and sum first over $j$.
+
+Both $E_i$ and its adjoint satisfy the expansion hypotheses with $p=3/2$. For $r\ge2g$ this follows by expanding $C_r$ and commuting no projections, using the separated pairs to bound each term. For instance $Q_{i+g}Q_{i+r}=Q_{i+r}-P_{i+g}Q_{i+r}$. At radius $g$ use $\|E_i\|\le Cg^{-3/2}$. Expand both sides of the pairing with $E_i$ starting at $g$. Its block between $D_{i,r}Y_i$ and $D_{i,s}Y_i$ costs $C\max(r,s)^{-3/2}$ by \eqref{products}. Cauchy--Schwarz over centers gives a total error bounded by
+\[
+       C B\sum_{r,s\ge g}\sqrt{rs}\,\max(r,s)^{-3/2}
+                  \le C B g^{-1/2}
+\]
+with both sums dyadic. Divide by $g$ and choose $g_0$ to absorb this error. At $\kappa=0$ this proof gives the fixed-time bound for \emph{arbitrary} Hilbert inputs, by homogeneity, without a thermal assumption.
+
+We now use the current estimates of \cite[Secs.~2--4]{v7}. The operators $I_i$ and $P_i$ are bounded in Hilbert and global thermal norms. For $R\ge1$ and $b\ge1$,
+\begin{align*}
+ \HS{Q_{i+R} I_i Z}+\HS{I_i P_{i-R}Z}
+   &\le C R^{-1}\HS Z,\\
+ \HS{Q_{i+R} I_i Z}+\HS{I_i P_{i-R}Z}
+   &\le C\sqrt b\,R^{-3/2}\HS Z+C\e^{-b}\NN(Z).
+\end{align*}
+For the Hilbert bound take adjoints where necessary. Equation \eqref{products} with $E=I_i$ therefore gives $\|I_iT_r\|\le C/r$ for radii starting at $g_0$. It also gives $\|I_i(T_{2r}-C_r)\|\le C r^{-3/2}$ by summing $C/s$ over dyadic $s$. For the thermal bound keep the leading $C_r$ on its original side. In a pairing $\langle X,I_i C_r Z\rangle$ use $I_i P_{i-r}$ on $Z$ and $Q_{i+r} I_i$ on $X$. This uses no thermal estimate on an adjoint obtained by duality.
+
+For $A$ use $Z_i=Y_i$ as the tests. For \eqref{dual} take $Z_i=Z_b$ on $S_b$, zero elsewhere, with $\sum_b\HS{Z_b}^2\le1$ and $\NN(Z_b)\le C n^{20}$. In these two cases respectively
+\[
+ \left(\sum_{i=1}^n\HS{D_{i,r}Z_i}^2\right)^{1/2}
+                       \le\sqrt{r B}\quad\text{or}\quad C\sqrt r ,
+\]
+the latter by the fixed-time bound applied separately to each $Z_b$. Expand the pairings of $Z_i,I_iY_i$ on both sides starting at $g_0$. With $R=\max(r,s)$ the block estimate on the two window vectors is
+\[
+         C\min(R^{-1},\sqrt b\,R^{-3/2})
+\]
+times their norms, up to $O(\e^{-b} n^C)$ per term. Indeed apply the preceding leading-term comparison to the larger radius, leaving the other product bounded. The thermal norms of all products are at most polynomial in $n$ since they have $O(1+\log n)$ factors. Take $b=C_0'\log(\e+n)$ large enough that the total additive error is at most $n^{-10}$. At a fixed larger radius the sum of $\sqrt{rs}$ over smaller radii is $O(R)$. Summing $\min(1,\sqrt{b/R})$ over dyadic $R$ now costs $O(M_n)$.
+
+Consequently $A\le C M_n B+C$, and the mixed pairing costs at most $C M_n\sqrt B+C$. Combining with $B\le C(1+\kappa A)$ gives both bounds for small enough $\kappa M_n$. Finally choose $Z_b$ equal to the corresponding sum in \eqref{dual} divided by the left side there, if that side exceeds one. Its thermal norm is at most $C n$ by the current bound in that norm. This proves \eqref{dual}.
+\end{proof}
+
+\sect{14. From the graph estimate to the chain weights}
+
+\begin{proof}[Proof of Theorem~\ref{chains}]
+It suffices to bound the sum of the weights on any antichain by $C$. We justify the finite combinatorial step below. At most one point of the antichain occurs at any given position. Thus the group with formal lower endpoint costs at most one and can be omitted. Put $G=\lfloor v_1 L\rfloor$ and divide positions into integer blocks $B_b=[bG,(b+1)G)$ in the relabeled coordinates.
+
+In one occupied block the observation times have diameter at most $L$. Otherwise the separation would force comparability by \eqref{link}. Take the earliest such time $s_b$. Treat block indices in each residue class modulo 32 separately. There exists a graph $\gamma$ equal to $s_b$ on each block of the class enlarged by $4G$ at both ends, with Lipschitz constant at most $4/v_1$. Indeed two representative times differ by at most
+\[
+          L+(|b-b'|+1)G/v_1
+\]
+and the enlarged blocks have gap at least $(|b-b'|-9)G$. Interpolate linearly across gaps. The constant $C_*$ ensures that Lemma~\ref{graph} applies. In this proof sums over blocks are restricted to the occupied blocks of this class.
+
+Use the averaged window
+\[
+                W_b=G^{-1}\sum_{i\in B_b}D_{i,3G}.
+\]
+The graph bound on $B$ and Jensen give $\sum_b\HS{W_b U_{s_b}V}^2\le C$. By \eqref{dual} applied on $\gamma+u$ to the two shifted boundary intervals separately, for every real $u$,
+\begin{equation}\label{commuteblock}
+     \left(\sum_b\HS{[\mathcal L,W_b] U_{s_b+u} V}^2\right)^{1/2}
+                       \le C M_n/G .
+\end{equation}
+Only physical indices contribute to the current.
+
+At a point $(s,k)$ of this block use $s=s_b+\tau$, $0\le\tau\le L$. In $\FF_k W_b U_s V$ commute $W_b$ back to $s_b$. The initial terms $\FF_k U_\tau W_b U_{s_b}V$ have total squared norm at most $C$ by \eqref{localanti} separately in each block. The integral terms, up to sign, have integrands
+\[
+      \one_{u\le\tau}\FF_k U_{\tau-u}
+                    [\mathcal L,W_b] U_{s_b+u}V,\qquad 0\le u\le L .
+\]
+At each $u$ apply \eqref{localanti} to the remaining points in each block, with all times shifted equally there. Minkowski's inequality and \eqref{commuteblock} bound the root sum of squares of the integrals by $C L M_n/G\le C$. This step uses a common input for the whole block at each $u$.
+
+It remains to bound the error from inserting $W_b$. Write $i=a_k$ and $E_i=\FF_k(1-W_b)$ on the antichain. Uniformly,
+\[
+      \|E_i\|\le C G^{-3/2},\qquad
+      \|E_i C_{i,r}\|\le C r^{-3/2}\quad (r\ge G).
+\]
+Indeed every left boundary of $W_b$ is at least $2G-d$ left of $l_k$, and the right boundary is at least $2G$ right of $a_k$. Use $Q_{l_k}P_{a_k}=Q_{l_k}-Q_{l_k}Q_{a_k}$ on an earlier prefix and $P_{a_k}Q_j$ on a later complement. For $r\ge 8G$ use also $\|W_b C_{i,r}\|\le C r^{-3/2}$ from the same static estimate. The intervening radii use the first bound.
+
+Fix one possible offset $\tau$. Expand the inputs with \eqref{products} starting at $G$. At each radius $r$ the pointwise cost on the window vector is $C r^{-3/2}$, while the root sum of window squares on $\gamma+\tau$ is at most $C\sqrt r$. All centers are distinct. Summing this geometric series bounds the root error by $C/G$ per offset. There are at most $1+L/h_0$ offsets since the times lie on a common grid. The total squared error is $O((1+L/h_0)/G^2)$. Adding the 32 classes proves the antichain bound.
+
+\paragraph{Finite decomposition.}
+For integer weights replace each point by that many incomparable copies with all the original strict relations. In a bipartite graph with a left and a right copy of every vertex, draw an edge from $x$ to $y$ for $x<y$. A maximum matching of size $m$ joins the $N$ vertices into $N-m$ disjoint chains. To see why this suffices, start at unmatched left vertices and traverse unmatched edges to the right and matched edges back. Let $S,T$ be the reached vertices on the two sides. Every reached right vertex is matched, since otherwise one could augment the matching. Hence $|S|-|T|=N-m$. Every neighbor of $S$ is in $T$, including a matched neighbor by the way $S$ was reached. Thus $S\setminus T$ on the original labels is an antichain of size at least $N-m$. Its size is at most the maximum original antichain weight. Project the chains back. Divide by a common denominator for rational weights, then approximate real weights from below. Compactness in the finitely many chain variables proves \eqref{exact}.
+\end{proof}
+
+\paragraph{How much weight is on long chains?}
+Suppose \eqref{single} holds, with any of the allowed removals in Theorem~\ref{main}. Average the sampling offset over $[0,h_0)$, keeping every sample in $[0,t]$. Some offset has total weight at least $c\theta_J t/h_0$. With $N$ the number of its sampled times, the chains of fewer than $\delta\theta_J N$ visits contribute at most $C\delta\theta_J N$ by \eqref{exact}. Choosing $\delta>0$ small, we obtain
+\begin{equation}\label{dense}
+       \sum_{|\pi|\ge\delta\theta_J N} b_\pi |\pi|
+                          \ge c'\theta_J N .
+\end{equation}
+Their total chain weight is at least $c'\theta_J$. They span at least $c''\theta_J t$ in time for all large selected scales. Each single chain has weight at most $C\exp(-c d/J^2)$ by \eqref{rare} at any of its points. Thus exponentially many chains are needed. This count does not require the chains to be disjoint.
+
+The same sampling argument on an interval of length $L$ obeying \eqref{mass} gives the corresponding conclusion entirely at speed $v_0$. In either version, a set of points meeting every chain in at most $q$ visits has total weight at most $Cq$, directly by \eqref{exact}. For example, inside a time interval of length $L$ a strip $|a_k-vs-a|\le R'$ with $|v|>v_0$ has weight at most
+\[
+                  C\left(1+\frac{2R'}{h_0(|v|-v_0)}\right).
+\]
+The same statement holds on the entire time list with $v_1$ in place of $v_0$. It follows by comparing the first and last visits. The strip intercept and the sampling offset are arbitrary. Integrating over the offset gives an occupation bound in continuous time.
+
+The lower bound \eqref{dense} retains a fraction of the one-time activity without taking a high power. The representation preserves one-time marginals only. Its chains need not have nonzero quantum amplitudes in \eqref{path}, and the theorem gives no bound on how long the activity can stay near one position. The speed $v_1$ depends on the length of the tested list.
+
+\sect{15. Finite checks and scope}
+The eleven tables in the accompanying folder contain 1082 cases. On four and five spins we solve the Gibbs transport differential equation and orthogonalize its range. We check the adjoint of the clipped Gaussian observation, its prefix range after taking the adjoint and a two-time return identity starting from a single-site Pauli times the actual Gibbs square root. The time integrals in the small-chain detector tests use a finite cutoff and two quadrature orders. They use small numerical thresholds and do not sample the asymptotic regime.
+
+Separate matrix tests compare direct path enumeration with the causal operator power. For example, for seed 7 in the ordered product test, order 3 has real part $-0.04095$ after ordering and imposing the step restrictions. The unrestricted fourth moment of the average positive observation is $5.70069$. These quantities have different domains of integration. The example checks that replacing one by the other can even change the sign. The maximum absolute path-enumeration error in the table is below $7\,10^{-16}$. Further checks cover the circle inequality, scalar time simplices, spatial shells, time exclusions, the frequency restriction in \eqref{double} and the scalar counting and error budget in \eqref{globalpert} using a prescribed small tail.
+
+For 96 small-chain examples we took twelve points each. We enumerated every nonempty subset, found the maximum antichain weight and independently solved the linear program for the minimum mass of chains having the specified marginals. The largest absolute discrepancy of the two optima was below $4\,10^{-16}$. In 72 tests with synthetic noncommuting projections we checked the shifted-time telescoping identity, the signed defect of the squared window and the ordered expansion in \eqref{products}. These finite tests do not bound the constants in Lemma~\ref{graph}.
+
+The shared Lean supplement adds 17 elementary statements on truncation, returns and counting. The analytic bounds are not formalized. In particular independent review should examine the moving thermal estimate used in \eqref{budget}, the passage from the old branch test to \eqref{raw}, the uniform shell estimate \eqref{shell}, the real coefficient extraction in Lemma~\ref{causal} and the summation on tilted time graphs in Lemma~\ref{graph}.
+
+\paragraph{Unresolved step.}
+The bound \eqref{outside} suppresses fast transfers of the retained response over the specified lags. A large return may still come from histories that remain in a small region. Bounding their coherent contribution on the physical orbit, or proving that the receiver spectrum gives them sufficiently little mass, remains open. The bounds do not eliminate the double logarithm in \cite{v36}. The registered problem also allows general interactions and $2<\alpha<5/2$.
+
+\smallskip\noindent
+Zongzheng Zhang is the sole listed human contributor. OpenAI Codex assisted with analysis, drafting, formalization and numerical verification.
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{v4} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/e168ad7c59521595060740281bce2ea9d5ecb49c/research/v4/output/thermal-cuts-v4.pdf}{\emph{Thermal light cones from dressed cuts in long-range quantum spin chains}}, research note 4.
+\bibitem{v7} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/b9a67888ccf9be92540968111c7b81c89c834f7c/research/v7/output/pdf/thermal-current-v7.pdf}{\emph{Instantaneous flow across thermal cuts in quantum spin chains}}, research note 7.
+\bibitem{v15} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/34995c8cbf43ea9acb771ccdf990696eb901c502/research/v15/output/pdf/moving-cuts-v15.pdf}{\emph{Optimal growth of thermal moments at a moving cut}}, research note 15.
+\bibitem{v36} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/d8a82aaf9b7b4c922d47b24b62269a221fd4a1aa/research/v36/output/pdf/small-powers-v36.pdf}{\emph{Thermal propagation with arbitrarily small double-logarithmic powers}}, research note 36.
+\bibitem{v41} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/e53d41d38f3c8973a9c09ae84fa113c3077d0226/research/v41/output/pdf/receiver-v41.pdf}{\emph{A square sum for thermal cut currents}}, research note 41.
+\bibitem{v42} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/41065fcff6a6c718fa1cc91e300914bc13ebe66b/research/v42/output/pdf/resonance-v42.pdf}{\emph{Thermal transport and the bulk magnetic spectrum}}, research note 42.
+\bibitem{v43} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/dd4c477d2970e8ecbc5cdba935c4e7bb75bac3ab/research/v43/output/pdf/overlap-v43.pdf}{\emph{A variational test for magnetic spectral overlap}}, research note 43.
+\end{thebibliography}
+\end{document}

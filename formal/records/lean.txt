@@ -1,4 +1,4 @@
-cc2d5de335cb74884a370eb3ba0522257399d70b0f72840570cf378b96e2a811  ShellMotion.lean
+dde581300a774273feabc404345cf3c0ad4b24afa5e2b05a887453cdf9e7aa2e  ShellMotion.lean
 Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 'ThermalCut.split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThermalCut.scalar_step' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1165,3 +1165,20 @@ Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d
 'Overlap43.duplicate_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Overlap43.paired_commutator' depends on axioms: [propext]
 'Overlap43.overlap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Return44.split_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Return44.small_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Return44.small_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Return44.tail_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Return44.left_prefix' does not depend on any axioms
+'Return44.back_return' does not depend on any axioms
+'Return44.backward_square' depends on axioms: [propext]
+'Return44.time_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Return44.positive_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Return44.near_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Return44.positive_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Return44.window_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Return44.rare_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Return44.square_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Return44.time_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Return44.sparse_removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Return44.defective_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
