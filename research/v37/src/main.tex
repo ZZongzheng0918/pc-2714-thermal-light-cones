@@ -1,0 +1,720 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Rare signals on thermal projection histories},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{16pt}\phantomsection\addcontentsline{toc}{section}{#1}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 21 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Rare thermal histories}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000\raggedbottom\linespread{1.12}
+
+\newcommand{\wt}[1]{\langle #1\rangle}
+\newcommand{\h}[1]{\lVert #1\rVert_\rho}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\sg}{\sigma}
+
+\newcommand{\Cs}{\mathcal C}
+\newcommand{\Ls}{\mathcal D}
+\newcommand{\pol}{\mathrm{pol}}
+\newcommand{\plus}{\boldsymbol{+}}
+\newcommand{\minus}{\boldsymbol{-}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Nq}{\mathcal N}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Frob}{\mathrm{HS}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SC}{\mathcal C}
+\newcommand{\Ncal}{\mathcal N}
+\newcommand{\var}{\vartheta}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\cut}{\mathsf{P}}
+\newcommand{\pa}{\mathsf Z}
+\newcommand{\px}{\mathsf X}
+\newcommand{\bR}{\mathcal R}
+\newcommand{\bD}{\mathcal D}
+\newcommand{\xH}{\mathsf H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\hh}[1]{\lvert #1\rvert_2}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ddotX}{\mathcal X''}
+\newcommand{\J}{\mathcal J}
+\newcommand{\bbE}{\mathbb E}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\LL}{\log(\e+r)}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\suf}{\mathcal M}
+\newcommand{\bud}{\mathcal E}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\ecrit}{b_*}
+\newcommand{\Mix}{\mathcal F}
+\newcommand{\avI}{\mathop{\mathrm{av}}}
+
+\newcommand{\de}{d_q}
+\newcommand{\Ralg}{\mathfrak R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Mtil}{\widetilde{\mathcal M}}
+\newcommand{\vk}{\kappa}
+\newcommand{\bc}{b_{\rm c}}
+
+\newcommand{\py}{\mathsf Y}
+\newcommand{\Ent}{\mathsf D}
+\newcommand{\vv}{\mathsf V}
+\newcommand{\qlo}{q_{\rm min}}
+\newcommand{\qhi}{q_{\rm max}}
+\newcommand{\muq}{\mathfrak m}
+\newcommand{\lam}{\lambda}
+
+\newcommand{\Dband}{\mathfrak D}
+\newcommand{\med}{\mathfrak m}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\avg}[1]{\langle #1\rangle}
+
+\newcommand{\zI}{M_I}
+\newcommand{\tc}{t_*}
+\newcommand{\wth}{\Lambda}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\Lop}{\mathsf L}
+\newcommand{\Rop}{\mathsf R}
+\newcommand{\dsp}{\mathop{\rm dist}}
+
+\usepackage{mathrsfs}
+\newcommand{\lc}{\lesssim_{\log}}
+\newcommand{\aG}{\overline G}
+\newcommand{\bE}{\mathcal E}
+\newcommand{\bA}{\mathcal A}
+\newcommand{\bK}{\mathcal K}
+\newcommand{\bY}{\mathcal Y}
+\newcommand{\Vh}{V_{\rm in}}
+\newcommand{\dr}{\partial}
+\newcommand{\pk}{\mathsf p}
+\newcommand{\gs}{\gamma_*}
+\newcommand{\DD}{\mathscr D}
+\newcommand{\Ve}{V_{\rm far}}
+\newcommand{\ut}{\widetilde U}
+\newcommand{\wtH}{\widetilde H}
+\newcommand{\vstar}{\nu_\star}
+\newcommand{\pstar}{\kappa_\star}
+\newcommand{\Er}{\mathcal R}
+\newcommand{\delay}{\mathfrak h}
+\newcommand{\dc}{\mathfrak d}
+\newcommand{\cost}{\mathscr C}
+\newcommand{\rom}{\mathcal U}
+\newcommand{\rz}{\varrho}
+\newcommand{\zzero}{\varepsilon_*}
+\newcommand{\tinyc}{\delta_*}
+\newcommand{\ee}{\mathfrak e}
+
+\newcommand{\bbx}{\mathfrak b}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\sqr}{\mathcal Q}
+
+\newcommand{\bs}{\mathfrak s}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\wtb}{\mathcal W}
+\newcommand{\paul}{\mathsf Z}
+\newcommand{\lgt}{\mathfrak l}
+\newcommand{\Tru}{\mathscr U}
+
+
+
+\begin{document}
+\begin{center}
+{\sffamily\bfseries\color{ink}\Large Rare signals on thermal projection histories}\\[8pt]
+{\sffamily\color{teal}Quadratic projection costs, backward witnesses and separated cuts}\\[10pt]
+Zongzheng Zhang \quad Tsinghua University\\[3pt]
+{\small PC-2714 \enspace$\cdot$\enspace Research note 37 \enspace$\cdot$\enspace Partial analytical result}
+\end{center}
+
+\paragraph{Abstract.}
+A single-site input has a bounded global Gibbs norm at every true rotation time. A selected history can lose this control after normalization. We estimate the cost of the selections \emph{before} normalization. At thermal power $p$ every orthogonal dressed projection or complement costs at most $\exp(Cp^2)$. This gives a concentration bound for every history, without a restriction on elapsed time. A detector of Gibbs probability $\exp(-D)$ has unnormalized amplitude at most
+\[
+          C\exp\left[-c\min\{D,D^2/(1+m)\}\right]
+\]
+after $m$ selections. In a binary tree we replace the count of outcomes by the way the selected mass divides between children. For a common schedule we also control coherent sums at fixed deviation count and the trace norm of their amplitude matrices.
+
+At the inverse five-halves power we also use the geometry of the actual cuts. For paths with bounded multiplicity at each dyadic height, only the number of insufficiently separated steps need enter the displayed bound. We obtain this result by cancelling consecutive projections in opposite orders for the two outcomes. The proof uses the analytical crossing estimate in \cite{v36}.
+
+We revisit the common backward direction in \cite[Eqs.~(35)--(38)]{v36}. At a global cut the overlap formula now holds at \emph{every} time with an explicit error. A separate construction shows that the quadratic depth scale is sharp for general orthogonal tests obeying the same single-test thermal bounds. Its tests are artificial. This leaves a specific geometric question about the actual dressed projections.
+
+\paragraph{Status.}
+These results exclude a class of rare histories. A positive power of the double logarithm is still needed in the known separation bound used here. We do not prove a linear cone for the unrestricted chain at $\alpha=5/2$ or for $2<\alpha<5/2$. This note needs independent mathematical review.
+
+\smallskip\noindent
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/935}{Original submission}\qquad
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2064}{Registered scope}
+\newpage
+\sect{1. What the single-site input supplies}
+
+On a finite chain with bounded site dimension let $H$ be a Hermitian sum of bounded one-site terms and two-site terms of norm at most $J|x-y|^{-\alpha}$, with $\alpha>2$. Take fixed $\beta>0$ and set
+\[
+ \Gamma=\e^{-\beta H}/\tr\e^{-\beta H},\qquad
+ \Omega=\Gamma^{1/2},\qquad U(t)Z=\e^{\ii tH}Z\e^{-\ii tH}.
+\]
+Throughout we use ordinary Schatten norms and the Hilbert--Schmidt inner product, linear in the second argument. Define, for $|p|<1/2$,
+\begin{equation}\label{norm}
+       k_p=(1/2-p)^{-1},\qquad N_p(Z)=\|\Gamma^{-p}Z\|_{k_p}.
+\end{equation}
+The dual norm is $N_{-p}$. The norms increase with $p$ by H\"older. Rotations of either sign are exact isometries for every $p$. We also use the other orientation, applying the statements to $Z^*$. The same constants work there.
+
+A test at $x$ is the orthogonal Hilbert projection $P_x$ onto the range of
+\[
+ Y\longmapsto S_x(Y\otimes\gamma_{>x}^{1/2})S_x^*
+\]
+or its complement $Q_x=1-P_x$. Here $\gamma_{>x}$ is the isolated suffix Gibbs density and $S_x$ is the cut transport defined by the differential equation in \cite[Sec.~2]{v14}. In particular both outcomes preserve adjoints. Neither commutation nor exact nesting of these projections will be assumed. We use the following uniform bounds from \cite[Sec.~2]{v14} and \cite[Sec.~7]{v15}, for some $p_0>0$ taken sufficiently small:
+\begin{align}
+ N_p(EZ)&\le C N_p(Z) \quad(E=P_x,Q_x,\ |p|\le p_0),\label{fixed}\\
+ N_p(Z_0)&\le \e^{Cp}\quad(0\le p\le p_0),
+ \qquad Z_0=A\Omega,\quad \|A\|_\infty\le1 .\label{root}
+\end{align}
+In \eqref{root} $A$ is supported on one site. Indeed for $Z_0$ use the uniform short imaginary-time bound on $\Gamma^{-p_0}A\Gamma^{p_0}$ and $\|\Gamma^{1/2-p_0}\|_{k_{p_0}}=1$. The adjoint orientation follows by right multiplication. Interpolate from power zero. Negative powers in \eqref{fixed} follow by Hilbert self-adjointness and duality. Neither estimate uses the number of sites.
+
+For a row detector $0\le F\le1$ supported on a spectral event $E_F$ with $\tr\Gamma E_F\le\e^{-D}$, $D\ge0$, we have
+\begin{equation}\label{event}
+             \HS{F^{1/2}Z}\le\e^{-pD}N_p(Z)
+                \qquad(0<p\le p_0).
+\end{equation}
+Indeed $\|E_F\Gamma^p\|_{1/p}\le(\tr\Gamma E_F)^p$ by scalar Jensen in an eigenbasis of $E_F\Gamma^{2p}E_F$ on its range. Then use H\"older. If the probability is given for the isolated reference on a suffix, use the suffix reshape and the discard comparison of \cite[Sec.~2]{v15}. This costs at most $\exp(Cp)$, since the reshape at zero is an isometry. Thus all upper estimates using \eqref{event} allow an isolated suffix detector as well.
+
+\begin{theorem}\label{main}
+Consider an unnormalized selected history from $Z_0$ with $m$ tests and arbitrary rotations, ending at $Y$. For all sufficiently small $p>0$,
+\begin{align}
+ N_p(Y)&\le \exp(Cp+C m p^2),\label{moment}\\
+ \HS{F^{1/2}Y}&\le C\exp[-c\min\{D,D^2/(1+m)\}].\label{tail}
+\end{align}
+Write $P_{\rm br}=\HS Y^2>0$, $\ell=\log(1/P_{\rm br})$. For $\rho=YY^*/P_{\rm br}$,
+\begin{equation}\label{conditional}
+ D(\rho\Vert\Gamma)\le C(1+\ell+\sqrt{m\ell}).
+\end{equation}
+There is no assumption on the location of the tests or the sign or duration of any rotation. The bound also applies to a path ending at an intermediate time.
+\end{theorem}
+
+The proof occupies Sections 2--3. We give the dyadic strengthening in Section 6. For example, if $D$ is large and one needs a signal of size at least $\e^{-L}$ with $1+L=o(D)$, then \eqref{tail} requires $1+m\gtrsim D^2/(1+L)$. The elementary fixed-power bound alone only requires order $D$ tests.
+
+\sect{2. A quadratic cost for an orthogonal projection}
+
+Here and in Section 4 take any Hilbert orthogonal projection $P$ and $Q=1-P$ satisfying \eqref{fixed}. The reference can be any faithful density. The argument is uniform in rank and in the smallest eigenvalue. We first prove the single-path bound by duality. Section 4 gives a second proof that keeps both outcomes.
+
+For a Hilbert unit matrix $B=U\Sigma V^*$ let
+\[
+ \mathcal S_z(B)=U\Sigma^z V^*,\qquad
+    A_B(z)=\Gamma^z\mathcal S_{1-2z}(B)
+\]
+with zero entries kept zero. This is analytic on a fixed strip about zero. For $w=\Re z$ we have $N_w(A_B(z))=1$. Every $N_p$-unit input has the form $A_B(p)$. Its norming functional in the Hilbert pairing is $A_B(-p)$, as is seen by multiplying the two singular powers. This is the family in \cite[Sec.~3]{v24} in physical coordinates.
+
+\begin{lemma}\label{zero}
+Suppose the analytic matrix function $L$ obeys $N_{\Re z}(L(z))\le C$ on $|\Re z|\le p_0$. If $L$ vanishes at a real $z_0$ with $|z_0|\le p_0/4$, then for $|p|\le p_0/4$,
+\[
+                         N_p(L(p))\le C'|p-z_0|.
+\]
+\end{lemma}
+\begin{proof}
+Pair with $A_C(-\bar z)$ for any Hilbert unit $C$. The scalar is analytic, uniformly bounded by duality, and vanishes at $z_0$. Use Cauchy's bound on its derivative along the real segment. Optimize over $C$ at $p$. The norming property above gives exactly the required dual supremum.
+\end{proof}
+
+For any nonzero output $Y=PZ$, choose $B$ by $Y/N_p(Y)=A_B(p)$ and put
+\[
+ J_p(Y)=A_B(-p),\qquad d_p(P,Y)=N_{-p}(QJ_p(Y)).
+\]
+The second quantity measures the part of the norming functional outside the selected subspace. Since $Q A_B(p)=0$, Lemma~\ref{zero} with $L(z)=Q A_B(z)$, $z_0=p$, evaluated at $-p$, gives
+\begin{equation}\label{defect}
+                       d_p(P,Y)\le Cp .
+\end{equation}
+
+\begin{proposition}\label{quad}
+For $0<p$ sufficiently small, with $k'=k_{-p}$,
+\begin{equation}\label{dual}
+ \log\frac{N_p(PZ)}{N_p(Z)}
+  \le \frac{1}{k'}\log(1+2d_p(P,PZ)^{k'})
+  \le C p^2.
+\end{equation}
+There is also the signed bound
+\begin{equation}\label{signed}
+ \log\frac{N_p(PZ)}{N_p(Z)}
+ \le -\Re\langle QJ_p(PZ),Z\rangle/N_p(Z).
+\end{equation}
+A zero output terminates the estimate.
+\end{proposition}
+\begin{proof}
+Write $J=J_p(PZ)$. We have $N_p(PZ)=\Re\langle PJ,Z\rangle$ and $N_{-p}(J)=1$. Further, $N_{-p}(J+QJ)\ge1$ by testing on the normalized output. For $1<k'\le2$ the Schatten inequality
+\[
+ \|M+N\|_{k'}^{k'}+\|M-N\|_{k'}^{k'}
+           \le 2\|M\|_{k'}^{k'}+2\|N\|_{k'}^{k'}
+\]
+follows by trace concavity on averaging the two squared moduli and subadditivity of $\tr X^{k'/2}$ on positive matrices. For completeness, for $0<a<1$ use the integral representation of $X^a$ by positive multiples of $X(X+s)^{-1}s^{a-1}\dd s$. Concavity follows from convexity of inversion, obtained by the variational formula for its quadratic forms. Subadditivity under the trace follows by splitting the numerator $X+Y$ and separately enlarging the resolvent to $(X+s)^{-1}$ and $(Y+s)^{-1}$.
+
+Apply this to $M=\Gamma^p J$, $N=\Gamma^p QJ$. The other sign gives $PJ$, hence $N_{-p}(PJ)^{k'}\le1+2d_p^{k'}$. Since $2-k'=O(p)$, $p^{k'-2}$ stays bounded. This proves \eqref{dual}. Using $PJ=J-QJ$ directly and $\log u\le u-1$ gives \eqref{signed}.
+\end{proof}
+
+\sect{3. Logarithmic prices on one true path}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Proposition~\ref{quad} to the actual selected outcome at every test. The other outcome also satisfies \eqref{fixed}. Equation \eqref{root} and invariance under rotations prove \eqref{moment}. With \eqref{event} the logarithm of the detected amplitude is bounded by $Cp+Cmp^2-pD$. For $D$ larger than a fixed constant take $p$ a sufficiently small fixed multiple of $\min(1,D/(1+m))$. For bounded $D$ use contraction. This proves \eqref{tail}.
+
+For a unit vector $V$, $p\mapsto\log N_p(V)$ is convex by interpolation. Its right derivative at zero is $D(VV^*\Vert\Gamma)$ by differentiation of the singular power, with the convention $0\log0=0$. One can differentiate on the nonzero spectrum since multiplication by $\Gamma^{-p}$ preserves rank. Thus
+\[
+   pD(\rho\Vert\Gamma)\le\log N_p(Y)+\ell/2 .
+\]
+Use $p$ proportional to $\min(1,\sqrt{\ell/(1+m)})$, or take $p\downarrow0$ for $\ell=0$.
+\end{proof}
+
+\paragraph{A test using actual norming functionals.}
+Write $E_i$ for the selected projection at step $i$, $Z_i$ for the entering matrix and $Y_i=E_i Z_i$. At one fixed power define
+\[
+  d_i=d_p(E_i,Y_i),\qquad
+  u_i=-\Re\langle (1-E_i)J_p(Y_i), Z_i\rangle/N_p(Z_i).
+\]
+Both numbers are evaluated on the actual path. By \eqref{dual}--\eqref{signed}, if $\HS{F^{1/2}Y}\ge\e^{-L}>0$, then
+\begin{equation}\label{necessary}
+ pD-Cp-L
+ \le\sum_i\min\left\{u_i,\frac{\log(1+2d_i^{k'})}{k'}\right\}.
+\end{equation}
+The signed sum can be smaller than the sum of the nonnegative defects. In particular a large signal requires the displayed inequality at \emph{every} admissible power. This criterion also separates projections for which the norming functional stays in the range. They have zero cost in \eqref{dual}.
+
+\paragraph{Deleting selected tests.}
+For an arbitrary subset of tests, keep only those tests and all rotations, obtaining $\widehat Y$. At each omitted step let $\widehat Z_i$ be the incoming matrix on this shortened path. Then
+\begin{equation}\label{skip}
+    \HS{Y-\widehat Y}^2\le
+               \sum_{i\ {\rm omitted}}\HS{(1-E_i)\widehat Z_i}^2 .
+\end{equation}
+Indeed at an omitted test the error is $E_i(Z_i-\widehat Z_i)-(1-E_i)\widehat Z_i$, an orthogonal sum. Other operations contract. Consequently a lower bound $\e^{-L}$ on the original detector amplitude still gives $\e^{-L}/2$ on any shortened path with right side at most $\e^{-2L}/4$. The test count in the necessary condition following Theorem~\ref{main} can use the shortest such path. The comparison inputs in \eqref{skip} must be recomputed after deletions.
+
+\sect{4. A binary tree and a selected set of leaves}
+
+For a nonzero node input $Z$, write $Z/N_p(Z)=A_B(p)$, so $\HS B=1$. Define
+\[
+ a=\HS{PB},\quad b=\HS{QB},\quad
+ x=N_p(PZ)/N_p(Z),\quad y=N_p(QZ)/N_p(Z).
+\]
+The pair $(a,b)$ refers to the Hilbert frame at the chosen power. It generally differs from the two normalized Hilbert lengths on the actual path.
+
+\begin{lemma}\label{pair}
+There is a uniform $h=Cp$ for which
+\begin{equation}\label{pairineq}
+              x\le a+h b+h^2,\qquad y\le b+h a+h^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take any unit witness $C'$ and set
+$f_E(z)=\langle A_{C'}(-\bar z), E A_B(z)\rangle$ for $E=1,P,Q$. Write $d=\HS{B-C'}$, $b'=\HS{QC'}$. The functions are bounded on the strip by \eqref{fixed}, and $|f_1|\le1$. Since $1-\Re f_1(0)=d^2/2$, the Poisson formula for the nonnegative harmonic function $1-\Re f_1$ on a fixed small disc gives
+\[
+            \Re f_1(p)\le\Re f_1(0)+C p d^2.
+\]
+Indeed the ratio of the Poisson kernels at $p$ and zero is between $1-Cp$ and $1+Cp$.
+
+By Lemma~\ref{zero} we have
+\[
+ N_p(QA_B(p)-bA_{QB/b}(p))\le Cp.
+\]
+The term with coefficient zero is interpreted as zero. The corresponding dual statement holds for $QC'$ at $-p$. The two terms with the $Q$ projection can be paired because it is orthogonal. The scalar pairing between the two normalized curves changes by at most $Cp$ by Cauchy's estimate. Consequently
+\[
+           |f_Q(p)-f_Q(0)|\le C[p(b+b')+p^2] .
+\]
+Subtract this pairing from $f_1$. When $a\ge1/2$, put $r=\HS{C'-PB/a}$. Then $b'\le r$, $d\le r+\sqrt2 b$ and $\Re f_P(0)=a-ar^2/2$. Thus
+\[
+ \Re f_P(p)\le a-r^2/4+C[p(b+r)+p^2]\le a+C'(p b+p^2).
+\]
+For $a<1/2$ use $b\ge\sqrt3/2$ and the uniform derivative bound on $f_P$. Optimize over $C'$ and interchange the outcomes to obtain \eqref{pairineq}.
+\end{proof}
+
+Let an arbitrary finite adaptive binary tree start at $Z_0$. Times and tests at a vertex may depend on earlier outcomes. Write $Y_i$ for the leaf vectors and $P_i=\HS{Y_i}^2$. Choose any probability law $\pi$ on nonzero leaves. At each internal vertex $v$ let $\pi_v$ be its descendant mass, with child masses $\pi_{v0},\pi_{v1}$. Define
+\begin{align}
+  M&=\sum_v\pi_v,\qquad
+  G=\sum_v\sqrt{\pi_{v0}\pi_{v1}},\qquad
+  L_\pi=\sum_i\pi_i\log(\pi_i/P_i).\label{treevars}
+\end{align}
+Thus $M$ is the mean number of tests and $G\le M/2$. Zero weights contribute zero. Since $\sum P_i=\HS{Z_0}^2\le1$, $L_\pi\ge0$. Write $(s,t)=(\sqrt{\pi_{v0}/\pi_v},\sqrt{\pi_{v1}/\pi_v})$ at vertices with positive weight. Let $\mathcal H_p=\sum_v\pi_v[(s-a)^2+(t-b)^2]$ using the frames of the node inputs.
+
+\begin{theorem}\label{tree}
+For $h=Cp$ as in Lemma~\ref{pair}, increasing $C$ if needed, put $\rho_i=Y_iY_i^*/P_i$. Then
+\begin{align}
+  p\sum_i\pi_i D(\rho_i\Vert\Gamma)+\mathcal H_p/4
+       &\le Cp+2hG+3h^2M+L_\pi/2 ,\label{treeineq}\\
+  \sum_i\pi_i D(\rho_i\Vert\Gamma)
+       &\le C'(1+G+L_\pi+\sqrt{M L_\pi}).\label{treeentropy}
+\end{align}
+If each leaf has its own detector $F_i$ with thermal event probability at most $\e^{-D}$, let $q_i=\HS{F_i^{1/2}Y_i}^2$, $q=\sum_i q_i>0$ and use $\pi_i=q_i/q$. Then
+\begin{equation}\label{treeevent}
+ pD+\mathcal H_p/4\le Cp+2hG+3h^2M+\tfrac12\log(1/q).
+\end{equation}
+In particular the logarithmic price here involves the combined detected probability. The detectors may depend on the leaf.
+\end{theorem}
+\begin{proof}
+At each vertex, using $\log u\le u-1$ and omitting zero-weight terms, we have
+\begin{align*}
+ s^2\log(x/s)+t^2\log(y/t)
+ &\le sx+ty-1\\
+ &\le 2hst+3h^2-[(s-a)^2+(t-b)^2]/4 .
+\end{align*}
+Indeed $sa+tb-1=-[(s-a)^2+(t-b)^2]/2$. In $h(sb+ta)$ subtract $2hst$ and complete two squares, at cost $h^2+[(s-a)^2+(t-b)^2]/4$. The remaining $(s+t)h^2$ is at most $2h^2$.
+
+Multiply by $\pi_v$ and sum. Invariance under rotations telescopes the left side to
+\begin{equation}\label{tel}
+   \sum_i\pi_i\log\frac{N_p(Y_i)}{\sqrt{\pi_i}}-\log N_p(Z_0).
+\end{equation}
+Using the entropy tangent from Section 3 gives \eqref{treeineq}. Optimize $p$ as there for \eqref{treeentropy}. For the last assertion, \eqref{event} gives $N_p(Y_i)/\sqrt{\pi_i}\ge\e^{pD}\sqrt q$ on supported leaves. Substitute into \eqref{tel}. For isolated suffix detectors adjust the $Cp$ term.
+\end{proof}
+
+For any chosen set of leaves with total squared norm $P>0$, taking $\pi_i=P_i/P$ on that set gives $L_\pi=\log(1/P)$. If almost all detected weight follows one child at each vertex, $G$ can be much smaller than the mean depth. If the split is balanced, $G=M/2$ and a linear charge remains. These estimates concern a tree of squared norms. A coherent sum of unnormalized output vectors would require control of its cross terms.
+
+\sect{5. A backward witness at every time}
+
+We first treat global projections. This removes the spatial eligibility requirement of \cite[Eq.~(30)]{v36} at the cost of allowing support on the full physical chain. A statement on a specified suffix is stronger in its support requirement.
+
+Fix a detector as in \eqref{event} and a unit Hilbert witness $e$. At any intermediate point $i$ before or after a selection, let $B_i$ be the original forward vector and $\mathcal R_i$ its remaining linear operations. Define
+\[
+ W_i=\mathcal R_i^*F^{1/2}e,\qquad
+ A=\langle e,F^{1/2}Y\rangle,\qquad
+ \mathfrak r(D,m)=\min\{D,D^2/(1+m)\}.
+\]
+Here $m_i$ counts tests in the remaining operations, including any selection still to be performed at that time.
+
+\begin{theorem}\label{back}
+At every point $i$ there is a physical row projection $\Pi_i$, chosen using the original continuation, for which
+\begin{align}
+ \tr\Gamma\Pi_i&\le \e^{-D/2}\HS{W_i}^2,\qquad
+ \HS{(1-\Pi_i)W_i}\le\delta_i=C\e^{-c\mathfrak r(D,m_i)},\label{rare}\\
+ |\langle W_i,\Pi_i B_i\rangle-A|&\le \delta_i\HS{B_i}.\label{overlap}
+\end{align}
+Inserting any finite list of these projections in the forward path with all original operations retained gives an output $Y_\Pi$ with
+\begin{equation}\label{many}
+   |\langle e,F^{1/2} Y_\Pi\rangle-A|
+                  \le \left(\sum_{i\ {\rm inserted}}\delta_i^2\right)^{1/2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+On the nonzero column spectrum of $\sigma=W_i^*W_i$ use the entry labels $X_{kj}=\log\sigma_j-\log\Gamma_k$, in the respective eigenbases. The case $W_i=0$ is immediate. Keep $\sigma$ unnormalized. For a smooth $0\le f\le1$ equal to one below zero and zero above one put $L=f(X-D/2)W_i$. As in \cite[Sec.~10]{v36},
+\[
+             N_p(L)\le \exp(Cp+pD/2).
+\]
+Indeed $\HS L\le1$ and the endpoint norm $\|\Gamma^{-1/2}L\|_\infty$ is at most $C\e^{D/4}$ by applying the scalar multiplier $\e^{X/2}f(X-D/2)$ to $W_i\sigma^{-1/2}$. Translation leaves the Fourier $L^1$ norm of the fixed decaying symbol unchanged, apart from the indicated exponential. Each phase is a pair of unitary multipliers. Interpolate from zero to $1/2$.
+
+Equation \eqref{dual} for the continuation now implies
+\[
+ \sum_{X\le D/2}|(W_i)_{kj}|^2
+ \le\langle W_i,L\rangle
+ \le\HS{F^{1/2}\mathcal R_i L}
+ \le\exp(-pD/2+Cp+C m_i p^2).
+\]
+Optimize as for \eqref{tail}. Project onto the span of the columns
+$\mathbf1_{\{\Gamma<\sigma_j\e^{-D/2}\}}(W_i)_{:j}$. In increasing order of $\sigma_j$ the permitted spectral subspaces are nested. Gram--Schmidt adds at most $\sigma_j\e^{-D/2}$ to the Gibbs trace at step $j$. The squared projection error is bounded by the low-label sum. This proves \eqref{rare}. Adjointness proves \eqref{overlap}. The orthogonal error recursion of \eqref{skip} on the two backward paths, one with and one without the added projections, proves \eqref{many}. The errors on the path without insertions are precisely those in \eqref{rare}.
+\end{proof}
+
+\paragraph{Testing the overlap on the true input.}
+Let $m_i^-$ count the preceding tests. For $W_i\ne0$ we have
+\begin{equation}\label{two}
+ |A|\le \delta_i\HS{B_i}
+        +\HS{W_i}^{1+2p}\exp(-pD/2+Cp+C m_i^-p^2).
+\end{equation}
+This follows from \eqref{overlap} and the event estimate at $\Pi_i$, using its actual trace bound and \eqref{moment} on the original prefix. In particular at the initial time the second term has a fixed exponential rate in $D$. No survival ratio appears on the right. On the left a detected fraction $\eta$ on the normalized output still supplies only $|A|\ge\eta\sqrt{P_{\rm br}}$ when $e$ is aligned with that output. This is where a price for rare selection remains.
+
+\sect{6. Removing well-separated tests from the depth cost}
+
+Here take $\alpha=5/2$. Fix $\kappa>0$ and a finite multiplicity bound $B$. Number the tests in chronological order. An edge from $x$ to $y$ carries the true intervening time $t$ after combining uninterrupted rotations. Select any edges as separated, assigning an integer $j\ge1$ to each such edge, with no more than $B$ selected edges at any one $j$. Require
+\begin{equation}\label{separation}
+      |t|\le 2^j,\qquad y-x\ge C_\kappa 2^j
+                                (1+\log(1+j))^\kappa .
+\end{equation}
+The remaining $b$ edges have no restriction. Empty lists and singleton lists have $b=0$. Either global orientation is allowed. This use of separation is the only step requiring the analytical cone estimates of \cite{v36}.
+
+Write $\mathcal N_p(Z)=\max\{N_p(Z),N_p(Z^*)\}$ for the rest of this section.
+
+\begin{theorem}\label{compress}
+For the chronological product $\mathcal T$ including all rotations and chosen outcomes,
+\begin{equation}\label{compressnorm}
+        \mathcal N_{p/2}(\mathcal T Z)
+            \le \exp(Cp+C b p^2)\,\mathcal N_p(Z)
+\end{equation}
+for all sufficiently small $p>0$. Constants can depend on $B,\kappa$. The conclusions \eqref{tail}, \eqref{conditional} hold with $m$ replaced by $b$. A version of Theorem~\ref{back} with the same saving uses two physical projections, one for each orientation, as stated below.
+\end{theorem}
+
+\paragraph{From an empty mark to a loss of $j^{-2}$ in power.}
+For a separated edge put $K_j=Q_y U(t)P_x$. For all large $j$,
+\begin{equation}\label{transfer}
+    \mathcal N_{r-j^{-2}}(K_j Z)\le C\e^{-cj}\mathcal N_r(Z),
+                \qquad j^{-2}\le r\le p_*/2 ,
+\end{equation}
+for a fixed small $p_*>0$.
+
+To justify this input we specify the change of parameters in the empty-mark bound of \cite[Secs.~4--8]{v32} with \cite[Sec.~8]{v36}. Take $T=2^j$, $M_0=j^4$ and use the empty mark alone. Choose $q\ge3$ fixed so $2/(3+q)<\kappa$. The radius divided by $T$ is bounded by
+\[
+ C_q[w+w^{-(1+q)/2}(1+\log M_0)],\qquad
+               w=w_0(1+\log M_0)^{2/(3+q)} .
+\]
+The empty threshold there requires $M_0\ge C(1+j)$. The upper end of the intermediate range is $T'=M_0$ in the height sum. Neither condition fixes $M_0$ to a particular multiple of $j$. The $32^{j+1}$ inheritance factor is unchanged. Thus \eqref{separation} leaves excess at least $c 2^j$, and the empty-mark coefficient is $O_q(2^{-j/2}j^2)$. Explicitly, for some fixed small $p_*>0$ taken at the empty mark, the input is
+\begin{equation}\label{empty}
+ \HS{K_j Z}\le C j^2 2^{-j/2}\HS Z+
+ C 32^{j+1}\e^{-j^4}\max\{N_{p_*}(Z),N_{p_*}(Z^*)\}.
+\end{equation}
+One may take the original fixed power used in that estimate, bounded as in \eqref{fixed}. Reducing a fixed empty-mark power if needed only changes the constant multiplying the threshold in the column tail bound. The two orientations in \eqref{empty} must be handled together.
+
+For a Hilbert unit $Z$ put $\sigma=Z^*Z$ and let $X$ be the labels for $Z$ as in Section 5. For $r_0=j^{-2}$, the positive tail obeys $\mathbb E\e^{2r_0 X}\le N_{r_0}(Z)^2$ with entry probabilities $|Z_{kj}|^2$, by Schatten H\"older. Cut out high labels above $j^3$ as in Section 5, using the same smooth multiplier. This gives a one-sided approximation with Hilbert error at most $\e^{-j} N_{r_0}(Z)$ and row order $Z'Z'^*\le C\e^{j^3}\Gamma$. To apply this one-sided approximation we first split the operator into two triangular parts.
+
+\paragraph{The two orientations.}
+Order a basis of $\Gamma$ by decreasing eigenvalue. Let $T_1$ keep entries $(i,k)$ with $i\ge k$ and $T_2=1-T_1$. Both are orthogonal on Hilbert space. For $0\le u\le p_*\le1/4$,
+\begin{equation}\label{tri}
+   \mathcal N_u(T_1 Z)\le C N_u(Z),\qquad
+   \mathcal N_u(T_2 Z)\le C N_u(Z^*).
+\end{equation}
+Here are elementary details. For $B=T_1 A$, $(BB^*)_{ik}=(BA^*)_{ik}$ when $i\le k$. Hence
+$\|B\|_4^4\le2\HS{BA^*}^2\le2\|B\|_4^2\|A\|_4^2$.
+Interpolate with the Hilbert bound. The strict triangle has the same proof on taking adjoints. These maps commute with diagonal multiplication. On the first triangle, changing from left to right weight multiplies entries by
+$\exp(-u|\log\Gamma_i-\log\Gamma_k|)$.
+This is contractive in every Schatten norm, by the Fourier probability representation using the Cauchy density $u/(\pi(u^2+t^2))$ for $u>0$. This proves \eqref{tri} including ties in the ordering.
+
+Apply \eqref{empty} to $T_1 Z'$ using $\HS{T_1 Z'}\le1$ and \eqref{tri} at $p_*$. The order bound on $Z'$ gives $N_{p_*}(Z')\le\exp(Cj^3)$ by interpolation. The remainder $K_jT_1(Z-Z')$ costs at most $\e^{-j}N_{r_0}(Z)$ by Hilbert contraction. Undoing normalization gives
+\[
+         \HS{K_j T_1 Z}\le C\e^{-cj}N_{r_0}(Z).
+\]
+At $p_*$ the same linear map is bounded from $N_{p_*}$ to either output orientation by \eqref{tri} and \eqref{fixed}. Interpolate the two linear bounds with parameter $\theta=(r-r_0)/(p_*-r_0)\le1/2$. This is ordinary weighted Schatten interpolation, conjugating the map by the affine complex powers on the input and output, with unitary imaginary parts. The right-weighted norm can be written $\|Z\Gamma^{-u}\|_{k_u}$, so all maps being interpolated are complex linear. The output power is $\theta p_*\ge r-r_0$, and a fixed fraction of the exponential gain survives. Apply the right-weighted proof to $K_j T_2$ and add. This proves \eqref{transfer} without an interpolation assumption on an intersection of spaces.
+
+\begin{proof}[Proof of Theorem~\ref{compress}]
+Fix $p$ small. Temporarily declare separated edges of height $j<J=\lceil C_B/p\rceil$ unseparated. There are at most $B J$ such edges. For each remaining separated edge reserve a loss of $j^{-2}$ in the power. Their sum is bounded by $B/(J-1)\le p/2$ for large enough $C_B$. All powers remain in $[p/2,p]$, so \eqref{transfer} is available on every such edge. Unused losses can be taken by monotonicity. Denote the cost on an edge by $\epsilon_i=C\e^{-cj_i}$, increasing $C_B$ so all these numbers are small.
+
+Consider first a consecutive run of positive tests connected by these edges. On an edge $i$ with intervening rotation $U_i$ one has exactly
+\begin{equation}\label{erase}
+ P_{i+1}U_iP_i=U_iP_i-K_i,\qquad
+ Q_{i+1}U_iQ_i=Q_{i+1}U_i-K_i,\qquad
+ K_i=Q_{i+1}U_iP_i .
+\end{equation}
+Here the subscripts number the tests. For positive tests remove the \emph{last} test, for complements remove the \emph{first}. Each run then has norm between its assigned powers at most
+\[
+             \exp(Cp^2)\prod_{i\ {\rm internal}}(1+\epsilon_i).
+\]
+Indeed the one-test case is \eqref{dual}. In the first identity the retained term is the shorter run followed by a rotation. The error is $K_i$ acting after the run with its last two tests removed and the preceding free rotation. Its cost is at most $\epsilon_i$ times the shorter bound with unused losses discarded. In the second identity the same argument starts at the other end. No rotation is counted twice.
+
+In a connected word of separated edges mark every occurrence of a positive test followed by a complement. These pairs are disjoint and each is itself a $K_i$. If there are $k$ pairs, the residual words between them have no such occurrence, so each is a run of complements followed by a run of positives, either possibly empty. The resulting bound is
+\[
+       \exp(2Cp^2(k+1))\prod_{i\ {\rm marked}}\epsilon_i
+                          \prod_{i\ {\rm internal}}(1+\epsilon_i).
+\]
+The marked factors absorb the cost of $k$ extra pairs of runs. This leaves at most $\exp(2Cp^2+\sum_i\epsilon_i)$ per connected word. The sum of all $\epsilon_i$ is $O_B(\e^{-cJ})=O_B(p)$. Finally there are at most $1+b+BJ$ words. Between them the remaining rotations cost one. Since $p^2 BJ=O_B(p)$, multiplication proves \eqref{compressnorm}. Apply \eqref{root} and use the proof of Theorem~\ref{main} at output power $p/2$.
+\end{proof}
+
+\paragraph{Global backward projections after compression.}
+In \eqref{rare} one can replace $m_i$ by the number $b_i$ of unseparated edges in the continuation and $D/2$ by $D/4$ if a two-orientation test is allowed. More precisely, there exist row and column projections $P',P''$ such that
+\begin{align*}
+ \tr\Gamma P'+\tr\Gamma P''&\le \e^{-D/4}\HS{W_i}^2,\\
+ \HS{(1-P') W_i(1-P'')}&\le C\e^{-c\mathfrak r(D,b_i)} .
+\end{align*}
+Indeed perform the low-label test of Section 5 separately on $T_1 W_i$ and $(T_2W_i)^*$ at threshold $D/4$. In the first pairing apply $T_1$ to the low part before using \eqref{compressnorm}, in the second apply $T_2$ after taking its adjoint. This is exact because $T_1,T_2$ are Hilbert orthogonal projections. By \eqref{tri} the input norm for each is at most $C\exp(Cp+pD/4)$. The detector gives $\exp(-pD/2)$ at the output. The span construction in Section 5 gives the two trace bounds with masses $\HS{T_1 W_i}^2,\HS{T_2 W_i}^2$ summing to the original mass. The errors add by the triangle inequality. Thus \eqref{overlap}--\eqref{many} hold for the Hilbert projection $Z\mapsto Z-(1-P')Z(1-P'')$. For a true forward input its projected length is at most $\HS{P' B_i}+\HS{B_i P''}$, so \eqref{event} in the two orientations and \eqref{compressnorm} bound the forward term as well. The use of two projections is essential to this particular deduction.
+
+\sect{7. Consequences for the magnetization windows}
+
+Take the saturated chain $h\sum X_i+J\sum_{i<k}(k-i)^{-5/2} Z_iZ_k$, $h,J>0$. We use the notation of \cite[Sec.~9]{v36}. Set $T=2^j$, fix $\epsilon>0$ and put
+\[
+ \eta_j=\frac{1}{(1+j)(1+\log(1+j))^{1+\epsilon}},\quad
+ D_j=T\eta_j^2,\quad H_c=\lceil D_j\rceil\lfloor\eta_j^{-1/2}\rfloor .
+\]
+For at most $\lfloor T/H_c\rfloor$ consecutive disjoint full cells $I$ of length $H_c$ put
+\[
+  \mathcal B=\frac{1}{TH_c}\sum_I\left(\sum_{i\in I}Z_i\right)^2,
+       \qquad b_W(Y)=\HS{\mathcal B^{1/2}Y}^2/\HS Y^2 .
+\]
+For fixed sufficiently large $K$ the event of $F=\mathcal B\,\mathbf1_{\{\mathcal B>K\eta_j^2\}}$ has isolated Gibbs probability at most $C\exp(-c K D_j)$ by the half-net estimate in \cite[Sec.~8]{v35}. The same holds for the full reference by applying that argument on the full chain, or using bounded small-power comparison and \eqref{event} on $\Omega$. Thus $D$ in the preceding results can be taken to be $c' K D_j$ at large $j$.
+
+\begin{theorem}\label{mag}
+Consider actual histories from the single site as in Section 1, with no constraint on their duration. Let $L_j=1+\log(1/\eta_j)+\tfrac12\log(1/P_{\rm br})$. If $b_W(Y)\ge(K+1)\eta_j^2$, then
+\begin{equation}\label{exclude}
+        L_j\ge cD_j
+           \quad\text{or}\quad
+        1+b\ge c D_j^2/L_j ,
+\end{equation}
+with $b$ from Theorem~\ref{compress}. One can also use $m$ from Theorem~\ref{main} with no spacing hypotheses or dependence on the crossing argument. Any shortening in \eqref{skip} costing at most $P_{\rm br}\eta_j^2/4$ permits the same conclusion for the shortened count, with changed constants.
+\end{theorem}
+\begin{proof}
+The detected amplitude is at least $\eta_j\sqrt{P_{\rm br}}$. Insert this in \eqref{tail} and in its compressed version. For a shortened path use the triangle inequality with \eqref{skip}, and count its own separated and unseparated edges.
+\end{proof}
+
+\paragraph{A uniform exclusion regime.}
+For any fixed $A>0$, suppose the \emph{whole} probability from the physical input is at least $T^{-A}$. Then $L_j=O_A(1+j)$, so the large signal is impossible if
+\begin{equation}\label{deep}
+           1+b=o\left(\frac{T^2\eta_j^4}{1+j}\right).
+\end{equation}
+This includes $b\le T^{2-\delta}$ for every fixed $\delta>0$ and does not bound the number of separated steps. In particular every fixed polynomial survival power is allowed. With the count $m$ this conclusion uses no location test at all. On the unsplit single-site trajectory $m=0$ and the global norm is uniformly bounded even at arbitrarily late times. None of these statements alone puts the support of the operator inside a linear cone.
+
+\paragraph{What remains when a mark is inserted late.}
+In the induction of \cite[Secs.~4--6]{v34} the matrix is measured against the norm just before insertion of a mark at scale $T$. Let $P_{\rm pre}$ be the squared norm at that time in units of the original single-site input bound. Survival in that argument only guarantees $P_{\rm br}\ge P_{\rm pre}T^{-40}$. Therefore any bad path must satisfy
+\begin{equation}\label{ancestor}
+ P_{\rm pre}\le C T^{40}\eta_j^{-2}
+             \exp[-c\min\{D_j,D_j^2/(1+b)\}].
+\end{equation}
+This follows directly by squaring the amplitude bound. It singles out histories already small before the local experiment or containing many unseparated edges. A fresh arbitrary normalized input $P_x Z$ has no reason to satisfy \eqref{root} at the global cut.
+
+For a tree one may take the set of leaves with large scores, assigning to each leaf one witnessing window. If $P$ is their combined mass, take $\pi_i=P_i/P$ on that set. Each such normalized leaf has $\|F_i^{1/2}Y_i\|_2/\sqrt{P_i}\ge\eta_j$. Substitution into \eqref{tel} and optimization give, with $L=1+\log(1/\eta_j)+\frac12\log(1/P)$,
+\begin{equation}\label{family}
+                  D_j\le C(1+G+L+\sqrt{ML}).
+\end{equation}
+Even a family of individually tiny leaves is excluded if $P\ge T^{-A}$, $G=o(D_j)$ and $M=o(D_j^2/(1+j))$. There is no factor equal to the number of leaves. This argument applies to actual binary splittings. It does not treat the distinct comparison calls of the radius recursion as if they formed a probability partition.
+
+\paragraph{A check against the signed estimate.}
+At any chosen $p$, \eqref{necessary} requires the signed sum on a bad branch to be at least $c pD_j-Cp-L_j$. In particular at $p$ proportional to $L_j/D_j$ with sufficiently large constant and $L_j=o(D_j)$, a necessary condition is
+\[
+  \sum_i (d_i/p)^{k'}\ge c D_j^2/L_j .
+\]
+Indeed $p^{k'}\le C p^2$. This tests misalignment of the actual norming functionals. A large count without large total misalignment is insufficient.
+
+\sect{8. A sharpness test starting at a single site}
+
+It is natural to ask whether the global argument can remove the dependence on the number of tests altogether. The following example shows why information about the test geometry matters. We retain the single-site input, orthogonality, preservation of $\Omega$ by the positive outcome, and uniform single-test thermal bounds. We drop the requirement that the tests are the dressed prefix projections.
+
+\begin{proposition}\label{ladder}
+Let $L\ge1$ and $a\ge2$ be integers. There is a tracial chain, a single-site initial observable of norm one, and $m=La$ Hilbert projections with uniformly bounded norms \eqref{fixed}, such that the normalized terminal state is supported on an event of probability $2^{-L}$, and
+\begin{equation}\label{ladderbound}
+   \frac{\pi^2}{4}\frac{L^2}{m}\le -\log P_{\rm br}
+                   \le \frac{\pi^2}{2}\frac{L^2}{m}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take $n=L+1$ qubits with $H=0$, $\Omega=I/\sqrt{2^n}$. Use the Hilbert unit matrices
+\[
+ v_k=|0^k\rangle\langle0^k|\otimes Z\otimes I_{n-k-1}/\sqrt{2^{n-k}},
+                   \qquad 0\le k\le L,
+\]
+where $I_s$ is the identity on $s$ qubits and $Z$ is Pauli $Z$. They are traceless and mutually orthogonal, since at the last Pauli site of the later vector the earlier vector has identity. The start $v_0=Z_1\Omega$ is physical. For $k=0,\ldots,L-1$, project in order for $i=1,\ldots,a$ onto the plane spanned by $\Omega$ and
+\[
+        w_{ki}=\cos(i\pi/(2a))v_k+\sin(i\pi/(2a))v_{k+1}.
+\]
+Here $N_p(v_k)=2^{kp}$. The Hilbert rank-one projection onto $w_{ki}$ has norm at most $N_p(w_{ki})N_{-p}(w_{ki})\le 4\cdot2^{|p|}$ by the triangle inequality. The projection onto $\Omega$ costs one and the complement is also uniformly bounded. Thus the uniform single-test hypothesis holds even as $L$ grows.
+
+Successive directions have inner product $\cos(\pi/(2a))$, including the step from $v_k$. The output is $\cos(\pi/(2a))^m v_L$, supported on the first $L$ spins all zero. Integrating $x\le\tan x\le2x$ for $0\le x\le\pi/4$ proves \eqref{ladderbound}.
+\end{proof}
+
+For $a$ of order $L$, a constant amount of amplitude survives on an exponentially rare subspace. Taking $a$ of order $L/\log L$ gives polynomial survival. This matches the depth scales in the single-path bound up to constants. The example uses chosen rotating planes. For the actual dressed tests of the same Hamiltonian the subspaces are nested and the construction fails. It gives no counterexample to PC-2714.
+
+\sect{9. Coherent sums at fixed numbers of deviations}
+
+There is a setting where one can sum actual amplitudes before taking a norm. Fix all times and cuts in advance. At each of $m$ tests choose either outcome as the default $P_i$, and write $Q_i=1-P_i$ for the other. Let $Y_S$ be the output from $Z_0$ with deviations at the indices in $S\subseteq\{1,\dots,m\}$, retaining all rotations. These are vectors in the same Hilbert space. In this section the whole schedule is common. A later cut cannot be chosen on the basis of an earlier outcome.
+
+Attach a finite Hilbert space $E$ with a unit vector $v$. Let $V_i$ be any contractions on $E$, and put $V_S=V_{i_k}\cdots V_{i_1}$ for $S=\{i_1<\cdots<i_k\}$, with empty product one. We allow noncommuting $V_i$. A deviation applies $V_i$ and a default leaves the register unchanged. Write
+\[
+       C_k=\sum_{|S|=k}Y_S\otimes V_S v,\qquad
+       R=\mathfrak r(D,m)=\min\{D,D^2/(1+m)\}.
+\]
+The register norm on vectors of matrices is the square root of the sum of squared Hilbert norms. A common detector acts only on the physical rows.
+
+\begin{theorem}\label{coh}
+Uniformly in the register and the choices above,
+\begin{align}
+ \sum_{k=0}^m\HS{C_k}^2 &\le\HS{Z_0}^2,\label{parseval}\\
+ \HS{(F^{1/2}\otimes 1) C_k}
+              &\le C 2^k \exp(-c R).\label{coefficient}
+\end{align}
+In particular the same estimate, with a factor two, holds for a sum through degree $k$ with arbitrary scalar coefficients of modulus at most one. There is no binomial factor. For a fixed unit terminal witness $e$, define the scalar amplitudes $a_S=\langle e,F^{1/2}Y_S\rangle$. Then
+\begin{equation}\label{cohabs}
+              \sum_i |a_{\{i\}}|\le C \exp(-cR).
+\end{equation}
+For $1\le h<k$, arrange $a_S$ in a matrix $M$ with row index the first $h$ positions and column index the last $k-h$ positions, filling in zero for invalid concatenations. Its Schatten trace norm satisfies
+\begin{equation}\label{nuclear}
+                    \|M\|_1\le C 2^k \exp(-cR).
+\end{equation}
+\end{theorem}
+
+\paragraph{Uniformity under extension.}
+Write the components as one rectangular matrix with the register on the column index. Use $N_p$ with the same row weight $\Gamma$. A register contraction acts by right multiplication of norm at most one. The estimates on a dressed projection in \eqref{fixed} are uniform in this extension. Indeed adjoin sufficiently many inert sites on the left and take the suffix reshape at the original left boundary as in \cite[Lemma~2]{v14}. The dressed projection is the identity on the extra matrix index tensored with the original projection. Embed $E$ isometrically in that index and restrict back. The negative powers follow by duality. The analytic frames and the estimates of Section 4 work verbatim with rectangular matrices. The initial input $Z_0\otimes v$ has the same norm as $Z_0$.
+
+\begin{proof}
+Replace each test by $T_i(z)=P_i\otimes 1+z Q_i\otimes V_i$. Its Hilbert norm is at most one on the unit disc by orthogonality. The output polynomial is $\sum_k z^k C_k$, so integration on the unit circle gives \eqref{parseval}.
+
+We claim that for $|z|\le1/2$ every such test satisfies
+\begin{equation}\label{soft}
+                   N_p(T_i(z)Z)\le \exp(Cp^2)N_p(Z).
+\end{equation}
+Use the analytic pairing of Lemma~\ref{pair} with Hilbert unit frames $B,C'$ for input and witness. Suppress the register identity, and put $b=\HS{Q_iB}$, $b'=\HS{Q_i C'}$, $d=\HS{B-C'}$. At thermal power zero the real pairing is at most
+\[
+   \sqrt{1-b^2}\sqrt{1-(b')^2}+bb'/2
+          \le 1-(b^2+(b')^2)/4 .
+\]
+It is also at most $1-d^2/2+3bb'/2$ by writing $T_i=1-Q_i(1-zV_i)Q_i$. Taking nine tenths of the first estimate and one tenth of the second gives an upper bound $1-c(d^2+b^2+(b')^2)$.
+
+Moving to power $p$, the real identity pairing increases by at most $Cpd^2$ as in Lemma~\ref{pair}. The other term changes by at most $C[p(b+b')+p^2]$. Indeed approximate each projected frame by its normalized projected curve multiplied by $b$ or $b'$, with error $Cp$ by Lemma~\ref{zero}. The middle multiplier $1-zV_i$ has norm at most $3/2$ throughout the strip. The remaining normalized pairing has uniformly bounded derivative. Absorb $Cpd^2$ for small $p$ and complete squares in $b,b'$. Optimizing proves \eqref{soft}.
+
+Cauchy's coefficient formula at radius $1/2$ now gives
+\[
+                  N_p(C_k)\le 2^k\exp(Cp+Cmp^2).
+\]
+Apply \eqref{event} and optimize as for \eqref{tail}. Summing the geometric progression proves the assertion for degrees through $k$. For \eqref{cohabs} use a scalar register with $V_i$ the phase cancelling the phase of $a_{\{i\}}$.
+
+For \eqref{nuclear} let $B_0$ be any contraction from the space of prefixes to that of suffixes. Realize its entries by a register with orthogonal spaces for the stages $0,\ldots,k$. Starting in the empty prefix, at the first $h$ deviations append the observed index to the prefix, killing invalid strings. At the $h$-th append also apply $B_0$, entering the space of full suffixes. At each of the last $k-h$ deviations delete the first suffix index if it equals the current index, giving zero otherwise. For a fixed current index each append and deletion is a partial isometry. Different stages have mutually orthogonal output spaces. Thus these rules define a single contraction $V_i$ at each time, independent of the path. The final empty suffix component tested against $e$ gives exactly $\tr(B_0 M)$. Trace duality finishes the proof.
+\end{proof}
+
+\paragraph{One backward direction for a sum.}
+Fix a register and contract the output register against a unit vector. Let $\mathcal R_k$ be this degree-$k$ map for a common continuation of $m$ tests on an arbitrary input with initial register $v$. Its Hilbert norm is at most one by \eqref{parseval}. For $W=\mathcal R_k^*F^{1/2}e$, Section 5 gives a row projection with
+\begin{equation}\label{cohback}
+ \tr\Gamma\Pi\le\e^{-D/2}\HS W^2,\qquad
+            \HS{(1-\Pi)W}\le C 2^{k/2}\e^{-c R}.
+\end{equation}
+Indeed in the low-label pairing the input is now $L\otimes v$. Its norm is unchanged, and the continuation costs $2^k\exp(Cmp^2)$ by the coefficient argument. Take the square root after optimization. This constructs one rare projection for the coherent sum, without a union over its histories. Splitting a degree-$k$ map at an intermediate time requires keeping the degree already used.
+
+\paragraph{Range of exclusion.}
+At the magnetization windows of Section 7 take $D=c'K D_j$. When $m\le T^{2-\delta}$ with fixed $\delta>0$, $R/(1+j)$ tends to infinity. For $k=o(R)$ the detected norm of the coherent sum is smaller than any inverse power of $T$, even if \emph{all} its individual histories have tiny mass. Thus a sum with norm at least any fixed inverse power cannot have the large normalized score. This applies to a common detector and the register readouts above, including the scalar choice $V_i=1$. It requires neither independence nor an assumption on the signs.
+
+The bound on a matrix trace norm does not in general bound its entrywise absolute sum with the same constant. Arbitrary masks on all words need not admit the contractive register representation. Nor does the argument put the different schedules of the radius induction into a common one. We have used the full count $m$ here, without the compression of Section 6.
+
+\sect{10. What is checked and what remains}
+
+The single-path, tree and global backward estimates use the fixed-power test comparison, without the propagation iteration. The reduction to unseparated edges uses the stronger earlier analytical input \eqref{empty}. In particular a proof of \eqref{transfer} for all large $j$ at a constant multiple of $2^j$ would already have much of the strength sought in the physical problem. One cannot choose $\kappa$ depending on $j$ in \eqref{separation} with a uniform constant.
+
+The finite checks use the cut transport equation and Hilbert orthogonal projection from \cite{v32}. The physical examples use three or four spins with either saturated Ising bonds or mixed noncommuting bonds and a transverse field. The tables include:
+\begin{enumerate}
+ \item 160 tests using norming functionals, including both outcomes and five powers. The dual pairing error is below $3\cdot10^{-15}$.
+ \item 128 selected paths comparing deletion on the shortened forward path with projection on the original backward path. They check \eqref{skip}, \eqref{overlap} and \eqref{many} with measured errors.
+ \item 64 selected sets in binary trees. The empirical $h$ in each tree is fitted to the two local inequalities. The checks test the subsequent scalar bound and telescoping, without estimating a universal constant. The largest discrepancy in \eqref{tel} is below $5\cdot10^{-15}$.
+ \item 50 parameter choices in \eqref{ladderbound}, including direct vector evolution for 25 small examples.
+ \item 80 groups covering 3968 binary words. They check both orders of deletion in \eqref{erase} and the disjoint occurrences of a positive test followed by its complement at the next cut. The telescoping discrepancy is below $10^{-15}$. These lengths do not test asymptotic spacetime separation.
+ \item 120 triangular decompositions, including rank-deficient inputs and repeated reference eigenvalues. They check \eqref{tri}, the low-label pairing and the two-orientation projection geometry.
+ \item 96 coherent checks on 32 schedules of lengths four and six. They compare explicit expansion, polynomial multiplication and Fourier extraction, phase alignment and the register realizing trace duality.
+\end{enumerate}
+
+The Lean supplement has 1029 named auxiliary theorems, 29 new in this note. These include the scalar two-child inequality, the mismatch penalty, the choices of regime and orthogonal error accounting. The thermal operator bounds and the registered theorem are not formalized.
+
+The main open issue in \eqref{ancestor} is a branch that has very little weight before the local experiment and many edges outside \eqref{separation}. A useful further bound would exploit the sign in \eqref{signed} on these actual branches, or control their contributions together before taking a norm. The aggregate estimate \eqref{family} deals with an orthogonal probability tree. Theorem~\ref{coh} handles coherent sums with common times and tests. A transfer to the comparison calls in \cite{v32} is still needed.
+
+\smallskip\noindent
+Zongzheng Zhang is the sole listed human contributor. OpenAI Codex assisted with analysis, drafting, formalization and numerical verification.
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{v14} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f81a766ac3bf6c7457a46aa292608c150c7fef7b/research/v14/output/pdf/suffix-moments-v14.pdf}{\emph{Thermal moments on subintervals and propagation in a spin chain}}, research note 14.
+\bibitem{v15} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/34995c8cbf43ea9acb771ccdf990696eb901c502/research/v15/output/pdf/moving-cuts-v15.pdf}{\emph{Optimal growth of thermal moments at a moving cut}}, research note 15.
+\bibitem{v24} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/5dc97c6100ab53e2121c561203278655aee86073/research/v24/output/pdf/moving-cuts-v24.pdf}{\emph{Conditional entropy along a moving cut}}, research note 24.
+\bibitem{v32} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/85999d79f0b504400a5f8aff84574dfab372d239/research/v32/output/pdf/separated-senders-v32.pdf}{\emph{Separating old senders in thermal propagation}}, research note 32.
+\bibitem{v34} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/9257eb0587decbc0f21ea469c353ab547cd18956/research/v34/output/pdf/local-gains-v34.pdf}{\emph{Local entropy gains and a two-copy test}}, research note 34.
+\bibitem{v35} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/88aa4eb2b02aea267c9bab28846b91e3e2405abe/research/v35/output/pdf/thermal-buffer-v35.pdf}{\emph{Thermal propagation across a moving buffer}}, research note 35.
+\bibitem{v36} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/d8a82aaf9b7b4c922d47b24b62269a221fd4a1aa/research/v36/output/pdf/small-powers-v36.pdf}{\emph{Thermal propagation with arbitrarily small double-logarithmic powers}}, research note 36.
+\end{thebibliography}
+\end{document}

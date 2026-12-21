@@ -152,3 +152,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## A finite sequence of delays, 21 December 2026
 
 [Thirty-six auxiliary statements](../formal/src/Cascade36.lean.inc) cover scalar estimates for composition and absorption, delay widths, the spatial inequalities and selection of a finite index at every positive target. The combined Lean 4.35.0 audit with Mathlib covers 1000 named statements. The operator estimates and the backward-witness construction in [note 36](../research/v36/README.md) require mathematical review. The registered theorem remains open.
+
+## Selected thermal histories, 21 December 2026
+
+[Twenty-nine auxiliary statements](../formal/src/Selection37.lean.inc) cover scalar estimates on mass, mismatch, projection error and the depth required for detection. The combined Lean 4.35.0 audit with Mathlib covers 1029 named statements. The operator bounds including the coherent sums in [note 37](../research/v37/README.md) require mathematical review. The registered theorem remains open.
