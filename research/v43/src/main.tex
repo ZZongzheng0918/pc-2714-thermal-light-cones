@@ -1,0 +1,579 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={A variational test for magnetic spectral overlap},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{16pt}\phantomsection\addcontentsline{toc}{section}{#1}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 21 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Magnetic spectral overlap}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000\raggedbottom\linespread{1.12}
+
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\J}{\mathsf J}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+
+\newcommand{\Vel}{\mathsf V}
+\newcommand{\W}{\mathsf W}
+\newcommand{\aaa}{\mathsf a}
+\newcommand{\cs}{\mathsf c}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\adH}{\mathcal H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\TI}{\mathfrak S}
+\newcommand{\Lat}{\mathbb Z}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\score}{\mathfrak C}
+\newcommand{\state}{\varrho}
+\newcommand{\osc}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\kk}{\mathsf K}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\const}{\mathsf C}
+\begin{document}
+\begin{center}
+{\sffamily\bfseries\color{ink}\Large A variational test for magnetic spectral overlap}\\[6pt]
+{\sffamily\color{teal}Common oscillations, signed branch scores and a converse}\\[8pt]
+Zongzheng Zhang \quad Tsinghua University\\[3pt]
+{\small PC-2714 \enspace$\cdot$\enspace Research note 43 \enspace$\cdot$\enspace Partial analytical result}
+\end{center}
+\paragraph{Abstract.}
+At exponent $5/2$ a proposed linear propagation bound depends on the overlap of an equilibrium spectrum with oscillations of long spin averages. We put the optimization over the sending state \emph{outside} the frequency integral. We prove a converse for the resulting bound on the positive sum of squared branch commutators. Even restricting the initial observable to a global unitary conjugate of one Pauli matrix leaves the criterion necessary for uniform control of that sum. The examples have a uniform bound on the energy commutator and on a strip of imaginary time. The conjugation may be spatially nonlocal.
+
+We also identify the infinite-time limit of the new overlap, separate the two signs on each branch by one approximate joint measurement, and give a weak-field obstruction to decay of the spatial operator norm at zero frequency. We do not establish the required summability or the full light cone. The arguments below require independent review.
+
+\sect{1. One oscillation for all frequencies}
+Use open intervals of the integer line and
+\begin{equation}\label{model}
+ H=h\sum_i X_i+J_0\sum_{i<j}(j-i)^{-5/2} Z_iZ_j,\qquad
+ h,J_0,\beta>0 .
+\end{equation}
+The letters $X_i,Y_i,Z_i$ denote Pauli matrices. Write $\tau_u=\exp(\ii u[H,\cdot])$, $\Gamma=\e^{-\beta H}/\tr\e^{-\beta H}$, $\Omega=\sqrt\Gamma$. The same notation $\tau$ denotes the infinite-chain dynamics on the norm closure of local observables. We use the locality and equilibrium results specified in Section 2.
+
+For $M_m=m^{-1/2}\sum_{i=1}^m Z_i$ on the isolated $m$-site chain take the weak limit along dyadic $m$ from \cite[Sec.~2]{v42},
+\[
+ \mu=\lim_{m\to\infty}
+  \langle M_m\Omega_m,\one_{(\cdot)}([H_m,\cdot]) M_m\Omega_m\rangle_2 ,
+ \qquad \lambda=\mu+\check\mu .
+\]
+Here $\langle\cdot,\cdot\rangle_2$ is the Hilbert--Schmidt inner product, $\check\mu(F)=\mu(-F)$ and $\dd\check\mu=\e^{-\beta\nu}\dd\mu$. These are finite measures. Let $\TI$ be the compact space of spatially translation invariant states on the infinite chain. Time invariance is \emph{not} imposed. With $g_T$ the centered Gaussian density of variance $T^2$, put
+\begin{align}
+ \G_{T,\nu}B &=\int g_T(u)\e^{\ii\nu u}\tau_u(B)\dd u ,
+ &a_T(\rho,\nu)&=\rho(\G_{T,\nu} Z_0),\label{filter}\\
+ \kk(T;F)&=\max_{\rho\in\TI}\int_F |a_T(\rho,\nu)|^2\dd\lambda(\nu),
+ &\kk(T)&=\kk(T;\R).\label{K}
+\end{align}
+The maxima exist by continuity and dominated convergence. Throughout, $J=1,2,4,\ldots$, $D=2^J$, $T=T_J=D^\epsilon$ for sufficiently small fixed $\epsilon>0$. A block uses dyadic $D\le d<D^2$. Define
+\begin{equation}\label{cost}
+ \mathcal B=\sum_J\sqrt{J\kk(T_J)} .
+\end{equation}
+
+\begin{theorem}\label{main}
+For \eqref{model}, finiteness of $\mathcal B$ implies a fixed-tolerance linear propagation window. More precisely it implies the bound on the cut displacement in \cite[Eq.~(3)]{v42} with right side $C n^{1/3}+Ct$ for $n$ consecutive cuts and $t\ge1$.
+
+For each fixed finite observation time $t>0$, $\mathcal B<\infty$ is equivalent to boundedness, uniformly in the volume, cuts and all global unitaries $W$, of the signed branch test \eqref{sum} below on $W Z_x W^*\Omega$. One can keep only widths through $\log(2+n)$ and only the heavy frequencies defined below. The equivalence remains true with the fixed bounds \eqref{strip} on the conjugated spins. If $\mathcal B$ is finite the bound is uniform also in $t$.
+\end{theorem}
+
+The converse is for a specific sufficient test. It gives no lower bound on the cut displacement. In the physical application the initial observable is local, and after a time shift the only conjugations needed are generated by $H$. Also the volume in our converse can be arbitrarily large compared with the observation time. These distinctions prevent a converse for the light cone itself.
+
+The older criterion \cite[Eq.~(42)]{v42} integrates a separately optimized operator norm. Section 3 compares both criteria. Sections 4--5 prove the upper bound and Sections 6--9 the converse. Sections 10--11 address the large-time limit and the special role of zero frequency.
+\sect{2. Branches and inputs from earlier notes}
+We detail the quantities being compared. Write $\pp(u)=C(1+|u|)^C$. Constants may depend on the three parameters in \eqref{model}. The positive power $\delta$ may decrease at successive occurrences. All spatial errors $\pp(T)D^{-c}$ below involve finitely many fixed exponents, with $c>0$. Choose $\epsilon$ last so these errors, including fixed powers of $J$, are $O(D^{-\delta})$.
+
+At a physical cut $a$ let $F$ be the Hamiltonian without the crossing terms $K$. Use the transport
+\begin{equation}\label{trans}
+ S'(v)=-\frac\beta4\int g(u)\tau_u^{F+vK}(K)\dd u\, S(v),\quad
+ S(0)=1,\qquad \widehat g(z)=\frac{\tanh(\beta z/4)}{\beta z/4}.
+\end{equation}
+The transform at zero is one. Write $G(V)=S(1)V S(1)^*$. The orthogonal projection $P_a$ in Hilbert--Schmidt space has range $G(V_{\le a}\otimes\Omega_{>a})$, with arbitrary prefix matrix and the isolated suffix Gibbs square root. Put $Q_a=1-P_a$. We use the following earlier inputs.
+\begin{itemize}
+\item The transport sends the split square root to a scalar multiple of the full one, so $P_a\Omega=\Omega$. The kernel is positive with an exponential moment. Both $G$ and its inverse are bounded uniformly by summability across a cut \cite[Sec.~2]{v41}.
+\item For $b>a$, $\|Q_b P_a\|\le C(b-a)^{-3/2}$. For $j>a$, $\|P_a L(Z_j)P_a\|\le C(j-a)^{-\delta}$, where $L$ is left multiplication \cite[Secs.~2--3]{v41}. Right multiplication is denoted by $R$.
+\item We use the polynomial real-time commutator bound with summable spatial kernel $(1+|i-j|)^{-5/2}$ from \cite[Sec.~4]{v4}, also with bonds removed or interpolated. A spin at distance $r$ from a cut changes by at most $\pp(u)(1+r)^{-3/2}$ when splitting its evolution there, by Duhamel and convolution with the crossing strengths. The same bound holds for its rotated commutator with $S(1)$ or $S(1)^*$ by \eqref{trans}. For $j<b$ this gives
+$\|[P_b,L(Z_j)]\|\le C(1+b-j)^{-3/2}$ by mapping the range into itself up to this error and taking adjoints. We also use interval clustering of the Gibbs state \cite[Thm.~1]{kk} for fixed intervals as their gap tends to infinity.
+\end{itemize}
+
+Take $n$ consecutive cuts $I$ and append formal endpoint projections $0,1$. Group the $n+1$ successive differences, indexed from $0$, by $\lfloor(i+q)/d\rfloor$ with one uniform translation $q$ reduced modulo each $d$. Use a top cell containing all indices, with the two occupied top cells joined if necessary. At a binary split with boundary $i$ pass the two vectors $P_i V,Q_i V$ to the lower and upper children. A unique child inherits the vector. At width one call the resulting vectors $V_z$. Their squared norms sum to $\HS V^2$. Write $a_d(z)$ for the upper cut of the width-$d$ ancestor. Skip formal upper cuts in all sums.
+
+For $y>a+d$ put $N=y-a$ and define
+\begin{align}
+ S_{a,y}&=J_0\sum_{i\le a}(y-i)^{-5/2} Z_i,\quad B=\G_{T,\nu} S_{a,y},\nonumber\\
+ \RR_{a,y}(\nu)V&=BV-\e^{-\beta\nu/2}VB,\quad
+ \mathcal D_{a,y}(\nu)V=[B,V\Omega^{-1}]\Omega .\label{two}
+\end{align}
+For a set $E$ of widths in the block through $n$, write
+\begin{equation}\label{score}
+ C_J(V;E,F)^2=\avg_q\sum_z\sum_{d\in E}d^2
+   \sum_{y>a+d}\int_F \HS{\mathcal D_{a,y}(\nu)V_z}^2\dd\mu(\nu),
+ \quad a=a_d(z).
+\end{equation}
+The unnormalized convention includes the probability of each leaf. Set $U_s=\tau_{\sigma s}$, $\sigma=\pm1$. The test in Theorem~\ref{main} is
+\begin{equation}\label{sum}
+ \score_t(V)=\sum_{J:D\le n}
+   \left(t^{-1}\int_0^t C_J(U_sV;E_J,F_J)^2\dd s\right)^{1/2}.
+\end{equation}
+One may take all widths and frequencies, or impose either or both restrictions in Theorem~\ref{main}.
+
+We recall two comparisons. In \eqref{score}, replacing $\mathcal D$ by $\RR$ changes $C_J$ by at most $C\sqrt J\,\HS V/T$ by the Gaussian contour shift in \cite[Prop.~9]{v42}. Next, for a group $k$ at width $d$ with endpoints $l_k,h_k$, put $A_k=P_{h_k}Q_{l_k}$ and define
+\begin{equation}\label{R}
+ R_J(V)^2=\avg_q\sum_{d\in E}\sum_k d^2\sum_{y>h_k+d}
+     \int_F\HS{\RR_{h_k,y}(\nu) A_k V}^2\dd\mu .
+\end{equation}
+Our $R_J$ is the \emph{square root} of the earlier score. By \cite[Secs.~7--8]{v42},
+\begin{equation}\label{equiv}
+ |R_J(V)-C_J(V;E,F)|\le C D^{-\delta}\HS V .
+\end{equation}
+Indeed the proof first compares the group vectors, then commutes the signed multiplier past finer splits. All its errors are uniform for subsets of widths and frequencies. We will also use the array bounds from \cite[Sec.~4]{v42},
+\begin{equation}\label{arrays}
+ \sum_k\HS{A_k V}^2\le C\HS V^2,\qquad
+ \avg_q\sum_k\HS{[A_k,U_s]V}^2\le C(1+|s|)^2\HS V^2/d .
+\end{equation}
+These comparisons do not require a band condition on $V$.
+\sect{3. Concentration and the order of optimization}
+Fix $\zeta>0$. On the grid of half-open intervals of length $1/T_J$ starting at zero retain those with $\lambda$-mass exceeding
+$\theta_J=1/[J(1+\log J)^{2+\zeta}]$. Let $F'_J$ be their union and use $F_J=F'_J\cup(-F'_J)$ for the heavy restriction. A reflected bin differs from a grid bin only at endpoints. The added part is light in the sense below, including possible atoms at endpoints.
+
+\begin{lemma}\label{concentrate}
+For $T\ge1$ and any Borel $F$,
+\begin{equation}\label{KK}
+ \kk(T;F)\le C\sup_x\lambda(F\cap[x-1/T,x+1/T]).
+\end{equation}
+Let $\ell=\lfloor D^{1/4}\rfloor$, $\bar Z_\ell=\ell^{-1}\sum_{i=1}^\ell Z_i$ and $b_J(\nu)=\|\G_{T_J,\nu}\bar Z_\ell\|$ in the infinite chain. Then
+\begin{equation}\label{criterion}
+ \kk(T_J)\le C\theta_J+\int_{F'_J} b_J(\nu)^2\dd\lambda .
+\end{equation}
+In particular the earlier overlap criterion implies $\mathcal B<\infty$.
+\end{lemma}
+\begin{proof}
+For $a=a_T(\rho,\cdot)$ the sum of $\sup |a|^2$ over the bins is bounded by $C\int (T|a|^2+T^{-1}|a'|^2)\dd\nu$ by rescaling the interval Sobolev inequality. Plancherel and $|\rho(\tau_u Z_0)|\le1$ bound this by a constant. This proves \eqref{KK}, and the contribution of all light bins is at most $C\theta_J$. On the others use $\rho(\G_{T,\nu}\bar Z_\ell)=a$. Finally $\sum_J\sqrt{J\theta_J}<\infty$ since $J$ doubles.
+\end{proof}
+
+For fixed $F$, $\kk(T;F)$ is nonincreasing in $T$. In fact, for $0<R<T$, $L=\sqrt{T^2-R^2}$, write $\Phi_s\rho=\rho\circ\tau_s$. Then
+\begin{equation}\label{conv}
+ a_T(\rho,\nu)=\int g_L(s)\e^{\ii\nu s}a_R(\Phi_s\rho,\nu)\dd s .
+\end{equation}
+Apply Jensen, integrate and maximize. This also gives an integral version of the criterion. By monotonicity and comparison on $[2^{\epsilon J},2^{2\epsilon J}]$,
+\begin{equation}\label{integral}
+ \mathcal B<\infty
+ \quad\Longleftrightarrow\quad
+ \int_2^\infty \sqrt{\kk(T)}\,\frac{\dd T}{T\sqrt{\log T}}<\infty .
+\end{equation}
+In particular its truth is independent of the small exponent chosen in the proof.
+
+\sect{4. A common measurement on each leaf}
+\begin{lemma}\label{measurement}
+Let $M_i$, $1\le i\le m$, be self-adjoint contractions in finite dimension with $\|[M_i,M_j]\|\le\eta$. There is one random posterior unit vector $\psi'$ obtained from a unit vector $\psi$ such that, for every complex combination $B=\sum_i b_i M_i$ with $\sum|b_i|\le1$,
+\begin{equation}\label{joint}
+  \left|\|B\psi\|^2-\avg|\langle\psi',B\psi'\rangle|^2\right|
+       \le C(s^2+m\eta/s),\qquad 0<s\le1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Measure in order with Kraus density $K_x=(2\pi s^2)^{-1/4}\exp(-(M-x)^2/(4s^2))$. Sample with density $\|K_x v\|^2$ at the current unit vector $v$, then normalize $K_x v$. Integration in the spectral basis shows that the unrecorded channel on observables is conjugation by $\e^{\ii tM}$ averaged over a centered Gaussian of variance $1/(4s^2)$. Thus it changes $A$ in norm by at most $C\|[M,A]\|/s$. A product of channels differs from the identity on $A$ by the sum of the individual errors by contractivity and telescoping. In particular $B^*B$ costs $Cm\eta/s$.
+
+Immediately after recording $x_i$, the mean square residual for $M_i-x_i$ is $s^2$ and $\avg|x_i|\le 1+s$. Pulling $(M_i-x_i)^2$ back through later channels costs at most $Cm(1+|x_i|)\eta/s$ conditional on this record. Consequently the final expected variance of every $M_i$ is at most $s^2+Cm\eta/s$. The residual for $B$ after subtracting its posterior expectation is the same linear combination of the centered residuals. Minkowski proves \eqref{joint}. No lower bound on any outcome probability is used.
+\end{proof}
+\paragraph{Applying the lemma.}
+Fix a leaf of positive mass and normalize it to $v$. For every ancestor $a=a_d(z)$ and $d<N\le D^4$ form
+\[
+          B_{a,N}=N^{3/2} S_{a,a+N}/C_0
+               =\sum_{i\le a} p_i Z_i .
+\]
+Choose $C_0$ so $\sum p_i\le1$. The $p_i$ are nonnegative, increasing in $i$, and $\max p_i\le C/N$. The omitted $N>D^4$ cost at most $C d^2 D^{-8}$ per width in the squared score with $\RR$, by detailed balance.
+
+Measure $L(\tau_u B_{a,N})$ and $R(\tau_u B_{a,N})$ on Hilbert--Schmidt space. Only a finite list is needed. Take $\kappa=1/64$, a mesh in $\log N$ of step at most $D^{-\kappa}$ with one available representative per occupied bin, and a time mesh of step $D^{-\kappa}$ through $|u|\le JT$. Use representatives within each fixed ancestor. The norm error is $O(D^{-\kappa})$ by differentiating the weights and using $\|[H,B_{a,N}]\|\le 2h$. For the filters, integrate the phases exactly on the mesh intervals. The Gaussian tails are negligible. The list length is $O(J^3 T D^{2\kappa})$. The commutator norm between any pair is at most $\pp(JT)/D$ by convolution, and left and right actions commute. Use $s=D^{-\kappa}$ in Lemma~\ref{measurement}. Divide the signed combination by $1+\e^{-\beta\nu/2}$ and apply the lemma. The same posterior works at every $\nu$, with integrated squared error $O(D^{-\delta})$ for the comparison of the two scores since $(1+\e^{-\beta\nu/2})^2\dd\mu\le2\dd\lambda$.
+
+\paragraph{Spatially invariant states.}
+For each posterior $v'$ take its ordinary left and right densities $v'v'^*$ and $v'^*v'$. For either density $\gamma$ and each pair $(a,N)$ there is a state $\rho\in\TI$, independent of $\nu$, with
+\begin{equation}\label{tile}
+ \left|\tr(\gamma\,\G_{T,\nu}B_{a,N})-a_T(\rho,\nu)\right|
+              \le C\ell/N+\pp(T)/\sqrt{\ell}.
+\end{equation}
+Partition the prefix into whole intervals of length $\ell$ and a remainder. Dropping the remainder costs $C\ell/N$. Replace the weights on each interval by their minimum, with the same total error by monotonicity. On each interval repeat its restricted density in an infinite product of tiles, then average over the $\ell$ origins. At sites at least $\sqrt\ell$ from a tile end, comparison of both evolutions with the isolated tile costs $\pp(u)\ell^{-3/4}$ by splitting. The remaining fraction costs $O(\ell^{-1/2})$. Average these states with the retained interval masses, adding a spin-flip invariant tracial state for the unused mass. This proves \eqref{tile}.
+
+\sect{5. The two signs and the upper bound}
+Write $l=a_T(\rho_L,\nu)$ and $r=a_T(\rho_R,\nu)$ for the two states from \eqref{tile}. For symmetric $F$ the scalar signed score equals
+\begin{align}
+ \int_F |l-\e^{-\beta\nu/2}r|^2\dd\mu
+  &=\int_F \mathcal W_\nu(l,r)\dd\lambda,\label{split}\\
+ \mathcal W_\nu(l,r)&=
+   \frac{1+c_\nu}{4}|l-r|^2+\frac{1-c_\nu}{4}|l+r|^2,
+ \qquad c_\nu=\sech(\beta\nu/2).\nonumber
+\end{align}
+Indeed the two functions at $-\nu$ are conjugates of their values at $\nu$. Reflect and average the two integrals using detailed balance. At zero the common component drops out exactly. On $|\nu|\le C/T$ it costs $O(T^{-2})$ in the integral. Away from zero the expression is at least $(1-c_\nu)(|l|^2+|r|^2)/2$.
+
+Thus the squared test \eqref{score} on a unit input equals, up to $O(D^{-\delta})$,
+\begin{equation}\label{posterior}
+ C_0^2\avg_{q,z,v'}\sum_{d\in E}d^2
+  \sum_{d<N\le D^4} N^{-3}\int_F\mathcal W_\nu(l,r)\dd\lambda .
+\end{equation}
+Here $z$ has its squared-norm probability and the sums keep physical targets only. The states depend on the posterior, $a$ and $N$. The error includes the contour shift, since both root scores are $O(\sqrt J)$ and $\sqrt J/T$ is exponentially small in $J$. This construction couples all tests within the block. It makes no compatibility assertion across blocks.
+
+Since $\mathcal W_\nu(l,r)\le |l|^2+|r|^2$ and $d^2\sum_{N>d}N^{-3}\le C$, we obtain
+\begin{equation}\label{upper}
+ C_J(V;E,F)+R_J(V)
+       \le C\left(\sqrt{J\kk(T;F)}+D^{-\delta}\right)\HS V .
+\end{equation}
+For nonsymmetric $F$ one can use twice the direct bound on the two squares in the left side of \eqref{split}, with $\dd\mu,\dd\check\mu\le\dd\lambda$. This proves the upper assertion about \eqref{sum}. It proves the displacement assertion by using \eqref{upper} in the Gaussian version of \cite[Secs.~4--8]{v42}, in both directions of the cut pairing. The remaining errors there cost $C+Cn^{1/3}/t$ after division by time. For clarity, the displacement is
+\[
+ U_t^*\Big(\sum_{i\in I}Q_i\Big)U_t-\sum_{i\in I}Q_i .
+\]
+Use middle cuts between probes distance $r$ apart. On a single-site contraction times $\Omega$ the initial leakage is $o(1)$ there, so some cut has evolved squared leakage at most $o(1)+C|t|/r$. The comparison in \cite[Sec.~7]{v15} bounds the symmetric thermal commutator for Hermitian probes by $C\e^{-cR}+C\e^{CR}(r^{-3/2}+\text{leakage norm})$. First choose $R$ and then $|t|/r$ for the tolerance, as in \cite[Sec.~1]{v42}.
+\sect{6. Preparing many scales in one interval}
+We prove the converse in Theorem~\ref{main}. Suppose $\mathcal B=\infty$. We give the construction for the heavy sets $F_J$ and for the width cutoff. Enlarging either set only increases the commutator score. By Section 3 the sum with $\kk(T_J;F_J)$ also diverges. Choose a finite collection $\mathcal J$ of arbitrarily large block indices and put
+\begin{equation}\label{P}
+    k_J=\sqrt{J\kk(T_J;F_J)},\qquad P=\sum_{J\in\mathcal J} k_J .
+\end{equation}
+We may make $P$ as large as desired even after dropping terms $k_J<J^{-1}$. Keep the middle widths only,
+\[
+       D^{5/4}\le d<D^{7/4}.
+\]
+All constants in front of $P$ will be independent of $\mathcal J$. We use arbitrarily large chains so that every selected width lies below $\log(2+n)$.
+
+Choose a finite sending interval $B$ ending at $b$, long enough to include all the disjoint annuli
+\[
+        \{i:D\le b-i<D^2\},\qquad J\in\mathcal J .
+\]
+In the interior of the full chain, consider groups $(l,h']$ of width $d$ for which $h'-b$ lies in $[d/3,d/2]$. Here $h'$ is a cut index. We reserve the letter $h$ for the field. The event has grid probability bounded below by a positive constant. Take $d<N\le2d$, $y=h'+N$.
+
+First work on the isolated interval $B$. Restrict the normalized sender $B_{h',N}$ of Section 4 to the annulus for $J$, rotating it under $H_B$. Denote the resulting filtered matrix by $A_\nu$. On the corresponding Hilbert--Schmidt space write
+\[
+    T_\nu=L(A_\nu)-\e^{-\beta\nu/2}R(A_\nu),\qquad
+    T_\nu^*T_\nu\ge0 .
+\]
+Use a mixed state $\xi$ on this Hilbert space. For each annulus choose a maximizing $\rho_J$ in \eqref{K} for $F_J$. Its left density on the annulus is the restriction of $\rho_J$, its right density is the restriction of the global spin flip of $\rho_J$. These marginals are realized by a tensor product on the row and conjugate column spaces, using the transposed right density on the column space. Take products across all annuli and fill gaps arbitrarily.
+
+The omitted weights at $0\le b-i<D$ cost $O(D/d)$, those at $b-i\ge D^2$ cost $O((d/D^2)^{3/2})$. The sum $w$ of retained weights is bounded below by a constant by taking $d\le b-i\le 2d$. Its filtered expectation on either side is $\pm w a_T(\rho_J,\nu)+O(D^{-\delta})$ by the split estimate at annulus ends and spin-flip symmetry. In detail, the sum of the pointwise splitting errors is $O(\pp(T)/d)$ since each weight is at most $C/d$ and the boundary profile is summable. Therefore
+\begin{equation}\label{prep}
+ \int_{F_J}\tr(\xi T_\nu^*T_\nu)\dd\mu
+       \ge c\kk(T;F_J)-C D^{-\delta}
+\end{equation}
+by positivity of the variance and $(1+\e^{-\beta\nu/2})^2\dd\mu\ge\dd\lambda$. This bound holds for each allowed choice of $h',d,N$ in every block, with the same $\xi$.
+
+\paragraph{Reducing the energy width.}
+We need a bounded energy \emph{difference} on the eventual input. Choose a smooth real $f$ supported in $[-1,1]$ with $\int f^2=1$. For $L_B=[H_B,\cdot]$, decompose $\xi$ into unit vectors and replace each $v$ by the family $f(L_B-x)v$, using squared norms as weights and normalizing. The total mass is unchanged. The new density is the average of $\e^{\ii u L_B}\xi\e^{-\ii u L_B}$ with probability density $|\widehat f(u)|^2$ in unitary Fourier convention. This follows entrywise from the autocorrelation of $f$.
+
+A time shift $u$ of a Gaussian filtered multiplier changes it, up to a scalar phase of modulus one, by at most $C|u|/T$ in norm, by translating the Gaussian. The phase is the same on both sides. Thus the average in \eqref{prep} changes by $O(1/T)$ after integration. We obtain a probability distribution on unit vectors in energy-difference intervals $[x-1,x+1]$. It can be replaced by a finite distribution preserving all the finitely many integrated tests to any prescribed accuracy, for instance within $D^{-\delta}$ in each block. This follows by partitioning the bounded range of the finite list of real tests into small boxes.
+
+Attach a separate interval immediately to the left of $B$. Its Hamiltonian can supply a pair of energies whose difference is within a fixed constant of $-x$. To see this, add spins successively to an open interval. The maximum eigenvalue increases by at least $h$ and the minimum decreases by at least $h$, by tensoring with an $X$ eigenstate. Each changes by at most $h+J_0\sum_{s\ge1}s^{-5/2}$. Stop at the first length with spectral diameter at least $|x|$ and choose the order of the two extreme eigenvectors to give the desired sign. A zero difference uses a diagonal matrix unit. Lengths may depend on the member of the finite distribution. Tensor with the corresponding normalized matrix unit. This leaves every test in \eqref{prep} unchanged and bounds the Hilbert norm of the commutator with the sum of the two isolated Hamiltonians by a constant.
+\sect{7. Locating the input in the projection tree}
+Place a member of this distribution in a large open chain. Use isolated Gibbs square roots on the exterior pieces. Call the resulting unit vector $v_0$. Restore the cuts by \eqref{trans} from left to right, ending at $b$. Denote this composition by $G$, so $Gv_0\in\operatorname{ran}P_b$. Choose a fixed large integer $L$ and set
+\begin{equation}\label{marker}
+                  V=L(Z_{b+L})G v_0 .
+\end{equation}
+Here $L(\cdot)$ denotes left multiplication. All the intervals and cuts used for the lower bound are interior. We can enlarge the exterior arbitrarily. The scalar $L$ will be fixed once for all blocks.
+
+\begin{lemma}\label{mark}
+For the selected groups and sufficiently large $D$, every $v\in\operatorname{ran}P_b$ satisfies
+\[
+          \HS{P_{h'}Q_l L(Z_{b+L})v}\ge\tfrac12\HS v .
+\]
+\end{lemma}
+\begin{proof}
+By Section 2 the norm lost under $P_{h'}$ alone is at most $Cd^{-3/2}\HS v$, commuting through the spin and using the static bound. The norm removed by $P_l$ is at most
+$(Cd^{-3/2}+CL^{-\delta})\HS v$, by inserting $P_b$ immediately after $P_l$ in the product $P_l L(Z_{b+L})P_b$. First fix $L$ and then take $D$ large.
+\end{proof}
+
+We compare the signed action on this group with $T_\nu$ of Section 6. Put $\alpha_\nu=\e^{-\beta\nu/2}$. For the full signed action normalized by $N^{3/2}/C_0$, commute past the two projections and the marker. Each projection costs at most $(1+\alpha_\nu)\pp(T)/\sqrt d$ by the multiplier estimate \cite[Sec.~4]{v42}. Commuting past the marker costs at most $(1+\alpha_\nu)\pp(T)/d$ by summable real-time locality. Next commute through $G$ and split the dynamics into the original pieces, at cost $(1+\alpha_\nu)\pp(T)/d$ by Section 2 and the maximum coefficient. This comparison uses the same full dynamics on the filtered matrix on both sides of a multiplication. For the successive transports one uses the commutator bound for rotations under different interpolated Hamiltonians, or splits the dynamics after each cut.
+
+The part of the normalized sender to the right of $b$ now acts on an isolated Gibbs square root. Its two actions separately have Hilbert norm $O(d^{-1/2})$ before multiplication by their scalar factors, by the bounded spin covariance in \cite[Sec.~12]{v4}, zero mean, stationarity and the coefficient square sum. The remaining sites outside the annulus on the left cost $O(D^{-\delta})$ by the weight estimates in Section 6. Hence
+\begin{equation}\label{compare}
+ \HS{\frac{N^{3/2}}{C_0}\RR_{h',y}(\nu) A_k V
+   - A_k L(Z_{b+L})G(T_\nu v_0)}
+       \le C(1+\alpha_\nu)D^{-\delta}.
+\end{equation}
+The notation $T_\nu v_0$ extends the action on $B$ by identity on all other pieces. It has the same isolated Gibbs suffix, so Lemma~\ref{mark} applies after transport. The inverse of $G$ has uniformly bounded norm since the number of restored cuts is fixed.
+
+Integrating \eqref{compare}, using \eqref{prep} and summing $d^2\sum_{d<N\le 2d} N^{-3}\ge c$, we obtain for the packet distribution
+\begin{equation}\label{mean}
+                \avg_{\rm packets} R_J(V)^2\ge c k_J^2-C D^{-\delta}.
+\end{equation}
+The translation average on each width uses only the stated positive fraction of groups. The bound holds if different members are placed at different positions, since each uses the full grid average and the comparisons are uniform. There are at least $cJ$ middle widths.
+
+\paragraph{A fixed observation time.}
+From \eqref{arrays} and the time translation of the Gaussian,
+\begin{equation}\label{time}
+ |R_J(U_s V)-R_J(V)|\le
+  C\sqrt J\left((1+|s|)D^{-1/2}+|s|/T\right)\HS V .
+\end{equation}
+Indeed move $U_s$ past $A_k$, use $\|\RR_{h',y}\|\le C(1+\alpha_\nu)N^{-3/2}$ on the errors, and conjugate the remaining multiplier, dropping its common phase. Equation \eqref{equiv} now gives the same lower bound as \eqref{mean} for the time-averaged squared commutator score, with a constant in the error depending on the chosen $t$. We may take the starting block large depending on $t$. This step would not justify a lower bound over times of order the length of the chain.
+\sect{8. A bounded observable by spreading the packets}
+The vectors \eqref{marker} may be very costly in thermal norms. To produce one bounded observable we will need two different kinds of bounds. Bounds on Hilbert norms and energy differences must be uniform in $\mathcal J$. Bounds on the support of an approximating observable may depend arbitrarily on the fixed finite collection.
+
+\begin{lemma}\label{band}
+Each packet has $\HS V+\HS{[H,V]}\le C$ uniformly. Given any fixed $\gamma>0$, one may replace it by $\widetilde V=A\Omega$ such that
+\begin{equation}\label{twoside}
+ \HS{\widetilde V-V}\le\gamma,\qquad
+ \tr\Gamma A^*A+\tr\Gamma AA^*\le C_\gamma .
+\end{equation}
+For fixed $\mathcal J,\gamma$ and the finite packet list, the $A$ have bounded operator norm and admit arbitrarily accurate norm approximations supported at bounded distance from their respective packets, uniformly in the containing volume.
+\end{lemma}
+\begin{proof}
+The isolated energy-difference bound was proved in Section 6. A restored interaction $K$ has bounded norm and $\|[F,K]\|\le C$ by summing strengths incident on each crossing pair. Consequently the generator in \eqref{trans} has bounded commutator with $F$ since $[F+vK,\tau_u^{F+vK}K]=\tau_u^{F+vK}[F,K]$. The differential equation implies a uniform bound on $[F,S(1)]$. Commuting through the three transports and the one extra spin proves the first assertion.
+
+Write $G(V)=SVS^*$ for the composite transport. If $\Omega_0$ is the completely split square root, $S\Omega_0S^*=c\Omega$ with $c$ bounded above and below. Thus
+\[
+             V=A_0\Omega,\qquad A_0=c Z_{b+L} S(v_0\Omega_0^{-1})S^{-1}.
+\]
+The middle factor is identity on both exterior pieces. Its norm is finite for the fixed list. Each transport and its inverse admit uniform norm approximations near their cuts. Indeed first restrict the kernel to bounded times using its tail, discard distant crossing pairs by summability, and approximate the rotations of the remaining finite terms on a fixed neighborhood by locality. Stability of the bounded differential equation proves the assertion, also for the inverse. This gives the stated localization for $A_0$, without any claim of a uniform bound as the list changes.
+
+Take a smooth cutoff $\chi$ equal to one on $[-1,1]$, between zero and one, supported in $[-2,2]$. Put $\widetilde V=\chi([H,\cdot]/M)V$ with $M\ge C/\gamma$. The commutator bound gives the claimed error and $A=\chi([H,\cdot]/M)A_0$ since $\Omega$ commutes with $H$. This real-time filter preserves the localization assertion by its integrable Fourier kernel. The first thermal square is $\HS{\widetilde V}^2$. In the energy basis, $A_{ij}$ vanishes for $|E_i-E_j|>2M$, so the second thermal square is bounded by $\e^{2\beta M}$ times the first. This proves \eqref{twoside}.
+\end{proof}
+
+Take the finite distribution of Section 6, split each weight into many equal subweights, and place all copies on disjoint widely separated intervals of a single chain. Denote the weights by $p_i$ and the filtered observables by $A_i$. For independent uniform signs $\epsilon_i$ set
+\begin{equation}\label{rand}
+        A=\sum_i\epsilon_i\sqrt{p_i} A_i,\qquad
+        X=A\Omega .
+\end{equation}
+
+\begin{lemma}\label{four}
+With sufficiently many copies and sufficiently large separations,
+\begin{equation}\label{moment}
+                   \avg_\epsilon\tr\Gamma(A^*A)^2\le C'_\gamma ,
+\end{equation}
+with a constant independent of the list and the number of scales.
+\end{lemma}
+\begin{proof}
+For the fixed list let $M_0$ bound every $\|A_i\|$, including in enlarged volumes. In the fourth moment the all-equal terms cost at most $M_0^4\sum p_i^2$, which can be made at most one. The other surviving terms have two pairs of distinct indices. Uniform localization allows us to replace each word by a word of disjointly supported observables with error at most one, and to group its factors by packet, keeping their internal order. Interval clustering then factors the expectation to within one for sufficiently large separation. The two resulting local expectations can again be replaced by those of the original matrices, with total error at most one. These choices are possible in this order, with accuracy depending on $M_0$, since there are just four factors per word.
+
+The expectations of $A_i^* A_i$ and $A_i A_i^*$ are bounded by \eqref{twoside}. Those of $A_i^2$ and $(A_i^*)^2$ obey the same bound by Cauchy--Schwarz. Thus all pair terms cost a uniform constant times $p_i p_j$. Their sum is bounded. There is no need to bound a fourth moment of one packet uniformly.
+\end{proof}
+\sect{9. From the packets to a conjugated spin}
+Restrict \eqref{sum} to $\mathcal J$ and the chosen middle widths. Call its terms $b_J^t(V)$ in this section only. Each is a seminorm given by the norm of a linear map into a Hilbert space. In particular the leaf probability never has to be divided out in the following argument. Equations \eqref{mean} and \eqref{time} give for the unfiltered copies
+\[
+          \left(\sum_i p_i b_J^t(V_i)^2\right)^{1/2}\ge c k_J
+\]
+after starting sufficiently far out, since $k_J\ge J^{-1}$. By \eqref{upper} the operator norm of this seminorm on Hilbert--Schmidt space is at most $C k_J$. Hence the simultaneous loss in the displayed lower bound on replacing $V_i$ by $A_i\Omega$ is at most $C\gamma k_J$. Fix $\gamma$ sufficiently small, independent of the list. The lower bound survives with a smaller constant.
+
+For any finite signed sum of Hilbert vectors $Z=\sum_i\epsilon_i z_i$,
+\[
+ \avg\|Z\|^2=\sum_i\|z_i\|^2,\qquad
+ \avg\|Z\|^4\le 3\left(\sum_i\|z_i\|^2\right)^2 .
+\]
+Expand by pairings and use Cauchy--Schwarz. Interpolation between first and fourth moments gives $\avg\|Z\|\ge(\sum_i\|z_i\|^2/3)^{1/2}$. Applied to the image of \eqref{rand} separately in each seminorm this gives
+\begin{equation}\label{sumlower}
+                 \avg_\epsilon\sum_{J\in\mathcal J} b_J^t(A\Omega)\ge c P .
+\end{equation}
+No independent choice of signs at different scales is made.
+
+Truncate the singular values of $A$ at a fixed $M_1$ to get $A'$. Then
+\[
+  \avg_\epsilon\HS{(A-A')\Omega}^2
+           \le M_1^{-2}\avg_\epsilon\tr\Gamma(A^*A)^2
+           \le C'_\gamma/M_1^2 .
+\]
+By \eqref{upper}, truncation in \eqref{sumlower} costs at most $C\sqrt{C'_\gamma}P/M_1$. Choose $M_1$ large once and select signs for which the sum on $A'\Omega$ is at least $cP/2$.
+
+The input $\Omega$ gives zero for \eqref{score} even after refinement. Indeed every $P_i$ fixes it, so only the leftmost leaf survives and its relative operator is the identity. The same holds throughout the time average. Subtract the normalized traces of the Hermitian real and imaginary parts of $A'$ and divide each part by $2M_1$. Both are now traceless Hermitian contractions. In even dimension every such contraction is in the convex hull of unitary conjugates of $Z_x$. Diagonalize it and consider the cube of eigenvalues cut by the zero-sum plane. A vertex has at most one coordinate in the interior, and parity forces even this coordinate to be an endpoint. Every vertex has equally many signs of either kind. By subadditivity and convexity a single conjugate $W Z_x W^*$ therefore satisfies
+\begin{equation}\label{reverse}
+             \score_t(W Z_x W^*\Omega)\ge c' P .
+\end{equation}
+Letting the finite list grow proves Theorem~\ref{main}.
+
+\paragraph{Keeping energy regularity.}
+We strengthen the conclusion. There are fixed $a_0,C_*>0$, independent even of the chosen observation time, such that the spin $D_x=WZ_xW^*$ in \eqref{reverse} can be required to satisfy
+\begin{equation}\label{strip}
+ \|[H,D_x]\|+\sup_{|a|\le a_0}\|\e^{aH}D_x\e^{-aH}\|\le C_* .
+\end{equation}
+To see this, repeat the truncation with the following modification. All the $A_i$ in \eqref{rand} have energy differences in $[-2M,2M]$ by Lemma~\ref{band}. Apply a fixed smooth even real multiplier $\psi([H,\cdot])$ with compact support, between zero and one and equal to one on this interval, to $A'$ after truncation, obtaining $B$. The error $\HS{(A-B)\Omega}$ is at most $\HS{(A-A')\Omega}$ by the Hilbert space spectral theorem. Thus for selected signs we still have the lower bound $cP/2$. Choose the Hermitian real or imaginary part $B_0$ with at least half this score by subadditivity. Both parts are filtered by $\psi$ because it is real and even. Uniformly,
+\begin{equation}\label{analytic}
+    \sup_{|a|\le 1}\|\e^{aH} B_0 \e^{-aH}\| + \|[H,B_0]\|\le C .
+\end{equation}
+Indeed $\e^{a u}\psi(u)$ and $u\psi(u)$ have uniformly integrable Fourier transforms in this range and $\|A'\|\le M_1$.
+
+Choose $x$ sufficiently far to the left of $I$ in the original construction. Here $n$ and the finite placements are fixed first, and we leave room to increase the exterior volume. Uniformly in all signs, $B_0$ commutes with the three Pauli matrices at $x$ up to an error as small as desired. In fact each $A_i$ is approximable around its packet by Lemma~\ref{band}. Their finite sum has this property on the union of the enlarged intervals. Truncation has the form $A f(A^*A)$ with $f(u)=\min(1,M_1/\sqrt u)$, $f(0)=1$, so polynomial approximation on a fixed bounded interval suffices. The final smooth filter preserves the assertion by locality as before. The required distance can depend on the entire list and the number of copies. All preceding estimates hold uniformly after this enlargement.
+
+Multiplying $B_0\Omega$ on the left by $Y_x$ retains a lower bound $c_1 P$. To check it, first replace each selected $b_J^t$ by $R_J$ via \eqref{equiv} and \eqref{time}, losing a summable error on either input for fixed $t$. For these finitely many tests the commutators of $L(Y_x)$ with all $A_k$ tend uniformly to zero as $x$ recedes by Section 2. Their total cost tends to zero by $d^2\sum_{N>d}N^{-3}\le C$, since the number of groups is fixed. The commutator with a normalized filtered sender costs $\pp(T)/d$ by the maximum coefficient and locality, uniformly in $x$. Its total cost in the summed seminorms is bounded by $C\sum_J\sqrt J\,\pp(T_J)/D$. Now use the isometry of left multiplication by $Y_x$ and start the list sufficiently far out.
+
+Put $E=(X_x B_0+B_0 X_x)/2$ and $D_x^\pm=\e^{\pm\ii\theta E}Z_x\e^{\mp\ii\theta E}$. By the Pauli relations and the approximate commutation just proved,
+\[
+     (D_x^+-D_x^-)/(4\theta)=Y_x B_0+O(\theta^2)+o_{x\ {\rm remote}}(1)
+\]
+in operator norm. The coefficient in $O(\theta^2)$ is uniform by \eqref{analytic}. Choose $\theta>0$ small and fixed, then take $x$ sufficiently remote. The loss is at most $c_1P/2$ by \eqref{upper}, so one of the two spins satisfies \eqref{reverse} with a fixed smaller constant.
+
+Finally one-site operators have uniformly bounded imaginary rotations on a small strip. Indeed summing the nested commutator expansion costs at most $C^k k!$ in order $k$ by bounded incident strength and support growth by at most one per bracket. Apply this to $X_x,Z_x$, use \eqref{analytic}, and expand the two exponentials of $E$ in their norm-convergent series. This proves the strip part of \eqref{strip}. Differentiation at zero, or the product commutator rule, proves the other part.
+
+In particular $V=D_x\Omega$ has bounded two-sided thermal norm for $0<p<\min(a_0/\beta,1/2)$ and $1/k=1/2-p$. Indeed
+\[
+  \|\Gamma^{-p}V\|_k
+  \le\|\Gamma^{-p}D_x\Gamma^p\|\|\Gamma^{1/k}\|_k\le C_*,
+  \qquad \|V\Gamma^{-p}\|_k=1 .
+\]
+This retains a fixed thermal budget. The conjugating generator $E$ can involve many remote intervals. Nothing here forces it to generate the same conjugation as the physical Hamiltonian.
+
+\paragraph{What the converse rules out.}
+The construction permits the same unitarily rotated spin to realize a large sum across many disjoint blocks. It does not require separate optimizing inputs for the separate summands. It also keeps only the widths admitted by the logarithmic cutoff. However, \eqref{reverse} is a lower bound on a sum of positive norms after taking the left minus right difference. The original cut currents have further signs. Requiring $W=\exp(\ii sH)$ or taking time comparable with the tested interval may reduce the score. Neither restriction was used in the static optimization.
+\sect{10. A spectral interpretation at finite and infinite times}
+There is a two-measure version of the new test that does not involve measurement of a branch. For $R>0$ set
+\begin{align}
+ \dd\sigma_{R,\rho}(\xi)
+ &=\left|\int \sqrt{g_R(s)}\,\rho(\tau_s Z_0)\e^{-\ii s\xi}\dd s\right|^2
+                           \frac{\dd\xi}{2\pi},\nonumber\\
+ D_R&=\max_{\rho\in\TI}
+       \iint \e^{-R^2(\nu+\xi)^2}\dd\lambda(\nu)\dd\sigma_{R,\rho}(\xi).
+ \label{double}
+\end{align}
+The mass of $\sigma_{R,\rho}$ is at most one. The frequency sign is dictated by \eqref{filter}.
+
+\begin{proposition}\label{finite}
+For every $R>0$,
+\begin{equation}\label{sandwich}
+             \kk(2R/\sqrt3)\le \sqrt{3/2}\,D_R\le\kk(\sqrt{2/3}\,R).
+\end{equation}
+
+\end{proposition}
+\begin{proof}
+Write $m(u)=\rho(\tau_u Z_0)$. Opening the square in \eqref{double} gives a kernel in $u,v$ equal to
+\[
+ \sqrt{g_R(u)g_R(v)}\,g_{\sqrt2 R}(u-v)\e^{\ii\nu(u-v)} .
+\]
+In coordinates $x=(u+v)/2$, $y=u-v$ the real factor is
+$g_R(x)\e^{-y^2/(8R^2)}g_{\sqrt2 R}(y)
+ =\sqrt{2/3}\,g_R(x)g_{2R/\sqrt3}(y)$.
+On the other hand
+\[
+   \int g_L(s)g_r(u-s)g_r(v-s)\dd s
+         =g_{\sqrt{L^2+r^2/2}}(x)g_{\sqrt2 r}(y).
+\]
+Thus with $r=L=\sqrt{2/3}\,R$, the overlap in \eqref{double} is $\sqrt{2/3}$ times
+$\int g_L(s)\int |a_r(\Phi_s\rho,\nu)|^2\dd\lambda\dd s$ before maximization. Jensen in \eqref{conv} gives the lower bound at $\sqrt{r^2+L^2}$, and taking a supremum inside gives the upper bound.
+\end{proof}
+
+Consequently one can replace $\kk$ by $D_R$ in \eqref{integral}, with $R$ as time variable. This identity allows a moving equilibrium peak to be compared with a positive periodogram of a single trajectory at comparable resolution.
+
+\begin{theorem}\label{limit}
+Let $\pi$ range over time-invariant probability measures on $\TI$, and put $m_0(\rho)=\rho(Z_0)$. On $L^2(\pi)$ denote by $\Pi^\pi_\xi$ the spectral projection at frequency $\xi$ of $f\mapsto f\circ\Phi_s$ with convention $\e^{\ii s\xi}$. Then
+\begin{equation}\label{limitformula}
+  \lim_{T\to\infty}\kk(T)
+   =\max_{\pi}\sum_{\nu:\lambda\{\nu\}>0}
+                  \lambda\{\nu\}\|\Pi^\pi_{-\nu}m_0\|_{L^2(\pi)}^2 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+For a stationary $\pi$, average the integrand of \eqref{K} over $\pi$. Strong continuity on $L^2(\pi)$ follows first on continuous functions by compactness and then by density. The spectral theorem gives the double integral of $\exp(-T^2(\nu+\xi)^2)$ against $\lambda$ and the spectral measure of $m_0$. Dominated convergence gives the indicated sum, proving one inequality.
+
+Conversely choose a maximizer $\rho_T$. Extract a weak limit of the laws of $\Phi_s\rho_T$ for $s$ of density $g_T$ along a sequence tending to infinity. The state space is compact metrizable since the observable algebra is separable. The limit $\pi$ is stationary by translation continuity of the dilated density in $L^1$. Replacing $g_T$ by $g_{\sqrt{T^2-R^2}}$ for any fixed $R$ leaves the same limit. By \eqref{conv} and Jensen, $\lim_T\kk(T)$ is at most the $\pi$-average of $\int |a_R|^2\dd\lambda$, using continuity at fixed $R$. Let $R$ tend to infinity and apply the preceding computation.
+\end{proof}
+Even if no stationary law carries a common atom, \eqref{limitformula} alone supplies no rate for \eqref{integral}.
+\sect{11. A compulsory zero-frequency test at weak field}
+\begin{theorem}\label{zero}
+If $r=h/J_0<1$, there exists a spatially and temporally invariant state $\rho_*$ with $\rho_*(Z_0)\ge\sqrt{1-r^2}$. Consequently, for all $T>0$ and Borel $F$,
+\begin{equation}\label{lower}
+     \kk(T;F)\ge(1-r^2)\int_F\e^{-T^2\nu^2}\dd\lambda .
+\end{equation}
+Also $b_J(\nu)\ge\sqrt{1-r^2}\exp(-T_J^2\nu^2/2)$. In a window $|\nu|\le c/T_J$, $c>0$ fixed, the new and old summability tests both reduce exactly in convergence to
+\begin{equation}\label{zerocharge}
+         \sum_J \sqrt{J\lambda([-c/T_J,c/T_J])}<\infty .
+\end{equation}
+\end{theorem}
+
+We include a derivation to distinguish the ordered state used here from the positive-temperature equilibrium measure in the receiver. For background on the ferromagnetic quantum Ising transition see \cite{bg}.
+
+\begin{lemma}\label{order}
+In a highest eigenstate $\psi$ of a finite open chain \eqref{model}, uniformly in the surrounding volume,
+\[
+ \langle Z_iZ_j\rangle_\psi\ge 1-r^2-o_{|j-i|\to\infty}(1)
+                          \qquad(0<r<1).
+\]
+\end{lemma}
+\begin{proof}
+The top state is unique by positivity and irreducibility in the $Z$ basis after a scalar shift. It is the ground state of the ferromagnetic Hamiltonian $-H$. The endpoint correlation is bounded below by that for just the nearest-neighbor bonds from $i$ through $j$. To verify monotonicity, use the Trotter formula for $\tr(\e^{sH}\cdot)/\tr\e^{sH}$ at $s>0$. In the $Z$ basis, $n$ time slices have nonnegative Ising couplings, including the time coupling $\tfrac12\log\coth(sh/n)$. An equal-time correlation is a classical correlation in this limit. Its derivative with respect to any bond is a covariance of two spin products, which is nonnegative. Indeed duplicate the spins $\sigma,\sigma'$ and put $p=(\sigma+\sigma')/2$, $q=(\sigma-\sigma')/2$. Twice the covariance is the expectation of the product of the two differences. Each difference expands with nonnegative coefficients in $p,q$, as does the duplicated Boltzmann factor by the exponential series. At each site the four possible pairs are $(\pm1,0),(0,\pm1)$, so every monomial sum is nonnegative. Take $n\to\infty$ and then $s\to\infty$. This also gives nonnegativity of the endpoint correlation, by comparison with zero bonds.
+
+Here is the nearest-neighbor calculation for $m=j-i+1$. Renumber from one, and set
+\[
+ a_k=\Big(\prod_{l<k}X_l\Big) Z_k,\qquad
+ b_k=\Big(\prod_{l<k}X_l\Big) Y_k .
+\]
+These are anticommuting Majoranas, with $\ii a_k b_k=X_k$ and $\ii b_k a_{k+1}=Z_kZ_{k+1}$. The nearest-neighbor part including the field is $\ii a^{\mathsf t}B b$ with $B=hI-J_0 S$ for the lower shift $S$. In a real singular value decomposition $B=U\Sigma V^{\mathsf t}$, the rotated bilinears of matching modes commute and have top signs $+1$. Every sign pattern has a rank-one projection, since any nonempty product of these bilinears is traceless by conjugation with one constituent. A mismatched bilinear anticommutes with a matching one. Thus $\langle\ii a_k b_l\rangle=(UV^{\mathsf t})_{kl}$. The top state has definite parity $\prod X_l$, so the absolute endpoint correlation is $|(UV^{\mathsf t})_{1m}|$.
+
+The unit vectors proportional to $(1,r,\ldots,r^{m-1})$ and its reversal are approximate left and right null vectors, with residuals at most $J_0r^m$. All singular values except the least are at least $J_0-h$, by singular value perturbation of $-J_0 S$. Therefore the least singular vectors approach those geometric vectors up to signs, with error $O(r^m/(1-r))$. Their endpoint product in absolute value tends to $1-r^2$. The remaining polar part equals $B f(B^{\mathsf t}B)$ for all large $m$, where $f$ is continuous, zero near zero and $x^{-1/2}$ on $[(J_0-h)^2,(J_0+h)^2]$. Uniform polynomial approximation bounds its $(1,m)$ entry by $o(1)$ since each fixed polynomial gives bounded bandwidth. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{zero}]
+On the isolated interval of length $\ell$ put $M=\bar Z_\ell$, with highest energy $E_*$. By Lemma~\ref{order}, $\|M\psi\|^2\ge1-r^2-o(1)$. The double commutator gives
+\begin{equation}\label{momentone}
+ \sum_j(E_*-E_j)|M_{j*}|^2
+    =\tfrac12\langle[M,[M,H]]\rangle_\psi
+    =\frac{2h}{\ell^2}\sum_i\langle X_i\rangle_\psi\le\frac{2h}{\ell}.
+\end{equation}
+Thus $\|\G_{T,0}M\|^2\ge1-r^2-o(1)-ChT/\ell$ by the Lipschitz bound on $\exp(-T^2 x^2)$, with the isolated dynamics. At fixed $T$ take a maximizing eigenstate of this Hermitian filter, choosing its sign by spin flip. Tile and average as in \eqref{tile}, or split off margins of length $\sqrt\ell$. As $\ell\to\infty$ we get $\sup_{\rho\in\TI}a_T(\rho,0)\ge\sqrt{1-r^2}$.
+
+Time-average maximizing states with $g_T$ and take a weak limit as $T\to\infty$. This gives a stationary $\rho_*$ with the asserted magnetization, by the same translation argument as in Theorem~\ref{limit}. Its filtered magnetization is exactly $\rho_*(Z_0)\exp(-T^2\nu^2/2)$. This proves both lower bounds. The upper bounds in the central window follow from $|a_T|,b_J\le1$. Discarding the light bins there costs at most $C_c\theta_J$ in mass. This proves the convergence equivalence.
+\end{proof}
+
+In particular a zero atom of the receiver would defeat both bulk tests for these fields. We have neither proved nor excluded such an atom. The ordered state in this proof was obtained from the \emph{top} of $H$. It gives no positive lower bound on the receiver mass at the bottom or in a thermal ensemble.
+\sect{12. Checks and implications for the physical problem}
+The finite checks cover 926 parameter cases in ten tables. On eight sites with $J_0=1$, the top-state endpoint correlations are
+\begin{center}
+\begin{tabular}{c|rrr}
+ $h$ & nearest neighbors & all bonds & $\langle\bar Z_8^2\rangle$ (all bonds)\\ \hline
+ .35 & .876976 & .929733 & .970267\\
+ .69 & .486520 & .734666 & .876198\\
+ .93 & .171294 & .522363 & .748476\\
+ 1.21 & .039604 & .261992 & .547010
+\end{tabular}
+\end{center}
+The finite correlations at $h>J_0$ do not extend Theorem~\ref{zero} to that region. The nearest-neighbor polar formula was compared with direct diagonalization. The first-moment identity \eqref{momentone} had maximum absolute residual below $6.0\,10^{-15}$ in the recorded run. Independent frequency quadrature for real trigonometric trajectories checked the Gaussian factors in Section 10 to $1.2\,10^{-13}$. Other tests include sequential measurements, transport by the differential equation, singular-value truncation, the conjugated-spin expansion with a disjoint generator factor and reflection of energy-filtered matrices. The tests check identities or estimates on finite examples. They do not simulate the full converse construction.
+
+The shared Lean file adds 15 auxiliary statements on the two signs, variance bounds, duplicate spins and energy estimates. Neither the analytical theorems above nor the registered assertion have been formalized. Particular points for review are the hypotheses inherited from note 42, the order of limits in the packet construction and the distinction between a stationary state, a stationary law of states and the Gibbs fluctuation measure.
+\paragraph{Remaining alternatives.}
+For the uniform positive chain, one route is to bound the overlap in \eqref{double} at the rate required by \eqref{integral}. For weak fields this requires at least \eqref{zerocharge}. The proof of Theorem~\ref{zero} excludes any attempt to gain a decaying factor there solely from the norm of a filtered mean. A second route is to control \eqref{posterior} only on genuine single-site trajectories. In the central window this requires only the difference of the two measured responses up to a summable error. A third possibility is to keep the signs of the receiver pairings before the square estimate of \cite[Sec.~6]{v42}. The converse of Theorem~\ref{main} applies to neither of these last two proposals.
+
+We have no proof of \eqref{integral} for \eqref{model} and no unconditional removal of the double-logarithmic loss of \cite{v36}. Even a positive answer for \eqref{model} would leave other interactions and the range $2<\alpha<5/2$ of PC-2714 to address.
+
+\smallskip\noindent
+Zongzheng Zhang is the sole listed human contributor. OpenAI Codex assisted with analysis, drafting, formalization and numerical verification.
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{kk} Y. Kimura and T. Kuwahara, \href{https://arxiv.org/abs/2403.11431}{\emph{Clustering theorem in 1D long-range interacting systems at arbitrary temperatures}}, Theorem 1, Eq.~(19).
+\bibitem{v4} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/e168ad7c59521595060740281bce2ea9d5ecb49c/research/v4/output/thermal-cuts-v4.pdf}{\emph{Thermal light cones from dressed cuts in long-range quantum spin chains}}, research note 4.
+\bibitem{v15} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/34995c8cbf43ea9acb771ccdf990696eb901c502/research/v15/output/pdf/moving-cuts-v15.pdf}{\emph{Optimal growth of thermal moments at a moving cut}}, research note 15.
+\bibitem{v36} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/d8a82aaf9b7b4c922d47b24b62269a221fd4a1aa/research/v36/output/pdf/small-powers-v36.pdf}{\emph{Thermal propagation with arbitrarily small double-logarithmic powers}}, research note 36.
+\bibitem{v41} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/e53d41d38f3c8973a9c09ae84fa113c3077d0226/research/v41/output/pdf/receiver-v41.pdf}{\emph{A square sum for thermal cut currents}}, research note 41.
+\bibitem{v42} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/41065fcff6a6c718fa1cc91e300914bc13ebe66b/research/v42/output/pdf/resonance-v42.pdf}{\emph{Thermal transport and the bulk magnetic spectrum}}, research note 42.
+\bibitem{bg} J. E. Bj\"ornberg and G. R. Grimmett, \href{https://arxiv.org/abs/0901.0328}{\emph{The phase transition of the quantum Ising model is sharp}}, J. Stat. Phys. 136 (2009), 231--273.
+\end{thebibliography}
+\end{document}

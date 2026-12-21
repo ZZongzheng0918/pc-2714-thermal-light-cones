@@ -176,3 +176,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Signed frequency estimates, 21 December 2026
 
 [Eighteen auxiliary statements](../formal/src/Resonance42.lean.inc) cover boundary differences, algebraic cancellations, signed squares, counting of frequency intervals and commutator identities. The shared supplement now has 1150 named statements checked with Lean 4.35.0 and Mathlib. The infinite-volume argument, the signed estimate and the conditional propagation criteria in [note 42](../research/v42/README.md) require independent review. The registered theorem remains open.
+
+## Magnetic spectral overlap, 21 December 2026
+
+[Fifteen auxiliary statements](../formal/src/Overlap43.lean.inc) address the two orientations of a magnetic response, variance inequalities, the duplicate-spin algebra and the transfer of a first energy moment. Lean 4.35.0 and Mathlib checked 1165 named auxiliary theorems. The joint measurement, the converse and the extremal-state argument in [note 43](../research/v43/README.md) require analytical review. The registered claim remains unproved.

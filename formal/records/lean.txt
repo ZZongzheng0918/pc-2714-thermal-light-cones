@@ -1,4 +1,4 @@
-7e2e0d3ff368f884c74afb41a0e447a03270eaca330cc4d775dcbf803e20851c  ShellMotion.lean
+cc2d5de335cb74884a370eb3ba0522257399d70b0f72840570cf378b96e2a811  ShellMotion.lean
 Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 'ThermalCut.split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThermalCut.scalar_step' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1150,3 +1150,18 @@ Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d
 'Resonance42.positive_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Resonance42.geometric_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Resonance42.positive_sum_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap43.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap43.diff_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap43.equal_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap43.splitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap43.diff_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap43.common_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap43.total_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap43.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap43.record_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap43.energy_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap43.lipschitz_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap43.duplicate_bond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap43.duplicate_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap43.paired_commutator' depends on axioms: [propext]
+'Overlap43.overlap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

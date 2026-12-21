@@ -161,3 +161,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 21 December 2026 · Thermal transport and the bulk magnetic spectrum
 
 [Note 42](research/v42/output/pdf/resonance-v42.pdf) studies the fully positive homogeneous transverse-field Ising model at exponent 5/2. Sections 2 and 3 construct the zero-momentum measure and exclude finite support. Sections 4 to 6 average the signed cut displacement and identify a detailed-balance factor after grouping the receiving cells. Sections 7 and 8 give a common terminal test, a Gaussian contour estimate and a necessary simultaneous response on the physical orbit. The uniform overlap bound in (42) is open. [Eight tables](research/v42/records) provide 877 finite cases.
+
+## 21 December 2026 · A variational test for magnetic spectral overlap
+
+[Note 43](research/v43/output/pdf/overlap-v43.pdf) addresses the overlap and commutator in note 42. Sections 3–5 move the choice of sending state outside the frequency integral and retain a signed difference on a common measurement outcome. Sections 6–9 give a converse on globally conjugated spins even with fixed imaginary-time and commutator bounds. Sections 10–11 compare the overlap with a finite-time spectrum and prove that the central norm cannot decay at weak field. The needed spectral summability and the physical-orbit bound are open. [Ten tables](research/v43/records) contain 926 finite cases.
