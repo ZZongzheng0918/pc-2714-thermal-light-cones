@@ -55,7 +55,7 @@ PARTS = ("Propagation.lean", "Ballistic.lean.inc", "Spin.lean.inc",
          "Excursion.lean.inc", "Ramp.lean.inc",
          "CellMass.lean.inc", "BandWidth.lean.inc",
          "Slab.lean.inc", "Reservoir.lean.inc",
-         "Ordered20.lean.inc", "Parity20.lean.inc", "Energy21.lean.inc", "Ladder21.lean.inc", "Detector22.lean.inc", "Return23.lean.inc", "Echo23.lean.inc", "History24.lean.inc", "Detection25.lean.inc", "Work26.lean.inc", "Shell27.lean.inc", "Flow28.lean.inc", "Filter29.lean.inc", "Clip30.lean.inc", "Delay31.lean.inc", "Sender32.lean.inc", "Windows33.lean.inc", "Swap34.lean.inc", "Buffer35.lean.inc", "Cascade36.lean.inc", "Selection37.lean.inc", "Current38.lean.inc", "Packet39.lean.inc", "Drift40.lean.inc")
+         "Ordered20.lean.inc", "Parity20.lean.inc", "Energy21.lean.inc", "Ladder21.lean.inc", "Detector22.lean.inc", "Return23.lean.inc", "Echo23.lean.inc", "History24.lean.inc", "Detection25.lean.inc", "Work26.lean.inc", "Shell27.lean.inc", "Flow28.lean.inc", "Filter29.lean.inc", "Clip30.lean.inc", "Delay31.lean.inc", "Sender32.lean.inc", "Windows33.lean.inc", "Swap34.lean.inc", "Buffer35.lean.inc", "Cascade36.lean.inc", "Selection37.lean.inc", "Current38.lean.inc", "Packet39.lean.inc", "Drift40.lean.inc", "Receiver41.lean.inc")
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 
 

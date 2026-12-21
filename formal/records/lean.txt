@@ -1,4 +1,4 @@
-1984f4749ed68dd113b5bde3465cbc7bf1a4deef00415b791573ba12f5ec2666  ShellMotion.lean
+0f1120b310c674aaa5693bf1ad6e994e4a117878642fe6ba75cdfc7789ab84e3  ShellMotion.lean
 Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 'ThermalCut.split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThermalCut.scalar_step' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1111,3 +1111,24 @@ Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d
 'Drift40.rounding_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Drift40.lower_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Drift40.ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receiver41.static_cancel' does not depend on any axioms
+'Receiver41.defect_split' depends on axioms: [propext]
+'Receiver41.variation' depends on axioms: [propext]
+'Receiver41.triple_defect' does not depend on any axioms
+'Receiver41.right_window' depends on axioms: [propext]
+'Receiver41.left_window' depends on axioms: [propext]
+'Receiver41.receiver_shell' depends on axioms: [propext]
+'Receiver41.near_filter' depends on axioms: [propext]
+'Receiver41.two_sides' depends on axioms: [propext]
+'Receiver41.shift_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receiver41.spline_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receiver41.moment_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receiver41.square_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receiver41.square_sum_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receiver41.shell_orthogonality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receiver41.weighted_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receiver41.small_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receiver41.averaged_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receiver41.receiver_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receiver41.scale_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receiver41.endpoint_margin' depends on axioms: [propext, Classical.choice, Quot.sound]

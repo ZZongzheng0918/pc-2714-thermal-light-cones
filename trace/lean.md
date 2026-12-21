@@ -168,3 +168,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Cut motion and variational selection, 21 December 2026
 
 [Twenty-eight auxiliary statements](../formal/src/Drift40.lean.inc) cover noncommutative projection identities, a variational gain inequality, estimates on a selected interval and scalar bounds for localization and transfer. Lean 4.35.0 and Mathlib checked 1111 named statements in the shared supplement. The asymptotic profile and current form in [note 40](../research/v40/README.md) require independent analysis. The registered theorem remains open.
+
+## Thermal cut currents and a common tree, 21 December 2026
+
+[Twenty-one auxiliary statements](../formal/src/Receiver41.lean.inc) cover algebraic identities for the projection errors, scalar square-sum estimates, averaging and the numerical margin in the separated-band test. Lean 4.35.0 and Mathlib checked 1132 named statements in the shared supplement. The analytical estimates for the receiver and the common measurement in [note 41](../research/v41/README.md) require independent review. The registered theorem remains open.
