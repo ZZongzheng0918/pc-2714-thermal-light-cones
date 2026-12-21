@@ -1,4 +1,4 @@
-158ec5e025ce0c7c181c56fd49093956d671a0d160c6898a98c9110711f67d41  ShellMotion.lean
+aa84c3fc7fd957f70fbcb7566caf1ed3c72684d43f3f41747d34adce9b380a54  ShellMotion.lean
 Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 'ThermalCut.split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThermalCut.scalar_step' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1056,3 +1056,30 @@ Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d
 'Current38.rare_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Current38.regular_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Current38.drift_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet39.cross_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet39.cut_commutator' depends on axioms: [propext]
+'Packet39.paired_resolvents' does not depend on any axioms
+'Packet39.diagonal_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet39.diagonal_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet39.diagonal_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet39.mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet39.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet39.square_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet39.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet39.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet39.spectral_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet39.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet39.select_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet39.opposite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet39.band_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet39.remove_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet39.integrated_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet39.positive_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet39.amplitude_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet39.weighted_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet39.grid_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet39.filtered_cut' does not depend on any axioms
+'Packet39.telescope_cuts' depends on axioms: [propext]
+'Packet39.low_zero' does not depend on any axioms
+'Packet39.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet39.near_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,608 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={A common current across thermal cuts},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{16pt}\phantomsection\addcontentsline{toc}{section}{#1}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 21 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Common current}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000\raggedbottom\linespread{1.12}
+
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\J}{\mathsf J}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+
+\begin{document}
+\begin{center}
+{\sffamily\bfseries\color{ink}\Large A common current across thermal cuts}\\[6pt]
+{\sffamily\color{teal} Opposite resolvents and a narrow band of energy differences}\\[9pt]
+Zongzheng Zhang \quad Tsinghua University\\[3pt]
+{\small PC-2714 \enspace$\cdot$\enspace Research note 39 \enspace$\cdot$\enspace Partial analytical result}
+\end{center}
+
+\paragraph{Abstract.}
+Suppose a single local disturbance reaches a distant cut in a one-dimensional spin chain with interaction exponent $5/2$. We construct a unit vector supported in one spectral interval of radius $K/r$ for the generator of Heisenberg evolution. Here $r$ is the distance and $K$ can be any fixed positive power of a double logarithm, up to constants. The same vector has a positive signed current across \emph{every} cut in a fixed interior interval, throughout a time interval of length $2r/\sqrt K$. Its thermal norm is polynomially bounded. The lower bound on the current is proportional to the detected amplitude divided by the travel time.
+
+The construction pairs a forward resolvent from the original site with an adjoint resolvent from the detected output. Opposite damping cancels in the mixed current. Fourier inversion recovers the signal while an integrated estimate controls leakage from the two filtered sources. One choice of frequency, phase and normalization works simultaneously at all the cuts. We remove a neighborhood of equal frequencies and retain a common thermal bound for later tests on the selected state.
+
+As a consequence, to bound the signed average in \cite[Eq.~(32)]{v38} by $C/K$ it suffices that each admissible packet encounter \emph{one} cut with time-averaged current at most $C/r$. The cut may depend on the packet. This last estimate remains open. A separate summation over integer spacings gives a positive spectral test on the same cut vectors. It suffices to bound a sum of absolute first moments by $C\log r$.
+
+\paragraph{Scope.}
+This argument uses earlier analytical estimates, in particular the long-separation estimate from \cite{v32,v36,v38}. It gives a new necessary condition for violating linear propagation. It does not improve the unconditional time window of \cite{v36}. It does not prove the registered theorem, which also asks about $2<\alpha<5/2$. All the analytical inputs require independent review.
+
+\sect{1. The chain, the current and the conclusion}
+
+Use fixed on-site dimension, a finite open interval, a fixed inverse temperature $\beta>0$ and
+\[
+ H=\sum_i h_i+\sum_{i<j}h_{ij},\qquad
+ \norm{h_i}\le J,\qquad \norm{h_{ij}}\le J(j-i)^{-5/2}.
+\]
+All terms are Hermitian and supported as indicated. Write $\Gamma=\e^{-\beta H}/\tr\e^{-\beta H}$. On Hilbert--Schmidt space, linear in the second argument, take either sign $\sigma=\pm1$ and set
+\[
+ \HH Z=\sigma[H,Z],\qquad U_s=\exp(\ii s\HH),\qquad z=A_x\Gamma^{1/2}.
+\]
+Here $A_x$ is a single-site Hermitian contraction. The spectral values of $\HH$ are signed differences of energies. The incident interaction bound gives $\HS{\HH z}\le C$. Orient the chain so the receiver is to the right at $x+r$.
+
+Use the orthogonal projection $P_c$ of \cite{v14,v38} onto the cut transport of the prefix space, with $Q_c=1-P_c$. Explicitly its range consists of
+$S_c(Y\otimes\gamma_{>c}^{1/2})S_c^*$, for arbitrary prefix $Y$, isolated Gibbs suffix $\gamma_{>c}$ and bond-restoring transport $S_c$. No nesting is assumed. Define the signed current
+\begin{equation}\label{current}
+ \J_c=\ii[Q_c,\HH],\qquad
+ j_c(Z)=\langle Z,\J_c Z\rangle,\qquad
+ \frac{\dd}{\dd s}\HS{Q_c U_s Z}^2=j_c(U_s Z).
+\end{equation}
+For $1/k_p=1/2-p$ use the thermal norm
+\[
+ \NN_p(Z)=\max\{\|\Gamma^{-p}Z\|_{k_p},\|Z\Gamma^{-p}\|_{k_p}\}
+\]
+with Schatten norms. Fix a sufficiently small $p_*>0$ as in \cite{v37,v38}. Throughout take fixed $\kappa>0$, large $r$, and
+\begin{equation}\label{scales}
+ \Lambda=1+\log(\e+r),\quad K\asymp_\kappa (1+\log\Lambda)^\kappa,\quad
+ \delta=K/r,\qquad T=r/\sqrt K .
+\end{equation}
+For comparison with note 38 take its dyadic $K$, including the required constant. Set $I=[x+r/10,x+r/5]$ and $I_{\rm out}=[x+r/4,x+3r/4]$, using integer cuts in both.
+
+\begin{theorem}\label{packet}
+Take $r/K^{1/4}\le t\le r$ and any $d\in I_{\rm out}$. Suppose
+\begin{equation}\label{signal}
+                  a=\HS{Q_d U_t z}\ge t/r .
+\end{equation}
+There exist a real $\omega$ with $|\omega|\le 2K$ and a unit vector $Z$ such that
+\begin{align}
+ Z&=\one_{[\omega-\delta,\omega+\delta]}(\HH)Z,\qquad
+             \NN_{p_*}(Z)\le r, \label{band}\\
+ j_c(U_s Z)&\ge c_0 a/t\qquad(c\in I,\ |s|\le T).\label{all}
+\end{align}
+The constant $c_0>0$ is independent of the chain, probes, $t$ and $r$. The vector is explicitly a sum of two filtered resolvents. It need not be a local operator applied to the Gibbs square root.
+\end{theorem}
+
+Fix any smooth nonnegative probability density $g$ supported in $(-1,1)$ and put
+\begin{equation}\label{S}
+ \cS_K(r)=r\sup_{\omega,Z}\left[\min_{c\in I}
+           \int g(u)\,j_c(U_{Tu}Z)\dd u\right]_+ .
+\end{equation}
+The supremum uses \eqref{band}, unit norm and $|\omega|\le2K$, at this chain, site and time sign, with empty supremum zero. One can restrict to the constructed family. The sign can be maximized over when both signs are used. The elementary bound $|j_c(U_s Z)|\le2\delta$ gives $\cS_K(r)\le2K$.
+
+\begin{theorem}\label{reduction}
+For $r/K^{1/4}\le t\le r$ and every $d\in I_{\rm out}$,
+\begin{equation}\label{implication}
+            \HS{Q_d U_t z}\le C(1+\cS_K(r))\,t/r .
+\end{equation}
+For the signed average $\cD_1(K)$ in \cite[Eq.~(32)]{v38}, at $L=\lfloor\sqrt r\rfloor$ and all $t>0$, one has
+\begin{equation}\label{dgoal}
+                K\cD_1(K)\le C(1+\max_{\sigma=\pm1}\cS_K(r)).
+\end{equation}
+A uniform bound on \eqref{S} implies fixed-tolerance linear propagation at the endpoint.
+\end{theorem}
+
+The control in \eqref{S} is one-sided and concerns a single cut for each state. Section 6 further restricts the mismatch between the two input frequencies. Section 7 gives the conditional heat bounds for the same vector, including on later projected branches.
+
+\sect{2. Two localized sources}
+
+We specify the analytical inputs from the earlier papers. Uniformly in the volume we use
+\begin{align}
+ \norm{Q_vP_u}&\le C/(v-u)\quad(v>u),\label{inclusion}\\
+ \HS{Q_u z}&\le C r^{-3/2}\quad(u-x\asymp r),\label{entry}\\
+ \NN_{p_*}(z)&\le C,\qquad
+ \NN_{p_*}(P_u X)+\NN_{p_*}(Q_u X)\le C\NN_{p_*}(X).
+ \label{N}
+\end{align}
+These are respectively the static estimate of \cite{v7}, entry estimate of \cite{v15}, and fixed-power estimates of \cite{v37}. Rotations $U_s$ preserve $\NN_p$. For any fixed $c_1>0$, $v-u\ge c_1r$ and $|s|\le r/K^{1/4}$, we use
+\begin{equation}\label{long}
+ \HS{Q_v U_s P_u X}\le
+       C\sqrt{\Lambda/r}\,\HS X+C r^{-10}\NN_{p_*}(X).
+\end{equation}
+To see the range in this invocation of \cite[Eq.~(17)]{v38}, use the empty mark in \cite[Secs.~4,8]{v32} with the extension in \cite[Sec.~8]{v36}. Choose the power in the radius bound strictly smaller than $\kappa/4$, for instance $\kappa/8$. With the least dyadic allowance $D\ge r/K^{1/4}$ the radius is $O_\kappa(D(1+\log\Lambda)^{\kappa/8})=o(r)$. The excess is at least $c_1r/2$ and the ordinary argument is at most $C D\sqrt\Lambda/r^{3/2}$. Choose the constant in the empty threshold $C_2\Lambda$ large enough that $32^{1+\log_2 D}\exp(-C_2\Lambda)\le r^{-10}$. This uses the long-separation proof directly, beyond the shorter grid steps of \cite{v38}. No conclusion at power zero is assumed.
+
+Put $b=Q_dU_t z/a$. Then $\HS b=1$, $Q_d b=b$, $\langle b,U_tz\rangle=a$ and $\NN_{p_*}(b)\le C/a\le C K^{1/4}$. Besides the interval $I$ choose two auxiliary cuts
+\[
+     l=\lfloor x+r/12\rfloor,\qquad h=\lfloor x+9r/40\rfloor .
+\]
+Their distances from $I$ and the relevant outer sources are bounded below by a positive constant times $r$. For $|s|\le r/K^{1/4}$ we claim
+\begin{equation}\label{anchored}
+       \HS{Q_lU_s z}+\HS{P_hU_s b}\le C\sqrt{\Lambda/r}.
+\end{equation}
+For the first term insert $P_{\lfloor x+r/24\rfloor}$ on the initial vector and use \eqref{entry} and \eqref{long}. To prove the second set $X=P_hU_s b$. Then
+\[
+ \HS X^2=|\langle b,Q_d U_{-s}P_hX\rangle|
+     \le C\sqrt{\Lambda/r}\,\HS X+C r^{-10}K^{1/4}.
+\]
+Here \eqref{N} controls the actual dual test. The positive quadratic root proves the claim. Taking an adjoint of an estimate with a thermal error on its input would require justification. The displayed argument supplies it.
+
+\sect{3. Filtering without loss from counting the cuts}
+
+Take a real even smooth function $0\le f\le1$ equal to one on $[-1/2,1/2]$ and zero outside $[-1,1]$. For each center $\omega$ use
+\begin{align}
+ F_\omega&=f((\HH-\omega)/\delta),\qquad
+ A_\omega=t^{-1}-\ii(\HH-\omega),\qquad R_\omega=A_\omega^{-1},\notag\\
+ Y_\omega&=R_\omega F_\omega z,\qquad
+ W_\omega=R_\omega^* F_\omega b,\qquad
+ H_\omega=\langle F_\omega b,Y_\omega\rangle .\label{res}
+\end{align}
+We integrate in $\dd m=\dd\omega/(2\pi)$ and use $f(x)=\int \check f(v)\e^{\ii vx}\dd v$. By the scalar spectral theorem,
+\begin{align}
+ \int(\HS{Y_\omega}^2+\HS{W_\omega}^2)\dd m&\le t,\notag\\
+ \int(\HS{F_\omega z}^2+\HS{F_\omega b}^2)\dd m&\le C\delta .
+ \label{planch}
+\end{align}
+In the first bound each vector costs at most $t/2$ by integrating $(t^{-2}+x^2)^{-1}$. Introduce the simultaneous error
+\[
+ E_\omega=\sup_{\substack{c\in I\\|s|\le T}}
+       \big(\HS{Q_cU_s F_\omega z}+\HS{P_cU_s F_\omega b}\big).
+\]
+
+\begin{lemma}\label{leak}
+For each fixed $N$ and all large $r$,
+\begin{equation}\label{leakest}
+                  \int E_\omega^2\dd m\le C_N\delta K^{-N}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{inclusion}, for every $c\in I$,
+\[
+ \HS{Q_c X}\le\HS{Q_l X}+C r^{-1}\HS X,\qquad
+ \HS{P_c X}\le\HS{P_h X}+C r^{-1}\HS X .
+\]
+For the second bound use the adjoint of $Q_hP_c$. Thus it suffices to treat two fixed projections. Take $(B,v)=(Q_l,z)$ or $(P_h,b)$ and define $G(s,\omega)=B U_s F_\omega v$. Fourier inversion gives
+\[
+ G(s,\omega)=\int\delta\,\check f(\delta u)\e^{-\ii\omega u}B U_{s+u}v\dd u .
+\]
+By Plancherel in $\omega$,
+\begin{align}
+ \int \HS{G(s,\omega)}^2\dd m
+   &=\delta\int|\check f(y)|^2\HS{B U_{s+y/\delta}v}^2\dd y
+     \le C_M\delta(\Lambda/r+K^{-M}).\label{source}
+\end{align}
+Indeed for $|y|\le K^{3/4}/2$ and $|s|\le T$ the time is within \eqref{anchored} for large $K$. Outside this range use rapid decay. The same estimate for $\partial_s(\e^{-\ii\omega s}G)$ has the additional factor $\delta^2$ because $f(x)$ is replaced by $\ii x f(x)$ and the common phase has modulus one.
+
+For fixed $\omega$ bound the supremum of the squared norm by its value at zero plus the integral of twice the product of the norm and the demodulated derivative norm on $[-T,T]$. Integrate in $\omega$ and use Cauchy--Schwarz. The cost in \eqref{source} is at most a factor $C(1+\delta T)=C(1+\sqrt K)$. The two static errors cost $O(r^{-2}\delta)$ by \eqref{planch}. Taking $M>N+2$ proves \eqref{leakest}. In particular the number of cuts never multiplies the leakage.
+\end{proof}
+
+\begin{lemma}\label{recover}
+Let $0\le\chi\le1$ be even, smooth, one on $[-1,1]$ and zero outside $[-2,2]$. Then
+\begin{equation}\label{recovery}
+ \int\chi(\omega/K)\Re\big(\e^{\ii\omega t}H_\omega\big)\dd m
+                    \ge c_2 a
+\end{equation}
+under the hypotheses of Theorem~\ref{packet}, for a fixed $c_2>0$.
+\end{lemma}
+\begin{proof}
+On a spectral component with generator value $\lambda$, replacing $\chi(\omega/K)$ by $\chi(\lambda/K)$ costs at most
+\[
+         \frac{C}{K}\int_{-\delta}^{\delta}
+           \frac{|u|}{\sqrt{t^{-2}+u^2}}\dd u\le C\delta/K .
+\]
+The variation of the complex measure $\langle b,E(\dd\lambda)z\rangle$ is at most one, by orthogonality and Cauchy--Schwarz. After replacing the cutoff, the scalar integral equals $\e^{\ii\lambda t}h(\delta t)$, with
+\[
+ h(B)=\int_{\R}\frac{\e^{-\ii v}f(v/B)^2}{1-\ii v}\frac{\dd v}{2\pi}
+            =\e^{-1}+O(1/B).
+\]
+For the uncut integral use Fourier inversion of $\e^{-s}\one_{\{s>0\}}$ at $s=1$, with symmetric truncation. On the omitted tails integrate by parts once. The derivative of $1/(1-\ii v)$ is integrable there with cost $O(1/B)$, and differentiating the cutoff has the same cost. Finally $\HS{(1-\chi(\HH/K))z}\le C/K$ by the incident bound. Hence the integral before taking the real part equals
+$h(\delta t)(a+O(1/K))+O(1/r)$. We have $\delta t\ge K^{3/4}$ and $a\ge K^{-1/4}$, proving the claim.
+\end{proof}
+
+\sect{4. One frequency for both directions and all cuts}
+
+\begin{proof}[Proof of Theorem~\ref{packet}]
+Define a common denominator by
+\begin{equation}\label{budget}
+ D_\omega^2=t/K+\HS{Y_\omega}^2+\HS{W_\omega}^2+
+                                  K^{12}t^2 E_\omega^2 .
+\end{equation}
+Its integral on $[-2K,2K]$ is at most $Ct$ by \eqref{planch} and \eqref{leakest} with $N=16$, since $t\delta\le K$. Apply \eqref{recovery} with this denominator. At one center $|\omega|\le2K$ we have
+\begin{equation}\label{select}
+ \Re(\e^{\ii\omega t} H_\omega)\ge c_3 a D_\omega^2/t,\qquad
+                         E_\omega\le K^{-6}D_\omega/t .
+\end{equation}
+Indeed the contrary strict inequality for the first assertion would contradict \eqref{recovery} after integration for small enough $c_3$. The second holds at every center. We suppress $\omega$ on $D,E,A,F,Y,W$ hereafter.
+
+Fix any $s$ with $|s|\le T$. Write $y=U_sY$, $w=U_sW$, $u=U_s Fz$ and $v=U_s Fb$, so that $Ay=u$ and $A^*w=v$. At any $c\in I$ abbreviate $Q=Q_c$ and $P=1-Q$. The commutator $[A,Q]=\J_c$ gives the exact identity
+\begin{align}
+ \langle w,\J_c y\rangle
+    &=\langle v,Qy\rangle-\langle w,Qu\rangle \notag\\
+    &= H_\omega-\langle v,Py\rangle-\langle w,Qu\rangle .\label{mixed}
+\end{align}
+In the second line $\langle v,y\rangle=H_\omega$ is independent of time. The scalar part of $A$ cancels. Both errors are bounded using the same $E$, with combined cost at most $2ED$. This is the step in which the opposite resolvents matter. With two copies of the forward resolvent the damping produces a volume term.
+
+Since $A+A^*=2/t$, the two diagonal identities are
+\begin{align}
+ j_c(y)&=2t^{-1}\HS{Qy}^2-2\Re\langle u,Qy\rangle ,\notag\\
+ j_c(w)&=2t^{-1}\HS{Pw}^2-2\Re\langle v,Pw\rangle .\label{diagonal}
+\end{align}
+The second identity follows by using $P$ on the adjoint solution. Thus both diagonal terms are bounded below by $-2ED$. Taking the same phase at every cut, put
+\[
+                      Z'=Y+\e^{-\ii\omega t}W .
+\]
+Our inner product is conjugate linear in the first argument. The cross contribution in $j_c(U_sZ')$ is $2\Re(\e^{\ii\omega t}\langle w,\J_c y\rangle)$. Consequently,
+\begin{equation}\label{raw}
+               j_c(U_s Z')\ge (2c_3 a-8K^{-6})D^2/t
+                                  \ge c_3 a D^2/t .
+\end{equation}
+This holds everywhere on the asserted space and time intervals.
+
+It remains to check normalization in both norms. Since $Z'$ has spectral support in $[\omega-\delta,\omega+\delta]$, subtracting $\omega$ in \eqref{current} gives $|j_c(U_s Z')|\le 2\delta\HS{Z'}^2$. Hence
+\begin{equation}\label{norm}
+                 c_4 D^2/K\le\frac{c_3 a D^2}{2\delta t}
+                           \le\HS{Z'}^2\le2D^2 .
+\end{equation}
+We used $a\ge t/r$ on the left. For $Z=Z'/\HS{Z'}$ this proves \eqref{all}. The resolvent has the representation
+$R=\int_0^\infty \e^{-s/t-\ii\omega s}U_s\dd s$, and $R^*$ has the reversed times and conjugated scalar. Rotations are isometries for $\NN_{p_*}$, so each resolvent costs at most $t$ and $F$ costs at most $\|\check f\|_1$. By \eqref{N}, \eqref{budget} and \eqref{norm},
+\begin{equation}\label{heat}
+ \NN_{p_*}(Z)\le C t(1+a^{-1})\sqrt K/D
+      \le C\sqrt t\, K^{5/4}\le r .
+\end{equation}
+The potentially small norm of a coherent sum is thus accounted for.
+\end{proof}
+
+\paragraph{A sign check.}
+For exact left and right sources, $Qu=Pv=0$. The mixed term in \eqref{mixed} then equals the same transmission amplitude at every intermediate cut. Both diagonal terms in \eqref{diagonal} are nonnegative. Conjugating the phase in the wrong direction need not produce a lower bound. The proof uses a single phase selected by Fourier inversion.
+
+\sect{5. Returning to the original signed average}
+
+\begin{proof}[Proof of Theorem~\ref{reduction}]
+If $a<t/r$, \eqref{implication} is immediate. Otherwise average \eqref{all} against $g$ to obtain $c_0ra/t\le\cS_K(r)$. The minimum may be taken after the packet is chosen. The same proof works if a different probability measure on $[-T,T]$ is used for each cut.
+
+We describe the precise comparison with \cite[Sec.~9]{v38}. Write $\mathcal X(\psi)=\sum_{i=1}^n\HS{Q_{c_i}\psi}^2$ on its middle grid, $L=\lfloor\sqrt r\rfloor$, $n\asymp r/L$, and let $\bar v>0$ be the mean relative step length there. Its equation (34) reads
+\begin{align}
+ K\cD_1(K)={}&
+ \frac{\bar v L}{t}\big(\mathcal X(U_tz)+\mathcal X(U_{-t}z)-2\mathcal X(z)\big)
+      +O_\kappa(1+K^5 L/t).\label{earlier}
+\end{align}
+For $t\ge r$ use $0\le\mathcal X\le n$. For $r/K^{1/4}\le t\le r$ apply \eqref{implication} on both signs and use $a^2\le a$ for $0\le a\le1$. We obtain \eqref{dgoal}. In fact the principal term is bounded above by
+\[
+ C\min\left\{r/t,\ (1+\max_\sigma\cS_K(r))^2\,t/r\right\}.
+\]
+For $K^5 L\le t\le r/K^{1/4}$ each exit amplitude is at most $C\sqrt{\Lambda/r}$ by \eqref{entry} and \eqref{long}. The principal term is bounded above by $C\Lambda/t$.
+
+For completeness we give the small-time argument. The error term in \eqref{earlier} by itself is inadequate here. Use the definition (32) of \cite{v38}. At each grid translation it pairs arrays of products $C_{b+1}=Q_{l_{b+1}}P_{h_{b+1}}$ and $A_b=P_{h_b}Q_{l_b}$, with $l,h$ denoting interval boundaries in grid indices, and $P_0=0,P_{n+1}=1$. A surviving $C_{b+1}$ has an interior lower boundary. The factors are filtered in the two generator differences $L(\lambda-\mu),L(\lambda'-\mu)$ with multipliers
+\[
+ m_K(x)=m(x)[\chi(x/K)-\chi(K^2x)],\quad
+ n_K(x)=\chi(x/(4K))-\chi(4K^2x)
+\]
+where $m(x)$ is an average of $\e^{\ii vx}-\e^{-\ii vx}$ for $1/2\le v\le1$. In addition the common input translation has multipliers
+\[
+ d(t(\lambda'-\lambda))[\chi(t(\lambda'-\lambda)/K^2)
+                  -\chi(K^2t(\lambda'-\lambda))],\qquad
+ \widehat\rho(K^4L(\lambda'-\lambda)).
+\]
+Here $d(y)=\int_0^1(\e^{\ii uy}-\e^{-\ii uy})\dd u$ and $\rho$ is the Schwartz density in \cite{v38}. These formulas specify the relative time scales and the first multiplier is conjugated in the pairing.
+
+Fourier inversion expresses this as an integral of pairings of rotated arrays. The total absolute weight is bounded independently of $K$. Each integration variable is a rescaled Schwartz variable or a bounded variable, with largest time scale at most $C(K^4L+K^2t)\le C K^7 L$ in the present range. This follows by dilation of the inverse transforms and convolution for products. Discarding times of combined magnitude above $r/K^{1/4}$ costs $O(r^{-3})$, using sufficiently many moments and the uniform array bound of \cite[Lemma~2]{v38}. On the rest, each $C_{b+1}$ acts on $U_s z$ for an allowed time. Its norm on this input is at most $C\sqrt{\Lambda/r}$ by expanding the upper $P$ as $1-Q$ and using \eqref{long} and entry. The terminal upper projection $1$ causes no change. Thus the array has length at most $C\sqrt{(1+n)\Lambda/r}$. The other array has bounded length. This gives $K|\cD_1(K)|=o(1)$ for $0<t<K^5 L$.
+
+Finally, failure at fixed tolerance would force $r\to\infty$ and $|t|/r\to0$ along a sequence. The incident bound rules out bounded distances by continuity with uniform speed at time zero. The filtered exit comparison of \cite[Sec.~7]{v15} then requires every middle exit amplitude to be bounded below by a fixed positive constant. Equation \eqref{long} rules out the early times and \eqref{implication} excludes the rest when $\cS_K$ is bounded.
+\end{proof}
+
+\sect{6. Deleting a neighborhood of equality on the same packet}
+
+Here is a more selective version of \eqref{S}. Write $E_\lambda$ for the spectral projections of $\HH$ and $\widehat g(y)=\int g(u)\e^{\ii uy}\dd u$. For $x=\lambda'-\lambda$ set
+\begin{align}
+ B&=K^{2/3}/r,\qquad
+ p_r(x)=(1-\chi(rx))\chi(x/B),\qquad b_r(x)=p_r(x)\widehat g(Tx),\label{pass}\\
+ j_c^{\,b}(Z)&=\Re\sum_{\lambda,\lambda'}\ii x\, b_r(x)
+              \langle E_\lambda Z,Q_cE_{\lambda'}Z\rangle .\label{filtered}
+\end{align}
+In particular only
+\begin{equation}\label{thin}
+             1/r\le|\lambda'-\lambda|\le 2K^{2/3}/r
+\end{equation}
+can occur, and both inputs lie within $\delta$ of the same $\omega$.
+
+\begin{proposition}\label{mismatch}
+Replacing the integral in \eqref{S} by \eqref{filtered} changes $\cS_K(r)$ by at most an absolute constant depending on the smooth functions. On the packet in Theorem~\ref{packet} one has
+\begin{equation}\label{min}
+            r j_c^{\,b}(Z)\ge c_0 ra/t-C \qquad(c\in I).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For any bounded operator $D$ the map
+$D\mapsto\sum f_0(\lambda'-\lambda)E_\lambda D E_{\lambda'}$
+has operator norm at most $\|\check f_0\|_1$ when the inverse Fourier transform is integrable. This follows by integrating $U_{-s}DU_s$. A finite signed measure instead costs its total variation. Apply this to $D=Q_c$. The low deletion has symbol $\ii x\chi(rx)\widehat g(Tx)$. Its cost is $O(1/r)$ by dilation of the first factor and the probability norm of the last. For the high deletion write $y=Tx$. The inverse-transform norm of
+\[
+        \ii y\widehat g(y)\big(1-\chi(y/(TB))\big)
+\]
+is at most $C_N(TB)^{-N}$ for every fixed $N$, by rapid decay and two integrations by parts. Multiplication by $1-\chi(rx)$ has bounded cost. Since $TB=K^{1/6}$, the high error is at most $C_N T^{-1}K^{-N/6}=o(1/r)$ for $N>3$. Thus the total change per cut is at most $C/r$ independently of multiplicities, proving both assertions.
+\end{proof}
+
+\paragraph{A frequency condition at just one cut.}
+For example, split the packet band into intervals $I_j$ of length $1/r$, with one clipped end, and write $Z_j=\one_{I_j}(\HH)Z$. The projections include each eigenvalue only once. For a fixed packet let
+\[
+   M_{ij}=\|\one_{I_i}(\HH)Q_c\one_{I_j}(\HH)\| .
+\]
+A sufficient condition on at least one cut for that packet is
+\begin{equation}\label{row}
+   \sup_i\sum_{|j-i|\le 2K^{2/3}+2}(1+|i-j|)M_{ij}\le C.
+\end{equation}
+Indeed subtract the midpoint of $I_i$ from both generator factors in the commutator block, bounding it by $C(1+|i-j|)M_{ij}/r$. The multiplier $b_r$ has bounded inverse-transform norm and blocks outside the displayed range disappear. Use symmetry and $2\HS{Z_i}\HS{Z_j}\le\HS{Z_i}^2+\HS{Z_j}^2$. This yields $|j_c^{\,b}(Z)|\le C/r$. One can replace the operator norms in this calculation by bounds on the particular filtered matrix elements. Estimate \eqref{row} is only a sufficient test. In particular discarding phases in all the blocks may be expensive.
+
+\sect{7. Conditional thermal control of coherent inputs}
+
+A narrow spectral projection can create a state of large conditional thermal norm. In this construction \eqref{heat} controls the state \emph{after} interference between the two arms. We record how to use this with additional frequency filters.
+
+\begin{proposition}\label{later}
+Start with any $Z$ obeying \eqref{band} and $\HS Z=1$. Allow real rotations, at most $m_0$ fixed initial $P,Q$ tests, and a fixed number of maps $f_i(\HH)$ with inverse Fourier measures of total variation bounded by a fixed constant. The functions may include frequency translations and dilations. Let $V$ be the result in a prescribed order, with $\HS V\ge r^{-b_0}$ for fixed $b_0>0$. From $V$ make any $l$ additional cut tests interspersed with arbitrary rotations and call the result $Y$. For $0<s_0,a_0\le1$, suppose
+\[
+ \HS Y^2\ge s_0\HS V^2,\qquad
+ \HS{F_{\rm det}^{1/2}Y}\ge a_0\HS Y
+\]
+for a left detector of norm at most one with $0\le F_{\rm det}\le1$ supported on a Gibbs event of probability $\le\e^{-D}$. Then
+\begin{align}
+ H_0&=1+(1+b_0)\log r+\log(1/a_0)+\tfrac12\log(1/s_0),\notag\\
+ D&\le C\left(H_0+\sqrt{(1+l)H_0}\right).\label{thermal}
+\end{align}
+The estimate also holds for the other matrix orientation and the isolated suffix detectors covered by \cite[Sec.~1]{v37}.
+\end{proposition}
+\begin{proof}
+By \eqref{N} and Fourier inversion, $\NN_{p_*}(V)\le Cr$ and $\HS V\le C$. Interpolating at $p\in(0,p_*]$ gives $\NN_p(V)\le C r^{p/p_*}$. For instance interpolate the left weighted Schatten norm with the analytic weight $\Gamma^{-z p_*}$, using imaginary powers as isometries. The small-power single-projection bound from \cite[Secs.~2--3]{v37} costs $\exp(Cp^2)$ on either orientation per additional test. The bound there is homogeneous and applies to arbitrary inputs. The detector inequality in that paper gives
+\[
+ a_0\sqrt{s_0}\,r^{-b_0}\le
+        C\exp[-pD+C l p^2+(p/p_*)\log r].
+\]
+For an isolated suffix use its reshape comparison, with the same constant convention. Take $p$ to be the smaller of a sufficiently small fixed power and $\sqrt{H_0/(l+1)}$ and divide the logarithmic inequality by $p$.
+\end{proof}
+
+\paragraph{Magnetic windows.}
+For the saturated chain $H=h_0\sum X_i+J_0\sum_{i<j}(j-i)^{-5/2}Z_iZ_j$ with fixed positive $h_0,J_0$, use the window of \cite[Sec.~6]{v38} and the tail estimate of \cite{v35,v37}. Namely for $S=2^j$ and fixed $\epsilon>0$ let
+\[
+ \eta_j=[(1+j)(1+\log(1+j))^{1+\epsilon}]^{-1},\quad
+ D_j=S\eta_j^2,\qquad H_j=\lceil D_j\rceil\lfloor\eta_j^{-1/2}\rfloor .
+\]
+Use up to $\lfloor S/H_j\rfloor$ consecutive disjoint cells $I'$ of size $H_j$. Define
+\[\mathcal M=(SH_j)^{-1}\sum_{I'}(\sum_{i\in I'}Z_i)^2 .\]
+A normalized score above $(K_0+1)\eta_j^2$ supplies $a_0=\eta_j$ and $D\ge cD_j$ at sufficiently large fixed $K_0$. With $s_0=S^{-40}$, equation \eqref{thermal} rules this out when
+\begin{equation}\label{mag}
+       \Lambda+j=o(D_j),\qquad (1+l)(\Lambda+j)=o(D_j^2).
+\end{equation}
+In particular one may take $S\ge r^\nu$, $l\le S^{2-\epsilon'}$ for fixed $\nu,\epsilon'>0$. The result now applies to the actual coherent packet and the output filters below. It gives no such conclusion for all the smaller windows.
+
+\sect{8. The same packet on every local grid}
+
+We now combine the two frequency restrictions with \eqref{thermal}. Throughout this section assume a sequence in Theorem~\ref{packet} with
+\[
+                              V=ra/t\longrightarrow\infty .
+\]
+Such a sequence is necessary for failure of the uniform bound on $K\cD_1(K)$ by the proof of Theorem~\ref{reduction}, and for failure of fixed-tolerance linear propagation. We always use the $Z,\omega$ of Theorem~\ref{packet}. No choice of a different packet on different grids will be needed.
+
+Take any consecutive grid of $n$ cuts in $I$ of integer spacing $L$ with
+\begin{equation}\label{mesh}
+                 r^{1/3}\le L\le\sqrt r,\qquad n L\ge r^{9/10}.
+\end{equation}
+Use indices $1,\ldots,n$ and formal endpoints $P_0=0,P_{n+1}=1$. Group the difference indices $i=0,\ldots,n$ by $b=\lfloor(i+a')/K\rfloor$ and average uniformly over $a'=0,\ldots,K-1$. For the group $[l_b,h_b)$ use the two tests
+\[
+       A_b=P_{h_b}Q_{l_b},\qquad C_b=Q_{l_b}P_{h_b}.
+\]
+Missing groups have zero vectors. Take a smooth probability density $g_1$ supported in $(1/2,1)$, with mean $\bar v_1$, and put
+\begin{align}
+ m(x)&=\int g_1(v)(\e^{\ii vx}-\e^{-\ii vx})\dd v,\notag\\
+ m_R(x)&=m(x)(\chi(x/R)-\chi(Rx)),\qquad
+                  M_R=m_R(L(\HH-\omega)).\label{out}
+\end{align}
+Use $R=r^{1/8}$, or $R=K^2$ for a grid with $nL\ge c_* r$ for a fixed $c_*>0$. Let $\nu$ be the finite real signed measure with Fourier transform $b_r$ in \eqref{pass}. It has bounded total variation because the factors are Fourier transforms of measures of bounded variation. Set
+\begin{equation}\label{output}
+ \mathcal B=\avg_{a'}\int \Re\sum_b
+       \langle C_{b+1}U_s Z, M_R A_b U_s Z\rangle\,\dd\nu(s).
+\end{equation}
+
+\begin{theorem}\label{meshthm}
+For every such grid, at all sufficiently large members,
+\begin{equation}\label{meshlower}
+                     K\mathcal B\ge c V\, nL/r .
+\end{equation}
+The frequency sum for \eqref{output} requires \eqref{thin} on the input pair and
+\begin{equation}\label{shell}
+          (RL)^{-1}\le|\mu-\omega|\le 2R/L
+\end{equation}
+on the common output $\mu$. This output is outside the input band. In the time representation we may delete terms with either vector in the pairing shorter than $r^{-6}$ with a total error $O(Kr^{-5})$ on the left of \eqref{meshlower}. All remaining vectors satisfy Proposition~\ref{later} with $b_0=6$. The support claims precede deletion.
+\end{theorem}
+\begin{proof}
+Let $X=\sum_{i=1}^n Q_i$ and let
+\[
+ F(s,u)=\langle U_{s+u}Z,X U_{s+u}Z\rangle-
+                       \langle U_sZ,XU_sZ\rangle .
+\]
+Each cut contributes $\int_0^u j_c(U_{s+w}Z)\dd w$. For $0\le w\le L$, $\int j_c(U_{s+w}Z)\dd\nu(s)$ differs from its value at $w=0$ by $O(w\delta^2)$. In fact the compression of $\J_c$ to the input band has norm at most $2\delta$ and the input, after removing the central phase, changes in norm by at most $w\delta$. The variation of $\nu$ is bounded. At zero the integral is exactly \eqref{filtered}. Equations \eqref{min} and \eqref{mesh} now imply
+\begin{align}
+ \int\!\!\int g_1(v) F(s,vL)\dd v\,\dd\nu(s)
+      &\ge \bar v_1 nL(c_0 V/r-C/r-O(L\delta^2))
+         \ge c V nL/r .\label{slot}
+\end{align}
+
+We specify the application of the spatial argument in \cite[Secs.~2--5]{v38} to $\psi=U_sZ$. Its matrix identity, translated refinement and array estimates use only $\HS\psi=1$, grid spacing and \eqref{inclusion}. The separated term at width $k\ge K$ and offset two or three requires
+\[
+ \HS{Q_{c'} U_u P_c D}
+       \le C L\sqrt\Lambda\,(kL)^{-3/2}\HS D+C r^{-10}\NN_{p_*}(D)
+\]
+for $c'-c\ge kL$ and $|u|\le L$. This is exactly \cite[Eq.~(17)]{v38}. For a two-test input $D$ here the last norm is at most $Cr$ by \eqref{N} and \eqref{band}. Thus even counting $O(r)$ terms and summing the dyadic spatial coefficients costs only $O(r^{-7})$ for the additive errors. The other errors sum as in that proof. In its oriented pairing we obtain, with $\psi'=U_{vL}\psi$,
+\begin{align}
+ F(s,vL)={}&K\avg_{a'}\Re\sum_b\big(
+  \langle C_{b+1}\psi',U_{vL}A_b\psi\rangle
+           -\langle C_{b+1}\psi,U_{-vL}A_b\psi'\rangle\big)\notag\\
+ &+O_\kappa\left(\sqrt{\Lambda/(KL)}+\Lambda^2/L+r^{-2}\right).\label{localgrid}
+\end{align}
+Short end groups are allowed. In particular no entry bound for $\psi$ on the local grid has been assumed.
+
+Replace $\psi'$ by $\e^{\ii\omega vL}\psi$ with error $O(K\delta L)$ in \eqref{localgrid}, by the array estimates and Cauchy--Schwarz. Averaging in $v$ gives precisely the multiplier $m(L(\HH-\omega))$ on the second argument. Replacing $m$ by $m_R$ costs $O(K/R)$. Indeed $\|\check{(m-m_R)}\|_1=O(1/R)$ by the simple zero at zero, rapid decay and dilation, as in \cite[Sec.~8]{v38}. The sum of all errors after integration against $\nu$ is
+\[
+ O_\kappa\left(\sqrt{\Lambda/(KL)}+\Lambda^2/L+r^{-2}
+                         +K\delta L+K/R\right)=o(nL/r)
+\]
+in the respective ranges of $R$. This proves \eqref{meshlower}. Expanding \eqref{output} spectrally gives the input factor $b_r(\lambda'-\lambda)$ and the output factor $m_R(L(\mu-\omega))$. Since $RL\delta=o(1)$, the output cannot be in the input band.
+
+Finally the inverse-transform cost of $M_R$ is bounded uniformly, including the frequency shift. Each individual input in \eqref{output} therefore has bounded Hilbert norm. There are at most $O(r)$ terms per translation. Absolute integration against $|\nu|$ proves the deletion estimate, and Proposition~\ref{later} applies to both remaining vectors. A time-dependent deletion could alter frequency support, so the spectral statements refer to the original integral.
+\end{proof}
+
+\paragraph{What is still required.}
+The same normalized vector must support all the currents \eqref{meshlower}, even though the admissible output shells can be disjoint. For example, on a fixed macroscopic interval use $R=K^2$ and spacings increasing by a factor $4R^2$ up to integer rounding. One can choose at least $c\log r/\log K$ disjoint shells between $r^{1/3}$ and $\sqrt r$. A bound on the sum of squared output norms for one \emph{fixed} input does not apply directly, since $A_b$ and $C_b$ vary with $L$. The thermal test bounds subsequent rare signals but does not supply this missing comparison. A uniform upper bound for \eqref{S}, or its version with \eqref{filtered}, remains open.
+
+
+\sect{9. Summing grids on the same cut vectors}
+
+There is a way to address the changing tests in Section 8. Average over the origin of the grid as well, then sum \emph{all integer spacings} with a signed kernel. This gives a positive spectral criterion with no extra factor $\log K$.
+
+For the packet center $\omega$ set
+\[
+ D=\HH-\omega,\quad
+ \mathcal W=\{x:\ r^{-5/8}\le |x|\le 2r^{-5/24}\},\qquad
+ \mathcal E_\omega(X)=\sum_{c\in I}
+       \HS{|D|^{1/2}\one_{\mathcal W}(D)P_c X}^2 .
+\]
+Here $D$ is a generator shift, unrelated to the scalar denominator in Section 4.
+
+\begin{theorem}\label{momentthm}
+On the sequence in Section 8 there is a rotation $X=U_s Z$, still satisfying \eqref{band}, such that
+\begin{equation}\label{moment}
+                       \mathcal E_\omega(X)\ge c V\log r .
+\end{equation}
+In particular a bound $\mathcal E_\omega(X)\le C\log r$ on the admissible band vectors implies the desired uniform one-sided bound on $K\cD_1(K)$ and the fixed-tolerance endpoint.
+\end{theorem}
+\begin{proof}
+Use $R=r^{1/8}$ and integers $L_0=\lceil r^{1/3}\rceil\le L\le L_1=\lfloor\sqrt r\rfloor$. At every $L$ use all cuts in $I$ in each residue class modulo $L$, one grid for each class. They all have $nL\ge c_*r$. Write $p_c=P_cU_sZ$ for $c\in I$ and $p_c=0$ otherwise. For a sequence $p$ write $\Delta_Gp_c=p_{c+G}-p_c$ with $G=KL$.
+
+In \eqref{output} replace both arrays by differences of the two boundary projections of their groups. By \cite[Lemma~2]{v38} and the bounded variation of $\nu$, the error after multiplication by $K$ is $O(\Lambda/L)=o(1)$. The formal right endpoint gives $U_sZ$ in place of zero, which can be replaced by zero exactly since both $M_R$ and $M_R^*$ annihilate the input band. This uses $RL\delta=o(1)$. The formal left endpoint is already zero. The average over translations and grid origins now gives
+\begin{equation}\label{space}
+ \frac1L\int\Re\sum_{c\in\mathbb Z}
+   \langle\Delta_Gp_{c+G}, m_R(LD)\Delta_Gp_c\rangle\dd\nu(s)
+                                                     \ge c_5 V .
+\end{equation}
+Indeed the interior group boundaries run through one residue class modulo $G$ for each of the $KL$ choices, exactly once over the choices. On each such lattice extend the sequence by zeros, so the two outer nonzero differences are precisely the clipped end groups, with the right endpoint substitution just described. The factor is $K/(KL)$.
+
+Take the spatial transform $\widehat p(\theta)=\sum_c p_c\e^{-\ii c\theta}$. With $m_R(y)=\ii y\phi_R(y)$ and $\phi_R(0)=0$, the real multiplier in \eqref{space} at spectral value $x$ of $D$ is
+\begin{align}
+         x\phi_R(Lx)\,[2\sin(KL\theta)-\sin(2KL\theta)] .
+ \label{symbolspace}
+\end{align}
+The sign follows from $\Re(\ii\e^{-\ii G\theta})=\sin(G\theta)$ and $|\e^{\ii G\theta}-1|^2=2-2\cos(G\theta)$. The functions $\phi_R$ have uniformly bounded supremum and total variation on $\R$. Indeed $m(y)/(\ii y)$ extends smoothly at zero, decays rapidly and has integrable derivative. Each dilated cutoff has a fixed variation.
+
+Multiply \eqref{space} by $1/L$ and sum the consecutive integers $L$. Uniformly for any real $\theta'$ and any integer range,
+\[
+            \left|\sum_{L=A}^B\frac{\sin(L\theta')}{L}\right|\le C .
+\]
+To see this, reduce $\theta'$ to $[-\pi,\pi]$. The part up to $1/|\theta'|$ costs at most one and the rest follows by summation by parts with geometric partial sums bounded by $C/|\theta'|$. The zero angle gives zero. A second summation by parts with $\phi_R(Lx)$ therefore bounds the summed multiplier by
+\begin{equation}\label{harmonic}
+ \left|\sum_{L=L_0}^{L_1}
+       \frac{x\phi_R(Lx)}{L}[2\sin(KL\theta)-\sin(2KL\theta)]\right|
+                                \le C |x|\one_{\mathcal W}(x).
+\end{equation}
+The support follows from $1/(RL)\le|x|\le2R/L$. No count of the spacings or output shells occurs on the right. By Plancherel in space and the spectral theorem, the absolute value of the summed left side of \eqref{space} with weights $1/L$ is at most $C\int\mathcal E_\omega(U_s Z)\dd|\nu|(s)$. The lower bound is $c_6 V\log r$. Bounded variation gives \eqref{moment}, reducing the constant if needed. Equation \eqref{band} is invariant under this choice of time. The positive estimate is required only on these rotations for the implication in the theorem.
+\end{proof}
+
+\paragraph{A positive test in the time variable.}
+The following sufficient condition avoids spectral projectors. For the same band vectors, it suffices to bound
+\begin{equation}\label{positive}
+   \int_{r^{5/24}/2}^{2r^{5/8}}\sum_{c\in I}
+           \HS{[U_u,P_c]X}^2\,\frac{\dd u}{u^2}\le C\log r .
+\end{equation}
+In fact for $x\in\mathcal W$ the interval $[1/|x|,2/|x|]$ lies inside the indicated range. The integral of $|\e^{\ii ux}-1|^2/u^2$ there is a positive constant times $|x|$. Apply this to $P_c X$ and replace $\e^{\ii uD}P_c X-P_c X$ by $\e^{-\ii u\omega}[U_u,P_c]X$, with remaining norm at most $u\delta$. The sum of integrated squared errors is $O(r\delta^2 r^{5/8})=o(1)$. In particular failure requires, at some such mesoscopic time $u$,
+\begin{equation}\label{positivefail}
+                    \sum_{c\in I}\HS{[U_u,P_c]X}^2\ge c_7 V u .
+\end{equation}
+Equations \eqref{moment} and \eqref{positivefail} avoid selecting a different vector at each scale in the signed comparison. Neither the $C\log r$ upper bound nor a uniform linear estimate for the squared commutators has been proved here.
+
+
+\paragraph{An unconditional comparison for the positive test.}
+For each fixed $\theta>0$ and the times $u$ in \eqref{positive}, the previous crossing bound gives
+\begin{equation}\label{nearpositive}
+              \sum_{c\in I}\HS{[U_u,P_c]X}^2
+                         \le C_\theta u(1+\log\Lambda)^\theta
+\end{equation}
+for every unit input $\NN_{p_*}(X)\le r$, even without the band assumption. We give the details because the squared sum has no prior restriction to a fixed grid. Put $G=\lceil C_\theta u(1+\log\Lambda)^\theta\rceil$. For $G\le g\le r$ the argument for \eqref{long}, using the least dyadic allowance above $u$ and a radius power less than $\theta$, gives the estimate at separation $g$ with coefficient $C u\sqrt\Lambda/g^{3/2}$ and error $C r^{-10}\NN_{p_*}$. All times here tend to infinity and $G=o(r)$.
+
+For integer $g\ge G$ with $g\le r$, one has
+\begin{equation}\label{squarearray}
+   \sum_{c\in I}\HS{(P_{c+g}-P_c)X}^2\le Cg
+\end{equation}
+and the same with backwards differences, when the indicated cuts are inside the chain. Indeed split by residue modulo $g$ and apply the array bound of \cite[Lemma~2]{v38} on each grid. Its correction is $O((1+\log r)/g)$. The same estimate holds after translating the interval of cut indices.
+
+Use the two terms $Q_c U_u P_c X$ and $P_c U_u Q_c X$ for the commutator. For the first, split $P_c$ at $c-G,c-2G,\ldots,c-2^m G$ where $2^mG$ is the last distance below $r/40$. The closest difference costs $C\sqrt G$ in the norm of the array by \eqref{squarearray}. For $g=G,2G,\ldots,2^{m-1}G$ put $Y_c=(P_{c-g}-P_{c-2g})X$. Inserting $P_{c-g}$ on $Y_c$ costs at most $C/g$ per cut by \eqref{inclusion}. Thus the array norm cost of this shell is at most
+\[
+              C\left(u\sqrt\Lambda/g+\sqrt r/g+r^{-8}\right).
+\]
+The last prefix has cost at most $C u\sqrt\Lambda/r+C r^{-8}$ by the long-separation bound and direct counting.
+
+For the other term split $Q_c$ at the corresponding right cuts. On $Y_c=(Q_{c+g}-Q_{c+2g})X$ the insertion of $Q_{c+g}$ costs $C/g$ by the adjoint inclusion. For $W=P_c U_u Q_{c+g}Y_c$ one has $\NN_{p_*}(W)\le Cr$ by \eqref{N}. Pair the reverse crossing $Q_{c+g}U_{-u}P_cW$ with $Y_c$ to bound
+\[
+ \HS W^2\le C u\sqrt\Lambda\,g^{-3/2}\HS W\HS{Y_c}+C r^{-9}.
+\]
+The quadratic root adds at most $Cr^{-9/2}$ per cut. The same argument treats the last suffix. These estimates would suffice for $G\ge r^{1/3}$.
+
+For smaller $G$ the insertion errors can be summed more accurately. At a fixed residue, the forward error array consists of $(1-P_{c-g})P_{c-2g}X$ up to sign. The reverse errors are $P_{c+g}(1-P_{c+2g})X$ up to sign. They are precisely the two error arrays in the proof of \cite[Lemma~2, Eq.~(14)]{v38}, with boundary spacing $g$. Their norms per residue are at most $C\Lambda/g$. Summing squares across residues replaces $\sqrt r/g$ by $\Lambda/\sqrt g$. Summing array norms over dyadic $g$ now costs at most
+\[
+ C\left(\sqrt G+u\sqrt\Lambda/G+\Lambda/\sqrt G+r^{-3}\right)
+                    \le C'\sqrt G
+\]
+because $G\ge r^{5/24}/2$. Squaring proves \eqref{nearpositive}. It yields $\mathcal E_\omega(X)\le C_\theta(1+\log\Lambda)^\theta\log r$ on the band. The constants depend on $\theta$ and this calculation does not give $\theta=0$.
+
+\sect{10. Independent finite checks}
+
+Six tables accompany this paper. The first two use alternative evaluations of \eqref{mixed} and \eqref{diagonal} and the frequency split. The physical table has 96 cases on three or four sites, including saturated uniform transverse-field chains and mixed bonds at two temperatures. The random table has 120 examples with independently chosen projections and simple, repeated or nearly repeated generator values. The largest normalized identity error in either table is below $10^{-14}$.
+
+A further 60 examples use Hermitian path matrices with complex hopping and exactly separated endpoint sources. They retain the full spectrum and align the phase with the transfer. Each example checks all interior currents on that one superposition. These are tests of the sign and diagonal formulas. They are not examples of anomalous thermal propagation.
+
+The recovery table has 108 grid examples. Direct integration of the filtered resolvent is compared with the shifted scalar integral in the proof of Lemma~\ref{recover}, and a projected-source norm integral is compared with a Fourier sum. The maximum discrepancy is below $2\cdot10^{-14}$. The mismatch table has 72 examples comparing direct spectral deletion and a time convolution, including repeated eigenvalues. Another 120 spatial examples compare direct group enumeration with zero extension and the sine symbol. The largest spatial discrepancy is below $3\cdot10^{-14}$. All these computations are finite checks and do not bound a thermodynamic limit.
+
+The shared supplement adds 27 named Lean statements including the two-sided resolvent identity in a ring, cancellation on a degenerate block and scalar normalization estimates. It does not formalize the full analytical argument. Zongzheng Zhang is the sole listed human contributor. OpenAI Codex assisted with analysis, drafting, formalization and numerical verification.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{v7} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/b9a67888ccf9be92540968111c7b81c89c834f7c/research/v7/output/pdf/thermal-current-v7.pdf}{\emph{Instantaneous flow across thermal cuts in quantum spin chains}}, research note 7.
+\bibitem{v14} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f81a766ac3bf6c7457a46aa292608c150c7fef7b/research/v14/output/pdf/suffix-moments-v14.pdf}{\emph{Thermal moments on subintervals and propagation in a spin chain}}, research note 14.
+\bibitem{v15} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/34995c8cbf43ea9acb771ccdf990696eb901c502/research/v15/output/pdf/moving-cuts-v15.pdf}{\emph{Optimal growth of thermal moments at a moving cut}}, research note 15.
+\bibitem{v32} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/85999d79f0b504400a5f8aff84574dfab372d239/research/v32/output/pdf/separated-senders-v32.pdf}{\emph{Separating old senders in thermal propagation}}, research note 32.
+\bibitem{v35} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/88aa4eb2b02aea267c9bab28846b91e3e2405abe/research/v35/output/pdf/thermal-buffer-v35.pdf}{\emph{Thermal propagation across a moving buffer}}, research note 35.
+\bibitem{v36} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/d8a82aaf9b7b4c922d47b24b62269a221fd4a1aa/research/v36/output/pdf/small-powers-v36.pdf}{\emph{Thermal propagation with arbitrarily small double-logarithmic powers}}, research note 36.
+\bibitem{v37} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/b9a67888ccf9be92540968111c7b81c89c834f7c/research/v37/output/pdf/rare-histories-v37.pdf}{\emph{Rare signals on thermal projection histories}}, research note 37.
+\bibitem{v38} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/3336facdd205a1ee1035cb6b4409e6339d71cac0/research/v38/output/pdf/two-trees-v38.pdf}{\emph{Thermal displacement from two projection trees}}, research note 38.
+\end{thebibliography}
+\end{document}

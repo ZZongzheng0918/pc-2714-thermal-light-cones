@@ -160,3 +160,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Two projection trees, 21 December 2026
 
 [Twenty-seven auxiliary statements](../formal/src/Current38.lean.inc) cover odd piecewise linear weights, the doubling rule, finite transport and scalar estimates for matching and deletion. The combined Lean 4.35.0 audit with Mathlib covers 1056 named statements. The operator estimates and spectral reductions in [note 38](../research/v38/README.md) require mathematical review. The registered theorem remains open.
+
+## Opposite resolvents and common cut currents, 21 December 2026
+
+[Twenty-seven auxiliary statements](../formal/src/Packet39.lean.inc) include the resolvent pairing and its filtered version in a noncommutative ring, cancellation within a degenerate block, and scalar inequalities for normalization and selection. Lean 4.35.0 and Mathlib checked 1083 named statements in the shared supplement. The spectral estimates and simultaneous choice of a packet in [note 39](../research/v39/README.md) require mathematical review. The registered theorem remains open.
