@@ -213,3 +213,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 22 December 2026 · Ordered currents on a thermal spin chain
 
 [Note 55](research/v55/output/pdf/velocity-v55.pdf) uses spatial order and an exchange of observation times on one orbit. A fixed mass threshold works in the block integral. A different expression of the same displacement removes both zero-transfer strips and the equal-input strip in a signed mixed test. Four interlaced lists per group give a necessary lower bound for a growing number of singular values. Section 9 reduces this condition to a common time integral of two filtered currents. The trace norm upper bound for the remainder and the endpoint remain open. [Seventeen tables](research/v55/records) contain 1,764 finite cases. Lean checks 37 auxiliary statements.
+
+## 22 December 2026 · Conditional entropy and signed currents
+
+[Note 56](research/v56/output/pdf/velocity-v56.pdf) differentiates the two filters in the common-time test of note 55 and isolates a surviving signed diagonal. A conditional relative entropy bound for many outputs removes small-entropy endpoints with summable total cost. A common position spectral measure and independent time choices in each interval lead to simultaneous tests at many widths. Equation (48) retains the actual conditional strip cost, while (51) dispenses with lag optimization. The required uniform time average is open. [Sixteen tables](research/v56/records) contain 3,561 finite cases. Lean checks 41 auxiliary statements.

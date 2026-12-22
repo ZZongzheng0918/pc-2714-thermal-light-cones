@@ -228,3 +228,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Ordered currents and interlaced intervals, 22 December 2026
 
 [Note 55](../research/v55/README.md) includes [37 auxiliary results](../research/v55/formal/Pair55.lean) with a [Lean 4.35.0 compilation record](../research/v55/formal/Pair55.lean.log). They verify algebraic and scalar steps for truncation, frequency identities, projections, interlacing and the rank count. The matrix and propagation theorems remain analytical. The registered theorem is open here.
+
+## Conditional entropy and signed currents, 22 December 2026
+
+[Note 56](../research/v56/README.md) includes [41 auxiliary results](../research/v56/formal/Pair56.lean) and the [Lean 4.35.0 record](../research/v56/formal/Pair56.lean.log). They check scalar phase and entropy calculations, left and right projection products, lag and shell decompositions, costs of minima, and counting inequalities. The interpolation, receiver estimates and the common-position theorem remain analytical. The registered theorem is still open here.
