@@ -200,3 +200,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Corrected currents, ordered columns and reversal, 22 December 2026
 
 [Note 48](../research/v48/README.md) includes a [standalone file](../research/v48/formal/Pair48.lean) with 32 auxiliary statements and its [Lean 4.35.0 compilation record](../research/v48/formal/Pair48.lean.log). It treats finite algebra, shared boundary terms, support identities, threshold estimates and time reversal. The analytical extension, the magnetic and frequency estimates and the registered theorem have no complete formal proof here.
+
+## Nested cuts, disjoint windows and time intervals, 22 December 2026
+
+[Note 49](../research/v49/README.md) includes a [standalone file](../research/v49/formal/Pair49.lean) with 36 auxiliary statements and its [Lean 4.35.0 compilation record](../research/v49/formal/Pair49.lean.log). The statements cover product expansions, signs, scale conversion, variance, time boundaries, and a stationary row. The analytical estimates and the registered theorem have no complete formal proof here.

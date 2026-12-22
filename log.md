@@ -185,3 +185,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 22 December 2026 · A self-adjoint correction for thermal currents
 
 [Note 48](research/v48/output/pdf/corrector-v48.pdf) replaces two endpoint reconstructions by a single synthesis in a signed mean. Section 10 uses ordered columns of a perturbed Gram matrix. Equations (51) and (57)–(59) give distinct necessary conditions for failure of fixed speed. Section 14 uses conjugation to pair the signs. The same shell of frequency differences must make a positive contribution to the original displacement in (65). The remaining estimate is (64). [Twelve tables](research/v48/records) contain 751 finite checks. The endpoint and registered task remain open.
+
+## 22 December 2026 · Two disjoint frequency windows for thermal propagation
+
+[Note 49](research/v49/output/pdf/packets-v49.pdf) uses nested projections and a time split to connect the thermal commutator to two signed frequency tests. For the critical saturated Ising model, Sections 6–10 select a common set of physical packets and derive a necessary signed overlap at widely separated steps. Sections 11–13 give a real-time alternative, a stationary obstruction to unrestricted reconstruction and a modified test in (66). [Seven tables](research/v49/records) contain 432 finite checks. The fixed-speed endpoint and the registered challenge remain open.
