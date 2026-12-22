@@ -4,6 +4,12 @@ Zongzheng Zhang · Tsinghua University · 22 December 2026
 
 **Partial analytical result.** For arbitrary interactions the unrestricted linear window at 2 < α ≤ 5/2 remains open here. There is no completed proof of the registered Lean theorem. The [local checker](check_output.txt) reports valid=false because Solution.lean is absent. It did not inspect the mathematics in the PDFs. Independent mathematical review is requested.
 
+## One-sided entropy transport · 22 December
+
+[Research note 57](research/v57/output/pdf/velocity-v57.pdf) · [中文证明导读](research/v57/ProofGuide.md) · [Reproduction guide](research/v57/README.md) · [Finite checks](research/v57/records)
+
+Theorem 1 improves the logarithmic divisor in note 15 throughout $2<\alpha<5/2$. For example the exponent $7/40$ is admissible at $\alpha=9/4$ in place of $3/16$. At $\alpha=5/2$, Theorem 2 bounds the one-sided entropy after any fixed superlinear advance $C_a T^{1+a}$ with bounded additive cost. Theorem 8 extends the simultaneous lag tests of note 56 for the saturated Ising chain. Proposition 9 gives a stationary example with exact tracial projections and a nonlocal observable where the tested sum still grows as a double logarithm. The signed current vanishes there. The required uniform estimate on genuine single-site histories remains open. The [Lean supplement](research/v57/formal/Pair57.lean) checks 37 auxiliary statements. The analytical arguments require independent review.
+
 ## Conditional entropy and signed currents · 22 December
 
 [Research note 56](research/v56/output/pdf/velocity-v56.pdf) · [中文证明导读](research/v56/ProofGuide.md) · [Reproduction guide](research/v56/README.md) · [Finite checks](research/v56/records)
@@ -374,7 +380,7 @@ The comparison uses the bound stated in that issue. Neither priority nor accepta
 
 ## Checks and development
 
-Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the diagnostics from all 53 research snapshots from v4 through v56 and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Notes 7 through 44 use the shared formal directory. Notes 45 and 46 each have a standalone supplement with 18 auxiliary statements. Notes 47, 48, 49, 50, 51, 52, 53, 54, 55 and 56 have 34, 32, 36, 40, 44, 34, 24, 27, 37 and 41 respectively. The earlier snapshots preserve their original supplements. These modules prove individual lemmas under explicit hypotheses.
+Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the diagnostics from all 54 research snapshots from v4 through v57 and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Notes 7 through 44 use the shared formal directory. Notes 45 and 46 each have a standalone supplement with 18 auxiliary statements. Notes 47, 48, 49, 50, 51, 52, 53, 54, 55, 56 and 57 have 34, 32, 36, 40, 44, 34, 24, 27, 37, 41 and 37 respectively. The earlier snapshots preserve their original supplements. These modules prove individual lemmas under explicit hypotheses.
 
 [Work log](log.md) · [Selected redacted development record](trace/README.md) · [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2714)
 

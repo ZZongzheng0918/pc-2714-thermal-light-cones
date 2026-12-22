@@ -217,3 +217,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 22 December 2026 · Conditional entropy and signed currents
 
 [Note 56](research/v56/output/pdf/velocity-v56.pdf) differentiates the two filters in the common-time test of note 55 and isolates a surviving signed diagonal. A conditional relative entropy bound for many outputs removes small-entropy endpoints with summable total cost. A common position spectral measure and independent time choices in each interval lead to simultaneous tests at many widths. Equation (48) retains the actual conditional strip cost, while (51) dispenses with lag optimization. The required uniform time average is open. [Sixteen tables](research/v56/records) contain 3,561 finite cases. Lean checks 41 auxiliary statements.
+
+## 22 December 2026 · One-sided entropy transport
+
+[Note 57](research/v57/output/pdf/velocity-v57.pdf) combines a measured matching estimate with an analytic estimate at the isometric side of the strip and a finite sequence of thermal powers. This improves the logarithmic exponents below $5/2$. At the endpoint the insertion estimate on the entire suffix gives a bounded additive entropy cost at any fixed superlinear advance. Applying this to the screened pairs in note 56 allows a grid of much longer lags. A separate tracial construction with a nonlocal observable shows that the unsigned tests alone can retain the full count. The single-site dynamical question remains open. [Seven tables](research/v57/records) contain 2,758 finite checks. Lean verifies 37 scalar lemmas.

@@ -1,0 +1,781 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={One-sided entropy transport in thermal spin chains},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{16pt}\phantomsection\addcontentsline{toc}{section}{#1}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 22 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace One-sided entropy transport}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000\raggedbottom\linespread{1.12}
+
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\J}{\mathsf J}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+
+\newcommand{\Vel}{\mathsf V}
+\newcommand{\W}{\mathsf W}
+\newcommand{\aaa}{\mathsf a}
+\newcommand{\cs}{\mathsf c}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\adH}{\mathcal H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\TI}{\mathfrak S}
+\newcommand{\Lat}{\mathbb Z}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\score}{\mathfrak C}
+\newcommand{\state}{\varrho}
+\newcommand{\osc}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\kk}{\mathsf K}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\const}{\mathsf C}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\MM}{\mathsf M}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\VV}{\mathsf V}
+\newcommand{\WW}{\mathsf W}
+\newcommand{\zz}{\mathsf z}
+\newcommand{\bb}{\mathcal B}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\bj}{\mathcal B}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\La}{\Lambda}
+\newcommand{\vel}{\mathcal V}
+\newcommand{\Var}{\mathcal W}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Ims}{\operatorname{Im}}
+\newcommand{\lp}{\log_+}
+\newcommand{\adA}{\operatorname{ad}_A}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\sg}{\sigma}
+\newcommand{\Cal}{\mathcal L}
+\newcommand{\dF}{\mathfrak d}
+\newcommand{\sh}{\mathcal Q}
+\newcommand{\corr}{\mathcal J}
+\newcommand{\hot}{\mathcal F}
+\newcommand{\cut}{\mathsf P}
+\newcommand{\sy}{\mathcal R}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\suppm}{\mathsf S}
+
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Ent}{\operatorname{D}}
+\newcommand{\calD}{\mathfrak D}
+\newcommand{\calF}{\mathfrak F}
+\begin{document}
+
+\begin{center}
+{\sffamily\bfseries\color{ink}\Large One-sided entropy transport in thermal spin chains}\\[6pt]
+{\sffamily\color{teal}Moving cuts below and at the inverse five-halves power}\\[9pt]
+Zongzheng Zhang \quad Tsinghua University\\[2pt]
+{\small Research note 57 \enspace$\cdot$\enspace 22 December 2026}
+\end{center}
+
+\noindent\textbf{Abstract.}
+Below the critical power we improve the logarithmic divisor of the thermal propagation window in note 15. A disk estimate at the isometric boundary of a Schatten strip allows a sequence of decreasing powers in the same propagation induction. At the critical power we obtain a one-sided entropy estimate with bounded initial cost for every fixed superlinear advance. In the saturated Ising application this forces a putative fast signal to pass simultaneous conditional entropy tests up to lags exponential in the width divided by a power of its logarithm. A stationary example saturates the count with a nonlocal observable. The sum for actual single-site histories is still open.
+
+\sect{1. Results and dependencies}
+Take a finite chain of bounded local dimension, Hermitian terms and fixed $J,\beta>0$,
+\[
+ H=\sum_i h_i+\sum_{i<j}h_{ij},\quad \|h_i\|\le J,\quad
+ \|h_{ij}\|\le J|i-j|^{-2-u},\qquad
+ \gamma=\e^{-\beta H}/\tr\e^{-\beta H}.
+\]
+Write $U_tY=\e^{\ii tH}Y\e^{-\ii tH}$ and use ordinary Schatten norms. All constants can depend on fixed powers and local parameters. They are independent of volume and cut location. Put $p=1+u$, $b_0=1/2-u$ and
+\begin{equation}\label{powers}
+ q_0=\frac{u}{1-u},\quad
+ q_G=\min\left\{\frac{p}{2(1-u)},\frac{2+4u}{5(1-u)}\right\},
+ \quad \theta_*=\max\left\{\frac{b_0-u^2}{p},\frac{b_0}{p+u q_G}\right\}.
+\end{equation}
+\begin{theorem}\label{physical}
+Let $0<u<1/2$ and fix $\theta>\theta_*$. There exist $c,C,\zeta>0$ such that for single-site contractions $A,B$ at distance $r\ge2$,
+\begin{equation}\label{time}
+ \|\gamma^{1/4}[U_t A,B]\gamma^{1/4}\|_2\le C r^{-\zeta}
+ \qquad (|t|\le cr/\log^\theta(\e+r)).
+\end{equation}
+\end{theorem}
+
+\newpage
+The previous attained exponent in \cite{v15} is $b_0(1-u)$. Both entries of the maximum in \eqref{powers} are strictly smaller. The first difference is $u^2(1-b_0)/p$, and the second follows from $q_G>q_0$ and $p+u q_0=1/(1-u)$.
+\begin{center}
+\begin{tabular}{cccc}
+\hline
+$2+u$ & Note 15 & New strict threshold & One admissible power\\\hline
+$9/4$ & $3/16$ & $5/29$ & $7/40$\\
+$7/3$ & $1/9$ & $1/10$ & $21/200$\\\hline
+\end{tabular}
+\end{center}
+The comparison concerns exponents. No comparison of finite-distance constants or claim of optimality is intended.
+
+For an arbitrary physical state with passive finite register $E$, set
+\begin{align}
+ D_x&=D(\rho_{>x,E}\Vert\gamma_{>x}\otimes\rho_E),\notag\\
+ d(x,y)&=D(\rho_{>x,E}\Vert\gamma_{(x,y]}\otimes\rho_{>y,E}),
+ & E_x(l)&=1+d(x-l,x+l).
+ \label{cost}
+\end{align}
+Here $D$ is Umegaki relative entropy. Use isolated Gibbs states, round real cuts down and clip at the ends. Either orientation and time sign are allowed.
+\begin{theorem}\label{critical}
+Let $u=1/2$. For every fixed $a>0$ there are $C,\delta>0$ such that, for $T\ge1$, $|t|\le T$ and $l\ge C T^{1+a}$,
+\begin{equation}\label{direction}
+ D_{x+l}(U_t\rho)\le (1+C T^{-\delta})D_x(\rho)+C.
+\end{equation}
+\end{theorem}
+In the application of Section 10 only a bounded coefficient of $D_x$ is needed. The additive constant in \eqref{direction} is important even at very large $T$. The estimate in \cite[Theorem 2]{v36} instead carries an additive cost of order $s^3+T/s$ at speed $C_\nu s^\nu$.
+
+\paragraph{Proof structure.}
+Sections 2--7 prove Theorem~\ref{physical}. Sections 8--9 prove Theorem~\ref{critical} independently of that theorem. They reuse the local estimates of \cite{v33,v36}. Section 10 applies it to \cite{v56}. This is a research supplement. In particular the concentration and projection results in \cite{v4,v14}, the local filter estimates and the earlier signed-current reduction are analytical inputs requiring review.
+
+\newpage
+\sect{2. Block measurements at a moving cut}
+Here through Section 7 let $0<u<1/2$, $\sigma=1/2+u$. Use Hermitian product bases of bounded size, center the factors at their means in $\gamma$, and keep the induced fields. The change from ordinary isolation to cutting this representation costs bounded total strength at each boundary since $\sum r^{-1-u}<\infty$. This changes log densities by bounded norm. In either convention
+\begin{equation}\label{chain}
+ D_x-D_y=d(x,y)+O(1),\qquad 0\le d(x,y)\le C(1+y-x),\quad x\le y .
+\end{equation}
+Split the reference at $y$ for the identity. The entropy of the interval conditional on the rest lies between plus and minus the log dimension of that interval.
+
+We use the measured Gaussian bound of \cite[Sec.~12]{v4} for a real linear combination of centered single-site factors, at scale $\|c\|_2$ for coefficient vector $c$. It transfers with constant losses to an isolated interval using the same means. Here are details also covering many cuts. Write $\gamma_1,\gamma_2$ for two references differing by terms of total strength $K$ under uniform incident bounds. For some fixed $0<\eta<1/2$,
+\[
+ \|\gamma_2^{-\eta}\gamma_1^\eta\|\le \e^{CK},
+ \qquad \tr(\gamma_1 P)\le \e^{CK}(\tr(\gamma_2P))^{2\eta}
+\]
+for projections $P$. For the first bound differentiate the product of exponentials. Each one- or two-site term of the difference conjugated at short imaginary time has cost at most a constant times its norm, since at commutator order $j$ the next sum of incident strengths is at most $C(j+2)$. Integrate and use the partition function bound. For the second, factor $P\gamma_1^{1/2}$ through $P\gamma_2^\eta$ and use Schatten H\"older and compression Jensen. Cutting both ends costs $K=O(1)$.
+
+Fix $q_0<q<q_G$ and large $w$. Put
+\begin{equation}\label{scales}
+ s=w^q,\quad L=\lceil w^\ell\rceil,\quad
+ B=L\lceil w^{1+q}/L\rceil,\qquad W=w^{q/u}.
+\end{equation}
+Choose $\ell<1/(1-u)$ sufficiently close to that endpoint. Then
+\begin{align}
+ p\ell>2q,\qquad (p+1)\ell>1+5q/2,\qquad
+ \sigma\ell>q,\qquad \sigma(1+q)>3q/2,\notag\\
+ \ell<1+q<q/u,\qquad q-2u\ell<1 .
+ \label{balance}
+\end{align}
+These follow by substitution at the limiting $\ell$ and strictness.
+
+\newpage
+At cut $z$ take boxes $P,P^+$ of radii $4B,16B$ with the cut on an $L$-grid. Use intervals open at the left endpoint. On $P$ let $H^0$ keep fields and pairs shorter than $L$. Adjoin the two isolated wings of $P^+$ to get $H_+$. Let $V_{\rm in}$ contain all centered products of length at least $L$ in $P^+$ touching $P$.
+\begin{lemma}\label{matching}
+Write $V_{\rm in}=\sum_\nu c_\nu V_\nu$ with $\sum|c_\nu|\le C$ as below. Put $k=1+B/L$ and $\tau=C_0 k L^{-p}\log(2L)$. Uniformly in $\nu$ and every state $\rho$ on $P^+$,
+\begin{equation}\label{clip}
+ \tr\rho (|V_\nu|-\tau)_+\le C L^{-p}(1+D(\rho\Vert\gamma_{P^+})).
+\end{equation}
+The reference on the right uses the untruncated box.
+\end{lemma}
+\begin{proof}
+Group $L$-blocks at separation $m\ge1$ in block units, splitting the paths of pairs into two matchings by alternating edges. Fix the two basis labels and factor out $m^{-2-u}$. Remaining coefficients are bounded by $C L^{-2-u}$, including the masked case $m=1$. One matching gives $V_\nu$.
+
+Measure in the product of isolated block references. For a single pair, the left column sums are bounded by $C L^{1/2-2-u}\sqrt t$ except on a set of probability $CL\e^{-ct}$, $t\ge1$, by a union bound. Given the left measurements, the right distribution is unchanged. Thus the absolute pair sum is bounded by $C L^{-p}t$ with additional failure probability $C\e^{-ct}$. This is the two-stage estimate of \cite[Sec.~3]{v33} with the new decay exponent. All entries in this matching commute and distinct pairs are independent. The exponential moment of $cL^p|V_\nu|$ is therefore at most $(2L)^{Ck}$.
+
+Return to the true box by the projection comparison above with $K=O(k)$. For large enough $C_0$, the tail above $\tau+t L^{-p}$ is at most $C\e^{-ct}$ for $t\ge0$. Measure and apply the classical entropy inequality to the excess at a smaller exponential parameter. This gives \eqref{clip}.
+\end{proof}
+The argument only clips a single matching at a time. The factors for different labels need not commute.
+
+\newpage
+\sect{3. A derivative tested against the omitted interaction}
+Let $E=E_z(16B)$ in this section, and let $F$ consist of all sites to the right of $P^+$ and the passive register. With $\gamma_+$ the Gibbs state of $H_+$,
+\begin{equation}\label{equiv}
+ 1+D(\rho_{P^+F}\Vert\gamma_+\otimes\rho_F)\asymp E.
+\end{equation}
+Indeed, \eqref{clip} bounds the expectation in any state of the Hamiltonian difference in absolute value by $C+C L^{-p}D_{\rm true}$, since $\tau=O(1)$ and all remaining changes cost bounded total strength at the two ends of $P$. The Gibbs variational formula bounds the log partition ratio on both sides by a constant. For the upper bound absorb $C L^{-p}D_{\rm true}$ into the negative divergence in that formula. For the lower bound test the true reference. Monotonicity then gives \eqref{equiv}, also with memory. This avoids an operator norm estimate on the entire deletion.
+
+Purify the state and write its unit vector as a matrix $A$ with the right half of $P^+$ and $F$ on rows, all else on columns. Write $U$ for $\exp(\pm\ii hH^0)$ acting on this vector, $0\le h\le s$, and $A'=UA$. With the right restriction of $H_+$ define
+\[
+ \Gamma=\gamma_{+,R}\otimes\rho_F,\quad
+ D^0(A)=D(AA^*\Vert\Gamma),\quad G_h=D^0(A')-D^0(A).
+\]
+The full cost in \eqref{equiv} is preserved by $U$. Splitting at the central cut costs a constant, so $D^0(A)+D^0(A')\le CE$. The factor on $F$ cancels in the gain, and is fixed in differentiation. One can regularize the input by faithful states and then pass to the limit.
+
+Write $S_a$ for raising the nonzero singular values to the complex power $a$ in fixed singular frames. Define
+\begin{align}
+ K(C)C&=(\log CC^*-\log\Gamma)C,\qquad
+ Y=U^{-1}(K(A')A')-K(A)A,\notag\\
+ R(z')&=\Gamma^{-z'} U^{-1}\big[\Gamma^{z'}S_{1-2z'}(A')\big]
+             -S_{1-2z'}(A).
+ \label{gradient}
+\end{align}
+Thus $R(0)=0$, $R'(0)=-Y$ and the differential on the unit sphere in direction $Z$ is $2\Re\langle Y,Z\rangle$. Zero singular values give zero first variation.
+
+\newpage
+\begin{lemma}\label{tested}
+For the matchings of Lemma~\ref{matching},
+\begin{equation}\label{testedbound}
+ |\langle A,V_\nu Y\rangle|
+   \le C\big(\sqrt{s}\,\tau\sqrt E+s L^{-p}E\big),\qquad
+ \|Y\|_2\le C\sqrt{sE}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In this proof write $z$ for the complex variable in \eqref{gradient}. Test with
+\[
+ g(z)=\langle S_{1+2\bar z}(A),V_\nu R(z)\rangle .
+\]
+For $x=\Re z$ in a fixed narrow strip, use $1/k_x=1/2-x$. The rotation conjugated by the row powers has $k_x$ cost $\le \e^{Cs}$. Indeed split the generator at the central cut. The free rotation preserves the norm, the conjugated crossing factors have uniformly bounded product cost by the short imaginary-time expansion of Section 2 and the crossing strengths sum to a constant. The wings commute with the rotation. The product expansion of $V_\nu$ has at most polynomial total cost in $w$. Thus $|g|\le w^C\e^{Cs}$ by Schatten duality. This estimate uses the original matching at complex arguments.
+
+On the imaginary axis both summands of $R(\ii t)$ and the witness $S_{1-2\ii t}(A)$ are unit vectors of full cost $O(E)$ in \eqref{equiv}. A singular phase preserves both Schmidt marginals and acts unitarily on the row. A reference phase preserves the split energy and the passive log reference. Both preserve the entropy of the full $P^+F$ marginal because they act inside it. The central crossing costs a constant, and the inverse rotation preserves the full reference. For the singular phase one uses its row realization on the vector.
+
+Also $\|R(\ii t)\|_2\le C\sqrt{|t| E}$. Multiply both terms by the common phase $\Gamma^{\ii t}$ and compare each phased vector with its original. For a matrix $C$ in the eigenbases of $\Gamma,C^*C$ the phase is $\e^{-\ii tX}$, $X=\log(C^*C)_j-\log\Gamma_i$ with probabilities $|C_{ij}|^2$. Its mean label is $D^0(C)$ and the mean of $\e^{-X}$ is at most one by the column partial isometry. Hence the mean of $|X|$ is at most $D^0(C)+2$. Use $|1-\e^{-\ii tX}|^2\le 2|tX|$.
+
+Split $V_\nu$ spectrally at height $\tau$ on this axis. The clipped part costs $\tau\|R(\ii t)\|_2$. Use Cauchy--Schwarz with the absolute excess on both vectors, separately for each summand, and \eqref{clip} with \eqref{equiv}. Thus
+\[
+             |g(\ii t)|\le C(\tau\sqrt{|t| E}+L^{-p}E).
+\]
+On the two half strips apply three lines to $g(z)\e^{\mp C_1 s z}/(1\pm sz)$, using the upper signs on the right. With $C_1$ large the outer boundary is exponentially small. Cauchy's estimate on a circle of radius $c/s$ gives the first assertion. Omit $V_\nu$ and replace the witness by $S_{1+2\bar z}(C)$ for an arbitrary Hilbert unit $C$. The same argument gives the second assertion as in \cite[Sec.~2]{v28}.
+\end{proof}
+
+\sect{4. Transport on a finite segment}
+Let $j_z,j_z^0$ be the initial derivatives of $D_z,D^0$ along the actual and inner generators respectively. Put
+\[
+ \mathcal A_z=D_z+\overline G_z,\qquad
+ \overline G_z=s^{-1}\int_0^s G_h\dd h .
+\]
+Use a common time sign. Writing $\partial_K$ for the input derivative in the direction of the corresponding rotation gives
+\begin{equation}\label{identity}
+ \partial_H\mathcal A_z=G_s/s+(j_z-j_z^0)+\partial_{H-H^0}\overline G_z .
+\end{equation}
+Indeed $\partial_{H^0}G_h=\partial_hG_h-j_z^0$.
+
+\begin{proposition}\label{local}
+For $R=2^jL$, $j\ge0$, on the true trajectory,
+\begin{align}
+ |\mathcal A_z-D_z|&\le C E_z(16B),\notag\\
+ |\partial_H\mathcal A_z|&\le C E_z(16B)/s+
+          C\sum_{R\le W}R^{-\sigma}\sqrt{E_z(8R)}.
+ \label{localbound}
+\end{align}
+\end{proposition}
+\begin{proof}
+The value and the first term of \eqref{identity} follow from \eqref{equiv}. For $V_{\rm in}$ sum \eqref{testedbound} with the absolute coefficients. Both $s L^{-p}$ and $\sqrt{s}\tau$ are $O(1/s)$ by \eqref{balance}. For bonds from $P$ beyond $P^+$ first sum a centered column inside $P$ for each exterior site at distance $r$ from the center. Its Hilbert action is bounded by $C\sqrt{B}\,r^{-2-u}\sqrt{E_z(16B)}$ by the Gaussian estimate and entropy under measurement. Sum in $r$ and pair with $Y$. The cost is $C\sqrt{s}B^{-\sigma}E_z(16B)$, sufficient by \eqref{balance}.
+
+\paragraph{Crossing currents.}
+For a Hermitian product $A_l B_r$ across a cut the absolute entropy derivative is at most $C\|A_l\Psi\|_2\|B_r\Psi\|_2$ on a purification $\Psi$. Expand in Schmidt bases, use $\sqrt{ab}|\log(a/b)|\le C(a+b)$ and Cauchy--Schwarz. The energy part replaces $B_r$ by its commutator with the right Hamiltonian times $\ii\beta$. For removed crossings in $[R,2R)$ sum first on the left at each fixed right site. The left column costs $C R^{1/2-2-u}\sqrt{E_z(8R)}$, and the right single-site operator and its commutator have bounded norm. Summing the $O(R)$ sites gives the summand of \eqref{localbound}. Past $W$ use the absolute tail $O(W^{-u})=O(1/s)$. For retained crossings the entropy terms coincide, and the changed energy commutator has incident cost $O(L^{-p})$ at each right endpoint. The retained crossing strengths have bounded sum.
+
+Terms disjoint from $P$ confined to one side have zero gain derivative. Products joining the two exteriors contribute a difference of entropy currents with the same exterior moments at both ends, and their energy contributions cancel. Apply the preceding column bound again. This accounts also for correlations with the passive register.
+
+\paragraph{Short terms across the two box ends.}
+Use the split interaction picture of \cite[Sec.~4]{v28}. The generator of the relative unitary consists of the central crossings evolved by the split inner generator. It can be replaced within any inverse power of $w$ by a generator in the middle half of $P$. We include the scale check for $2+u$. Take $Q=\log^2 w$, $\ell_i=D^i$, $\ell_m=L$, with $D$ between $\log^K w$ and $\log^{2K}w$ and $Ku>4$. At layer $i$ allow enlargement
+\[
+ C Q(\ell_i+v_i h),\qquad v_i=\ell_i^2/\ell_{i-1}^{1+u}.
+\]
+At the first step block length $\lceil\ell_1\rceil$ gives incident strength $O(\ell_1)$. For the next layer split time into pieces of length at most $\ell_i/v_i$. On one piece the previous enlargement is $O(Q\ell_i(D^{-1}+D^{-(1-u)}))=o(\ell_i)$. In the interaction picture of the previous layer restrict the new terms to their spans enlarged by $\ell_i$ by normalized partial trace. Block incident strength is $O(\ell_i\ell_{i-1}^{-1-u})$. The bounded-range commutator series at block distance $j$ costs $\operatorname{poly}(w)\exp(C h v_i/\ell_i-cj)$, by weighting a chain of overlapping terms by the exponential of its length. Thus $CQ$ blocks suffice per piece. Duhamel comparison multiplies the preceding error by at most a fixed polynomial per layer, harmless since $m=o(\log w)$. The final enlargement is $w^{o(1)}(L+sL^{1-u})=o(B)$.
+
+The localized relative unitary commutes with each end term and its change of right energy is disjoint from that term. Returning to the exact one costs a polynomial times the negligible error. For entropy, subtract the log marginal on untouched right indices in the derivative. The residual log vector on a purification has norm $O(1+B)$. Indeed for an affected right subsystem of dimension $D$ the two exponential moments of the conditional log label against $I_D\otimes\rho_{\rm rest}$ are at most $D$, by the partial isometry bound and $\rho\le D I_D\otimes\rho_{\rm rest}$. Integrating the tails gives $O(1+\log D)$ in root mean square. Here $\log D=O(B)$. The energy term has the same polynomial allowance, and the two end strengths sum to a constant.
+\end{proof}
+
+\sect{5. From a local differential to a directional bound}
+Let $F(x)=\sup_{y\ge x}D_y$ at the current time and $\mu=-\partial_x F$. Thus $0\le F-D\le C$ by \eqref{chain}. Use
+\[
+ \phi(x)=\e^{-|x|/W}/(2W),\qquad
+ A=\phi*\mathcal A,\quad M=\phi*\mu,\quad F_*=\phi*F .
+\]
+Over distances $r\le16W$ the kernel ratio is bounded. Integrating the drop of $F$ gives $\phi*E_x(r)\le C(1+r M(x))$ in that range, with convolution in the center. Consequently
+\begin{align*}
+ |A-F_*|+W|\partial_x A+M|&\le C(1+BM),\\
+ |\partial_t A|&\le C(1+BM)/s+C(L^{-\sigma}+L^{-u}\sqrt M)
+                 \le C/s+CwM .
+\end{align*}
+Use Jensen and the dyadic sum in \eqref{localbound}, then Young's inequality with $q-2u\ell<1$. Since $B=o(W)$ and $w/W\le 1/s$, a sufficiently large constant $C_0$ gives
+$\partial_t A+C_0 w\partial_x A\le C/s$.
+
+For clarity, the first error is proportional to $BM$ even when it exceeds one. For $R=C_1 W\log w$,
+\[
+ D_{x+R}-C\le A(x)\le D_{x-R}+C .
+\]
+Indeed for the upper estimate $F(x-R)-F_*(x)$ counts each drop at $y\ge x-R$ with weight $\int_y^\infty\phi(x-z)\dd z\ge W\phi(x-y)$. The negative contribution and the omitted part of $WM$ left of $x-R$ are $O((1+W)\e^{-R/W})$ by \eqref{chain}. Use $B=o(W)$ to absorb the error. Reflect for the lower estimate. Integrating along the line and changing back to ordinary references proves
+\begin{equation}\label{straight}
+ D_{x+l}(U_t\rho)-D_x(\rho)\le C(1+|t|w^{-q}),
+ \qquad l\ge C(w|t|+w^{q/u}\log w).
+\end{equation}
+This statement by itself does not propagate a small projected component. The next step controls how much the estimate changes at a small positive thermal power.
+
+\newpage
+\sect{6. A one-sided estimate on a Schatten strip}
+Reshape a vector at $x$ as a matrix with suffix spins on rows, everything else on columns. In this section use one orientation. Write $N_{\omega,x}(Y)=\|\gamma_{>x}^{-\omega}Y_x\|_{k_\omega}$ with $1/k_\omega=1/2-\omega$. For a time interval and a pair of cuts let $U$ include both changes of shape and the Hilbert unitary between them. Write
+\[
+ \Phi_z C=\gamma_{>y}^{-z}U(\gamma_{>x}^z C),\qquad
+ L\ge 2+|y-x|+|t|.
+\]
+Here $L$ is a new parameter. With $r=\Re z$, for fixed small $c_0>0$,
+\begin{equation}\label{strip}
+ \|\Phi_z\|_{k_r\to k_r}\le\e^{C L |r|},\qquad |r|\le c_0 .
+\end{equation}
+This is the strip calculation in \cite[Sec.~3]{v24}. Rotate at the first cut as in Lemma~\ref{tested}. Moving one site costs a constant at fixed powers by splitting off that site and reshaping a bounded number of blocks. Interpolate from the isometry at zero. Right multiplication on the full physical matrix is unitary on columns. For a Hilbert unit $A$, put $B=UA$ and
+$\Delta_A=D_y(B)-D_x(A)$ using the respective row densities.
+
+\begin{lemma}\label{disk}
+Suppose in addition that
+\[
+ \|\Phi_z\|_{k_r\to k_r}\le\e^{Kr}\quad(0\le r\le h),
+ \qquad 1/L\le h\le c_0,\quad 1\le K\le C L .
+\]
+For fixed $\epsilon,P>0$, large $L$ and $0<\omega\le c L^{-1-\epsilon}$,
+\begin{equation}\label{newstrip}
+ \frac{\log\|\Phi_\omega\|_{k_\omega\to k_\omega}}{\omega}
+ \le\sup_{\|A\|_2=1}\{\Delta_A+
+       C_\epsilon\omega L^{1+\epsilon}(1+K-\Delta_A)\}+C L^{-P}.
+\end{equation}
+Constants may also depend on $P$. The correction contains the deficit from the available upper bound.
+\end{lemma}
+
+\begin{proof}
+For any Hilbert unit $C$ of output shape use
+\[
+ F_C(z)=\e^{-Kz}\langle S_{1+2\bar z}(C),\Phi_z S_{1-2z}(A)\rangle,
+ \qquad H_C(z)=\langle S_{1+2\bar z}(C),S_{1-2z}(B)\rangle.
+\]
+By duality $|H_C|\le1$ throughout the fixed strip and $|F_C|\le1$ on the positive substrip. Maximizing $\Re F_C(\omega)$ over $C,A$ gives exactly the renormalized operator norm since taking the indicated real powers parametrizes both unit spheres. We have $F_B(0)=1$ and $F_B'(0)=\Delta_A-K$ by differentiating the singular powers and the two weights. Thus $D=K-\Delta_A\ge0$. Put $N=1+D$.
+
+\paragraph{Information from the positive side.}
+On the disk of radius $r_0=h/3$ centered at $r_0$, Schwarz--Pick with one point tending to zero on the real line gives
+\[
+ \frac{|1-F_B(z)|^2}{1-|F_B(z)|^2}
+ \le \frac{D|z|^2}{2\Re z-|z|^2/r_0}.
+\]
+Indeed in the two-point inequality divide the two squared differences by the respective products of boundary deficits and let the real point tend to zero, using $1-|F_B(t)|^2=2Dt+O(t^2)$. The constant case is immediate. Hence $|1-F_B(t)|\le 2Nt$ for $0<t<r_0$.
+
+Take $R=c_1 L^{-1-\epsilon}$ for small fixed $c_1$. Each scalar above is bounded by a constant on $|z|\le c_2/L$ by \eqref{strip}. Its Taylor polynomial of fixed degree $m$ has uniform error $O_m((C L R)^{m+1})$ on $|z|\le R$. Choose $m$ making this at most $O(L^{-P-4-2\epsilon})$. Interpolation at $m+1$ equally spaced real points in $[R/2,R]$ bounds a polynomial on this disk by a constant depending only on $m$ times the maximum of its samples, by scaling to the unit disk. Thus
+\[
+ \sup_{|z|\le R}|1-F_B(z)|\le C R N,\qquad
+ F_B(\omega)=1-D\omega+O(\omega^2 N/R)
+\]
+for $\omega\le R/2$, by Cauchy's estimates.
+
+\paragraph{Allowing an arbitrary output witness.}
+Write $d_C=\|C-B\|_2$ and $G=F_C-H_C-F_B+1$. Harnack applied to $1-\Re H_C$ on a fixed disk yields $1-\Re H_C(\omega)\ge c d_C^2$. At $z=\ii t$, $|t|\le R$, $G$ is the inner product of the difference of the witnesses with the difference of the two tested unit vectors. The latter has squared length $2-2\Re F_B(\ii t)$. The former costs at most $C d_C$. Indeed apply the scalar Lipschitz bound for $x|x|^{-2\ii t}$ to the Hermitian block dilations. In Hilbert--Schmidt norm this follows entrywise in the two eigenbases. Hence $|G(\ii t)|\le C d_C\sqrt{R N}$.
+
+Repeat polynomial interpolation using imaginary nodes, then use $G(0)=0$ and the disk bound to obtain
+\[
+ |G(\omega)|\le C(\omega/R)(d_C\sqrt{RN}+L^{-P-4-2\epsilon}).
+\]
+Complete the square against $-c d_C^2$. Maximizing, using $\log x\le x-1$ and restoring $K$ proves \eqref{newstrip}.
+\end{proof}
+
+\paragraph{A finite sequence of powers.}
+Fix $q_0<q<q_G$ with
+\begin{equation}\label{switch}
+                    b_0 q/u<p+u q .
+\end{equation}
+Use a sufficiently fine fixed mesh $q_i=q_0+i e$, $0\le i\le m$, $q_m=q$. For $i\ge1$ put
+\[
+ a_i=q_i/u+2e,\quad \omega_i=c w^{-a_i},\quad
+ T_i=w^{q_i/u-1+\eta},\qquad a_0=0,\quad \omega_0=c .
+\]
+Here $c$ is small, $0<\eta<e/4$, and $w$ is sufficiently large. Advance cuts at one common speed $V=C_* w$ with sufficiently large $C_*$. For every allowance $T\ge1$ and $|t|\le T$ we claim
+\begin{equation}\label{cascade}
+ N_{\omega_i,x+VT}(U_t Z)\le
+       C_i\exp(C_i\omega_i T w^{-q_i})N_{\omega_i,x}(Z).
+\end{equation}
+For $i=0$ this follows from \cite[Secs.~2--3]{v15}. The positive dual argument there acts on $ZZ^*$ alone for this orientation, and separately on $Z^* Z$ for the other.
+
+Assume the estimate at $i-1$. First take $T_i\le T\le2T_i$. Set $L\asymp w T$ in Lemma~\ref{disk}.
+We prove the stronger induction statement that for $i\ge1$ and $T\ge T_i$ the outside factor $C_i$ in \eqref{cascade} is one. Thus for $i>1$ the preceding level applies without an outside factor, since $T_i>T_{i-1}$. For $i=1$ the base constant is absorbed at fixed power since $T_1w^{-q_0}\to\infty$. Interpolation with the Hilbert isometry supplies the positive strip with
+\[
+ K=C'_i T w^{-q_{i-1}},\quad h=\omega_{i-1},\qquad h L\to\infty
+\]
+since $e/u>2e$. The ordinary divergence difference is $\le C T w^{-q_i}$ by \eqref{straight} at $q_i$, including the initial cost because $q_i/u-1>q_i$. Take $\epsilon$ small enough that $\omega_i L^{1+\epsilon}\le C w^{-e}$. The expression in braces in \eqref{newstrip} is increasing in $\Delta_A$ for large $w$. Its upper bound is $C T w^{-q_i}$ since $w^{-e}K=C'_i T w^{-q_i}$. This proves the stronger statement on one piece. For $T\ge T_i$ split into equal allowances in $[T_i,2T_i]$ and multiply, retaining no outside factor. For $T<T_i$ use \eqref{strip} and $\omega_i w T_i=O(1)$. Use real marks throughout so rounding occurs at shared endpoints. At or beyond the final site the output norm is the Hilbert norm. This proves \eqref{cascade}.
+
+\sect{7. Combining marks with different thermal powers}
+Use the orthogonal Gibbs cuts $P_x$ of \cite[Sec.~2]{v14}, $Q_x=1-P_x$, and now take the maximum of $N$ in both orientations. List marks $-\infty=x_0<x_1\le\cdots\le x_k\le x$ with thresholds $M_0\ge\cdots\ge M_k=M\ge1$. Each mark has its own index $i_h$ in the mesh, with $i_0=0$. Write $\omega(h)=\omega_{i_h}$ and
+\begin{align*}
+ F_x&=\sum_{h<k}\sqrt{M_h}(1+x-x_{h+1})^{-p},\\
+ \mathcal B_T(Z)&=\sum_{h=0}^k
+ \exp[-c_1\omega(h)M_h+C_1\omega(h)T\lambda_h]N_{\omega(h),x_h}(Z),
+\end{align*}
+where $\lambda_0=0$, $\lambda_h=w^{-q_{i_h}}$ otherwise. The global norm is invariant. Every other mark advances by $VT$ in an allowance $T$. The following use of the induction of \cite[Secs.~5--7]{v15} specifies all changes in its hypotheses.
+
+\paragraph{One step.}
+For $|t|\le1$ and $l>0$,
+\begin{equation}\label{step}
+ \|Q_{x+l}U_tP_x Z\|_2\le C(\sqrt M\,l^{-p}+F_x)\|Z\|_2+C\mathcal B_0(Z).
+\end{equation}
+In the proof of \cite[Lemma 4]{v14} each centered column $X$ with coefficients $c$ assigned to mark $h$ acts on a free input $Y$ at cost
+\[
+ C\sqrt{M_h}\|c\|_2\|Y\|_2+
+ C\|c\|_1\e^{-c_1\omega(h)M_h}N_{\omega(h),x_h}(Y).
+\]
+Indeed clip at a large constant times $\sqrt{M_h}\|c\|_2$ and use the event inequality in \cite[Sec.~2]{v14} on the tail, with the deterministic bound $C\|c\|_1$. The latter choice avoids a negative power of $\omega(h)$. At unit or larger separation the sum over receiver sites of the squares of the column $\ell^1$ norms is bounded by $C\sum_{r\ge1}r^{-2p}$. Thus the additive term costs a constant per mark. The leading term uses the original squared-column estimate and gives $F_x$ and the local term exactly as in \cite[Sec.~5]{v15}. Other incident and separation estimates sum the original bonds before grouping. For rotations, transports, projections and complements the fixed-power bounds of \cite[Secs.~2,4]{v14} extend down to zero by interpolation. In particular at a new mark $N_{\omega,x}(P_x Z)\le C\|Z\|_2$. Free rotation costs at the smaller powers are dominated by the same integrable majorant. Constants are independent of the number of marks.
+
+\paragraph{Doubling.}
+Use $T_j=2^j$ and
+\begin{align}
+ m_j&=\min\{M_0,K_0\min_{0\le i\le m}
+             [(1+j)w^{a_i}+T_j w^{-q_i}]\},\notag\\
+ R_0&=0,\qquad R_j=2R_{j-1}+(K_1 T_j\sqrt{m_j})^{1/p}
+                                    \quad(j\ge1).
+ \label{radius}
+\end{align}
+Insert the minimizing index when a new mark is used. The proposition of \cite[Sec.~6]{v15} now gives, for $T=T_j$, $|t|\le T$, $d=VT+R_j+l$, $l>0$ and $C_2 T F_x\le 2^{-112}/100$,
+\begin{align}
+ \|Q_{x+d}U_t P_x Z\|_2
+ &\le \min(1,(2-2^{-j})f(z))\|Z\|_2+D_0^{j+1}\mathcal B_T(Z),\notag\\
+ z&=T(C_3\sqrt M\,l^{-p}+C_2 F_x),\qquad f(z)=z(1+256 z^{1/8}).
+ \label{ind}
+\end{align}
+Here is why the proof applies. In its first step the identity between two halves for intermediate cuts $P,P'$ is
+$I=P+(1-P')+P'(1-P)-(1-P')P$. The fractions of the excess distance used for the short and long crossings are $z'^{1/8}$ and $1-z'^{1/8}$ with $z'$ computed at $l+R_j-2R_{j-1}$. The static fourth term uses \eqref{step}. The scalar comparison in that proposition when $z'\le 2^{-112}$ is unchanged since $F_x$ does not increase. Each second-half error pulls back componentwise by \eqref{cascade} and bounded projection costs, at expense of one fixed factor, with $C_1$ large. The norm of the other factor in a product is at most one in the Hilbert estimate. These fixed factors fit $D_0$.
+
+In its second step, if the small comparison fails and $z<1$, then $M>m_j$ by large $K_1$. Moving the input cut to $x+l/2$ by \eqref{step} at zero time and inserting a mark at $x$ increases the remote charge by at most $2^p\sqrt M\,l^{-p}$. The new small comparison applies by $C_3$ sufficiently large relative to $C_2$. The cap is inactive and the new error coefficient costs at most
+\[
+ C D_0^{j+1}
+ \exp[-c_1\omega_i K_0((1+j)w^{a_i}+T w^{-q_i})
+                  +C_1\omega_i T w^{-q_i}].
+\]
+Since $\omega_i w^{a_i}=c$, this fits $2^{-112}/10$ by taking $K_0$ last. This verifies the only use of the insertion schedule in the cited induction. The two steps do not require comparing norms at different powers on the same error.
+
+\paragraph{Summing the radii.}
+For $X_i=(1+j)w^{a_i}$, $Y_i=T_j w^{-q_i}$, the minimum in \eqref{radius} is bounded up to constants by
+\[
+ X_0+\sum_{i=1}^m\min(Y_{i-1},X_i)+\min(M_0,Y_m).
+\]
+To see this take the first index where $Y_{i-1}\le X_i$ and use $X_{i-1}+Y_{i-1}$, or take the last choice with the cap if there is no such index. The preceding $X$ was paid in each case. Divide the recurrence by $T_j$ and sum. The contribution for one switch is bounded by
+\[
+ C\sum_{j\ge1} T_j^{-u/p}\min(Y_{i-1},X_i)^{1/(2p)}
+ \le C(1+\log w)^C w^{(b_0 a_i-u q_{i-1})/p}.
+\]
+Split at $T_j=w^{a_i+q_{i-1}}$ and sum geometric series on both sides. By \eqref{switch}, also strict at $q_0$, the exponent is below one on a sufficiently fine mesh. The last minimum splits at $M_0 w^q$. Thus
+\begin{equation}\label{sum}
+ R_j/T_j\le C(w+M_0^{b_0/p} w^{-u q/p}).
+\end{equation}
+
+\begin{proof}[Conclusion of Theorem~\ref{physical}]
+Choose $M_0=K_2\log(\e+r)$ and $w=C M_0^{b_0/(p+u q)}$. Start with the global mark only. Take the least dyadic allowance covering $c r/w$ with $c$ small. At any fixed positive fraction of the distance, \eqref{sum} leaves $l$ of order $r$. In \eqref{ind}, $F_x=0$, $z=O(r^{-u/2})$ and the additive coefficient is $O(r^{-4})$ by large $K_2$. The input $A\sqrt\gamma$ has bounded global norm by short imaginary time. As in \cite[Sec.~7]{v15}, insert an entry cut, losing $O(r^{-p})$ in Hilbert norm by \cite[Sec.~7]{v4}. At a middle cut the filtered exit bound there costs
+$C\e^{-c' h}+C\e^{C h}(r^{-p}+r^{-u/2})$ for $h\ge1$. Take $h=1+c''\log r$ with small $c''$, and decompose general contractions into Hermitian parts. Finally as $q$ ranges above $q_0$ subject to $q<q_G$ and \eqref{switch}, the infimum of $b_0/(p+u q)$ is exactly \eqref{powers}. This proves the strict range asserted.
+\end{proof}
+
+\newpage
+\sect{8. A one-sided induction at the critical power}
+From now on $u=1/2$. We prove Theorem~\ref{critical}. The idea is to measure the entire suffix starting just to the left of a box. After an insertion, this cost is carried using the preceding one-sided result. The spatially local error in the \emph{value} of the potential must still be kept separate. It can be absorbed by averaging over a slightly wider interval. All uses of approximate vectors below are those of the local differential proof in \cite{v36}.
+
+Throughout these two sections $\preceq_{\log}$ allows a fixed power of $1+\log s$ at a large scale $s$. For $b\asymp s^{1+v}$ and a trajectory on $[0,T]$ let
+\[
+ S_y=\sup_{0\le t\le T}(1+D_y(t)),\qquad
+ J_x=S_{x-128b},\qquad E_x^0(t)=E_x(96b,t).
+\]
+Use centered restrictions as in Section 2. We seek absolutely continuous real potentials $A_x(t)$ with, for some fixed $\xi>0$,
+\begin{align}
+ |A_x(t)-D_x(t)|&\le C E_x^0(t)+C(1+\log s)^C s^{-\xi}J_x,\label{value}\\
+ |\dot A_x(t)|&\preceq_{\log} J_x/s .
+ \label{goal}
+\end{align}
+Only $T\le s$ is needed. In particular $J_x$ is a single bound on the time segment and may be large. It does not enter the leading term of the value estimate.
+
+\begin{lemma}\label{average}
+If \eqref{value} and \eqref{goal} hold, then \eqref{direction} holds for every fixed $a>v$.
+\end{lemma}
+\begin{proof}
+Choose $s=T^{1+\eta}$, $R=\lceil s^{1+v+\eta}\rceil$ with $(1+\eta)(1+v+\eta)<1+a$. Average over the $R$ consecutive centers starting at $y+128b$, rounding outwards. For every time,
+\[
+ \operatorname{avg}_x E_x^0(t)\le C(1+(b/R) S_y).
+\]
+Use \eqref{chain} and count each drop of the decreasing envelope at most $192b+2$ times. The constant coefficient on the local cost in \eqref{value} matters. A logarithmic multiplier there could leave a growing additive term.
+
+Integrating the derivative in \eqref{goal}, using \eqref{value} at both endpoints and bounding the mean of the initial divergences by $D_y(0)+C$ gives, for some $\delta>0$,
+\[
+ S_{y+3R}\le D_y(0)+C+C T^{-\delta} S_y .
+\]
+Indeed each of $b/R$, $s^{-\xi}$ and $T/s$ is a strictly negative power of $T$ up to rounding. Iterate a fixed $k>2/\delta$ times. Each initial divergence is at most $D_y(0)+C$ by \eqref{chain}. The final residual uses $S_y\le 1+D_y(0)+CT$, by the bounded absolute crossing current. Summing the geometric series proves \eqref{direction} after $3kR$ sites. Bounded times and further advance cost a constant.
+\end{proof}
+
+\paragraph{The far current uses only the right side.}
+Here is the change in the estimates of \cite[Secs.~3,8]{v33} and \cite[Sec.~6]{v36}. For a vector $Z$ let $p_Z=\|Z\|_2^2$ and $\mathcal D_i(Z)$ be $p_Z$ times $1+D_i$ on its normalized state, with zero cost at zero. Use either the marginal of the normalized vector on the passive register or a fixed reference there, as specified below. For a band of lengths $[l,2l)$ crossing $z$, sum first over right sites for each left endpoint. The right coefficient norm is at most $C l^{-2}$. Thus for $i\le z$ the entropy current costs at most
+\begin{equation}\label{right}
+                  C l^{-1}\sqrt{p_Z\,\mathcal D_i(Z)}
+\end{equation}
+by the Schmidt calculation of Section 4 and the measured linear tail on the suffix. There are $O(l)$ left endpoints, each a bounded factor. For the energy current of the true vector include $C\log(2+l)$. Indeed a right sum normalized to coefficient norm one has bounded root mean square in units of $\sqrt{\mathcal D_i}$ at every real time of the isolated suffix, since its measured distribution in that Gibbs state is invariant. Its operator norm in a fixed strip is $O(\sqrt l)$ by the single-site expansion. Three lines and Cauchy on radius $c/\log(2+l)$ give the asserted factor, as in \cite[Sec.~3]{v33}. Empty bands have zero cost.
+
+Consequently all missing crossings of the true vector of length at least $L$ cost $O_{\log}(J_x/L)$ when $|z-x|\le b$, with the retained energy error $O(L^{-3/2})$. Products linking the two exteriors of the inner box contribute only entropy differences to each gain. At length at least $b$ their total cost is $O(\mathcal D_i(Z)/b)$ using \eqref{right} before the inner rotation, since the exterior moments are unchanged. For instantaneous filters one can instead split off the small remainder as in \cite[Sec.~8]{v33}: use the squared vector bound on the right sum, the true estimate and the deterministic column norm $O(l^{-3/2})$ on the remainder. Cauchy--Schwarz directly would lose half the small mass power. The following observation avoids that loss.
+
+\paragraph{Instantaneous filters.}
+In Steps I and the instantaneous layer below the squared remainder is $O_{\log}(J_x/s^{m_*})$, $m_*>1$. Thus even the direct extra cost $O_{\log}(b^{-1/2}s^{-m_*/2}\sqrt{J_x})$ fits $O_{\log}(J_x/s)$, since $1+v+m_*>2$. This covers the entropy current on both sides of the inner rotation.
+
+\paragraph{Initial exponent.}
+Use Step I of \cite[Secs.~2,5--8]{v33}, with $v=0.51$, $L\asymp s^{1.47}$ and $m_*=1.01$. Its potential is the central average of $D_z$ plus the unit-time averaged gain on the true vector and the difference of the averages at $s$ and one on the instantaneous vector. The central average and the true gains differ from $D_x$ in total by $C E_x^0$ using the conditional box bound. For the filter comparison at duration at most $s$, the lost phase mixture and extraction in that step cost $O_{\log}(J_x/s^{m_*})$ in mass, hence $O_{\log}(s^{1-m_*}J_x)$ in gain by the duration bound. Equivalently use the instantaneous comparison of \cite[Sec.~8]{v33} with the duration bound on the remaining mixed state. This proves \eqref{value}. For the derivative use the same instantaneous and end estimates there, with the far currents replaced by \eqref{right} and the preceding remainder estimate. The other terms use $E_x^0+\log s\le C(1+\log s)J_x$. This proves \eqref{goal} and supplies $a=0.52$ by Lemma~\ref{average}.
+
+\newpage
+\sect{9. Transporting the inserted vectors}
+Assume \eqref{direction} at $a$. The first step uses $a=0.52$, $v=0.32$ and gives $a'=0.33$. Subsequently use $0<a\le0.33$, $v=4a/5$ and $a'=9a/10$. The following inequalities hold in both cases:
+\begin{equation}\label{onejump}
+ 0<v\le0.32,\qquad v<a',\qquad
+                 (1-7v/16)(1+a)<1+v .
+\end{equation}
+For the first step the product is $1.3072<1.32$. In the second case the margin is $3a/20+7a^2/20$.
+
+\paragraph{Parameters and potentials.}
+We use the construction of \cite[Secs.~5--7]{v36} with the following replacements. To avoid conflict with the interaction exponent write $r$ for the layer offset. Set
+\begin{align}
+ B&=1+v,\quad \lambda=1+3v/4,\quad L\asymp s^\lambda,\quad b\asymp s^B,\notag\\
+ k&=\lceil2(1-v)/v\rceil,\quad r_i=i(1-v)/(2k),\qquad 0\le i\le k,\notag\\
+ \tau&=1-r_i,\quad m=v+2r_i,\quad d=\tau-7v/16,\quad
+             \Delta_i=s^d\quad (0\le i<k),\notag\\
+ \tau_*&=(1+v)/2,\quad m_*=1+v/4,\quad h=v/64,\quad\mu=v/100 .
+ \label{layers}
+\end{align}
+Round $L$ to a dyadic length and $b$ to a multiple. The boxes $P,P^+,I$ have radii $4b,16b,64b$. Use the inner Hamiltonian on $P$ with same and neighboring $L$-block products, and add isolated wings in succession for $H_+,H_{++}$. These references cost bounded log changes since $bL^{-3/2}=O(1)$. Average gains over $2b$ central cuts. Denote the mean gain over durations $[0,w]$ by $\overline G_w$, extended homogeneously by squared mass. Let $t_i=s^{1-r_i}$.
+
+Write $\Psi_t$ for the true purification and $\mathfrak A_i$ for averaging the start $r=(t-z)_+$ over $0\le z\le\Delta_i$. At insertion use the smooth compactly supported autocorrelation $f$ of \cite[Sec.~5]{v33}, $f(0)=1$. For $F$ the far right including the passive register, $C$ the complementary column, use the actual marginal states $\sigma_F,\sigma_C$ at insertion and the row reference $\gamma_I^0$ of $H_{++}$. The label on the rectangular matrix is left multiplication by $-\log(\gamma_I^0\otimes\sigma_F)$ plus right multiplication by $\log\sigma_C$ in the column convention. Denote it by $X$. Set
+\[
+ Z_i(t,r)=\mathcal U(t,r)f(X/s^m)\Psi_r,
+\]
+where $\mathcal U$ acts on the physical indices by the true rotation. For $Z_*$ use the instantaneous filter of \cite[Sec.~5]{v36} at width $s^{m_*}$, with the regularized exterior references in that construction. Put
+\begin{align*}
+ A_x={}&\operatorname{avg}_z D_z(t)+\overline G_1(\Psi_t)
+       +(\overline G_{t_k}-\overline G_1)(Z_*)\\
+ &+\sum_{i<k}\mathfrak A_i
+                  (\overline G_{t_i}-\overline G_{t_{i+1}})(Z_i(t,r)).
+\end{align*}
+
+\paragraph{New one-sided estimate at insertion and after the delay.}
+Use the true passive reference $\rho_E$ throughout for upper bounds. For either $Z=Z_i(t,r)$ or $Z=\Psi_t-Z_i(t,r)$,
+\begin{equation}\label{carry}
+ \mathcal D_{x-32b}(Z)\le C J_x,\qquad
+             \|\Psi_t-Z_i(t,r)\|_2^2\le C J_x/s^m .
+\end{equation}
+For the second bound use the absolute first label moment as in Lemma~\ref{tested}, now for the full $IF$ row at insertion and its conditional reference. The squared filter defect is at most $C|X|/s^m$.
+
+For the first bound at insertion use the Fourier probability of $f$. Every phased vector preserves the row entropy, the $I$ energy of $H_{++}$ and the marginal on $F$. Hence each has divergence at most $C J_x$ at $x-64b$ by bounded changes of reference. The row density of the average vector is bounded in positive order by the averaged density. The same domination with factor four and an additional original component applies to the remainder, by the two-vector inequality. If $p\rho$ is dominated by a density $\sigma$, the mixing entropy bound gives $pD(\rho\Vert\Gamma)\le D(\sigma\Vert\Gamma)+\log 2$. Rescale for a constant multiple. This proves the insertion bound on the entire suffix.
+Apply the preceding induction hypothesis once to each normalized vector over allowance $s^d$, multiplying back by its mass. If the passive marginal changed, the extra divergence of that marginal from $\rho_E$ is constant under the rotation, by the chain rule. The distance $32b$ suffices by \eqref{onejump}. This proves \eqref{carry} without chaining a growing number of estimates. It controls the conditional cost on $P^+$ by \eqref{chain}, and the right moments in \eqref{right} at every larger distance.
+
+\paragraph{Checking the local estimates of note 36.}
+We give the power checks so the use of the earlier local proof can be distinguished from its two-sided spatial induction.
+\begin{enumerate}
+\item The physical approximation in \cite[Sec.~5]{v36} uses the folded-chain estimate of its Theorem 3 at speed $c s^{B-d}$. Here
+\[
+  2(B-d)-m=15v/8>0 .
+\]
+The initial log norm is $O(s^m)$ by the same insertion order bound. Thus the Hilbert error is smaller than any fixed inverse power and the approximant has physical log norm $O(s^m)$ on $P^+$. Only the exact vector is differentiated.
+
+\item For the gain majorant on the isolated inner problem we can use \cite[Secs.~4--6]{v36} at an independently chosen exponent $a_g$ from its sequence tending to zero. Choose $\theta_g=1/(1+a_g)$ with $1-\theta_g<v/16$. The averaged gain at duration $\le s^\sigma$ on a normalized window of cost $y\ge1$ is bounded up to logs by
+\[
+ \min\{y,\inf_R[1+s^\sigma/R+
+                   (R^{1+a_g}+s^\sigma R^{a_g})y/b]\}.
+\]
+Below $y=s^m$ take $R=(b/y)^{\theta_g}$ up to constants, and above use the decreasing ratio to $y$. This gives the two bounds $s^h\sqrt y$ and $s^h y/s^{m/2}$ since
+\[
+ \tau-\theta_g(B-m)-m/2=-v/2+(1-\theta_g)(1-2r_i)<0 .
+\]
+At $\tau_*,m_*$ the corresponding expression is $-3v/8+(1-\theta_g)3v/4<0$. The calculation uses only the already established local averages of note 36 on isolated systems.
+
+\item In the coherent comparison of \cite[Sec.~6]{v36}, substitute \eqref{carry} for the two local costs. The window integrals of the squared lengths weighted by $1+|y|$ are $O_{\log}(J_x)$ and the integral of squared differences is $O_{\log}(J_x/s^m)$. Cauchy--Schwarz below $s^m$ with the first gain bound, and above it with the second, give the error $O_{\log}(J_x s^{h-m/2})$ at both layer ends, also for shorter durations. Use $m_*$ for the instantaneous comparison. The label-tail truncation at $s^3$ in that proof still suffices: $B\le1.32$, the box log dimension is $O(s^B)$ and the duration at most $s$. In particular the polynomial small-mass cutoffs there have ample slack. For the moving average and the junctions the inequalities needed are
+\[
+ 1+h-m/2=\tau-31v/64<d=\tau-28v/64,\qquad
+ r_{i+1}-r_i\le v/4,\qquad 1+h-m_*/2<\tau_* .
+\]
+The estimate for the value follows by telescoping the true gains after these comparisons. Their total is the single averaged gain at $s$, bounded by $C E_x^0$ by the invariant conditional box cost. Thus \eqref{value} holds with, for example, $\xi=v/4$.
+
+\item For clarity the common-window differential of \cite[Secs.~5--7]{v33} in the form used in \cite[Sec.~6]{v36} has the following costs per $J_x$, up to logs. With $k_L=b/L$ the off-center terms are bounded by
+\[
+ k_L L^{-3/2}s^{h+m/2}+b^{-1}s^h .
+\]
+For window label size $y$ the bound on the normalized perturbation is
+\[
+ k_L L^{-3/2}\min(y,s^m)+b^{-1}\sqrt{\min(y,s^m)} .
+\] Multiply by the two gain bounds and integrate with the first label moment. The central terms use $s^{2\mu},s^{3\mu/2}$ in place of the two powers, and the freezing cost is $k_L/L+b^{-1}$. All are $O(1/s)$ since
+\[
+ B-2\lambda=-1-v/2,\quad
+ 1+B-5\lambda/2+(1+v)/2=-3v/8,\]
+\[
+ h+m/2\le(1+v)/2,\quad 3\mu/2<v .
+\]
+For the instantaneous layer use $s^{\tau_*}$ for the first power and $s^h$ for the second. The four filter derivative errors have exponents
+$\tau_*-2m_*,-3m_*/2,\tau_*/2-2m_*,2\mu-2m_*$, all below $-1$. End localization uses $\tau+m/2=1+v/2<B$ and $\tau_*+m_*/2=1+5v/8<B$. The unit-duration input and instantaneous extraction are unchanged, with $m_*>1$.
+
+\item For the remaining exterior terms use \eqref{right} and \eqref{carry}, including the instantaneous estimate of Section 8. Differentiate each delay average at fixed starting time plus its endpoint difference divided by $\Delta_i$. Subtract the true gain difference from both endpoints before using the comparison in item 3. The atom at time zero is included. The inner generator differentiates $\overline G_w$ to $G_w/w$ minus the initial inner current, which cancels between successive terms. At each junction compare both endpoint gains to the same true one. The last gain costs $O(J_x/s)$ by \eqref{carry}. These are the identities in \cite[Sec.~7]{v36}. They give the derivative bound of \eqref{goal}.
+\end{enumerate}
+This completes the step by Lemma~\ref{average}. The first step and finitely many subsequent steps reach every fixed $a>0$, proving Theorem~\ref{critical}. No uniformity as $a$ tends to zero is obtained.
+
+\newpage
+\sect{10. Longer tests on the same physical orbit}
+Specialize only in this section to the saturated qubit chain
+\[
+ H=h\sum_i X_i+J_0\sum_{i<j}(j-i)^{-5/2} Z_i Z_j,\qquad
+ h,J_0,\beta>0 .
+\]
+Use the failure sequence and the signed lists of \cite[Secs.~1,4]{v56}. Thus a signal of fixed size persists at distance comparable to $n$, time of magnitude $T$, $v=n/T\to\infty$. The selected unit-bounded input is a single-site component times $\sqrt\gamma$. Write $W_t=U_{Tt}X$, $0\le t\le1$, and $\Lambda=1+\log(\e+n)$. Position is measured on the entire earlier middle region by
+\[
+ A=\sum_j Q_j,\qquad \mu_t(B)=\|\one_{A\in B} W_t\|_2^2
+\]
+in the translated cut coordinates there. These are the same projections and measure at all widths.
+
+For sufficiently large dyadic $d\le\Lambda$ write $L=1+\log(2+d)$, $F_0=\lceil dL^8\rceil$ and fix $0<\epsilon<1/2$. Keep all the widths and lags of \cite[Sec.~5]{v56}. In addition include
+\begin{equation}\label{wide}
+ F=F_0\,2^j,\qquad j=1,2,4,8,\ldots,\quad j\le d/L^{14},
+ \qquad H_F=F^{1-\epsilon}.
+\end{equation}
+Use the larger lag at coincidences. There are still $O(L)$ widths. At the last one $\log H_F\ge c_\epsilon d/L^{14}$ for all sufficiently large $d$, whereas the old maximum lag was at most $d^{4/3}L^{-16}$. Also $F\le n^{o(1)}$ uniformly over the growing widths. One may add the last integer $\lfloor d/L^{14}\rfloor$ to the grid.
+
+For a point $x$ put $z=\lfloor x\rfloor$ and let
+\[
+ Y_{z,R,s}=P_{z+128R}Q_{z-128R}U_s W_t,\qquad
+ \mathfrak h_c(Y)=p(Y)(D_c(YY^*/p(Y))+D_c(Y^*Y/p(Y)))
+\]
+with $p(Y)=\|Y\|_2^2$ and value zero at zero mass. There is no passive memory here. Call $d$ active at $(t,x)$ when, at every indicated $F$, for every integer $F\le R\le2F$ and every real $|s|\le H_F$, the required cuts are physical and
+\begin{align}
+ c_*L^{-4}\mu_t([x-F,x+F])\le p(Y_{z,R,s})
+       &\le\exp(-c_0 d/L^{12}),\notag\\
+ \mathfrak h_{z-64R}(Y_{z,R,s})&>d L^{-12}p(Y_{z,R,s}).
+ \label{active}
+\end{align}
+Choose sufficiently small fixed positive $c_*,c_0$. This is a test on the original free orbit, including at times outside the central interval.
+
+\begin{theorem}\label{persist}
+Let $K(t,x)$ count the active widths and $D(t)=\int K(t,x)\dd\mu_t(x)$. On a failing sequence,
+\begin{align}
+ \int_0^1 D(t)\dd t&\ge c v^2,\notag\\
+ \int_0^1\mu_t\{x:K(t,x)\ge c'v^2\}\dd t
+       &\ge c''v^2/(1+\log(2+\Lambda)).
+ \label{failure}
+\end{align}
+The first bound also holds with the entropy test $\Psi$ of \eqref{soft} in place of $D$, with a different constant.
+\end{theorem}
+\begin{proof}
+We check the changes to \cite[Secs.~3--10]{v56}. For the added tests take $a=\epsilon/2$ in Theorem~\ref{critical}. For $|s|\le H_F+1$ and $l\ge 20F$,
+\begin{equation}\label{lag}
+           \mathfrak h_{i+l}(U_s Y)\le C_\epsilon(\mathfrak h_i(Y)+p(Y))
+\end{equation}
+since $(1-\epsilon)(1+\epsilon/2)<1$. This applies in both orientations on normalizing and multiplying back. No smallness of the initial mass is assumed.
+
+For the separated passage estimate in \cite[Sec.~5]{v56} the unrestricted result of \cite[Theorem 1 and appendix]{v47} applies: the ratio $F/(1+H_F)$ dominates every fixed power of $\log(2+H_F)$ and of $L$ on the added widths. The number of endpoint rows in a bin is $O(F/d)$ and a bin still meets at most one list, of length of order $n^{9/10}$. In particular the term $\sqrt{\#\text{rows}}\,g^{-3/2}$ at gap $g\ge c F$ is $O(g^{-1})$. The sum over exterior shells is bounded by
+\[
+ C\sum_{g=1024F,2048F,\ldots}\sqrt{g/F}
+                 \big((1+H_F)/g+g^{-3/2}\big)
+       \le C'(1+H_F)/F=O_\epsilon(L^{-6}).
+\]
+Thus the squared lag replacement error is $O_\epsilon(L^{-12})$ and the maximal summed mass is bounded even for independently selected triples $z,R,s$ in each bin. Use the original bounds for old tests.
+
+\paragraph{Cost of many rows.}
+In the frame lemma of \cite[Sec.~3]{v56} replace the polynomial bound on the number of rows by $m\le C F$, keeping uniformly bounded fixed-weight costs per row and adjoint for the endpoint projections. Its conclusion becomes
+\begin{equation}\label{frame}
+ \sum_j\mathfrak h_c(V_j Y)
+     \le C(\mathfrak h_c(Y)+(1+\log(2+F))p(Y)).
+\end{equation}
+Indeed after a fixed rescaling the Hilbert square sum is at most $1/4$. The square sum map and the block output map cost at most $C(1+F)^C$ at fixed weight. Interpolating at $c/(1+\log(2+F))$ gives costs at most $1/2$ and a constant, respectively. Complete by the convergent square root of identity minus the square sum. The resulting isometry at zero weight has log cost at most $C\omega(1+\log(2+F))$ at smaller weights. Differentiate at zero and pay at most $\log(m+1)$ per unit mass for the outcome entropy, exactly as there. The new cost satisfies
+\[
+                 1+\log(2+F)\le C(L+d/L^{14})=o(d/L^{12}).
+\]
+This check is essential when using the larger grid.
+
+\paragraph{Screening and common centers.}
+For bins $[u,u+F)$ that fail the hot-input test of \cite[Sec.~6]{v56}, choose a violating triple in each bin. The gap from $z-64R$ to $u-3F$ is at least $21F$ when $|z-u|\le40F$. Equations \eqref{lag} and \eqref{frame} give a total replaced source cost $O_\epsilon(d L^{-12})$ after summing those bins. For the old tests use the original entropy estimate. The forward field inequality of \cite[Sec.~3]{v56} and the squared replacement error therefore cost $O_\epsilon(L^{-6})$ in absolute current for this deletion at each $F$. The density and mass costs remain $O(L^{-4})$ and $O(L^{-12})$. There are $O(L)$ tests. Hence the same $O_\epsilon(L^{-3})$ total deletion estimate holds at $d$. The exponential mass cap uses only the original global thermal norm and the two projections.
+
+All added bins are nested multiples of $F_0$. Each surviving fine bin still gives \eqref{active} throughout the interval of radius $16F_0$ about its left edge, following its pair into the larger bins. The spectral domination in \cite[Sec.~9]{v56} uses only $F_0$ and the row estimates at unit time. Thus its proof gives the same pointwise estimate $\sum_I|j_I(t)|\le C(1+\sqrt{D(t)})$ for the signed list currents there. The lower bound on $\sum_I\int_0^1(1-t)j_I(t)\dd t$ is $cv$ by the positive-time calculation there, independent of any screening. Cauchy--Schwarz gives the first bound. The second follows by splitting at half the lower bound and using $K\le C(1+\log(2+\Lambda))$.
+\end{proof}
+
+\paragraph{Retaining the measured strip costs.}
+Let $\mu_{t,d}$ restrict $\mu_t$ to active points for $d$. In the notation of \eqref{cost} define $E_{z,R}(Y)$ as $p(Y)$ times one plus the sum of the two normalized interval divergences $d(z-64R,z+128R)$ in parentheses. Use zero at zero mass. More explicitly, writing $d_1,d_2$ for those divergences, $E_{z,R}=p(Y)(1+d_1+d_2)$. Then
+\begin{align}
+ \Psi(t)&=\sum_d\min_F\frac1F\sum_z
+       \min\left\{\mu_{t,d}([z-20F,z+20F]),\
+       \inf_{R,s}\min\{p(Y),E_{z,R}(Y)/d\}\right\},
+       \notag\\
+ c v^2&\le\int_0^1\Psi(t)\dd t,\qquad 0\le\Psi(t)\le41D(t).
+ \label{soft}
+\end{align}
+Here $Y=Y_{z,R,s}$. Use integer centers, the expanded grid and the lag ranges above, setting the summand to zero at unavailable cuts. Indeed the two estimates per bin of \cite[Sec.~10]{v56} use the fine-bin domination and the sum of the replaced entropies. In the latter retain $\mathfrak h_{z-64R}(Y)$ in \eqref{lag}, and use \eqref{frame}. This costs $C(E_{z,R}(Y)+d L^{-12}p(Y))$ by the upper projection. The error sums uniformly over chosen triples. Taking the best triple in each bin and then the best width at fixed $d,t$ gives the same pointwise bound with $\Psi$ in place of $D$. The upper comparison counts integer centers. This proves the last assertion of Theorem~\ref{persist}.
+
+\sect{11. An obstruction with exact Gibbs projections}
+The new tests allow very long lags. Can their sum be bounded using just the global thermal norm, stationarity of the reference, and the fact that the input has the spectrum of a single-site observable? We show that these data permit the entire double logarithm, even with the exact entropy of every selected output.
+
+\begin{proposition}\label{example}
+There are tracial spin chains with their actual Gibbs projections and time-independent orbits $W_t=B\sqrt\gamma$, where $B$ is a traceless Hermitian unitary and a global unitary conjugate of a single-site Pauli matrix, for which
+\[
+       \Psi(t)\ge c\log(2+\Lambda)
+\]
+uniformly in time for large systems. This holds with all the additional tests of Section 10 and even with unrestricted lags. These orbits use a nonlocal initial observable and $H=0$. They do not furnish a failure sequence.
+\end{proposition}
+\begin{proof}
+Let $m$ be a large integer, $N=2^m$, $n=(m+1)N$. Use $N$ disjoint blocks of $m$ marker bits followed by one sign bit, and an extra final bit. With $H=0$ the Gibbs law is uniform for any $\beta$. In the standard basis mark a block if all its marker bits are zero. Let $B$ return the sign of the first marked block, using the final sign if none is marked. Conditional on all markers the chosen sign is fair, so $B^2=I$, $\tr B=0$ and the asserted unitary equivalence follows by multiplicities. The global row norms in either orientation are one at every allowed power.
+
+On diagonal vectors $P_j$ is conditional expectation onto the prefix, times the same thermal square root. Write $j_i=(m+1)i$ for sign locations. The term for first success at $i$ has zero conditional expectation until its sign is included and is fully retained thereafter. These terms have disjoint supports, with masses
+\[
+       w_i=N^{-1}(1-N^{-1})^{i-1}\asymp N^{-1}.
+\]
+The fallback behaves the same way at the last bit. Hence the spectral position for each interior term is exactly the number of region cuts before $j_i$. Choose a position region of length comparable to $n$ and retain a central subinterval at distance comparable to $n$ from both ends. In physical coordinates its atoms are at $x_i=j_i-1$ up to the common translation. They have total mass bounded below. One can equivalently take the region of cuts $1,\ldots,n$ and its middle half.
+
+For every $d$ above a fixed large threshold through $\Lambda$, every tested $F$ has $\log F=o(m)$ uniformly as $m\to\infty$, and $F\ge d$. For $|z-x_i|\le F$, $F\le R\le2F$ the observation selects exactly the first successes with
+\[
+                      z-128R<j_k\le z+128R .
+\]
+All times give the same vector. Its squared mass $p$ is comparable to
+$N^{-1}(1+F/(m+1))$, since the interval contains $j_i$. This dominates the mass in $[z-20F,z+20F]$ and, at $z=x_i$, that in $[x_i-F,x_i+F]$. It is at most $\exp(-c m)$ uniformly, sufficient for the cap in \eqref{active}.
+
+\paragraph{A suffix measurement.}
+The two normalized physical states are the uniform law conditioned on the selected successes. A fixed positive fraction of their mass has $j_k\ge z-4R$. Indeed the central sign qualifies and for many signs in the interval the count in the indicated part is a fixed fraction, with comparable weights. At $c=z-64R$ at least $r=\min(m,R)$ marker bits immediately before each such sign lie strictly to the right of $c$. Consider the event on that suffix that at least one candidate sign in this part has its last $r$ marker bits zero. Its conditional probability is bounded below by a constant. In the reference it is at most
+\[
+                 C(1+R/(m+1))\,2^{-r}.
+\]
+For $R\le m$ the prefactor is bounded. For $R>m$ its logarithm is $o(m)$. Binary data processing therefore bounds the suffix divergence below by $c_1\min(m,R)$, using $D_{\rm bin}(a\Vert b)\ge a\log(1/b)-\log 2$. This is at least $c_2d$ because $\Lambda\le m$ for large $m$. Above the upper projection the conditional law is exactly uniform, so the same lower bound holds for the normalized strip divergence.
+
+It follows that each interior atom is active at every indicated $d$. To see the lower bound even after the minima in \eqref{soft}, for each $z$ write $b_z$ for the mass of central atoms within distance $F$. If $b_z>0$, all the estimates just proved apply, simultaneously for every $R,s$. The position term is at least $b_z$, and the mass and entropy terms are both at least $c b_z$. Since $\sum_z b_z/F$ is bounded below, the best $F$ still costs a constant per dyadic $d$. There are order $\log(2+\Lambda)$ such widths.
+\end{proof}
+
+All actual currents vanish in this example. Any proof using only the size of \eqref{soft} on this larger class loses the sign of the current. One must use additional information, such as reachability from a genuinely local input under the specified generator, or the signed current before taking this upper bound.
+
+\sect{12. What remains}
+The lag increase in \eqref{wide} is a necessary persistence property. A uniform bound on the first integral in \eqref{soft} on the selected physical histories would rule out the failure sequence for this Ising model. We do not have that bound.
+
+The strict inequality in \eqref{switch} and the geometric sums in Section 7 do not extend to an exact linear window at $u=1/2$. Likewise a prescribed advance $T^{1+a}$ in \eqref{direction} cannot be replaced by $CT$ by taking a limit in $a$. Below the endpoint the power in \eqref{time} remains positive. Neither argument proves the registered theorem.
+
+The supplement checks the scalar inequalities and finite examples separately. The analytical inputs and the new inferences using them have not been formalized as a chain in Lean. See the accompanying proof guide, scripts and computation records for the scope of the checks.
+\begingroup\linespread{1.0}\selectfont
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\bibitem{v4} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/94740235ced0c071e73c613221f61c2c1832bbee/research/v4/output/thermal-cuts-v4.pdf}{\emph{Thermal light cones from dressed cuts in long-range quantum spin chains}}, research note 4.
+\bibitem{v14} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/94740235ced0c071e73c613221f61c2c1832bbee/research/v14/output/pdf/suffix-moments-v14.pdf}{\emph{Thermal moments on subintervals and propagation in a spin chain}}, research note 14.
+\bibitem{v15} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/94740235ced0c071e73c613221f61c2c1832bbee/research/v15/output/pdf/moving-cuts-v15.pdf}{\emph{Optimal growth of thermal moments at a moving cut}}, research note 15.
+\bibitem{v24} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/94740235ced0c071e73c613221f61c2c1832bbee/research/v24/output/pdf/moving-cuts-v24.pdf}{\emph{Conditional entropy along a moving cut}}, research note 24.
+\bibitem{v28} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/94740235ced0c071e73c613221f61c2c1832bbee/research/v28/output/pdf/entropy-current-v28.pdf}{\emph{Entropy currents and thermal propagation at the inverse five-halves power}}, research note 28.
+\bibitem{v33} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/94740235ced0c071e73c613221f61c2c1832bbee/research/v33/output/pdf/conditional-windows-v33.pdf}{\emph{Thermal transport with conditional windows}}, research note 33.
+\bibitem{v36} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/94740235ced0c071e73c613221f61c2c1832bbee/research/v36/output/pdf/small-powers-v36.pdf}{\emph{Thermal propagation with arbitrarily small double-logarithmic powers}}, research note 36.
+\bibitem{v47} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/94740235ced0c071e73c613221f61c2c1832bbee/research/v47/output/pdf/propagation-v47.pdf}{\emph{Propagation beyond the short-time window}}, research note 47.
+\bibitem{v56} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/94740235ced0c071e73c613221f61c2c1832bbee/research/v56/output/pdf/velocity-v56.pdf}{\emph{Conditional entropy and signed currents}}, research note 56.
+\end{thebibliography}
+\endgroup
+\end{document}

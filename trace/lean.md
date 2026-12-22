@@ -232,3 +232,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Conditional entropy and signed currents, 22 December 2026
 
 [Note 56](../research/v56/README.md) includes [41 auxiliary results](../research/v56/formal/Pair56.lean) and the [Lean 4.35.0 record](../research/v56/formal/Pair56.lean.log). They check scalar phase and entropy calculations, left and right projection products, lag and shell decompositions, costs of minima, and counting inequalities. The interpolation, receiver estimates and the common-position theorem remain analytical. The registered theorem is still open here.
+
+## One-sided entropy transport, 22 December 2026
+
+[Note 57](../research/v57/README.md) includes [37 scalar lemmas](../research/v57/formal/Pair57.lean) and the [Lean 4.35.0 record](../research/v57/formal/Pair57.lean.log). These cover exponent comparisons, strip estimates at the scalar level, delay margins, localization powers and sample exponents. The operator estimates and the registered theorem are outside this supplement.
