@@ -193,3 +193,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 22 December 2026 · Velocity selection and coherent transmission on a thermal orbit
 
 [Note 50](research/v50/output/pdf/velocity-v50.pdf) turns agreement of physical vector increments into scalar motion of a selected component. Section 9 identifies the leading contribution to the signed correlation in note 49. Section 10 preserves the joint reconstruction test. Sections 11 and 12 derive survival, signed current and magnetic constraints under repeated Gibbs observations. Section 14 gives a bounded-generator example delimiting the role of the abstract cut estimates. [Nine tables](research/v50/records) contain 437 finite checks. The endpoint and the registered challenge remain open.
+
+## 22 December 2026 · The least signed current through moving Gibbs cuts
+
+[Note 51](research/v51/output/pdf/velocity-v51.pdf) evaluates the minimum signed current of note 50. Section 4 retains the two frequency windows and joint reconstruction. Sections 5–7 bound entropy costs for the retained histories. Sections 8–10 use these costs and the signed current on moving intervals. Section 11 restricts the earlier inputs simultaneously for spatially distributed senders. The remaining uniform bound is open. [Ten tables](research/v51/records) contain 772 finite checks. The Lean supplement proves 44 auxiliary statements.

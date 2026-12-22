@@ -1,0 +1,886 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={The least signed current through moving Gibbs cuts},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{16pt}\phantomsection\addcontentsline{toc}{section}{#1}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 22 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Moving Gibbs cuts}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000\raggedbottom\linespread{1.12}
+
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\J}{\mathsf J}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+
+\newcommand{\Vel}{\mathsf V}
+\newcommand{\W}{\mathsf W}
+\newcommand{\aaa}{\mathsf a}
+\newcommand{\cs}{\mathsf c}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\adH}{\mathcal H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\TI}{\mathfrak S}
+\newcommand{\Lat}{\mathbb Z}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\score}{\mathfrak C}
+\newcommand{\state}{\varrho}
+\newcommand{\osc}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\kk}{\mathsf K}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\const}{\mathsf C}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\MM}{\mathsf M}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\VV}{\mathsf V}
+\newcommand{\WW}{\mathsf W}
+\newcommand{\zz}{\mathsf z}
+\newcommand{\bb}{\mathcal B}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\bj}{\mathcal B}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\La}{\Lambda}
+\newcommand{\vel}{\mathcal V}
+\newcommand{\Var}{\mathcal W}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Ims}{\operatorname{Im}}
+\newcommand{\lp}{\log_+}
+\newcommand{\adA}{\operatorname{ad}_A}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\sg}{\sigma}
+\newcommand{\Cal}{\mathcal L}
+\newcommand{\dF}{\mathfrak d}
+\newcommand{\sh}{\mathcal Q}
+\newcommand{\corr}{\mathcal J}
+\newcommand{\hot}{\mathcal F}
+\newcommand{\cut}{\mathsf P}
+\newcommand{\sy}{\mathcal R}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\suppm}{\mathsf S}
+
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Ent}{\operatorname{D}}
+\newcommand{\calD}{\mathfrak D}
+\newcommand{\calF}{\mathfrak F}
+\begin{document}
+
+\begin{center}
+{\sffamily\bfseries\color{ink}\Large The least signed current through moving Gibbs cuts}\\[7pt]
+{\sffamily\color{teal}Velocity tails and conditional entropy on observed histories}\\[8pt]
+Zongzheng Zhang\quad Tsinghua University\\[3pt]
+{\small PC-2714\enspace$\cdot$\enspace Research note 51\enspace$\cdot$\enspace Partial analytical result}
+\end{center}
+
+\paragraph{Abstract.}
+We evaluate the minimum over projection schedules in the signed-current test of note 50. At zero lower speed it equals the positive first moment of one velocity distribution up to a vanishing absolute error. At positive speeds it is governed by the first moment above threshold, including a contribution from cuts removed during the motion. Checking just the mandatory upper boundary is asymptotically optimal in an integrated sense. The sum of the forward and reverse integrals gives the leading signed correlation of note 49.
+
+For the actual Gibbs cuts we bound the entropy change of a binary observation by the square root of the product of its two masses. We use a second estimate on the effect of the observation on future entropy gains. Together they extend a fast-cut entropy bound to subquadratically many tests on one history. We derive a magnetic estimate along moving spatial windows and specify its dependence on their number. We also remove regions with small cumulative motion before applying the magnetic bound. A further bound tests all sender positions simultaneously at several earlier times. It preserves their amplitudes in the magnetic square sum up to bounded error in array norm. The remaining contributions lack a uniform estimate. The critical speed problem remains open.
+
+\sect{1. What is minimized}
+
+Let $X_i,Z_i$ be the Pauli matrices on site $i$ of a finite open chain. Take fixed $h,J_0,\beta>0$ and
+\begin{equation}\label{ising}
+ H=h\sum_i X_i+J_0\sum_{i<j}(j-i)^{-5/2}Z_i Z_j,\qquad
+ \Gamma=\e^{-\beta H}/\tr\e^{-\beta H},\qquad U_t Y=\e^{\ii tH}Y\e^{-\ii tH}.
+\end{equation}
+Use Hilbert--Schmidt space with norm $\HS{\cdot}$ and write $\|\cdot\|$ for map norms. A cut $j$ has projection $P_j$ onto the dressed prefix space $S_j(C\otimes\sqrt{\gamma_{>j}})S_j^*$. Here $C$ ranges over prefix matrices, $\gamma$ denotes an isolated Gibbs state and $S_j$ is the straight transport of \cite[Sec.~2]{v14}. Put $Q_j=1-P_j$. On $n$ consecutive cuts numbered from left to right use
+\[
+ A_I=\sum_{j\in I}Q_j,\qquad A=A_{[1,n]},\qquad
+ L_I=U_1^* A_I U_1-A_I.
+\]
+Outside $[1,n]$ use $P_j=0$ on the left and $P_j=1$ on the right. In sums defining $A_I$ always intersect $I$ with $[1,n]$.
+
+\paragraph{Scale and analytical inputs.}
+As in \cite{v50}, suppose that for one-site contractions at distance comparable to $n$ a thermally weighted commutator of fixed positive size occurs by time $t_0=o(n)$. The norm here is $\HS{\Gamma^{1/4}[U_t B_x,B_y]\Gamma^{1/4}}$. Use the orientation, one-site input $X=B'_x\sqrt\Gamma$ of norm at most one with definite entrywise conjugation parity, and the block of \cite[Secs.~1--4]{v50}. In this paper $B$ without a site label denotes a speed bound. Write
+\begin{align}
+ v&=n/t_0,\quad \Lambda=1+\log(\e+n),\quad L=1+\log(2+\Lambda),\notag\\
+ M&=2\lfloor L^{1/3}/2\rfloor,\quad B=C_*L^{1/256}\le M^{1/32},\quad
+ \delta=M^{-3/4},\qquad D=T\delta .\label{scales}
+\end{align}
+The block duration $T$ is $H_1$ of that note, an integer in $[2^{\Lambda/8},2^{\Lambda/4}]$. Use a good start $t$ and write
+\begin{equation}\label{lawdef}
+ x=U_t X,\qquad W=(U_T^* A U_T-A)/T,\qquad
+ \nu_t(I)=\HS{\one_I(W)x}^2 .
+\end{equation}
+The special start $t_*$ gives $\langle x,Wx\rangle\ge cv$. At a general good start the sign can be either one. Let $\chi$ be a smooth real function supported in $(-1,1)$ with squared integral one. Put $R_b=\chi((A-b)/D)$, $s_b=\HS{R_b x}$ and use $\dd m(b)=\dd b/D$. Thus $\int s_b^2\dd m=\HS x^2\le1$.
+
+For $0\le q\le B$ and $0\le k\le T$ put
+\begin{align}
+ a_k&=\lfloor b+qk-3D\rfloor,\quad c'_k=\lceil b+Bk+3D\rceil,\notag\\
+ c_k&=c'_k+\lceil D\rceil,\qquad I_k=(a_k,c_{k+1}] \quad(k<T).
+ \label{cuts}
+\end{align}
+Use $K=\lfloor T^{1/4}\rfloor$. A schedule may depend measurably on $b$. It acts on $R_bx$ at time zero and after each unit step, using at most $K-1$ tests at a time, each either $Q_i$ with $i\le a_k$ or $P_j$ with $j\ge c'_k$. The last test at each time must be $P_{c'_k}$. Write $Y_k$ for the unnormalized output after these tests. Let $\sigma_0$ use only that final test at each time. Define
+\begin{align}
+    J_\sigma(t,q)&=\frac1T\int\sum_{k<T}
+                   \langle Y_k,L_{I_k}Y_k\rangle\dd m,\qquad
+    J_*(t,q)=\inf_\sigma J_\sigma(t,q),\notag\\
+    F_t(q)&=\int_{[q,\infty)}\lambda\dd\nu_t(\lambda).
+    \label{cost}
+\end{align}
+There are finite choices after identifying extended labels. Pointwise minimization in $b$ is measurable. We use $O(M^{-\infty})$ for bounds by $C_p M^{-p}$ for each fixed $p>0$.
+
+\begin{theorem}\label{optimal}
+At every good start one has
+\begin{align}
+ J_*(t,0)&= \langle x,W_+ x\rangle+O(\delta),\qquad
+ J_{\sigma_0}(t,0)-J_*(t,0)=O(\delta),\label{minimum}
+\end{align}
+\begin{equation}
+ \int_0^B\!\left(|J_*(t,q)-F_t(q)|+
+                 |J_{\sigma_0}(t,q)-F_t(q)|\right)\dd q
+       \le C(1+B)\delta(1+|\log\delta|).\label{Lone}
+\end{equation}
+For each $0\le q\le B$ and $\delta\le u\le1$,
+\begin{align}
+ J_*(t,q)&\ge \langle x,(W-q)_+x\rangle+
+           q\,\nu_t([q+\delta,B])-C\delta,\notag\\
+ J_{\sigma_0}(t,q)&\le \langle x,(W-q)_+x\rangle+
+       q\,\nu_t([q-C\delta/u,\infty))+C(\delta+qu).
+ \label{threshold}
+\end{align}
+In particular the contribution from the moving lower endpoint cannot in general be accounted for by the excess $(W-q)_+$ alone.
+\end{theorem}
+
+The formulas evaluate a variational problem. They give no constant upper bound on the first moment on the right of \eqref{minimum}. Section 4 returns to the signed correlation and joint reconstruction. Sections 5--9 use the physical Gibbs weights. Theorem~\ref{hybrid} combines the estimates in Section 10. Theorem~\ref{history} then restricts the earlier inputs at all positions.
+
+\sect{2. Two comparison estimates and a position identity}
+
+We specify the ingredients from \cite{v50} also needed when the start is not $t_*$. The time measure is $\dd\mu_s(t)=s\dd t/(\pi(s^2+t^2))$ at the scale $s$ from the two disjoint frequency windows. Thus $cn/B\le s\le C t_0$. A start is good if the child discrepancy integrand in \cite[Eq.~(20)]{v50} is at most $\e^{-80M}$. To be explicit, for $A_u=U_u^*AU_u$, let $C=(A_{t+T}-A_t)/(BT)$, let $h_1$ be the smaller duration of that block and put $N=T/h_1$, $C_j=(A_{t+(j+1)h_1}-A_{t+jh_1})/(B h_1)$. The condition is
+\[
+    N^{-1}\sum_{j<N}\sum_{r=0}^{2M}\HS{(C_j-C)C^r X}^2\le \e^{-80M}.
+\]
+The bad set has $\mu_s$-measure at most $4\e^{-20M}$. The word bound in that note gives
+\begin{equation}\label{tail}
+ \int_{|\lambda|\ge B/2}(1+|\lambda|^2)\dd\nu_t(\lambda)
+                                  =O(M^{-\infty})
+\end{equation}
+at every start. We need the following two consequences at good starts.
+
+\begin{enumerate}\setlength\itemsep{2pt}
+\item In the free experiment measure $b$ first, evolve by $U_k$, and measure the spectral position $\lambda_A$ of $A$. Put $z=\lambda_A-b$. Its law, of total mass $\HS x^2$, is within $O(M^{-\infty})$ in $L^1$ of the law
+\begin{equation}\label{free}
+             z=k\lambda+D w,\qquad
+                  \dd\nu_t(\lambda)\,\chi(w)^2\dd w .
+\end{equation}
+The estimate is uniform in $0\le k\le T$. This is \cite[Eq.~(39)]{v50}.
+\item Use any interval $[l,r]\subset[-2B,2B]$ for the two slopes in \eqref{cuts} and allow up to $K$ tests of either kind at each time, without a mandatory test. For every such schedule, including ones stopped at $k$, the mass after the tests, integrated in $b$, is at least
+\begin{equation}\label{survival}
+              \nu_t([l+\delta,r-\delta])-O(M^{-\infty}).
+\end{equation}
+Also, with $Y_k^0$ denoting the upper-only history,
+\begin{equation}\label{invisible}
+       \sup_{0\le k\le T}
+          \left(\int\HS{Y_k^0-U_kR_bx}^2\dd m\right)^{1/2}
+                                  =O(M^{-\infty}) .
+\end{equation}
+\end{enumerate}
+Reversed intervals have zero mass. For \eqref{survival} use \cite[Sec.~11]{v50}, skipping tests after $k$. For \eqref{invisible} use that proof with $[-B,B]$ and the cutoff $\eta(W)$ equal to one on $[-B+\delta,B-\delta]$. The omitted vector has squared integral $O(M^{-\infty})$ by \eqref{tail}. For the retained input, the forward estimate in (66) there compares both the upper-only schedule and the empty schedule to the same reference, with the same summed bound (65) at all intermediate times. These two arguments and \eqref{free} use the good-start condition and the word estimates. Neither requires a positive mean or division by the mass of a selected band.
+
+\paragraph{Recording the removed positions.}
+Define $B_k=A_{(a_k,c_k]}$, $D_k^-=A_{(a_k,a_{k+1}]}$ and $D_k^+=A_{(c_k,c_{k+1}]}$. Write
+\[
+       e_k=\langle Y_k,B_k Y_k\rangle,\qquad
+       m_k^-=\langle Y_{k+1},D_k^-Y_{k+1}\rangle .
+\]
+We have $\|B_k\|+\|D_k^-\|\le C(BT+D+1)$. Let $G_{k+1}$ be the total increase of the expectation of $A_{I_k}$ due to the tests at $k+1$. Negative values are allowed. The identity
+\begin{equation}\label{ledger}
+ \langle Y_k,L_{I_k}Y_k\rangle=e_{k+1}-e_k+m_k^-
+                   -\langle Y_k,D_k^+ Y_k\rangle-G_{k+1}
+\end{equation}
+follows from $A_{I_k}=B_k+D_k^+=B_{k+1}+D_k^-$.
+
+By \cite[Eqs.~(25),(69)]{v50}, for every interval $I'$ and every allowed projection $R$,
+\begin{align}
+ \|[A_{I'},R]\|&\le C,\qquad
+ \|Q_i\one_{A\le i-y}\|+\|P_i\one_{A\ge i+y}\|\le C y^{-4/3}\quad(y\ge1),
+ \notag\\
+ \|A_{(a,c]}-[(A-a)_+-(A-c)_+]\|&\le C\qquad(0\le a\le c\le n).
+ \label{ramp}
+\end{align}
+For $Y'=RY$, $e=Y-Y'$ the difference in position is
+$-\langle e,A_{I'}e\rangle-2\Real\langle e,A_{I'}Y'\rangle$.
+The cross term is bounded by $C\HS e\HS Y$ by \eqref{ramp}. Summing the rejected squares gives at most $s_b^2$, so the total cross terms divided by $T$ cost $C\sqrt{K/T}\,s_b^2$. For the upper-only schedule even the diagonal terms cost $O(M^{-\infty})$ after integration and division by $T$, by \eqref{invisible} at $T$ and the length bound. Also $e_0\le C D s_b^2+C\sqrt K\,s_b^2$ by applying the same estimate to the initial tests and using the support of $R_b$. The added right portion has expectation at most $C D^{-5/3}s_b^2$ since $Y_k=P_{c'_k}Y_k$ and $\|Q_iP_{c'_k}\|\le C(i-c'_k)^{-4/3}$ for $i>c_k$. Consequently
+\begin{equation}\label{twoterms}
+ J_\sigma(t,q)\ge \frac1T\int\left(e_T+\sum_{k<T}m_k^-\right)\dd m-C\delta .
+\end{equation}
+For $\sigma_0$ equality holds up to $O(\delta)$. In particular the strip lost from the left has a positive sign in this representation of the current.
+
+\sect{3. Evaluation at all slopes}
+
+\begin{proof}[Proof of Theorem~\ref{optimal}]
+Append a last test $Q_{\lfloor b+pT-3D\rfloor}$ to the chosen schedule for each $q\le p\le B$ separately. The same earlier history is admissible for all $[p,B]$. As $p$ varies, each physical label occurs over length at most $1/T$. The first label can be $a_T$ and labels $\le0$ cost at most $4D/T$ since $b\ge-D$ on the input support. Labels above $n$ cost zero. Thus by \eqref{survival}
+\[
+  T^{-1}\int e_T\dd m\ge \int_q^B\nu_t([p+\delta,B-\delta])\dd p
+                  -C\delta\ge\langle x,(W-q)_+ x\rangle-C'\delta .
+\]
+For the lost strips append one test at time $k+1$ to the history stopped there. Every $Q_i$ with $a_k<i\le a_{k+1}$ is allowed. We count the removed labels over the entire history to avoid a rounding loss per step.
+
+At a fixed $b$ the lengths $a_{k+1}-a_k$ sum to $\lfloor qT+\{b-3D\}\rfloor$, where $\{\cdot\}$ denotes fractional part. For $r=1,\ldots,\lfloor qT\rfloor$, assign label $a_0+r$ to the first time $j=j(b,r)$ for which $a_j\ge a_0+r$. Stop at $j$, append this test, and omit all future tests. This is an admissible $b$-dependent schedule for $[q,B]$. The extended labels at the left contribute at most $4D+1$ per $b$ to the count, and those beyond $n$ give zero. Hence
+\begin{equation}\label{leftlower}
+       T^{-1}\int\sum_{k<T}m_k^-\dd m
+                    \ge q\,\nu_t([q+\delta,B])-C\delta
+\end{equation}
+by \eqref{tail} and \eqref{survival}. Together with \eqref{twoterms} this gives the lower bound.
+
+For $\sigma_0$ replace all $Y_k^0$ by $U_k R_bx$ in the two nonnegative contributions of \eqref{twoterms}. This costs $O(M^{-\infty})$ by \eqref{invisible} because the two total lengths divided by $T$ are $O(B+1)$. At the endpoint \eqref{ramp} first clips both cut labels to $[0,n]$. The resulting ramp is bounded by
+\[
+        \min\big((\lambda_A-b-qT+3D+1)_+,\,(B-q)T+8D+2\big).
+\]
+With \eqref{free} its expectation divided by $T$ is at most
+$\langle x,(W-q)_+x\rangle+O(\delta)$. The cap is important when using $L^1$ approximation.
+
+At each step ending at $j=k+1$, the spectral comparison in \eqref{ramp} bounds a physical $Q_i$ expectation from above by the probability of $\lambda_A\ge i-D$ plus $C D^{-4/3}s_b^2$. Every removed label satisfies $i>b+qj-3D-q$. A direct bound by $\lfloor q\rfloor+1$ would incur a constant error. We detail how to keep the fractional part.
+
+For a continuously varying $b$ and a fixed $j$, the multiplicity $n_j(b)=a_j-a_{j-1}$ is one-periodic with mean $q$, and $|n_j(b)-q|\le1$. For the free input define
+\[
+       h_j(b)=\HS{\one_{A-b\ge qj-4D-q}U_j R_b x}^2 .
+\]
+Then
+\begin{equation}\label{round}
+        \left|\int(n_j(b)-q)h_j(b)\dd m(b)\right|\le C/D .
+\end{equation}
+Indeed replace $h_j$ by its mean on each unit interval. The cost in unscaled $L^1(\dd b)$ is bounded by the total variation of $h_j$. Away from its finitely many jumps, the integral of the absolute derivative is at most
+$2(\int s_b^2\dd b)^{1/2}(\int\|R_b' x\|_2^2\dd b)^{1/2}\le C$.
+All jumps are downward, so their absolute sum is bounded by the same quantity since $h_j$ is compactly supported. This also proves the assertion for degenerate eigenvalues.
+
+Use \eqref{free} and \eqref{round}, and sum over $1\le j\le T$. We obtain
+\begin{equation}\label{leftupper}
+ \frac1T\int\sum_{k<T}m_k^-\dd m
+   \le\frac qT\sum_{j=1}^T\nu_t([q-C D/j,\infty))+O(M^{-\infty}).
+\end{equation}
+Here $q\le B\ll D$. Discarding the first $uT$ terms at cost $qu$ gives \eqref{threshold}. At $q=0$ the lost strip is empty, proving \eqref{minimum}.
+
+Finally $F_t(q)=\langle x,(W-q)_+x\rangle+q\nu_t([q,\infty))$. For any $r>0$, integration of $q\nu_t([q-r,q+r])$ over $[0,B]$ costs at most $B\min(2r,B)$. For $j\le D$ one can use $B^2$ instead, which alone would cost $B^2\delta$. A sharper split at $D/B$ gives
+\[
+    \frac1T\sum_{j=1}^T B\min(CD/j,B)
+          \le C B\delta(1+\log(B/\delta)).
+\]
+Since $B\le M^{1/32}$, this proves \eqref{Lone} from \eqref{leftlower} and \eqref{leftupper}, using $J_*\le J_{\sigma_0}$.
+\end{proof}
+
+Thus, in this experiment the leading integrated signed current cannot be reduced by elaborate choices of cuts. The result allows atoms at a threshold. It makes no assertion that the magnetic cost, which takes squares before averaging, has the same minimizing schedule.
+
+\sect{4. A variational identity for the two-window experiment}
+
+Use the same two disjoint frequency windows, scale $s$ and family of widely separated step lengths $\mathcal T$ as in \cite[Secs.~2, 9]{v50}. For clarity, the window witness is
+\[
+ R(s)=-s^{-1}\int \Real\langle\phi(s[H,\cdot]-u)X,
+                A\phi(s[H,\cdot]-u-1)X\rangle\dd u\ge cv ,
+\]
+with $\phi$ supported in $(-1/2,1/2)$. The separate signed test $\mathfrak C(0)$ of \cite[Eq.~(51)]{v49} uses the smoothed corrected currents $K_{m,0}$ of \cite[Eq.~(47)]{v50}. It is
+\[
+   |\mathcal T|^{-2}\sum_{m\ne l\in\mathcal T}
+   \int\Real\langle K_{m,0}U_t X,K_{l,0}U_t X\rangle\dd\mu_s(t).
+\]
+Let $G$ be the set of good starts. We keep the good-start restriction explicit in the current integral.
+
+\begin{corollary}\label{pair}
+For either $\diamond=*$ or $\diamond=\sigma_0$,
+\begin{equation}\label{paired}
+     \mathfrak C(0)
+       =2\int_G\int_0^B J_{\diamond}(t,q)\dd q\,\dd\mu_s(t)+o(1)
+       \ge c v^2 .
+\end{equation}
+The error is absolute. The first window witness fixes the scale in the averaging measure of the second experiment.
+\end{corollary}
+\begin{proof}
+Integrating $F_t$ yields $\HS{W_+x}^2+O(M^{-\infty})$ by \eqref{tail}. On $G$ apply \eqref{Lone}. The omitted contribution of $\HS{W_+ x}^2$ is $O(B^2\e^{-20M})$. With $\Theta$ entrywise conjugation in the spin basis, $A\Theta=\Theta A$ and $\Theta X=\pm X$. Thus
+\[
+    W\Theta U_T=-\Theta U_T W,\qquad
+    U_{-t-T}X=\pm\Theta U_T U_t X .
+\]
+This reverses the spectral law. The change in the Cauchy weight is relatively $O(T/s)$ under the reflected translation. Hence twice the integrated positive second moment differs from the integrated full second moment by $O(B^2 T/s)$. Now use \cite[Theorem 5]{v50}, since $\HS{WU_t X}=\HS{(A_{t+T}-A_t)X/T}$. This proves \eqref{paired}. No assertion of equality for a clipped nonzero current threshold is needed.
+\end{proof}
+
+\paragraph{Which vectors need reconstruction.}
+Use exactly the joint cost $\sh_{\Lambda}$ of \cite[Eqs.~(54)--(55)]{v50}, which permits a sum of reconstructions on different long subintervals, an endpoint position cost, a residual and a free multiple of $\sqrt\Gamma$. Its magnetic terms are the priced columns of \cite[Sec.~10]{v48}. The estimate
+$|\langle Wx,u\rangle|\le C\sh_\Lambda(u)$ of \cite[Proposition 6]{v50} holds at every good start. Its proof for $x$ uses just the term $r=0$ of the good-start condition, the thermal budget on the one-site orbit, and the interval comparison of \cite{v47}. Taking $u=\one_{(0,\infty)}(W)x$ and $u=W_+x$ gives respectively
+\begin{align}
+  J_*(t,0)&\le C\sh_\Lambda(\one_{(0,\infty)}(W)x)+O(\delta),\notag\\
+  \int_0^B J_*(t,q)\dd q&\le C\sh_\Lambda(W_+x)+o(1).
+ \label{rebuild}
+\end{align}
+In particular a uniform integral bound for the second price over the good starts suffices. The velocity filters here are on the dual test, so this use of the bound requires no thermal estimate for a sharp velocity projection.
+
+\sect{5. Charging an observation by its rejected mass}
+
+The following estimate concerns the physical spin state of an operator vector. It applies even when a history is far from a stationary vector. For a cut $a$ reshape $Y$ into a rectangular matrix with physical spins $>a$ as rows and all remaining indices as columns. In this section the same letter denotes this matrix. Use the other orientation by first taking the adjoint of the original operator. Write $\gamma=\gamma_{>a}$ for the isolated Gibbs state, $p=\HS Y^2$, and
+\begin{align}
+  \calD_a(Y)&=p\Ent(YY^*/p\Vert\gamma),\qquad
+  \calF_a(Y)=\calD_a(Y)+p\log p,\notag\\
+  \kk_a(Y)&=(\log YY^*-\log\gamma)Y ,
+ \label{costD}
+\end{align}
+where $\Ent$ is quantum relative entropy. Set zero-mass terms to zero and take the first log on its support. All three expressions are independent of the choice of bases. In particular the real Hilbert gradient of $\calF_a$ is $2(\kk_a(Y)+Y)$. This follows by singular-value differentiation, including at zero since $s^2\log s^2$ has zero derivative there.
+
+\begin{lemma}\label{heat}
+For either orientation, every physical mark $a$, and any dressed cut test $R=P_i$ or $Q_i$, put $Y'=RY$, $Y''=(1-R)Y$. Then
+\begin{equation}\label{rootprice}
+ \left|\calD_a(Y')+\calD_a(Y'')-\calD_a(Y)\right|
+                                \le C\HS{Y'}\HS{Y''}.
+\end{equation}
+For the gain $G_{a,r}(Y)=\calD_a(U_r Y)-\calD_a(Y)$ one has
+\begin{equation}\label{gainlip}
+ |G_{a,r}(Y)-G_{a,r}(Z)|\le C(1+|r|)(\HS Y+\HS Z)\HS{Y-Z}.
+\end{equation}
+Both bounds are independent of the rank, lengths and small branch probabilities.
+\end{lemma}
+\begin{proof}
+We include the interpolation details. For $\ell\in(-1/2,1/2)$ let $1/k_\ell=1/2-\ell$. For $V=R$ or $U_r$ and for sufficiently small fixed $\ell_0>0$,
+\begin{equation}\label{strip}
+ \|\gamma^{-\ell}V(\gamma^\ell Y)\|_{k_\ell}
+     \le \e^{C|\ell|b_V}\|Y\|_{k_\ell},\qquad |\ell|\le\ell_0,\qquad
+ b_R=1,\quad b_{U_r}=1+|r|.
+\end{equation}
+All products on the row side use the same reshape on input and output. At $\ell_0$ use the individual row bounds in \cite[Sec.~2]{v14} when $a\le i$. For $a>i$ first use the bound at the output cut $i$ for $P_i$, then discard row sites from $i$ to $a$ by the one-orientation comparison in \cite[Sec.~2]{v36}. The row norm at $\ell_0$ dominates the Hilbert norm. The complementary bound follows by subtraction. For $U_r$ use the separated evolution and the bounded sum of crossing strengths as in \cite[Sec.~3]{v24}. Interpolate with the Hilbert contraction at zero. Duality gives the negative powers since $R^*=R$ and $U_r^*=U_{-r}$.
+
+For a rectangular matrix $Y$ let $\mathcal S_z(Y)$ keep its two singular frames and raise its positive singular values to power $z$, with zero elsewhere. For $\HS Y=\HS C=1$ consider the analytic function
+\[
+  g(z)=\tr\mathcal S_{1+2\bar z}(C)^*
+   \left\{\gamma^{-z}V\big(\gamma^z\mathcal S_{1-2z}(Y)\big)
+                     -\mathcal S_{1-2z}(VY)\right\}.
+\]
+At real part $\ell$ the test has dual norm one, the input has $k_\ell$ norm one and the last term has $k_\ell$ norm at most one. The outer imaginary powers are isometries. By \eqref{strip} the function is bounded by a constant on the circle of radius $\ell_0/(2b_V)$. Its bracket vanishes at zero. At zero the derivative of the bracket is $\kk_a(VY)-V\kk_a(Y)$. Cauchy's estimate, duality and homogeneity give
+\begin{equation}\label{commK}
+             \HS{\kk_a(VY)-V\kk_a(Y)}\le C b_V\HS Y .
+\end{equation}
+The scalar logarithm from rescaling cancels. This argument is related to the gain gradient in \cite{v28}. It also works on a contraction with a kernel.
+
+Since $U_r$ preserves mass, the gradient formula and \eqref{commK} immediately yield \eqref{gainlip}. For the projection, the half gradient of
+$\calF_a(RY)+\calF_a((1-R)Y)-\calF_a(Y)$
+is the sum over $V=R,1-R$ of
+$V^*(\kk_a(VY)-V\kk_a(Y))$. It has norm at most $C\HS Y$. The function vanishes on each of the two ranges. Integrate from the larger component to $Y$ to get $C\HS{Y'}\HS{Y''}$. Passing to $\calD_a$ costs the binary entropy times $p$, also bounded by $C\HS{Y'}\HS{Y''}$ because $-u\log u-(1-u)\log(1-u)\le C\sqrt{u(1-u)}$. This proves \eqref{rootprice}.
+\end{proof}
+
+\paragraph{Why a linear charge in the rejected probability can fail.}
+For two scalar amplitudes take the row density of a single column, with a faithful two-level reference having unequal eigenvalues. Project onto the unit vector $e=(1,1)/\sqrt2$, and put $f=(1,-1)/\sqrt2$. Choose the real unit input $Y=e\cos\theta+f\sin\theta$ in the reference eigenbasis. Pure-state entropy is zero. For reference eigenvalues $p_1,p_2$ the absolute difference in \eqref{rootprice} equals
+$|\log(p_1/p_2)|\,|\sin\theta\cos\theta|$.
+This establishes the order of the generic estimate. A stronger assertion restricted to the actual dressed projections would need more structure.
+
+\paragraph{Loss over a retained history.}
+Write $Z_i$ for the input of the $i$th test, $e_i=(1-R_i)Z_i$, and let $Z$ be the initial vector. Unitary segments preserve mass. For $N_{\rm obs}$ tests,
+\begin{equation}\label{totalreject}
+ \sum_i\HS{e_i}^2\le\HS Z^2,\qquad
+ \sum_i\HS{Z_i}\HS{e_i}\le\sqrt{N_{\rm obs}}\HS Z^2 .
+\end{equation}
+Using \eqref{rootprice} retains the entropy of the rejected child with a favorable sign in an upper bound on the surviving entropy. In a global row orientation the unitary contribution is exactly zero. In particular the history in Section 1, with up to $O(T^{5/4})$ tests, can produce at most $O(T^{5/8})$ additional integrated global entropy. This is a bound on unnormalized histories, without any conditioning by their terminal success probabilities.
+
+\sect{6. Entropy transport through intervening tests}
+
+For cuts $a\le b$ let
+\[
+   d_{a,b}(Y)=p\Ent\!\left(\rho_{>a}\,\Vert\,
+            \gamma_{(a,b]}\otimes\rho_{>b}\right),
+       \qquad p=\HS Y^2,\qquad \rho=YY^*/p
+\]
+using the full physical row density before restriction. Use $0$ at zero mass. Clipping beyond either physical end is understood. By splitting a Gibbs Hamiltonian at one cut,
+\begin{equation}\label{chain}
+        |d_{a,b}(Y)-\calD_a(Y)+\calD_b(Y)|\le C\HS Y^2 .
+\end{equation}
+The sum of norms of crossing interactions is bounded and the change in log partition function is bounded by the norm of the removed interaction times $\beta$. In particular discarding more spins can increase $\calD$ by at most this uniform error.
+
+We use the unobserved entropy estimate of \cite[Theorem 2]{v36}. For each fixed $\epsilon>0$, either time direction, every sufficiently large $s_0$, and $\ell\ge0$ it gives
+\begin{equation}\label{straight}
+ \calD_{a'}(U_\ell Z)\le
+   \calD_a(Z)+C_\epsilon(s_0^3+\ell/s_0)\HS Z^2,\quad
+                a'-a\ge C_\epsilon\,\ell s_0^\epsilon .
+\end{equation}
+We use marks before clipping; if both are beyond an end the claim follows by constancy or by zero suffix. For an interval entering from the left exterior one can bound the terminal divergence by the initial global divergence plus $C\HS Z^2$ by \eqref{chain}.
+
+\begin{theorem}\label{dense}
+Start with $Y$ of mass $p$ and let $Z$ result from time $\ell$ of evolution in one direction interrupted by arbitrary Gibbs tests. Denote by $Y_i$ the vector before test $R_i$, by $e_i=(1-R_i)Y_i$ the rejected vector and by $r_i$ the remaining duration after that test. Under the displacement condition in \eqref{straight},
+\begin{align}
+ \calD_{a'}(Z)
+ &\le\calD_a(Y)+C_\epsilon(s_0^3+\ell/s_0)p
+       + C\sum_i(1+r_i)\HS{Y_i}\HS{e_i}. \label{denseblock}
+\end{align}
+There is no condition on the position of each test relative to either mark.
+\end{theorem}
+
+\begin{proof}
+Compare the quantity $\calD_{a'}(U_r Y_{\rm now})$ with free remaining time $r$. Between tests it is constant. At a test its jump equals
+\[
+   \calD_{a'}(R_iY_i)-\calD_{a'}(Y_i)
+       +G_{a',r_i}(R_iY_i)-G_{a',r_i}(Y_i).
+\]
+Lemma~\ref{heat} bounds this from above by $C(1+r_i)\HS{Y_i}\HS{e_i}$, even retaining a term $-\calD_{a'}(e_i)$ if desired. Sum, then use \eqref{straight} once at the initial point. No gradient of an absolute entropy over a long chain has been bounded.
+\end{proof}
+
+Here is a useful form for many time segments. On a duration $t\ge1$ suppose $b-a\ge 2C_\epsilon t s_0^\epsilon$, and choose $1\le R\le t$. Partition into $\lceil t/R\rceil$ pieces of equal length. Round a line of marks between $a$ and $b$, increasing the constant in the speed to absorb rounding. Apply \eqref{denseblock} on each piece. With $N_{\rm obs}$ tests the result is
+\begin{align}
+ \calD_b(Z)&\le\calD_a(Y)+
+ C_\epsilon\big((1+t/R)s_0^3+t/s_0+
+              (1+R)\sqrt{N_{\rm obs}}\big)p .
+ \label{many}
+\end{align}
+In particular for $N_{\rm obs}\le t^{2-\xi}$ with fixed $0<\xi\le1$, one can take $R=t^{\xi/4}$. At speed $V$ tending to infinity but growing more slowly than every power of $t$, take $s_0=V^P$ and $\epsilon=1/(2P)$ for any fixed $P\ge1$. The additional entropy per time is then $O_P(V^{-P})$. This includes the full test count of Section 1. At a fixed speed \eqref{many} does not give zero asymptotic cost per time.
+
+\paragraph{Conditional charges.}
+At selected times one may first remove a strip $(a,b]$, charge $d_{a,b}$ by \eqref{chain}, then apply \eqref{denseblock} from $b$ to the next mark. The divergences telescope with a constant times the entering mass per strip. In particular no separate power of the reciprocal success probability occurs. The exact signed increase of the free evolution in this procedure is
+\begin{equation}\label{signedgain}
+      \calD_{a'}(U_\ell Y)-\calD_b(Y).
+\end{equation}
+It can be kept instead of using its upper bound. When summing short segments we will keep their individual rejection products until after summation.
+
+\sect{7. A magnetic bound along a fast sequence of cuts}
+
+We state the bound first for an arbitrary unit vector $Y$ and one sequence of tests, in the same orientation throughout. Let $Y_k$ denote its output at integer time $0\le k\le T$, after any tests at that time. Use at most $2T^{5/4}$ tests in all. Define
+\[
+   E_0=1+\calD_{-\infty}(Y)+\calD_{-\infty}(Y^*) .
+\]
+Here the global cuts use the full Gibbs density. Fix any marks $z_k$, before clipping, with
+\begin{equation}\label{ray}
+              z_j-z_k\ge V(j-k)-2,\qquad j>k ,
+\end{equation}
+where $V$ is large. They may be chosen after seeing the whole history. The constants below are independent of the sequence. For a fixed constant $C_0\ge1$ put
+$B_k(r)=(\lfloor z_k-C_0 r\rfloor,\lceil z_k+C_0 r\rceil]$.
+Write $d_{B_k(r)}$ for the conditional charge with these edges.
+
+\begin{proposition}\label{rays}
+For every fixed $P\ge1$, all sufficiently large $V$, and $r\ge1$,
+\begin{equation}\label{rayheat}
+ \frac{1}{Tr}\sum_{k<T}d_{B_k(r)}(Y_k)
+       \le C_{P,C_0}\left(r^{-1/4}+V^{-P}+T^{-1/16}
+                                +E_0/T\right).
+\end{equation}
+The same estimate holds for $U_1Y_k$, and for either orientation.
+\end{proposition}
+\begin{proof}
+For bounded $r$ the conditional cost is $O(1+r)$ by bounded site dimension, the Gibbs energy bound and the conditional entropy inequality. For $r\ge T$ use the global bound \eqref{totalreject} with \eqref{rootprice} and \eqref{chain}. It gives $C(E_0+T^{5/8})/r$.
+
+Suppose now that $1\ll r<T$. Take
+\[
+  s_0=\min(r^{1/4},V^P,T^{1/16}),\qquad \epsilon=1/(2P),\qquad
+  \tau=\max(1,\lceil C_1 r/V\rceil),\qquad L_0=\lfloor T^{1/4}\rfloor ,
+\]
+with $C_1$ sufficiently large in terms of $C_0$. Raise the threshold for bounded $r$ if needed. Take $V$ large so $C_\epsilon s_0^\epsilon\le V/8$ and $\tau\le T$. Use each residue class of $k$ modulo $\tau$. After charging the strip at one sample, the gap to the left edge of the next strip is at least $V\tau/2$. Travel between those two marks by the segment argument for \eqref{many}, using pieces of duration at most $L_0$ (a single piece if $\tau\le L_0$).
+
+At the first sample of each residue use the global entropy, at cost $C(E_0+T^{5/8})$ including all preceding tests. There are at most $T$ strip charges across the residues, and a test appears in at most $\tau$ intervening segments, with a consistent convention at the endpoints. By \eqref{totalreject} the result after division by $Tr$ is bounded by a constant times
+\begin{align}
+    \frac{\tau(E_0+T^{5/8})}{Tr}
+    +\frac{1+(1+\tau/L_0)s_0^3}{r}
+    +\frac{\tau}{r s_0}
+    +\frac{\tau(1+L_0)T^{5/8}}{Tr}.
+ \label{raycost}
+\end{align}
+Here $\tau/r\le C(1/r+1/V)$. We have $s_0^3/r\le r^{-1/4}$, $s_0^3/L_0\le C T^{-1/16}$ and $1/s_0\le r^{-1/4}+V^{-P}+T^{-1/16}$. The last term of \eqref{raycost} is $O(T^{-1/8})$. These estimates prove \eqref{rayheat}. For $U_1Y_k$ use \eqref{chain} at the two edges and \eqref{gainlip} with $Z=0$ to add at most $C/r$. Complex adjunction preserves the retained maps in the original operator representation because the cut ranges are closed under adjunction.
+\end{proof}
+
+\sect{8. Why the upper observations preserve the magnetic tests}
+
+The $O(M^{-\infty})$ error in \eqref{invisible} suffices for the extremal current. In transferring a sum over $O(\Lambda)$ scales it could be too large. We prove a separate estimate which does not use the good-start condition.
+
+\begin{theorem}\label{strong}
+For every one-site orbit $x=U_t X$ under consideration and the upper-only schedule, the left side of \eqref{invisible} is $O(\Lambda^{-p})$ for every fixed $p>0$. The estimate also holds for any subset of these upper observations or up to $K$ repetitions at each integer time at labels at least $c'_k$.
+\end{theorem}
+
+\begin{proof}
+Write $D_i=P_{i+1}-P_i$ for $0\le i\le n$, and $\NN$ for the maximum of the two global row norms in \eqref{strip} at a fixed small positive power. We use three estimates of \cite[Eqs.~(15), (26), (28)--(29)]{v50}. The first, for $m=\lceil\Lambda^5\rceil$, is
+\begin{align}
+ W_m&=(U_m^*AU_m-A)/m,\qquad
+ \HS{W_m Z}\le (B/8)(\HS Z+\e^{-\Lambda^2}),
+                      \qquad\NN(Z)\le \e^{\Lambda^2} .\label{shortvel}
+\end{align}
+This uses the choice of the fixed constant in $B$. Second, $\|\sum_i\e^{\ii\theta i}D_i-\e^{\ii\theta A}\|\le C\min(1,|\theta|^{4/3})$. Thus for a fixed compactly supported smooth $\psi$,
+\begin{equation}\label{thermalize}
+   \left\|\psi((A-a)/D)-\sum_i\psi((i-a)/D)D_i\right\|\le C_\psi D^{-4/3}.
+\end{equation}
+The sum on the right costs at most $C(n+1)$ on $\NN$. For $\psi=\chi$, $a=b$, the approximation on $x$ has the same $O(D^{-4/3})$ error in $L^2(\dd m)$ by Plancherel in $b/D$. Denote the approximating input by $\widetilde x_b$. Its $\NN$ norm is at most $Cn$ and its Hilbert norm is bounded. Both localized inputs vanish outside $-D\le b\le n+D$.
+
+Third, use the spectral multiplier $\Sa_f(V)=\sum_{\lambda,\mu} f(\lambda-\mu)E_\lambda V E_\mu$ with $E_\lambda$ the spectral projections of $A$. For a smooth profile $\psi$ supported in a compact annulus, $V=U_1$, $1\le r\le Cn$,
+\begin{align}
+ r\|\Sa_{\psi(\cdot/r)}(V)\|&\le C_\psi,\notag\\
+ r\HS{\Sa_{\psi(\cdot/r)}(V)Z}&\le C_\psi(\Lambda/\sqrt r+r^{-1/3})
+       \quad(\HS Z\le1,\quad \NN(Z)\le\e^{2\Lambda^2}).
+ \label{annheat}
+\end{align}
+Use also $\|[A,V]\|\le C\sqrt\Lambda$ from \cite{v41}. These estimates are uniform in the cut interval.
+
+\paragraph{A positive first-order comparison.}
+Choose a smooth increasing step $\Phi$ equal to zero below $9/8$ and one above $3/2$, with $\Phi'=\rho^2$ for a smooth real bump $\rho$. For $F_a=F((A-a)/D)$, every fixed $p>0$ and $\HS Z\le1$, $\NN(Z)\le\e^{\Lambda^2}$, we claim
+\begin{equation}\label{first}
+     \HS{\left([\Phi_a,V]-D^{-1}\rho_a[A,V]\rho_a\right)Z}
+                                  \le C_p\Lambda^{-p}/D .
+\end{equation}
+In a block with output and input positions $\lambda,\mu$, put $u=(\lambda-a)/D$, $w=(\mu-a)/D$. After taking out $(\lambda-\mu)/D$, the difference of the symbols is
+\[
+             \int_0^1 \rho^2(w+s(u-w))\dd s-\rho(u)\rho(w).
+\]
+For $|\lambda-\mu|$ up to $2r_0$ with a smooth cutoff at $r_0=\Lambda^{6p+24}$, factor out one more $u-w$ by subtracting $\rho^2(w)$ in both terms and integrating the derivative. The remaining profiles have bounded Fourier integral norm as multipliers. Indeed each factor is a smooth bump or derivative evaluated on a convex combination of the two arguments, so its Fourier representation uses unitary phases on both sides. The cutoff times $(\lambda-\mu)^2$ costs $C r_0^2$ by scaling. This part costs $C r_0^2/D^2$.
+
+For larger differences use doubling annuli and keep the original bracket. Each term is an integral of the annular multiplier with symbol $(\lambda-\mu)$ times the annular cutoff, between phases on the left and right. On the right replace $\e^{\ii\theta A}$ by the sum in \eqref{thermalize} for the exponential, at cost $C|\theta|^{4/3}$ using the norm part of \eqref{annheat}. The replacement is bounded in Hilbert norm and its $\NN$ cost is at most $C(n+1)$. The phases have $|\theta|\le(|\xi|+|\xi'|)/D$ for Fourier variables with rapid decay. Apply \eqref{annheat} and sum. Including the factor $D^{-1}$ gives at most
+$C D^{-1}(\Lambda/\sqrt{r_0}+r_0^{-1/3}+\Lambda D^{-4/3})$.
+This proves \eqref{first}. A smooth fixed phase translation in the center does not change its constants.
+
+\paragraph{Free motion outside the upper boundary.}
+Use the free path $Z_k(b)=U_k\widetilde x_b$. For estimates on a normalized thermal vector divide by $\|\widetilde x_b\|_2+n^{-3}$ on its support. This divisor has bounded $L^2(\dd m)$ norm and all thermal norms needed for \eqref{first} are then at most $\exp(O(\Lambda))$. Telescope \eqref{first} over $m$ steps, with the center $a=b+Bk$ held fixed until the final step. Commuting each $\rho_a$ through $j\le m$ unit steps costs $C m\sqrt\Lambda/D$ by Fourier inversion and the unit commutator estimate. In the Heisenberg picture the first-order terms therefore sum to $(m/D)\rho_a W_m\rho_a$. The commutations cost $O(m^2\Lambda/D^2)$ after division by $D$. Changing the final center to $a+Bm$ subtracts $(Bm/D)\rho_a^2$, with $O(m^2(B^2+B\sqrt\Lambda)/D^2)$ error by Taylor expansion and the same commutations. Hence for
+\[
+                p_k=\int\langle Z_k,\Phi_{b+Bk} Z_k\rangle\dd m
+\]
+we get, for every fixed $p$,
+\begin{align}
+ p_{k+m}-p_k\le
+ \frac mD\int\langle \rho_a Z_k,(W_m-B)\rho_a Z_k\rangle\dd m
+       +O_p(m\Lambda^{-p}/D).\label{outside}
+\end{align}
+Use \eqref{thermalize} on $\rho_a Z_k$ and $\|W_m\|\le C\sqrt\Lambda$. The change of the integral is $O(\sqrt\Lambda D^{-4/3})$. Apply \eqref{shortvel} to the replacement after division by the same divisor. The integral is bounded above by $O_p(\Lambda^{-p})$. At time zero the exact input gives zero, and \eqref{thermalize} bounds the error. A remainder of length less than $m$ costs $C m(B+\sqrt\Lambda)/D$ by the unit commutator estimate for the smooth step, obtained by Fourier inversion of its derivative. Since $T/D=M^{3/4}$ we conclude that $\sup_k p_k=O(\Lambda^{-p})$ for every $p$.
+
+\paragraph{Summed defects for the actual measurements.}
+Choose a smooth step $f$ equal to one to the left of $7/4$ and zero to the right of $9/4$, taking values in $[0,1]$. Compare to $\zeta_k=f_{b+Bk}Z_k$. The $L^2(\dd m)$ distance from $Z_k$ is smaller than every fixed negative power of $\Lambda$. To sum the step defects, put $a=b+Bk$ and write
+\[
+        \zeta_{k+1}-V\zeta_k=(f_{a+B}-f_a)VZ_k+[f_a,V]Z_k .
+\]
+The first term costs $O_p(B\Lambda^{-p}/D)$ by the same bound at $k+1$. Split the second input at $A=a+3D/2$. The upper part costs $O_p(\sqrt\Lambda\,\Lambda^{-p}/D)$ by the operator commutator bound. On the lower part the commutator is $(f_a-1)V$ across a gap at least $D/4$. Insert a smooth far multiplier vanishing up to $D/8$ and equal to one beyond $D/4$. Its norm is $O(1/D)$ by \eqref{annheat}. Restore the full $Z_k$ after insertion at cost $O_p(\Lambda^{-p}/D)$. On the full input the multiplier costs $O((\Lambda/\sqrt D+D^{-1/3})/D)$ by \eqref{annheat}. Finally \eqref{ramp} bounds the rejection of $\zeta_k$ by each upper observation by $O(D^{-4/3})$ in $L^2(\dd m)$. The total cost of the rejections is $O(TK D^{-4/3})$. All these errors after summation are smaller than every fixed negative power of $\Lambda$. Contractivity, including the initial and final approximation, proves the theorem.
+\end{proof}
+
+\sect{9. Which magnetic terms can still be large?}
+
+Use the magnetic square sum of \cite[Sec.~6]{v41} in the form of \cite[Sec.~12]{v50}. We recall the definition to specify the allowed choices of locations. At dyadic width $d$ translate a grid uniformly, and group successive projection differences over the cut interval $I_k$, including formal endpoints. Write $l,h'$ for the edges of such a group and omit a formal upper edge. In spin indices, put
+\[
+ M_{h',y}(u)=J_0\sum_{i\le h'}(y-i)^{-5/2}U_u Z_i,\qquad
+                    C_{l,h'}=P_{h'}Q_l .
+\]
+Here $h'$ is the physical edge for this formula. Use either left or right multiplication $\mm$ and the finite choices in that reference. Define
+\begin{equation}\label{score}
+ e_{d,k}(Z)=\int d^2\avg_{\rm grid}\sum_{(l,h'),\,y>h'+d,\,\mm}
+          \HS{\mm(M_{h',y}(u))C_{l,h'}Z}^2\dd\omega(u),
+\end{equation}
+with the fixed probability law of exponential tails there. We take $d\le |I_k|$. For a restricted collection of rows take only the specified upper edges in that sum. The array bound in \cite{v41} gives $e_{d,k}(Z)\le C\HS Z^2$ even without restrictions. Write $\mathcal M_\sigma$ for
+\begin{equation}\label{fullscore}
+      T^{-1}\int\sum_{k<T}\sum_d
+        \big(e_{d,k}(Y_k)+e_{d,k}(U_1Y_k)\big)\dd m .
+\end{equation}
+The signed-current estimate there, followed by Cauchy--Schwarz, gives $|J_\sigma|\le C(1+\sqrt{\mathcal M_\sigma})$.
+
+\begin{lemma}\label{onerow}
+At each $d$, keep only rows with $|h'-z_k|\le C_2 d$ in \eqref{score}, where $C_2$ is fixed. Denote the restricted value by $e_{d,k}^{z}$. For any state $Z$ and radii $r=2^j d$ there are strips $B_k(r)$ of Section 7 with fixed $C_0$ such that
+\begin{align}
+ e_{d,k}^{z}(Z)
+  \le C\sum_{j\ge0,\ r=2^j d}\frac{d}{r}
+      \frac{\HS Z^2+d_{B_k(r)}(Z)+d_{B_k(r)}(Z^*)}{r}.
+ \label{rowheat}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+There are at most $C(C_2)$ rows for every translation. In each sender sum group the terms with $r\le y-i<2r$. The sender sites lie in $B_k(r)$ for $C_0>C_2+3$. The squared Euclidean norm of the coefficients is $O(r^{-4})$. At $u=0$ their sum has a sub-Gaussian measured tail in the isolated strip Gibbs state at Euclidean scale, by the thermal estimate used in \cite[Sec.~2]{v41}. The Gibbs means vanish by the global spin flip on the isolated interval. Applying the relative entropy inequality to the square gives an upper bound for the squared Hilbert norm on input $Z'$ of
+\[
+             C r^{-4}(\HS{Z'}^2+d_{B_k(r)}(Z'))
+\]
+in the left orientation, by restriction to the strip, and the adjoint version in the other orientation. For time $u$ rotate the input back first. Equations \eqref{chain} and \eqref{gainlip} bound the change of the charge by $C(1+|u|)\HS{Z'}^2$.
+
+Now take $Z'=C_{l,h'}Z$. For any binary test summing \eqref{chain} over its two outputs and applying \eqref{rootprice} at both edges bounds the sum of the two conditional charges by the original one plus $C\HS Z^2$. They are nonnegative. Applying this argument twice removes the two projections, without dividing by the mass of the selected row. There are at most $2r$ receivers in this shell for the given row. Finally use
+$\|\sum_j u_j\|^2\le2\sum_j2^j\|u_j\|^2$, sum receivers, and integrate $u$. The coefficient is bounded by $C d^2(r/d)r r^{-4}=C d/r^2$, giving \eqref{rowheat}.
+\end{proof}
+
+\paragraph{Allowed moving windows.}
+Put $L_d=1+\log(2+d)$. Fix $a\ge0$ and $\epsilon>0$. At each $d$ allow up to $\lceil L_d^a\rceil$ sequences of centers with
+\begin{equation}\label{fast}
+          z_j-z_k\ge L_d^\epsilon(j-k)-2\qquad(j>k).
+\end{equation}
+Use a common physical coordinate, before clipping. Cover all rows within $C_2d$ of a center. The sequences can depend on $d$, the history, $b$ and the orientation. They are fixed across grid translations and the integral in $u$. We impose measurability when taking averages. For a bounded number of small $d$ there is no restriction. At a restart the positions may change arbitrarily.
+
+\begin{theorem}\label{cover}
+The following bounds hold uniformly in $q$ and the good start, including the special start $t_*$.
+\begin{enumerate}\setlength\itemsep{2pt}
+\item For any admissible schedule the part of \eqref{fullscore} in these windows is bounded by a constant depending on $a,\epsilon,C_2$ and the fixed model parameters. One can restart the sequences on each of $\lfloor T^{1/8}\rfloor$ consecutive nearly equal time blocks.
+\item For $\sigma_0$, the entire part with $d>\Lambda$ is bounded. For $d\le\Lambda$ the window bound still holds when the sequences are restarted on each time block of length $\lceil\Lambda^2\rceil$, merging a short final block into its predecessor.
+\end{enumerate}
+Consequently at $t_*$ and any fixed $q\ge0$, the part of $\mathcal M_{\sigma_0}$ at $d\le\Lambda$ outside \emph{any} such covering must be at least $cv^2$ for sufficiently large $n$.
+\end{theorem}
+
+\begin{proof}
+Replace $R_b x$ by $\widetilde x_b$ in Section 8. The initial squared error integrated in $b$ is $O(D^{-8/3})$. All schedules are contractions, and the square root of the total magnetic score is a Hilbert norm of a linear array for each fixed set of decisions. The cost in this norm is $O(\sqrt\Lambda D^{-4/3})$. Freeze decisions even if they were chosen using the original input.
+
+For $p_b=\HS{\widetilde x_b}^2$, the integrated initial global charge obeys
+\begin{equation}\label{initheat}
+ \int\big[p_b+\calD_{-\infty}(\widetilde x_b)+
+               \calD_{-\infty}(\widetilde x_b^*)\big]\dd m\le C\Lambda .
+\end{equation}
+Indeed $\NN(\widetilde x_b)\le Cn$. For a unit vector the divergence is bounded by a constant times the log of this row norm at fixed positive power. This follows by differentiating the convex log norm at power zero, or by Jensen on the modular probabilities of \cite[Sec.~2]{v36}. Normalization costs $p_b\log(1/p_b)/2$. Its integral is bounded above by $C\Lambda$ since the total mass is bounded and the support has measure at most $2+n/D$.
+
+We detail the effects of the restarts. Write $H_0$ for the length of a restart block, and $N_{\max}$ for an upper bound on the total count of tests in the entire experiment. In the first assertion $H_0\asymp T^{7/8}$ and $N_{\max}\le 2T^{5/4}$. At the start of each block the integrated global cost is at most $C(\Lambda+\sqrt{N_{\max}})$ by \eqref{totalreject}. Apply \eqref{raycost} with $T$ there replaced by $H_0$ and $T^{5/8}$ in its two counting terms replaced by $\sqrt{N_{\max}}$. Use $L_0=\lfloor H_0^{1/8}\rfloor$ and $s_0=\min(r^{1/4},V^P,H_0^{1/32})$. Then
+\[
+   (1+L_0)\sqrt{N_{\max}}/H_0\le C T^{-9/64},\qquad
+   s_0^3/L_0\le C H_0^{-1/32}.
+\]
+For $r\ge H_0$ use the global bound as before. By homogeneity, integrating in $b$ and using \eqref{rowheat}, the time-averaged cost at width $d$ for each sequence is bounded by
+\begin{equation}\label{onecost}
+ C_P\big(d^{-1/4}+V^{-P}+H_0^{-1/32}+\Lambda/H_0\big),
+                \qquad V=L_d^\epsilon .
+\end{equation}
+This bound is for sufficiently large $d$ depending only on the fixed constants. It includes both orientations and the $U_1$ term. All strips in \eqref{rowheat} use the same $V$ at this width. Taking $\epsilon P>a+2$ gives summability of the first two terms weighted by the number of sequences over dyadic widths. The other two terms remain bounded even after multiplication by $C(1+\Lambda)^{a+1}$. This proves the first assertion.
+
+For $\sigma_0$ replace the whole measured history by $U_k\widetilde x_b$. By Theorem~\ref{strong} this costs $O_p(\sqrt\Lambda\,\Lambda^{-p})$ in the array norm for each fixed $p$, which is why the stronger comparison was needed. Now $N_{\max}=0$ and \eqref{initheat} is preserved at all times. Estimate \eqref{onecost} applies with $H_0\asymp\Lambda^2$. For $d\le\Lambda$ the number of dyadic widths counted with multiplicities is $O((1+\log\Lambda)^{a+1})$, so the same summation works.
+
+For completeness we bound the omitted large widths without a window restriction. For a given $b,k$ each row vector $Z'=C_{l,h'}U_k\widetilde x_b$ has $\NN(Z')\le Cn$ by \eqref{strip}. Its global divergence in either orientation is bounded by $C p'(1+\Lambda+\log_+(1/p'))$ where $p'=\HS{Z'}^2$. Sum over rows, whose masses add to at most $Cp_b$ by the array bound, and integrate in $b$. The entropy of this collection costs at most $C\Lambda$, since there are at most $n+1$ labels and the support in $b$ has measure at most $2+n/D$. Equivalently use concavity on the rows with $p'\le1$. Global Gibbs concentration with squared coefficients $O((y-h')^{-4})$, and invariance under common time rotation, now give at most $C\Lambda/d$ in \eqref{score} integrated over $b$. This also applies at $k+1$. Sum the dyadic tail. Finally use \eqref{threshold} at $t_*$ and $|J_{\sigma_0}|\le C(1+\sqrt{\mathcal M_{\sigma_0}})$. All costs are nonnegative, so deleting the bounded contributions proves the last assertion.
+\end{proof}
+
+The condition \eqref{fast} depends on width. A single fixed speed need not dominate it at arbitrarily large widths. Large scores can still be distributed over many positions or concentrated along slower paths. The estimate does not cover an arbitrary number of independently chosen windows.
+
+\sect{10. Removing slow regions before squaring}
+
+Large magnetization by itself may persist in a region that transports very little. We use the signed current on those regions before applying any square estimate. The rule below permits a growing number of intervals, varying with the observation result. Here $v\to\infty$ is the putative speed of Section 1.
+
+For each $b$ choose $S_k(b)\subset I_k$ which is the union of at most $m$ intervals of physical cut labels at time $k$. Define its cost
+\begin{equation}\label{variation}
+  \mathcal V(S)=\int s_b^2\left(\max_{k<T}|S_k|
+       +\sum_{k=1}^{T-1}|S_k\mathbin{\triangle} S_{k-1}|\right)\dd m .
+\end{equation}
+There is no bound on the speed of a particular endpoint. The condition below uses the cumulative variation of the union. Split $I_k\setminus S_k$ into consecutive intervals, numbered from left to right, using empty intervals as needed. For each use its own array \eqref{score} with its own formal endpoints. For each interval number we may omit all rows covered by any windows of Theorem~\ref{cover}. Let $\mathcal M_{\rm rem}$ be the sum of the remaining scores over the interval numbers, using the normalization of \eqref{fullscore}. For $\sigma_0$ also omit all widths above $\Lambda$.
+
+\begin{theorem}\label{hybrid}
+For any of the admissible histories and the corresponding restart rules of Theorem~\ref{cover},
+\begin{align}
+ J_\sigma(t,q)\le C\left[
+      \frac{\mathcal V(S)}T+(m+1)
+           +\sqrt{(m+1)\mathcal M_{\rm rem}}\right].
+ \label{hybridbound}
+\end{align}
+At $t_*$ and fixed $q$, for any choices with $m+1=o(v)$ and $\mathcal V(S)=o(vT)$, the remaining magnetic square sum satisfies
+\begin{equation}\label{obstruction}
+                \mathcal M_{\rm rem}\ge c\, v^2/(m+1).
+\end{equation}
+Thus for $\sigma_0$ this much weight is required at widths at most $\Lambda$, even after both removals.
+\end{theorem}
+
+\begin{proof}
+Apply \eqref{ledger} with $A_{S_k}$ held fixed during the step. The changes at the joins cost at most $s_b^2\sum_k|S_k\triangle S_{k-1}|$ since $\|Q_i\|\le1$. The terminal term and the removed diagonal contributions each cost at most $s_b^2\max_k|S_k|$, using the telescoping squared losses for the latter. For the cross terms $\|[A_{S_k},R]\|\le Cm$ by \eqref{ramp}. Their sum divided by $T$ is bounded by $Cm\sqrt{K/T}\,s_b^2$. Thus the signed contribution of the removed regions is at most $2\mathcal V(S)/T+Cm\sqrt{K/T}$. Taking absolute values at each time before this summation would lose the estimate.
+
+Apply the single-interval estimate from \cite[Sec.~6]{v41} to each of the at most $m+1$ remaining intervals. The integrated sum of the input masses averaged over time is at most $m+1$. Theorem~\ref{cover} bounds the omitted magnetic terms by $C(m+1)$ because its arguments allow arbitrary interval edges at each time. Indeed the row estimate only uses the number of grid cells at a given distance, and the large-width estimate uses the array bound for each individual interval. Cauchy--Schwarz gives \eqref{hybridbound}. By \eqref{threshold}, every allowed schedule at $t_*$ has $J_\sigma\ge cv-q-O(\delta)$. Absorbing the two smaller terms proves \eqref{obstruction}.
+\end{proof}
+
+For example one may take $\lfloor\sqrt v\rfloor$ intervals, each of length at most $T$ and with total symmetric difference at most $C T$ over the history. The lower bound for the remainder is then $c v^{3/2}$. The intervals may instead be restarted more frequently if they are shorter. This conclusion is about the signed contribution of the removed regions. It does not bound their separate magnetic squares.
+
+\paragraph{A limitation of the covering argument.}
+Even one nonzero weight per time can obstruct a naive dichotomy between the two types of motion. In a scalar example take positions $j_k=\lfloor uk\rfloor$ on $0\le k<T$, with $1\ll u\ll L_d^\epsilon$. A sequence satisfying \eqref{fast} covers a position within $C_2d$ at most $1+(2C_2d+3)/(L_d^\epsilon-u)$ times by comparing its first and last visits. For any sets $S_k$ define $F=|\{k:j_k\in S_k\}|$. The counting bound
+\[
+       F\le |S_0|+\sum_{k=1}^{T-1}|S_k\setminus S_{k-1}|
+\]
+uses distinctness of the visited sites. More strongly, if each visit requires the strip $[j_k,j_k+\lfloor d\rfloor]$ inside $S_k$ and $d\ge u$, then
+\[
+       (u-1)(F-1)\ \le\ \max_k|S_k|+\sum_k|S_{k+1}\triangle S_k|.
+\]
+Indeed each strip after the first adds at least $\lfloor u\rfloor$ previously unvisited sites to the union of the visited strips. This union is contained in the union of the $S_k$, whose size is bounded by the right side. This is a counting example only. It explains why the current bounds still leave intermediate speeds and spatially distributed contributions to be controlled by the spin dynamics.
+
+\sect{11. Testing the past of every sender at once}
+
+We now avoid following a prescribed number of moving windows. In \eqref{score} decompose the sender sum at each receiver into shells $r\le y-i<2r$, $r=2^j d$, $j\ge0$. We change its input separately on each shell, then add the resulting vectors \emph{before} squaring. The time lag can be as large as $d$. The result applies even when the current occupies many spatially separated regions.
+
+Take any one interval at each time, with the same array as in \eqref{fullscore}. Fix $\epsilon>0$ and $b_0\ge0$. For each $d,r,k,b,\eta$ and grid translation choose at most $\lceil L_d^{b_0}\rceil$ different integer lags $0\le\ell\le\min(d,k)$ common to all rows, where $U_\eta Y_k$, $\eta=0,1$, denotes the input under test. Write $L_d=1+\log(2+d)$ as above, and use
+\begin{align}
+   w=4r+\lceil (\ell+1)L_d^\epsilon\rceil,\qquad
+   N_d=\lceil L_d^{6+2b_0}\rceil,\qquad H_*=N_d w .
+   \label{pastsize}
+\end{align}
+Use these sizes separately at each selected lag. Use bins $[mw,(m+1)w)$ in the physical cut coordinate. For $h'$ in that bin put
+\[
+     a=mw-w,\qquad f=mw+H_* .
+\]
+Apply the exterior conventions of Section 1. Take $s=\min(d,k)$ and start at $Y_{k-s}$. Continue to $k$ with the actual retained operations for $d>T^{1/3}$ and by free evolution for $d\le T^{1/3}$. At each selected time $k-\ell$, after any original operations at that time, insert $P_f Q_a$ for the bin containing the final row edge $h'$. All decisions are frozen. Follow by $U_\eta$ and denote the map on the starting vector by $V_{\rm loc}$. In each shell make the replacement
+\begin{equation}\label{past}
+     C_{l,h'} U_\eta Y_k \quad\longmapsto\quad
+                       C_{l,h'} V_{\rm loc} Y_{k-s}.
+\end{equation}
+Allow the lags to vary measurably with the indicated parameters. Write $\mathcal A$ for the full array of amplitudes, in the direct sum and integral with squared norm \eqref{fullscore}, and $\mathcal A_{\rm loc}$ for the modified one. Both use the factor $d$ on amplitudes.
+
+\begin{theorem}\label{history}
+For every allowed schedule and all choices above,
+\begin{equation}\label{pastbound}
+     \|\mathcal A-\mathcal A_{\rm loc}\|_{\rm array}\le C_{\epsilon,b_0} .
+\end{equation}
+Any common restriction of the output rows is allowed. In particular one can perform \eqref{past} on each of the remaining arrays of Theorem~\ref{hybrid}. Both \eqref{hybridbound} and \eqref{obstruction} hold with $\mathcal M_{\rm rem}$ replaced by the sum of their modified squared norms. For $\sigma_0$ the remaining widths satisfy $d\le\Lambda$. Their continuations use free evolution between inserted tests.
+\end{theorem}
+
+For $r=d$ and $\ell=d$ this localizes the earlier input on its left side to within $O_\epsilon(dL_d^\epsilon)$ of the present row. The right allowance is larger. Only the left estimate uses conditional entropy. Even with all rows present the error is bounded in absolute array norm. In particular the result controls interference by the triangle inequality in that norm, without treating the two input parts as independent alternatives.
+
+\begin{proof}
+We use constants independent of the cut interval. First, in the smaller widths, omitting tests on the lag incurs a time-averaged squared error bounded by
+\begin{equation}\label{omit}
+ \frac1T\sum_{k<T}\sup_{0\le\ell\le\min(k,d)}
+      \HS{Y_k-U_\ell Y_{k-\ell}}^2
+    \le C d^2 K s_b^2/T .
+\end{equation}
+Indeed sum the actual rejected vectors transported freely. There are at most $dK$ terms and each lost mass is counted at most $d$ times over $k$. The bound is at most $C T^{-1/12}s_b^2$. For larger widths the input is exact. This step precedes all new insertions.
+
+Insert the new pairs in order from latest to earliest. At the insertion at $k-\ell$, the input $Z$ at that time is still common to all the rows. It is $Y_{k-\ell}$ for the larger widths and $U_{s-\ell}Y_{k-s}$ for the smaller widths. In both cases $\HS Z\le s_b$. Let $V$ continue from that time to the end including the already inserted tests and $U_\eta$. This map can depend on the final row. Its duration is $\ell+\eta$. Its test count is at most $C_{b_0}d^{7/4}$ since $dK\le d^{7/4}$ on the larger widths. We estimate a single insertion, namely the change from $C_{l,h'} VZ$ to $C_{l,h'}VP_f Q_a Z$.
+
+\paragraph{Two bounds on the lag.}
+For physical cuts $i<j$, $g=j-i\ge1$, we have
+\begin{equation}\label{twodir}
+   \|Q_j V P_i\|+\|P_i V Q_j\|
+                  \le C \left(d\sqrt{1+\log(2+g)}/g+d^{7/16}g^{-2/3}\right).
+\end{equation}
+To see this put $A'=A_{(i,j]}$. Then $\|A'P_i\|+\|Q_j(g-A')\|\le C$ by summing the static estimate $\|Q_yP_x\|\le C(1+y-x)^{-4/3}$ for $y\ge x$. Start on the range of $P_i$ with norm at most one. Let $F$ be the largest norm of $A'$ applied to an intermediate vector, including both endpoints. At each unitary step its norm increases by at most $C\sqrt{1+\log(2+g)}$ by \cite{v41}, so its square increases by at most $C F\sqrt{1+\log(2+g)}$. At a projection $R$ with input $Y$ and loss $e$, the increase in the square is at most
+\[
+    2|\langle e,(1-R)(A')^2 RY\rangle|
+                    \le C(F+g^{2/3})\HS e .
+\]
+Indeed $[(A')^2,R]=2[A',R]A'+[A',[A',R]]$. The first commutator is bounded by \eqref{ramp}. For the second, with $x$ the label of $R$, Jacobi and the static bound give
+\[
+ \|[Q_z,[Q_y,R]]\|
+     \le C(1+\max(|x-y|,|x-z|))^{-4/3}.
+\]
+Use the inner pair directly if $|x-y|\ge |x-z|/2$. Otherwise $z$ is far from both other labels and one expands by Jacobi. Summation on an interval of length $g$ costs $C g^{2/3}$, by ordering the distances to $x$. The loss norms sum to at most $C_{b_0}d^{7/8}$. Thus
+\[
+ F^2\le C\left(1+F d\sqrt{1+\log(2+g)}+d^{7/8}g^{2/3}\right).
+\]
+This proves the first part of \eqref{twodir}. Apply it to $V^*$ for the second part. This proof uses only the number of observations, so reversing their order causes no problem.
+
+For the other bound suppose $Z'$ lies in $P_a$ with $a$ physical. At mark $a+\lfloor w/2\rfloor$ we have for any fixed $p>0$ and large enough $d$
+\begin{equation}\label{lagheat}
+ \calD_{a+\lfloor w/2\rfloor}(VZ')
+      \le C_{p,\epsilon} d L_d^{-p}\HS{Z'}^2
+\end{equation}
+in either orientation. Indeed, at $a$ the starting cost is $O(\HS{Z'}^2)$ by the last row estimate in \cite[Sec.~2]{v14} on the range of $P_a$ and the modular inequality used for \eqref{initheat}. Apply \eqref{many} with $s_0=L_d^{p+1}$, speed exponent $\epsilon/(2p+2)$ and piece length at most $d^{1/16}$, shortened to the total duration if needed. The length is at most $d+1$ and $w/2\ge(\ell+1)L_d^\epsilon/2$, so the speed condition holds. The observation term costs $O(d^{15/16})$. At zero duration use \eqref{chain}. Bounded widths can use a constant depending on the fixed parameters. This estimate applies to arbitrary earlier vectors once the prefix factor has been applied.
+
+\paragraph{Bin sums.}
+Use the array estimates of \cite[Sec.~6]{v41}. If $u_m,v_m$ are translates by $mw$ of one pair of cut labels at spacing $H$ with $H/w$ a positive integer, then
+\begin{align}
+ \sum_m\HS{P_{v_m}Q_{u_m} Z}^2
+   +\sum_m\HS{Q_{u_m}P_{v_m} Z}^2
+ &\le C (H/w)\HS Z^2,\notag\\
+ \sum_m\HS{Q_{v_m}P_{u_m}Z}^2
+   +\sum_m\HS{P_{u_m}Q_{v_m}Z}^2
+ &\le C(H/w)H^{-8/3}\HS Z^2 .
+ \label{bins}
+\end{align}
+Split into $H/w$ residue classes. The second line uses the error arrays there, weakening the decay from $H^{-3/2}$ in norm. If a label is exterior the error product is zero and there are at most two nonzero boundary pairs per residue class that need separate treatment in the first line. This includes the case $H>n$.
+
+Fix the translation, $k,b,d,r,\eta$. For the original input $VZ$ write
+\begin{equation}\label{binsplit}
+       1-P_fQ_a=P_a+Q_f-Q_fP_a,\qquad
+       P_a=P_aQ_{a-H_*}+P_aP_{a-H_*}.
+\end{equation}
+We estimate the terms in order of their effect on the squared array. As in Lemma~\ref{onerow}, when summing shells charge each square with the extra weight $2r/d$. For a single shell and row this gives the following two choices for input $Y$ before $C_{l,h'}$, including integration over the rotations:
+\begin{align}
+       &C(d/r)\HS{C_{l,h'}Y}^2 ,
+                         \label{crude}\\
+       &C(d/r^2)\left(\HS Y^2+
+           \calD_{a+\lfloor w/2\rfloor}(Y)+
+           \calD_{a+\lfloor w/2\rfloor}(Y^*)\right).
+                         \label{hotrow}
+\end{align}
+For \eqref{crude} use the absolute coefficient sum $O(r^{-3/2})$ and at most $2r$ receivers. For \eqref{hotrow} all sender sites are past $a+\lfloor w/2\rfloor$ because $w\ge4r$. Use the isolated suffix directly in the proof of Lemma~\ref{onerow}, with \eqref{rootprice} at just that mark. We need this second estimate only when $a$ is physical. A bin with a sender has $a$ to the left of it. If $a$ is exterior on the left then $P_a=0$.
+
+First, \eqref{crude} and the row array bound show that the omission error in \eqref{omit} costs $O(T^{-1/12})$ per smaller width after summation in $r$ and averaging. This uses a common lag across bins at each shell. For $Q_fP_a$ in \eqref{binsplit} apply \eqref{crude}, the second bound of \eqref{bins} and contractivity. The number of rows per bin is at most $Cw/d$ for each translation. The cost is at most $C(d/r)(H_*/d)H_*^{-8/3}s_b^2$.
+
+For the term $P_a Q_{a-H_*}$ combine \eqref{lagheat}, \eqref{hotrow} and the first bound of \eqref{bins}. Its cost at this shell is at most
+\begin{equation}\label{nearbin}
+ C_{p,\epsilon,b_0}\frac{d}{r^2}\frac{w}{d} N_d\,d L_d^{-p}s_b^2
+   \le C_{p,\epsilon,b_0}\frac d r L_d^{6+2b_0+\epsilon-p}s_b^2.
+\end{equation}
+One row may have a formal lower edge. For that row treat the entire $P_a$ by \eqref{lagheat} and \eqref{hotrow} with $\HS{P_a Z}\le s_b$ instead of splitting it. The same bound applies. Throughout, implicit constants may depend on $b_0,\epsilon$.
+
+\paragraph{The two distant parts.}
+Use dyadic $H=2^j H_*$, $j\ge0$. For the left term $P_a P_{a-H_*}$ telescope the inner projection in differences $P_c-P_{c-H}$, $c=a-H$. For the right term $Q_f$ use differences $P_{c+H}-P_c$, $c=mw+H$. These expansions are exact by the exterior conventions. Use the following respective decompositions:
+\[
+        P_c Q_{c-H}-Q_cP_{c-H},\qquad
+        Q_c P_{c+H}-P_cQ_{c+H}.
+\]
+The second terms cost at most $C(d/r)(H/d)H^{-8/3}s_b^2$ each, as for $Q_fP_a$. In the first term on the left also remove the outer $P_a$ on $P_cQ_{c-H}Z$. This costs the same bound by $\|Q_aP_c\|\le C H^{-4/3}$ on the range of $P_c$, and the first line of \eqref{bins}. These corrections account for lack of exact nesting.
+
+For the first terms, on the left insert $Q_l V P_c$ after this removal. The lower boundary is physical and $l-c\ge H$ since $h'-l\le d$. On the right write $P_{h'}Q_l=P_{h'}-P_{h'}P_l$, and use $P_{h'}V Q_c$ and $P_l V Q_c$ with gaps at least $H/2$. A formal lower boundary has $P_l=0$. If $c$ is beyond the relevant end the term vanishes. Bound by \eqref{twodir} and sum squared input masses by the first line of \eqref{bins}. Using \eqref{crude}, the total squared cost for this $H$ is at most
+\begin{align}
+  C\frac d r\frac{H}{d}\left(
+     \frac{d^2(1+\log(2+H))}{H^2}
+              +d^{7/8}H^{-4/3}\right)s_b^2 .
+ \label{farbin}
+\end{align}
+Sum the \emph{square roots} in $H$. Geometric decay gives a squared cost bounded by a constant times \eqref{farbin} at $H=H_*$. The same procedure applies to the smaller static corrections. Since $H_*\ge d L_d^{6+2b_0}$, and $(1+\log(2+H))/H$ decreases for positive $H$, the resulting bound is
+\[
+              C_{\epsilon,b_0}(d/r)(L_d^{-5-2b_0}+d^{-11/24})s_b^2 .
+\]
+Take $p>9+4b_0+\epsilon$ in \eqref{nearbin}. At a given shell sum the norms over the insertions before squaring. This multiplies the bounds for one insertion by at most $C L_d^{2b_0}$. The sum over $r$ is geometric, and the remaining powers of $L_d$ are summable over dyadic $d$. The omission term sums to $O(T^{-1/12}(1+\log T))$. This proves \eqref{pastbound}. For the assertion on \eqref{hybridbound}, the total array error over the interval numbers is at most $C_{\epsilon,b_0}\sqrt{m+1}$. Its contribution is absorbed in the term $C(m+1)$. This also proves the assertion on \eqref{obstruction}.
+\end{proof}
+
+\paragraph{What remains after this restriction.}
+For instance, taking $b_0=2$ permits every dyadic lag up to $\min(k,d)$ simultaneously. One can also minimize the modified squared sum over the finite allowed choices, common to all rows for each shell. Large contributions must survive even that freedom. The estimate does not permit different past times for all individual rows or a separate test at every integer time in a long lag. An earlier input which is already near the sender can have a large conditional charge on the sender sites. Estimate \eqref{lagheat} starts to their left and does not control this contribution.
+
+\sect{12. Verification and the outstanding bound}
+
+The finite supplement checks ten sets of identities and inequalities. The spin tests use two to four sites and construct the Gibbs cut projections by integrating the transport equation and orthogonalizing its image. The tests cover the signed ledger, the reflected velocity law, the binary entropy gradient, the remaining-time sum, a direct partial-trace computation of \eqref{chain}, the receiver shells, masks varying in time and the insertion of past projections in reverse order. The last test intentionally uses nearby labels to expose failures of nesting on short chains. The shell test also evaluates coefficients at receiver coordinates beyond the chain. Separate scalar tests cover rounding and the two-level entropy example.
+
+Across 772 parameter choices, some representative maximum absolute residuals in the archived tables are
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+Identity & Cases & Residual\\
+\hline
+Signed position ledger & 36 & $4.45\,10^{-16}$\\
+Reflected second moment & 36 & $9.33\,10^{-15}$\\
+Entropy with the exact boundary term & 160 & $1.92\,10^{-15}$\\
+Sum of past insertion differences & 96 & $4.92\,10^{-16}$\\
+\hline
+\end{tabular}
+\end{center}
+These are rounded up. In the last set the norm of the change under reversal of the inserted projection pairs reaches $0.00585$. The difference between the squared norm of the sum of the insertion terms and the sum of their squared norms ranges from about $-0.246$ to $0.731$. Thus even the sign of the omitted interference would be unreliable in these examples.
+
+The Lean supplement proves 44 auxiliary statements, including algebraic decompositions in \eqref{binsplit}, the commutator expansion for \eqref{twodir} and a finite telescoping bound. It does not formalize the operator analysis. The asymptotic estimates in this paper depend on the earlier analytical notes, in particular \cite{v36,v41,v47,v49,v50}. Neither the computations nor the auxiliary statements certify those estimates.
+
+For the chain \eqref{ising}, one sufficient target is
+\begin{equation}\label{open}
+            J_*(t_*,0)\le C
+\end{equation}
+with constants independent of $n$ along the proposed failures. Theorem~\ref{optimal} identifies this target with control of the positive first velocity moment. Theorem~\ref{history} reduces one sufficient magnetic test to histories filtered near each sender at earlier times. A single uniform bound on their remaining square sum for bounded $m$ and $\mathcal V(S)=O(T)$ would imply \eqref{open}. The same implication holds with an estimate on the signed current itself, which can exploit interference discarded by the square sum. A separate sufficient target is the integrated price in \eqref{rebuild}. None of these last bounds has been established here. A proof for the saturated Ising model alone would still leave the unrestricted interaction class of PC-2714 to be addressed.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{v14} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f44318fcdaa45f61e4f6af8963bb99f19b98dca5/research/v14/output/pdf/suffix-moments-v14.pdf}{\emph{Thermal moments on subintervals and propagation in a spin chain}}, research note 14.
+\bibitem{v24} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f44318fcdaa45f61e4f6af8963bb99f19b98dca5/research/v24/output/pdf/moving-cuts-v24.pdf}{\emph{Conditional entropy along a moving cut}}, research note 24.
+\bibitem{v28} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f44318fcdaa45f61e4f6af8963bb99f19b98dca5/research/v28/output/pdf/entropy-current-v28.pdf}{\emph{Entropy currents and thermal propagation at the inverse five-halves power}}, research note 28.
+\bibitem{v36} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f44318fcdaa45f61e4f6af8963bb99f19b98dca5/research/v36/output/pdf/small-powers-v36.pdf}{\emph{Thermal propagation with arbitrarily small double-logarithmic powers}}, research note 36.
+\bibitem{v41} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f44318fcdaa45f61e4f6af8963bb99f19b98dca5/research/v41/output/pdf/receiver-v41.pdf}{\emph{A square sum for thermal cut currents}}, research note 41.
+\bibitem{v47} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f44318fcdaa45f61e4f6af8963bb99f19b98dca5/research/v47/output/pdf/propagation-v47.pdf}{\emph{Propagation beyond the short-time window}}, research note 47.
+\bibitem{v48} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f44318fcdaa45f61e4f6af8963bb99f19b98dca5/research/v48/output/pdf/corrector-v48.pdf}{\emph{A self-adjoint correction for thermal currents}}, research note 48.
+\bibitem{v49} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f44318fcdaa45f61e4f6af8963bb99f19b98dca5/research/v49/output/pdf/packets-v49.pdf}{\emph{Two disjoint frequency windows for thermal propagation}}, research note 49.
+\bibitem{v50} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f44318fcdaa45f61e4f6af8963bb99f19b98dca5/research/v50/output/pdf/velocity-v50.pdf}{\emph{Velocity selection and coherent transmission on a thermal orbit}}, research note 50.
+\end{thebibliography}
+\end{document}

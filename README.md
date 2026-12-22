@@ -4,6 +4,12 @@ Zongzheng Zhang · Tsinghua University · 22 December 2026
 
 **Partial analytical result.** For arbitrary interactions the unrestricted linear window at 2 < α ≤ 5/2 remains open here. There is no completed proof of the registered Lean theorem. The [local checker](check_output.txt) reports valid=false because Solution.lean is absent. It did not inspect the mathematics in the PDFs. Independent mathematical review is requested.
 
+## The least signed current through moving Gibbs cuts · 22 December
+
+[Research note 51](research/v51/output/pdf/velocity-v51.pdf) · [中文证明导读](research/v51/ProofGuide.md) · [Reproduction guide](research/v51/README.md) · [Finite checks](research/v51/records)
+
+For the saturated positive Ising chain at exponent $5/2$, Theorem 1 evaluates the infimum over the observation schedules in note 50. Keeping only the required upper observations attains the minimum at zero lower speed up to a vanishing absolute error. The minimum equals the positive first velocity moment to this accuracy. Lemma 3 controls the conditional entropy cost of a Gibbs observation. Theorem 10 tests multiple earlier times for every sender at once with a bounded error in the norm of the magnetic amplitudes. Contributions already near the sender remain uncontrolled. The uniform bound in (61) and the unrestricted linear window remain open. The [Lean supplement](research/v51/formal/Pair51.lean) verifies 44 auxiliary statements. The analytical estimates need independent review.
+
 ## Velocity selection and coherent transmission on a thermal orbit · 22 December
 
 [Research note 50](research/v50/output/pdf/velocity-v50.pdf) · [中文证明导读](research/v50/ProofGuide.md) · [Reproduction guide](research/v50/README.md) · [Finite checks](research/v50/records)
@@ -338,7 +344,7 @@ The comparison uses the bound stated in that issue. Neither priority nor accepta
 
 ## Checks and development
 
-Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the diagnostics from all 47 research snapshots from v4 through v50 and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Notes 7 through 44 use the shared formal directory. Notes 45 and 46 each have a standalone supplement with 18 auxiliary statements. Notes 47, 48, 49 and 50 have 34, 32, 36 and 40 respectively. The earlier snapshots preserve their original supplements. These modules prove individual lemmas under explicit hypotheses.
+Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the diagnostics from all 48 research snapshots from v4 through v51 and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Notes 7 through 44 use the shared formal directory. Notes 45 and 46 each have a standalone supplement with 18 auxiliary statements. Notes 47, 48, 49, 50 and 51 have 34, 32, 36, 40 and 44 respectively. The earlier snapshots preserve their original supplements. These modules prove individual lemmas under explicit hypotheses.
 
 [Work log](log.md) · [Selected redacted development record](trace/README.md) · [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2714)
 
