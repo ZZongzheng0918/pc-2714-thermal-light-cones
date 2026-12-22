@@ -181,3 +181,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 22 December 2026 · Propagation beyond the short-time window
 
 [Note 47](research/v47/output/pdf/propagation-v47.pdf) uses an absolute sum on the first sender group of the earlier recursion to estimate unrestricted prefix passage in (24). The two-time product identity (29) gives separate oriented comparisons in (8). Equations (43)–(47) revisit the common trajectory and joint reconstruction cost. Section 11 tests repeated emission under unit-time passage in an abstract model. Equation (53) allows a shorter step with the remaining scales charged to the equilibrium and trajectory spectra. [Seven tables](research/v47/records) contain 731 checks. The physical endpoint remains open.
+
+## 22 December 2026 · A self-adjoint correction for thermal currents
+
+[Note 48](research/v48/output/pdf/corrector-v48.pdf) replaces two endpoint reconstructions by a single synthesis in a signed mean. Section 10 uses ordered columns of a perturbed Gram matrix. Equations (51) and (57)–(59) give distinct necessary conditions for failure of fixed speed. Section 14 uses conjugation to pair the signs. The same shell of frequency differences must make a positive contribution to the original displacement in (65). The remaining estimate is (64). [Twelve tables](research/v48/records) contain 751 finite checks. The endpoint and registered task remain open.
