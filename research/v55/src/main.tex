@@ -1,0 +1,660 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Ordered currents on a thermal spin chain},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{16pt}\phantomsection\addcontentsline{toc}{section}{#1}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 22 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Ordered cut currents}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000\raggedbottom\linespread{1.12}
+
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\J}{\mathsf J}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+
+\newcommand{\Vel}{\mathsf V}
+\newcommand{\W}{\mathsf W}
+\newcommand{\aaa}{\mathsf a}
+\newcommand{\cs}{\mathsf c}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\adH}{\mathcal H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\TI}{\mathfrak S}
+\newcommand{\Lat}{\mathbb Z}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\score}{\mathfrak C}
+\newcommand{\state}{\varrho}
+\newcommand{\osc}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\kk}{\mathsf K}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\const}{\mathsf C}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\MM}{\mathsf M}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\VV}{\mathsf V}
+\newcommand{\WW}{\mathsf W}
+\newcommand{\zz}{\mathsf z}
+\newcommand{\bb}{\mathcal B}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\bj}{\mathcal B}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\La}{\Lambda}
+\newcommand{\vel}{\mathcal V}
+\newcommand{\Var}{\mathcal W}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Ims}{\operatorname{Im}}
+\newcommand{\lp}{\log_+}
+\newcommand{\adA}{\operatorname{ad}_A}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\sg}{\sigma}
+\newcommand{\Cal}{\mathcal L}
+\newcommand{\dF}{\mathfrak d}
+\newcommand{\sh}{\mathcal Q}
+\newcommand{\corr}{\mathcal J}
+\newcommand{\hot}{\mathcal F}
+\newcommand{\cut}{\mathsf P}
+\newcommand{\sy}{\mathcal R}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\suppm}{\mathsf S}
+
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Ent}{\operatorname{D}}
+\newcommand{\calD}{\mathfrak D}
+\newcommand{\calF}{\mathfrak F}
+\begin{document}
+
+\begin{center}
+{\sffamily\bfseries\color{ink}\Large Ordered currents on a thermal spin chain}\\[6pt]
+{\sffamily\color{teal}Two separated intervals and three frequency exclusions}\\[8pt]
+Zongzheng Zhang\quad Tsinghua University\\[3pt]
+{\small PC-2714\enspace$\cdot$\enspace Research note 55\enspace$\cdot$\enspace Partial analytical result}
+\end{center}
+
+\paragraph{Abstract.}
+We study the endpoint $5/2$ for a fully coupled Ising chain in a constant transverse field. If a distant commutator stays large at times $T=o(n)$, then two spatially separated lists of Gibbs cuts must have a signed current correlation of order at least $(n/T)^2$. The two input frequencies and their common output must be pairwise separated by at least $c/T$. Both transfers are at most $C(1+\log\log(\e^e+n))^\varepsilon/n$ for any fixed $\varepsilon>0$. The excluded fraction of the inverse observation time is independent of the number of widths. The argument exchanges the observation times before taking a real part. We also show that bounded errors on the orbit are harmless, that short lags contribute negligibly after a width truncation, and that the same witness has a block representation on branches of fixed positive mass. For $q=\lfloor n^{1/10}\rfloor$ interlaced groups we obtain a matrix with at least $q/2$ singular values above $c(n/T)^2/q$. This holds with the two transfers of the same sign and relative mismatch tending to zero. These necessary conditions leave the long-lag signed sum open.
+
+\sect{1. The orbit and the two intervals}
+On a finite open chain let
+\begin{equation}\label{model}
+ H=h\sum_i X_i+J_0\sum_{i<j}(j-i)^{-5/2} Z_i Z_j,\quad
+ \Gamma=\e^{-\beta H}/\tr\e^{-\beta H},\quad
+ U_t=\e^{\ii t\mathcal L},\quad \mathcal L=[H,\cdot]
+\end{equation}
+with Pauli matrices and fixed $h,J_0,\beta>0$. Use Hilbert--Schmidt space with inner product linear in its second argument. Failure here means a sequence of one-site contractions at distance comparable to $n\to\infty$ with
+\[
+ \|\Gamma^{1/4}[U_{\pm T}B_x,B_y]\Gamma^{1/4}\|_2\ge c_*>0,\qquad
+ v=n/T\longrightarrow\infty .
+\]
+Use the orientation, component $X=B'_x\sqrt\Gamma$ and list $R$ of $n$ consecutive middle cuts from \cite[Lemma 4]{v49}. Thus $\|X\|_2\le1$. Insert a second list $L$ of $n$ cuts to its left, with gaps of order $n$ from the source and from $R$. This fits since the original list begins at a quarter of the distance and has length about one twelfth. Rounding by a bounded number of sites is harmless.
+
+Use the Gibbs projections $P_i$ onto the subspaces
+$S_i(Y\otimes\sqrt{\Gamma_{>i}})S_i^*$ with arbitrary prefix matrices $Y$, isolated suffix Gibbs state and straight transport $S_i$ of \cite[Sec.~2]{v41}. Set $Q_i=1-P_i$. For $I=L,R$ define
+\begin{align}
+ A_I&=\sum_{i\in I}Q_i,\quad B_I=A_I/n,\quad
+ B_I(u)=U_{-Tu}B_IU_{Tu},\quad Z_I(u)=B_I(u)X,\notag\\
+ f(u)&=\langle X,Z_R(u)\rangle,\qquad
+ 0\le f\le1,\qquad \int_{-1}^1 f(u)\dd u\ge c_0>0 .
+ \label{f}
+\end{align}
+Time $u$ is dimensionless. The last bound is the time-splitting conclusion of \cite{v49}. Put
+\begin{equation}\label{scale}
+ \Lambda=1+\log(\e+n),\quad M=1+\log(2+\Lambda),\quad
+ H_0=n/M^\varepsilon,\quad a=H_0/T,\
+ 0<\kappa<\min(\varepsilon,1/2).
+\end{equation}
+Fix $\varepsilon>0$ and then $\kappa$. By \cite[Sec.~5]{v49}, $v\le C_\kappa M^\kappa$, so $a\to0$. Constants can depend on the tolerance, model, exponents and fixed smooth profiles. We rely on the earlier analytical estimates, which require independent review.
+
+\begin{lemma}\label{ordered}
+There is $c>0$ such that, writing $t_c=cn/M^\kappa$, one has
+\begin{align}
+ \|Z_I(u)\|_2&\le C n^{-1/4} &&(|Tu|\le t_c),\notag\\
+ \left|\langle Z_L(u), Z_R(w)\rangle-f(w)\right|
+    &\le C n^{-1/4} &&(T|u-w|\le t_c).
+ \label{order}
+\end{align}
+\end{lemma}
+\begin{proof}
+We use the propagation argument up to the last cut in the proof of \cite[Lemma 1 and Eq.~(36)]{v54}. To recall the hypotheses, the input has Hilbert norm at most one and bounded weighted Schatten norm $\mathcal N$ of \cite[Sec.~1]{v47}. At every interior cut of the gap its rejected norm must be $O(n^{-3/2})$, keeping a fixed fraction of the gap on either side. With $J=\lceil\Lambda\rceil$ subdivisions the bound after $k$ blocks of length $J$, including an initial remainder of length less than $J$, is
+\[
+ C_\kappa\Lambda^6 n^{-1/2}\e^{kD_0}
+             +(\e kD_0/J)^J,\qquad D_0=C_\kappa J^2 M^\kappa/n.
+\]
+It is $O(n^{-1/4})$ for $kD_0\le J/32$. The same proof works at every target in a list by keeping the subdivision gaps uniformly comparable to $n/J$. The entry estimate holds for $X$ by \cite[Lemma 4]{v49}. For $P_iU_{Tu}X$ with $i\in L$ it follows from $\|Q_jP_i\|\le C(j-i)^{-3/2}$ at interior cuts $j$. The weighted norm stays bounded under a time shift and a single cut. Thus
+\[
+ \|Q_jU_{T(w-u)}P_iU_{Tu}X\|_2\le C n^{-1/4},\qquad i\in L,\ j\in R.
+\]
+Pair with $U_{Tw}X$ and average over both lists. This uses no exact nesting of the projections.
+\end{proof}
+
+\sect{2. One weight for all durations}
+For a real even nonnegative Schwartz density $\rho$ of mass one with compactly supported Fourier transform and strictly positive on $[-3,3]$, write $\rho_a(t)=a^{-1}\rho(t/a)$. One may square and normalize the inverse transform of a real even smooth bump of sufficiently small support. Use
+$\widehat g(x)=\int g(t)\e^{\ii tx}\dd t$ and an even smooth cutoff $0\le\chi\le1$ equal to one on $[-1,1]$ and zero outside $[-2,2]$. Define
+\begin{align}
+ W_0(u)&=\int_{-\infty}^u(\rho_a-\rho)(s)\dd s,\qquad
+ w(x)=\widehat W_0(x)(1-\chi(x/\eta)),\qquad \widehat W=w .
+ \label{weight}
+\end{align}
+Here $\eta>0$ is a sufficiently small fixed number. $W$ is real and odd. The following bounds are uniform as $a\downarrow0$:
+\begin{equation}\label{cost}
+ \|W\|_\infty+\|W\|_1+\|W'\|_1+
+ \int |u|(|W(u)|+|W'(u)|)\dd u\le C_\eta,\qquad
+ \|W'-W_0'\|_1\le C\eta .
+\end{equation}
+Indeed $W_0$ has bounded moments of every fixed order by the tail integrals of the densities. The removed derivative is its convolution with the derivative of the inverse transform of $\chi(\cdot/\eta)$, of $L^1$ norm $O(\eta)$. The other bounds follow by convolution, with $\eta$ fixed.
+
+Write $\bar Z_I=\rho_a*Z_I$, $\bar f=\rho_a*f$. For any $0<b\le a$, put $u_\pm=u\pm b/2$, and
+\begin{align}
+ D_b g(u)&=(g(u_+)-g(u_-))/b,\qquad
+ \mathcal V_b=\int W(u) D_b\bar f(u)\dd u,\label{V}\\
+ Y_I(u)&=\bar Z_I(u)-\bar Z_I(0),\notag\\
+ \mathcal C_b&=b^{-1}\int W(u)\Real\big[
+ \langle Y_L(u_-),Y_R(u_+)\rangle-
+ \langle Y_L(u_+),Y_R(u_-)\rangle\big]\dd u .
+ \label{circulation}
+\end{align}
+
+\begin{theorem}\label{signed}
+Uniformly for $0<b\le a$,
+\begin{equation}\label{same}
+      \mathcal C_b=\mathcal V_b+o(1),\qquad \mathcal V_b\ge c_1>0 .
+\end{equation}
+The same $W$ works for every duration.
+\end{theorem}
+\begin{proof}
+By change of variables $\mathcal V_b=-\int W'(u)(\rho_a*\pi_b*f)(u)\dd u$ with $\pi_b$ uniform on $[-b/2,b/2]$. The $\rho$ term gives at least a fixed positive constant by \eqref{f}, restricting the other shifts to absolute value at most one. The $\rho_a$ term tends to zero by \eqref{order}, since $t_c/H_0=c M^{\varepsilon-\kappa}$. The replacement of $W_0'$ costs at most $C\eta$. Choose $\eta$ once.
+
+For the first equality set
+$E(u,z)=\langle Z_L(u),Z_R(z)\rangle-f(z)$.
+After convolution in each variable at scale $a$, on $|u-z|\le a$ the error and $a$ times each first derivative are at most
+\begin{equation}\label{tails}
+ e_n=C_N(n^{-1/4}+M^{-N})
+\end{equation}
+for every fixed $N$. Indeed differentiate the smoothing kernels and use \eqref{order} within the allowed lag, with Schwartz tails beyond it. Likewise $\|\bar Z_I(0)\|_2\le e_n$ and $\|\bar Z_I'\|_2\le C/a$ pointwise. In the antisymmetric difference, the mean value theorem bounds the divided error by $Ce_n/a$, including the two subtractions at zero. This tends to zero since $1/a=M^\varepsilon/v$. Estimating the two errors separately after division by $b$ would fail for small blocks.
+\end{proof}
+
+\sect{3. A fixed mass threshold on the same orbit}
+Let $D=bT$ be an integer in $[\lceil\Lambda\rceil,H_0]$. Set
+\[
+ W_a=W*\rho_a,\quad
+ J_D=U_{-D}A_R U_D-A_R,\quad
+ X_u^-=U_{Tu-D/2}X,\quad p_\theta(s)=(s-\theta)_+ .
+\]
+Define $\ell(u)$ as the divided difference of $p_\theta$ between $f(u_-)$ and $f(u_+)$, taking zero when equal. Then $0\le\ell\le1$.
+
+\begin{theorem}\label{mass}
+There are fixed $\theta,c_2>0$ such that for every such $D$ and every measurable choice $i=i(u)\in L$,
+\begin{align}
+ \int W_a(u)\ell(u)\,
+     \frac{\langle Q_i X_u^-,J_D Q_i X_u^-\rangle}{D}\dd u
+ &=v\big(\mathcal V_b+O_\eta(\theta)\big)+o(1)\ \ge c_2 v .
+ \label{massbound}
+\end{align}
+Where $\ell>0$, both endpoints have squared mass at least $\theta/4$ in $Q_i$, simultaneously for every $i\in L$.
+\end{theorem}
+\begin{proof}
+Without the projections or $\ell$, the integral is $v\mathcal V_b$ by convolution. Replacing $f$ by $p_\theta(f)$ in its divided difference costs at most $\theta\|W_a'\|_1$ before multiplication by $v$, by moving the difference onto the weight. This gives exactly the factor $\ell$. The increment of $f$ is at most $C(\Lambda^{3/2}+D M^\kappa)/n=o(1)$ by \cite[Sec.~5]{v49}. Thus both values are at least $\theta/2$ where the factor is positive. Since
+$\|B_R P_i\|\le C n^{-3/2}$, each is bounded above by the corresponding squared $Q_i$ mass plus $O(n^{-3/2})$. Finally \cite[Eq.~(36)]{v54} gives
+$D^{-1}\|J_D P_i X_u^-\|_2=o(1)$ uniformly. Self-adjointness and \eqref{cost} pay for both replacements. Fix $\theta$ small in terms of \eqref{same}.
+\end{proof}
+The nonlinear truncation is used only in \eqref{massbound}. Applying the frequency support statements below to a time weight multiplied by $\ell$ would be unjustified.
+
+\sect{4. Removing three strips in frequency}
+For a map $B$ let
+\begin{equation}\label{transfer}
+ \mathcal T(B)=\sum_{\lambda,\mu} E_\lambda B E_\mu X\,
+                 \delta_{T(\mu-\lambda)},\qquad T_I=\mathcal T(B_I),
+\end{equation}
+where $E_\lambda$ are the distinct spectral projections of $\mathcal L$. For vector measures $P,Q$ use the real pairing
+\[
+ [P,Q]_k=\Real\iint k(x,y)\langle dP(x),dQ(y)\rangle .
+\]
+Every contributing pair has a common output $\lambda$. The physical input difference, up to sign, is $(y-x)/T$. Define
+\begin{align}
+ s_b(x)&=2\ii\sin(bx/2)/b,\quad c_b(x)=\cos(bx/2),\quad
+ p(x)=\widehat\rho(ax),\notag\\
+ m_b(x,y)&=s_b(x+y)w(y-x)-s_b(y)w(y)+s_b(x)w(x),\label{kernel}\\
+ h_\delta(x)&=1-\chi(x/\delta),\quad
+ H_\delta(x,y)=h_\delta(x)h_\delta(y)h_\delta(y-x).
+ \label{strip}
+\end{align}
+The oddness of $w$ gives $m_b(0,y)=m_b(x,0)=m_b(x,x)=0$.
+The first conjugated phase in \eqref{circulation} has sign $-x$, giving $x+y$ in the sine. The two subtractions give the final two terms. Thus
+\begin{equation}\label{exact}
+ \mathcal C_b=[T_L,T_R]_{p(x)p(y)m_b(x,y)} .
+\end{equation}
+
+Use the Fourier--Stieltjes norm $\|\cdot\|_{\mathcal A}$, the mass of the absolute value of the inverse Fourier measure in one or two variables. Linear substitutions do not increase it, and products cost at most the product of the norms. In particular
+\begin{equation}\label{dual}
+ |[\mathcal T(F),\mathcal T(G)]_k|
+ \le\|k\|_{\mathcal A}
+       \sup_t\|F U_t X\|_2\,\sup_t\|G U_t X\|_2 .
+\end{equation}
+This follows by expanding $k$ in two phases and using unitarity. No absolute mass bound on the spectral transfers is used.
+
+\begin{theorem}\label{hole}
+For $0<\delta\le\eta/2$, uniformly in $0<b\le a$,
+\begin{align}
+ \|p(x)p(y)(1-H_\delta)m_b\|_{\mathcal A}&\le C_\eta\delta,\label{small}\\
+ [T_L,T_R]_{p(x)p(y)H_\delta m_b}&\ge c_3>0
+.
+ \label{lower}
+\end{align}
+The lower bound holds for sufficiently small fixed $\delta$ and large $n$. In particular, all three pairwise physical frequency differences are between $\delta/T$ and $C/H_0$ on the remaining support.
+\end{theorem}
+\begin{proof}
+Put $F_b=s_b w$. By \eqref{cost},
+\[
+ \|w\|_{\mathcal A}+\|F_b\|_{\mathcal A}+\|F_b'\|_{\mathcal A}
+ \le C_\eta.
+\]
+Indeed the inverse transform of $F_b$ is a signed centered divided difference of $W$ with its first absolute moment bounded by that of $W'$ plus $b\|W'\|_1$. For any such $F_b$,
+\[
+ \|\chi(z/\delta)(F_b(t+z)-F_b(t))\|_{\mathcal A}
+    \le C\delta\|F_b'\|_{\mathcal A}
+\]
+by the fundamental theorem of calculus and scaling $z\chi(z/\delta)$. This works under linear substitutions for $z,t$.
+
+On $|y-x|\le2\delta$ the first term in \eqref{kernel} vanishes by the gap in $w$. The last two form the difference just estimated. Near $x=0$ use instead
+\begin{align}
+ m_b(x,y)&=s_b(2x)c_b(y-x)w(y-x)
+ +(c_b(2x)-1)F_b(y-x)\notag\\
+ &\hspace{9mm}+F_b(y-x)-F_b(y)+F_b(x).
+ \label{ax}
+\end{align}
+Here $F_b(x)$ vanishes on the strip. After multiplication by $\chi(x/\delta)$ the sine factor costs $C\delta$ and the cosine difference costs $Cb\delta$, by integrating their first derivatives. The last difference costs $C_\eta\delta$. The other axis follows by antisymmetry. Expand $1-H_\delta$ in three successive deletions. Each remaining cutoff costs $O(1)$ and $\|p\|_{\mathcal A}=1$. This proves \eqref{small}. Apply \eqref{dual} and Theorem~\ref{signed}. Compact support of $\widehat\rho$ bounds the two transfers and hence their difference.
+\end{proof}
+An estimate on the derivative of the whole first term of \eqref{kernel} would typically lose $1/a$. The low-frequency gap of the time weight and the rearrangement \eqref{ax} avoid that cost on different strips. Equation \eqref{lower} concerns a mixed test. It gives no fixed-hole estimate for the original positive power matrix of \cite[Eq.~(17)]{v54}.
+
+\sect{5. From the two positions to the two currents}
+Write $r(x)=s_{1/T}(x)$ and let
+\begin{align}
+ J_I&=U_{-1/2}A_I U_{1/2}-U_{1/2}A_I U_{-1/2},\notag\\
+ k_b(x,y)&=\frac{p(x)p(y)H_\delta(x,y)m_b(x,y)}
+                  {\overline{r(x)}r(y)} .\label{k}
+\end{align}
+Use zero off support. All other zeros of $r$ lie beyond the support for large $n$. The transfer of $J_I$ is exactly $r(x)dT_I(x)/v$. This gives
+\begin{equation}\label{JJ}
+ [\mathcal T(J_L),\mathcal T(J_R)]_{k_b}
+        =v^2[T_L,T_R]_{p(x)p(y)H_\delta m_b}\ge c_3 v^2 .
+\end{equation}
+
+\begin{lemma}\label{costlemma}
+For fixed $\eta,\delta$,
+\begin{equation}\label{fourier}
+ \|k_b\|_{\mathcal A}+
+ \|r(x)k_b\|_{\mathcal A}+\|r(y)k_b\|_{\mathcal A}
+     \le C_{\eta,\delta}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The factor $p(x)h_\delta(x)/r(x)$ has bounded norm. Indeed for $1/x$ use smooth doubling annuli above $\delta$ with costs $C/(2^j\delta)$, and multiply by the smooth reciprocal of $\sinc(x/(2T))$ cut off within $|x|\le 2T$, equal to the reciprocal on $|x|\le T$. Here $\sinc u=\sin(u)/u$. The support of $p$ is eventually in that inner region. Also $p h_\delta s_b/r$ has bounded norm by the integral of phases for $\sinc(bx/2)$. To divide \eqref{kernel} by $r(x)$ only, use
+\[
+ m_b(x,y)=s_b(2x)c_b(y-x)w(y-x)
+              +c_b(2x)F_b(y-x)-F_b(y)+F_b(x).
+\]
+The bounds used in Theorem~\ref{hole} suffice. Swap variables for the other quotient, and divide once more for the full kernel.
+\end{proof}
+
+\begin{theorem}\label{stable}
+Let $\widetilde J_I=J_I-E_I$ with $e_I=\sup_t\|E_I U_tX\|_2$. The change in the left side of \eqref{JJ} is at most
+\begin{equation}\label{error}
+              C_{\eta,\delta}\big(v(e_L+e_R)+e_L e_R\big).
+\end{equation}
+In particular the lower bound survives with a changed constant when $e_I\le c_4 v$ for a sufficiently small fixed $c_4>0$.
+\end{theorem}
+\begin{proof}
+Expand in the errors leaving one exact $J$ in each linear term. Convert that $J$ back to $B$ before estimating, paying $v$ and one factor of $r$ or $\bar r$ in the kernel. Use \eqref{fourier} and \eqref{dual} in all three terms.
+\end{proof}
+This step is needed even for bounded errors. A bound on the norm of the other current on the orbit by an arbitrary small power of $M$ could still exceed $v^2$.
+
+\sect{6. Widths and long time differences}
+On each list separately use the dyadic maps of \cite[Eq.~(2)]{v53}. For the grid only set $P_0=0$, $P_{n+1}=1$ in local numbering. Group $j=0,\dots,n$ by $\lfloor(j+q)/d\rfloor$ with $q$ uniform modulo $d$. A group $k$ of indices $[l,a')$ gives $D_k=P_{a'}-P_l$. For its target $k+m$ use $[b',e')$. Set
+\begin{align}
+ C_d^\pm &=d\,\avg_q\sum_{m=2,3}c_m
+     \sum_{k:\ e'\le n}D_{k+m}U_{\pm1}D_k,\qquad c_2=2,\quad c_3=1,\notag\\
+ R_d&=U_{-1}C_d^+-C_d^-U_1,\qquad
+ J_{I,d}=U_{1/2}(R_d+R_d^*)U_{-1/2}/2 .
+ \label{widths}
+\end{align}
+Only existing pairs occur. We suppress the list on $R_d,C_d^\pm$. The earlier synthesis estimate gives
+\begin{equation}\label{syn}
+ \left\|J_I-\sum_{d\le n}J_{I,d}\right\|\le C,\qquad
+ \left\|\sum z_d J_{I,d}\right\|\le C\|z\|_{\ell^2}
+\end{equation}
+by applying \cite[Eq.~(3)]{v53} to a common input and using adjunction for the other half.
+
+\begin{lemma}\label{tail}
+One has $\sup_t\|\sum_{d>\Lambda}J_{I,d}U_tX\|_2\le C$.
+\end{lemma}
+\begin{proof}
+For $S=\sum_{d>\Lambda}R_d$ the proof of \cite[Eq.~(26)]{v53} gives $\|SZ\|_2\le C_{C_0}$ whenever $\|Z\|_2\le1$ and $\log\mathcal N(Z)\le C_0\Lambda$. In the one-step estimate there choose the parameter $(C_0+6)\Lambda$ to absorb the extra norm. Each width then costs at most $C_{C_0}\sqrt{\Lambda/d}+C d^{-1/2}$ plus an exponentially small summable error. To pass to the adjoint use the argument of \cite[Sec.~5]{v47}. If $\|S^* U_sX\|_2>1$, normalize it to a unit vector $Z$. The grid formula, bounded costs of individual projections on $\mathcal N$ and invariance under rotations give $\mathcal N(Z)\le C(n+1)^4$ by a triangle inequality. Apply the preceding bound to $SZ$ and pair with $U_s X$. This controls the adjoint and hence the centered sum as claimed.
+\end{proof}
+
+\begin{theorem}\label{joint}
+At either list choose arbitrary complex numbers $z_{I,d}$ on $d\le\Lambda$ with
+$\sum_d|1-z_{I,d}|^2\le c_5 v^2$ for a sufficiently small fixed $c_5>0$. Set
+\[
+ K_I=\sum_{d\le\Lambda} z_{I,d}J_{I,d},\qquad
+ V_{I,d}(t)=U_{-t}J_{I,d}U_t X .
+\]
+Uniformly for $0<b\le a$ and all these choices,
+\begin{equation}\label{main}
+ \sum_{d,D\le\Lambda}\Real\iint_{T|s-t|>t_c'}
+   \overline{z_{L,d}}z_{R,D}
+   \langle V_{L,d}(Ts), V_{R,D}(Tt)\rangle\dd\mu_b(s,t)
+       \ \ge c_6 v^2 .
+\end{equation}
+Here $t_c'=c' n/M^\kappa$ with a sufficiently small constant, and the measure is defined by
+$k_b(x,y)=\iint\e^{-\ii sx+\ii ty}\dd\mu_b(s,t)$. Its total variation is bounded uniformly. With the full time plane the expression equals $[\mathcal T(K_L),\mathcal T(K_R)]_{k_b}$, with the three frequency exclusions of Theorem~\ref{hole}. Removing the short lags changes this by $o(1)$.
+\end{theorem}
+\begin{proof}
+By \eqref{syn} and Lemma~\ref{tail} the perturbation has orbit cost at most $C+C\sqrt{c_5}v$ on each side. Theorem~\ref{stable} proves the full-plane claim. The phase formula follows directly from \eqref{transfer}. The measure has bounded mass by \eqref{fourier}.
+
+Choose two cuts $i<j$ strictly between the lists with all three gaps comparable to $n$. For $d,D\le\Lambda$ we have
+\begin{equation}\label{local}
+       \|Q_i J_{L,d}\|+\|P_j J_{R,D}\|\le C n^{-1/2}.
+\end{equation}
+For the left map all group boundaries other than formal zero are physical and left of $i$. Even after the outer rotations of length $1/2$, a projected vector leaks past $i$ by at most $C/n$ in map norm by \cite[Sec.~2]{v53}. To sum over rows use Cauchy--Schwarz over $O(1+n/d)$ groups and $\sum_k\|D_kY\|_2^2\le C\|Y\|_2^2$ from \cite[Sec.~2]{v52}. This gives $C\sqrt{d/n}$, which by itself would cost a logarithm in \eqref{local}. To improve this, use an intermediate cut. Before the outer rotation the static leakage costs $C n^{-3/2}$ per boundary. Even a triangle sum with weight $d$ costs $C n^{-1/2}$. The accepted part has bounded norm by the single-width bound for $C_d^\pm$ and leaks by $C/n$ in the outer rotation. Use this for $C_d^\pm$ and their adjoints.
+
+For the right map before the outer rotation, $P_{j'}D_k$ is $O(n^{-3/2})$ for a cut $j'$ a fixed fraction into the gap to the right of $j$, except for the first group. This follows by subtracting the two static approximations to $P_{j'}$. Targets never use the first group. For the first source on the output of the adjoint replace $P_{j'}P_{a'}$ by $P_{j'}$ at the same cost. The remaining product $P_{j'}U_{\mp1}D_{k+m}$ has norm at most $C/n$ by adjunction and one-step passage, writing the target as a difference of complements. It occurs only once per offset and shift, with weight at most $\Lambda$. The outer rotation costs $C/n$ on $Q_{j'}$ by adjunction. This proves \eqref{local}.
+
+For the input $U_{Ts}X$, $J_{L,d}U_{Ts}X$ has bounded Hilbert norm and weighted norm at most $C(n+1)^4$. After $P_i$ the same bounds hold. In the propagation argument of Lemma~\ref{ordered} the proof permits this polynomial cost. In detail the short-step insertion parameter can be increased by $C\Lambda$, and after normalization above $n^{-2}$ the log budget is still $O(\Lambda)$. The entry bound follows from static separation. Thus, reducing $c'$ if needed,
+\[
+ \|Q_jU_{T(t-s)}P_i J_{L,d}U_{Ts}X\|_2\le C n^{-1/4}
+                       \qquad(T|s-t|\le t_c').
+\]
+Together with \eqref{local} this bounds each short-lag pairing by $C n^{-1/4}$. There are $O(M)$ widths, and each coefficient vector has norm at most $C(\sqrt M+v)$. By \eqref{fourier} the deleted integral costs $O(M^2 n^{-1/4})=o(1)$.
+\end{proof}
+
+In particular one may erase any $\lfloor c_5 v^2\rfloor$ widths on each side, chosen independently. The absent short lags are a statement about the value of the test. A sharp lag truncation need not preserve compact spectral support.
+
+\sect{7. A bound on the frequency tails and a power test}
+There is a further restriction on the cost of high transfer frequencies. Fix $\delta$ as in Theorem~\ref{hole}. Take a smooth partition $\psi_j$ on $|x|\ge\delta$ with $j\ge0$, $r_j=2^j$, supported where $|x|\asymp_\delta r_j$. Use dilations of a fixed annular bump except at $j=0$. Let $\varphi_j$ be smooth real enlargements equal to one on these supports with the same type of bounds. For $\mu_Z=\mathcal T(Z)$ put
+\begin{align}
+ L_j(Z,t)&=\int \varphi_j(x)\e^{\ii tx}d\mu_Z(x),\notag\\
+ P_j(Z)&=\int \|L_j(Z,t)\|_2^2\big[(1+|t|)^{-4}+r_j(1+r_j|t|)^{-4}\big]\dd t,\notag\\
+ P(Z)&=\sum_{j\ge0} 2^{-j}P_j(Z).
+ \label{power}
+\end{align}
+Here $P_j(Z)$ is a scalar power, distinguished by its argument from the physical cut projection. The time variable uses the clock $T$ and also resolves a short interval about zero at scale $T/r_j$.
+
+\begin{theorem}\label{dyadic}
+For arbitrary maps $Z,Y$ one has
+\begin{equation}\label{dy}
+       |[\mu_Z,\mu_Y]_{k_b}|\le C_{\eta,\delta}\sqrt{P(Z)P(Y)} .
+\end{equation}
+The bound also holds with an absolute sum over the two partition indices inserted into the kernel. If only pairs with $\max(r_j,r_l)\ge R_0\ge1$ are kept, the cost is at most
+\begin{equation}\label{dyhigh}
+ C_{\eta,\delta}\frac{1}{R_0}
+                    \sup_t\|ZU_t X\|_2\,\sup_t\|YU_tX\|_2 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Consider $\psi_j(x)\psi_l(y) k_b(x,y)$. Its inverse Fourier measure has both absolute marginals dominated, in their respective variables, by
+\begin{equation}\label{marginal}
+ C_N\big[(1+|t|)^{-N}+r_i(1+r_i|t|)^{-N}\big]\dd t\ \times\
+ \begin{cases}
+ 1/\max(r_j,r_l), & |j-l|\le C_\delta,\\
+ 1/(r_jr_l), & |j-l|> C_\delta .
+ \end{cases}
+\end{equation}
+Here $i=j$ on the first marginal and $i=l$ on the second. Each single-variable factor
+$\psi_j p h_\delta/r$ has inverse density at most
+$C_N r_j^{-1}r_j(1+r_j|t|)^{-N}$ by rescaling and integration by parts. Only $ar_j\le C_\delta$ matters, so $b r_j$ is bounded too. Multiplication by $s_b$ removes the gain $r_j^{-1}$ and multiplication by $c_b$ preserves it. For separated indices the difference $y-x$ has size comparable to the larger radius. Insert a smooth annular cutoff there and use
+\[
+ w(z)=\frac{\widehat{W'}(z)}{-\ii z}.
+\]
+The cut reciprocal costs $C/\max(r_j,r_l)$ in inverse mass with all fixed absolute moments bounded at the same cost. The inverse density of $\widehat{W'}$ has bounded absolute moments by the construction in Section 2. For comparable indices simply use $w$ itself. Expand $s_b(x+y)$ by addition. This proves the mass factors in \eqref{marginal} for the first term. In the two subtraction terms the factor $F_b$ has uniformly bounded inverse mass with every fixed time moment, leaving both gains $1/r_j,1/r_l$.
+
+For the shapes of the marginals write $g_R(t)=R(1+R|t|)^{-N}$ for $N>2$. Directly splitting at $|s|=|t|/2$ shows $g_R*g_S\le C_N g_{\min(R,S)}$. In the comparable first term $w(y-x)$ gives a common translation with density bounded by $C_N g_1$. In the separated first term $\widehat{W'}$ gives a density bounded by $C_N(g_{1/a}+g_1)$, convolved with the profile of the cut reciprocal at the larger radius. In a subtraction term the density of $F_b$ obeys the same two-scale bound since the translations used in its divided difference are at most $b\le a$. Multiplying by $h_\delta(y-x)$ adds at most convolution with a fixed rapidly decreasing density. As $1/a\ge c_\delta\max(r_j,r_l)$ on active terms, the two single-variable smooth factors now give \eqref{marginal} by convolution. This also explains the second density in \eqref{power}.
+
+Insert the two enlargements in the pairing. Cauchy--Schwarz against the absolute inverse measure bounds it by $\sqrt{P_j(Z)P_l(Y)}$ times the mass factor in \eqref{marginal}. Comparable indices have finite overlap. For separated indices use $\sum_j 2^{-j}\sqrt{P_j(Z)}\le C\sqrt{P(Z)}$ and the corresponding estimate on the second side. This proves \eqref{dy}. Each $P_j$ is bounded by the squared orbit supremum times a constant. For \eqref{dyhigh} the comparable tail sums to $O(1/R_0)$, and the separated product tail has the same bound.
+\end{proof}
+
+\paragraph{Keeping the high-rank test.}
+Let $G_{I,j}$ and $G_I$ be the positive matrices on the dyadic width coordinates defined by the forms $2^{-j}P_j(\sum z_d J_{I,d})$ and their sum, respectively. Thus $G_{I,j}\le C2^{-j}\id$ by \eqref{syn}, and $\sum_{j\ge k}G_{I,j}\le C2^{-k}\id$. For $\sigma>0$ and $C_0>1+\|G_I\|$ fixed uniformly write
+\[
+ \mathcal M_\sigma(G_I)=
+      \sum_{\lambda_i>0}\lambda_i(1+\log(C_0/\lambda_i))^{1+\sigma}
+\]
+using its eigenvalues. The logarithmic moment argument of \cite[Theorem 7]{v54} now gives
+\begin{equation}\label{moment}
+ \sum_j\sqrt{\tr G_{I,j}}\le C_\sigma\sqrt{\mathcal M_\sigma(G_I)}.
+\end{equation}
+Indeed the trace tail is at most $\sum_i\min(C2^{-k},\lambda_i)$ by testing in the eigenbasis of $G_I$. Use Cauchy--Schwarz with weights $(1+j)^{1+\sigma}$ and summation by parts. For each eigenvalue the resulting sum
+$\lambda_i+\sum_{k\ge1}(1+k)^\sigma\min(C2^{-k},\lambda_i)$
+is bounded by its moment summand times a constant by splitting at $\log_2(C/\lambda_i)$, increasing $C$ if needed.
+
+For any allowed deletions in Theorem~\ref{joint} with coefficients zero or one, \eqref{dy} implies
+$z_I^*G_I z_I\ge c v^2$ on at least one side. If both moments are at most $c_7v^2$ for sufficiently small $c_7$, then on such a side
+\begin{equation}\label{interference}
+    2\sum_j\sum_{\substack{d<D\\z_{I,d}=z_{I,D}=1}}
+                  \Real (G_{I,j})_{dD}\ge c'v^2 .
+\end{equation}
+This follows by subtracting the retained diagonal, bounded by \eqref{moment}. In particular the alternative is valid after independently erasing the largest individual powers. These Gram matrices use centered currents, both spatial lists and a new time density. They are different from the original matrix in \cite{v54}. The alternative retains the signs in the off-diagonal sum.
+
+\sect{8. A necessary matrix of growing rank}
+One might expect a single coherent direction to explain a large mixed correlation. We next show that this explanation fails for a family of spatial tests. The two localization scales in this section differ from those in Sections 1--7. We specify the changes because errors per pair can be too large when summed over many lists.
+
+\paragraph{Geometry.}
+Take $q=\lfloor n^{1/10}\rfloor$ and $N=\lfloor n/(10q)\rfloor$. In the space occupied by $L$ put $4q$ lists, each of length $N$, leaving gaps of at least $N$ and reserving buffers on both ends. Use the order
+\[
+ A_1<B_1<C_1<D_1<A_2<B_2<C_2<D_2<\dots<D_q .
+\]
+In these subscripts the letters label lists. In this section $B_I=A_I/N$ for each new list $I$ and $f_I(u)=\langle X,B_I(u)X\rangle$. Set
+\begin{equation}\label{array}
+  D_i^0=B_{A_i}-B_{C_i},\qquad E_i^0=B_{B_i}-B_{D_i},\qquad
+  v_N=N/T .
+\end{equation}
+Use $D_i^1,E_i^1$ for the corresponding differences of the exact $J_I$ of Section 5, and $D_i^2,E_i^2$ for differences of $K_I$ of Theorem~\ref{joint} on the new lists, always using the cutoff $\Lambda$ from \eqref{scale}. In particular $d\le\Lambda$ means $d$ is an allowed dyadic width. The coefficients may vary independently with the list.
+
+\paragraph{Clock and kernel.}
+Fix $\gamma=\varepsilon/4$, $0<\kappa<\min(\gamma,1/2)$ and replace $a$ by $(qM^\gamma)^{-1}$. Use $0<b\le a$. Choose $\rho$ now smooth of compact \emph{time} support, even, nonnegative, of mass one and positive on $[-3,3]$. Use the same formulas for $W,p,m_b,H_\delta$. For small fixed $\lambda>0$, define
+\begin{align}
+ Y&=qM^{2\gamma},\qquad Z=M^{2\gamma},\qquad
+ g(x)=(1-\chi(x/(\lambda q)))\chi(x/Y),\notag\\
+ F(x,y)&=p(x)p(y)m_b(x,y)H_\delta(x,y)g(x)g(y)\chi((y-x)/Z),\notag\\
+ k^\sharp(x,y)&=qF(x,y)/(\overline{r(x)}r(y)),\qquad
+ \mathcal B_{ij}=[\mathcal T(D_i^2),\mathcal T(E_j^2)]_{k^\sharp}.
+ \label{sharp}
+\end{align}
+The pairing takes the real part entrywise. For large $n$, all three holes are in force, and the support satisfies
+\begin{equation}\label{support}
+ \lambda q\le |x|,|y|\le 2qM^{2\gamma},\qquad
+       \delta\le |x-y|\le 2M^{2\gamma}.
+\end{equation}
+In particular the transfers have the same sign and the relative mismatch tends to zero. The physical transfers are at most $C M^\varepsilon/N$.
+
+\begin{theorem}\label{rank}
+For suitably chosen fixed $\eta,\delta,\lambda,c_8,c_9>0$, the following holds on a failure sequence. For every $0<b\le a$ and all coefficients satisfying $\sum_{d\le\Lambda}|1-z_{I,d}|^2\le c_8 v^2$ on every new list,
+\begin{align}
+ \|k^\sharp\|_{\mathcal A}&\le C,\notag\\
+ \#\{j:\sigma_j(\mathcal B)\ge c_9 v^2/q\}&\ge q/2,\notag\\
+ \inf_{\operatorname{rank} H\le q/4}\|\mathcal B-H\|_1
+              &\ge c_9 v^2/4 .
+ \label{nuclear}
+\end{align}
+Here $\sigma_j$ are singular values and $\|\cdot\|_1$ on matrices is their sum. The dimension $q$ counts spatial groups. It is unrelated to the number of widths in a single list.
+\end{theorem}
+
+\paragraph{A matrix bound.}
+For an array of maps $\mathbf D=(D_i)$ put
+\[
+ \|\mathbf D\|_X=\sup_s\left(\sum_i\|D_iU_sX\|_2^2\right)^{1/2}.
+\]
+The trace norm of the matrix of pairings of arrays $\mathbf D,\mathbf E$ at symbol $h$ is at most
+\begin{equation}\label{arraydual}
+             \|h\|_{\mathcal A}\|\mathbf D\|_X\|\mathbf E\|_X .
+\end{equation}
+For each phase pair the matrix factors as the adjoint of one column map times another. Use their Hilbert--Schmidt norms, then integrate. Taking the real part contracts the trace norm by conjugation and convexity.
+
+We have $\|\mathbf D^0\|_X+\|\mathbf E^0\|_X\le C$. Indeed the differences are averages of $P_t-P_s$ over ordered pairs of cuts. For disjoint pairs separated by at least $cN$ the product of their differences is $O(N^{-3/2})$ by static separation after subtraction. The block Gram matrix for the stacked differences has row sums in block norms bounded by $C(1+qN^{-3/2})$. This proves the assertion, including after averaging. The same argument applies to disjoint buffered lists.
+
+\paragraph{The uncut matrix.}
+First form the matrix of $\mathbf D^0,\mathbf E^0$ with symbol $p(x)p(y)m_b(x,y)$. For individual earlier and later lists $I<J$ the entry is
+\[
+ \alpha_J+O(N^{-1/4}/a),\qquad
+ \alpha_J=\int W D_b(\rho_a*f_J),\qquad c\le\alpha_J\le C .
+\]
+For reversed order the entry has the opposite sign with the same later list by antisymmetry. To justify the estimate, apply Lemma~\ref{ordered} at distance $N$ to the second bound there. The first bound still holds because there is a gap of order $n$ from the initial site. In the convolved error all lags are $O(aT)=o(N/M^\kappa)$ by compact time support. Thus the proof of Theorem~\ref{signed} now costs $C N^{-1/4}/a$, without a Schwartz remainder. All the new lists are to the left of $R$ by a distance of order $n$. The static estimate $\|Q_jP_i\|\le Cn^{-3/2}$ for $i\in I,j\in R$ gives $f_I(u)\ge f(u)-Cn^{-3/2}$ uniformly. This proves the common lower bound on $\alpha_I$ as in Section 2. The upper bound follows by moving the difference onto $W$.
+
+In a diagonal entry the four principal terms give
+\[
+    \alpha_{B_i}-\alpha_{D_i}+\alpha_{C_i}+\alpha_{D_i}
+                      =\alpha_{B_i}+\alpha_{C_i}.
+\]
+For $i<j$ the two earlier lists enter with opposite coefficients and cancel. For $i>j$ the two lists in column $j$ cancel. Consequently the uncut matrix differs from a diagonal matrix with diagonal at least $c_{10}>0$ by operator norm at most
+\begin{equation}\label{many}
+ C q N^{-1/4}/a\le C n^{-1/40}M^\gamma=o(1).
+\end{equation}
+
+\paragraph{Paying for the frequency restrictions.}
+The three holes cost $C_\eta\delta$ in trace norm by \eqref{small} and \eqref{arraydual}. The proof of \eqref{small} only used the weight estimates and $\|p\|_{\mathcal A}=1$. Removing $|x|\le \lambda q$ by the displayed cutoff costs $C_\eta(1+\lambda q)$, and the same holds for $y$. Indeed use \eqref{ax} and
+$\|\chi(x/(\lambda q))s_b(2x)\|_{\mathcal A}\le C\lambda q$.
+All cutoffs already present have bounded norm. For the upper cutoff, $p$ is Schwartz at scale $1/a$. Thus
+\[
+ \|(1-\chi(x/Y))p(x)\|_{\mathcal A}\le C_L(aY)^{-L},
+ \qquad \|p(x)s_b(x)\|_{\mathcal A}\le C/a .
+\]
+The first bound follows by rescaling and two integrations by parts, the second by a divided difference of $\rho_a$. The same tail bound with an extra factor $1/a$ holds for $p s_b$, using $b\le a$ and uniform Schwartz bounds after scaling. Expanding $s_b(x+y)$ gives an upper-tail cost $C_L a^{-1}(aY)^{-L}=o(q)$ for $L>1$. Finally for $|y-x|$ above $Z$, the high part of $w(y-x)$ costs $O(1/Z)$ by the cut reciprocal and the derivative estimate of Section 7. The two $F_b$ subtraction terms cost $O(1)$. The price is at most $C(1+1/(aZ))=o(q)$.
+Here and below all costs of cutting the matrix follow from \eqref{arraydual}. We have therefore changed the diagonal approximation by trace norm at most
+\[
+                   C_\eta\lambda q+o(q).
+\]
+In particular $\lambda$ can be fixed before taking the length limit.
+
+\paragraph{A simultaneous estimate on the errors.}
+Put $e=\max_I\|(1-z_{I,d})_{d\le\Lambda}\|_{\ell^2}$. Then
+\begin{equation}\label{manyerrors}
+ \|\mathbf D^1-\mathbf D^2\|_X+\|\mathbf E^1-\mathbf E^2\|_X
+                    \le C(1+e).
+\end{equation}
+We give details since a factor $\sqrt q$ here would change the conclusion. Work before the common centering, on $W=U_t X$. Choose buffer cuts $l_I,r_I$ at distance comparable to $N$ on either side of each list with buffered intervals still separated by at least $cN$. Decompose
+\[
+ W=P_{l_I}W+P_{r_I}Q_{l_I}W+Q_{r_I}Q_{l_I}W .
+\]
+The middle vectors have squared norms summing to at most $C$ by the difference argument following \eqref{arraydual}, since $P_r Q_l=P_r-P_l+Q_rP_l$. On each such vector of norm above $n^{-3}$, normalize once. The log weighted norm is $O(\Lambda)$ and $\log N$ is comparable to $\Lambda$. The proof of Lemma~\ref{tail} and \eqref{syn} give an error at most $C(1+e)$ times the original norm. Below the threshold use the crude $C(n+e)$ map bound.
+
+For the first and last vectors, every retained single-width map costs $C N^{-1/2}$ by the proof of \eqref{local}, using self-adjointness and the uncentered versions of both bounds. Their coefficient sum is at most $C(M+\sqrt M e)$. For the exact uncentered current $U_{-1}A_IU_1-A_I$, the first vector costs $C\sqrt{\Lambda/N}$ by applying the thermal one-step estimate of \cite[Sec.~2]{v50} at parameter $10\Lambda$ to each target and summing, with static separation for time zero. For the last vector use $A_I=N-\sum_{j\in I}P_j$. For $Y=Q_{r_I}Q_{l_I}W$ each $\|P_jU_1Y\|_2$ is at most
+$C\sqrt\Lambda N^{-3/2}+n^{-4}$. Indeed if larger than $n^{-4}$, the normalized output has log weighted norm $O(\Lambda)$. Apply the same one-step estimate in reverse to that output from $P_j$ to $Q_{r_I}$ and pair with $Y$. At zero time use the static estimate by adjunction. The exterior costs have square sum $o(1)(1+e)^2$ because $q/N$ decays polynomially. This proves \eqref{manyerrors}.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{rank}]
+On the new lower support the dyadic reciprocal estimate of Lemma~\ref{costlemma} gives
+\[
+ \left\|\frac{F}{r(x)}\right\|_{\mathcal A}
+ +\left\|\frac{F}{r(y)}\right\|_{\mathcal A}\le C_\lambda,\qquad
+ \left\|\frac{F}{\overline{r(x)}r(y)}\right\|_{\mathcal A}
+               \le C_\lambda/q .
+\]
+Indeed a single reciprocal with the lower cutoff has norm $O_\lambda(1/q)$ on the active support since $Y=o(T)$. For the first inequality use \eqref{ax} as before. This proves the kernel bound.
+
+The matrix for $\mathbf D^1,\mathbf E^1$ with symbol $F/(\overline{r(x)}r(y))$ equals $v_N^2$ times the position matrix with symbol $F$. Upon replacing both arrays by the truncated ones the trace cost, before the final factor $q$, is at most
+\[
+ C_\lambda\left(v_N(1+e)+(1+e)^2/q\right)
+\]
+by \eqref{arraydual}, \eqref{manyerrors} and the linear error expansion of Theorem~\ref{stable}. Since $qv_N\sim v/10$, choose $\lambda$ small first and $c_8$ small afterwards. The matrix $\mathcal B/(q v_N^2)$ then differs from the positive diagonal above by trace norm at most $c_{10}q/8$. On the span of the right singular vectors of this normalized matrix with singular values below $c_{10}/2$, the error expands every unit vector by at least $c_{10}/2$. The dimension of this span is at most $q/4$ by the variational principle. This proves the count in \eqref{nuclear} with room to spare. Intersect the span of the large right singular vectors with the kernel of $H$ to obtain the last inequality.
+\end{proof}
+
+All four list pairs in each entry are separated by gaps comparable to $N$ or larger. The proof of Theorem~\ref{joint} also removes the lags $T|s-t|\le c'N/M^\kappa$ here. The change of each entry is $O(M^2 N^{-1/4})$ and the matrix trace error is bounded by $C q^2 M^2 N^{-1/4}=o(1)$ by summing entrywise. Thus the rank conclusion holds with or without this removal after reducing the constants. The precise frequency support applies to the full-plane formula.
+
+\sect{9. A common time integral for the large matrix}
+For the single choice $b=1/T$ one can replace the quotient \eqref{sharp} by a simpler phase test. With the notation of Section 8 put
+\[
+ P(x)=p(x)g(x),\qquad \widehat W_*(z)=w(z)\chi(z/Z),\qquad
+ k_*(x,y)=\frac{2\ii q}{x}P(x)P(y)\widehat W_*(y-x).
+\]
+Use zero at $x=0$. Define two filtered vectors for any map $J$,
+\begin{align}
+ A(J,t)&=\int P(x)\e^{\ii tx}d\mathcal T(J)(x),\notag\\
+ B(J,t)&=\int \frac{-\ii q}{x}P(x)\e^{\ii tx}d\mathcal T(J)(x).
+ \label{phasevectors}
+\end{align}
+The second filter integrates the first in time with a factor $q$. Its derivative is $q A(J,t)$. Both reject zero frequency.
+
+\begin{corollary}\label{common}
+The rank and trace lower bounds \eqref{nuclear} hold, with possibly smaller constants, for the matrix
+\begin{equation}\label{commontime}
+ \mathcal B^\circ_{ij}=2\int W_*(t)
+       \Real\langle B(D_i^2,t),A(E_j^2,t)\rangle\dd t .
+\end{equation}
+The two vectors are evaluated at a common time after filtering. The original unfiltered observations can be far apart.
+\end{corollary}
+\begin{proof}
+The displayed matrix has kernel $k_*$ by conjugation of the first filter. The support is still inside \eqref{support}, since $w$ vanishes for $|z|\le\eta$. On the support of $g$, $h_\delta=1$ for large $n$. With $b=1/T$ the two subtraction terms in \eqref{kernel} cost $O_\lambda(1/q)$ after the two reciprocals and factor $q$, by the bound for $F_b$. In the first term the difference cutoff $h_\delta(y-x)$ is redundant. The remaining quotient uses
+\[
+ \frac{s_b(x+y)}{\overline{r(x)}r(y)}
+   =-\frac{b}{2\ii}\left(\cot(bx/2)+\cot(by/2)\right).
+\]
+The leading expression is $\ii(1/x+1/y)$. With the individual cutoffs the error after multiplication by $q$ is $O_\lambda((Y/T)^2)$ in Fourier norm. Indeed $u\cot u-1$ is smooth near zero with a double zero, so cutting it at scale $Y/T=o(1)$ costs $O((Y/T)^2)$ after rescaling and two integrations by parts. The cut reciprocal costs $O_\lambda(1/q)$. To replace $1/y$ by $1/x$, use $(x-y)/(xy)$ and the difference cutoff at $Z$. Thus
+\[
+          \|k^\sharp-k_*\|_{\mathcal A}
+         \le C_\lambda\big((1+Z)/q+(Y/T)^2\big).
+\]
+The array norms of $\mathbf D^2,\mathbf E^2$ are $O(\sqrt M)$ by the middle-vector and exterior estimates in the proof of \eqref{manyerrors}, now applying \eqref{syn} directly to the retained coefficients of norm $O(\sqrt M+v)$. As $v=O(M^\kappa)$ with $\kappa<1/2$, \eqref{arraydual} gives a trace error $o(1)$. Apply the diagonal comparison from Theorem~\ref{rank} again.
+\end{proof}
+
+\sect{10. What is still needed}
+For the chain \eqref{model}, it suffices to bound the left side of \eqref{main} from above by a constant for one allowed duration and one allowed pair of deletions along every proposed failure sequence. More generally an $o(v^2)$ upper bound would suffice. The right-hand side of \eqref{dyhigh} with unit coefficients on all widths can still cost order $M/R_0$. The bounds on the time marginals therefore do not by themselves control the signed sum. Neither the necessary coherence \eqref{interference} nor its exclusion follows just from an estimate on the individual widths.
+
+An alternative sufficient estimate is a uniform trace norm bound on the remainder after the best rank-$\lfloor q/4\rfloor$ approximation in \eqref{nuclear}. This would permit an increasing number of large singular values. It is an estimate on a spatial matrix of signed pairings. One can work directly with \eqref{commontime}. An entrywise bound alone loses control of the number of large singular values.
+
+The numerical supplement tests the ordered sign, the three exclusions, the inverse factors, the block truncation and the error expansion, including small Gibbs chains. Lean checks auxiliary algebraic statements. No finite test verifies a chain-length-uniform estimate. The endpoint for the displayed chain and the full registered problem with more general interactions are open here.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{v41} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/d62bf1994355a35ab1e4b9dae542dac52711860e/research/v41/output/pdf/receiver-v41.pdf}{\emph{A square sum for thermal cut currents}}, research note 41.
+\bibitem{v47} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/d62bf1994355a35ab1e4b9dae542dac52711860e/research/v47/output/pdf/propagation-v47.pdf}{\emph{Propagation beyond the short-time window}}, research note 47.
+\bibitem{v50} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/d62bf1994355a35ab1e4b9dae542dac52711860e/research/v50/output/pdf/velocity-v50.pdf}{\emph{Velocity selection and coherent transmission on a thermal orbit}}, research note 50.
+\bibitem{v52} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/d62bf1994355a35ab1e4b9dae542dac52711860e/research/v52/output/pdf/velocity-v52.pdf}{\emph{Successive jumps of thermal operator fronts}}, research note 52.
+\bibitem{v49} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/d62bf1994355a35ab1e4b9dae542dac52711860e/research/v49/output/pdf/packets-v49.pdf}{\emph{Two disjoint frequency windows for thermal propagation}}, research note 49.
+\bibitem{v53} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/d62bf1994355a35ab1e4b9dae542dac52711860e/research/v53/output/pdf/velocity-v53.pdf}{\emph{Separation of thermal arrivals and the signed current}}, research note 53.
+\bibitem{v54} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/d62bf1994355a35ab1e4b9dae542dac52711860e/research/v54/output/pdf/velocity-v54.pdf}{\emph{Coherent transfer between narrow frequency windows}}, research note 54.
+\end{thebibliography}
+\end{document}

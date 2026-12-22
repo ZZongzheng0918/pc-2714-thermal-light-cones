@@ -209,3 +209,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 22 December 2026 · Coherent transfer between narrow frequency windows
 
 [Note 54](research/v54/output/pdf/velocity-v54.pdf) uses early propagation from a single spin to cancel equal input frequencies and bound the cost of removing small frequency differences. The same matrix has a two-time formula. Grouping by emission size gives a bound on direct power in subspaces of controlled dimension. A spectral moment controls the sum for the full window. The original exterior signs can coexist in a nonlocal example. Section 8 tests the actual signed displacement at many block lengths. The endpoint remains open. [Twelve tables](research/v54/records) contain 994 numerical cases. Lean checks 27 auxiliary statements.
+
+## 22 December 2026 · Ordered currents on a thermal spin chain
+
+[Note 55](research/v55/output/pdf/velocity-v55.pdf) uses spatial order and an exchange of observation times on one orbit. A fixed mass threshold works in the block integral. A different expression of the same displacement removes both zero-transfer strips and the equal-input strip in a signed mixed test. Four interlaced lists per group give a necessary lower bound for a growing number of singular values. Section 9 reduces this condition to a common time integral of two filtered currents. The trace norm upper bound for the remainder and the endpoint remain open. [Seventeen tables](research/v55/records) contain 1,764 finite cases. Lean checks 37 auxiliary statements.

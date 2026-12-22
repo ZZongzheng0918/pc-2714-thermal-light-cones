@@ -4,6 +4,12 @@ Zongzheng Zhang · Tsinghua University · 22 December 2026
 
 **Partial analytical result.** For arbitrary interactions the unrestricted linear window at 2 < α ≤ 5/2 remains open here. There is no completed proof of the registered Lean theorem. The [local checker](check_output.txt) reports valid=false because Solution.lean is absent. It did not inspect the mathematics in the PDFs. Independent mathematical review is requested.
 
+## Ordered currents on a thermal spin chain · 22 December
+
+[Research note 55](research/v55/output/pdf/velocity-v55.pdf) · [中文证明导读](research/v55/ProofGuide.md) · [Reproduction guide](research/v55/README.md) · [Finite checks](research/v55/records)
+
+For the saturated positive transverse-field Ising chain at exponent $5/2$, Theorem 4 removes three frequency strips at a fixed fraction of inverse observation time in a mixed current test. Theorem 8 allows independent deletions of widths and removes short lags. Theorem 10 shows that a failure at speed $v=n/T\to\infty$ would require at least half the singular values of a spatial matrix of size $q=\lfloor n^{1/10}\rfloor$ to exceed $cv^2/q$. The two transfers have the same sign with vanishing relative mismatch. Corollary 11 gives a common time integral in (42). The missing estimate is a uniform upper bound on the sum of the singular values after discarding the largest quarter, or another contradiction to this necessary condition. The [Lean supplement](research/v55/formal/Pair55.lean) covers 37 auxiliary statements. Independent review of the analysis is requested.
+
 ## Coherent transfer between narrow frequency windows · 22 December
 
 [Research note 54](research/v54/output/pdf/velocity-v54.pdf) · [中文证明导读](research/v54/ProofGuide.md) · [Reproduction guide](research/v54/README.md) · [Finite checks](research/v54/records)
@@ -362,7 +368,7 @@ The comparison uses the bound stated in that issue. Neither priority nor accepta
 
 ## Checks and development
 
-Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the diagnostics from all 51 research snapshots from v4 through v54 and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Notes 7 through 44 use the shared formal directory. Notes 45 and 46 each have a standalone supplement with 18 auxiliary statements. Notes 47, 48, 49, 50, 51, 52, 53 and 54 have 34, 32, 36, 40, 44, 34, 24 and 27 respectively. The earlier snapshots preserve their original supplements. These modules prove individual lemmas under explicit hypotheses.
+Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the diagnostics from all 52 research snapshots from v4 through v55 and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Notes 7 through 44 use the shared formal directory. Notes 45 and 46 each have a standalone supplement with 18 auxiliary statements. Notes 47, 48, 49, 50, 51, 52, 53, 54 and 55 have 34, 32, 36, 40, 44, 34, 24, 27 and 37 respectively. The earlier snapshots preserve their original supplements. These modules prove individual lemmas under explicit hypotheses.
 
 [Work log](log.md) · [Selected redacted development record](trace/README.md) · [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2714)
 
