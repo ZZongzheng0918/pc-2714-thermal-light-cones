@@ -216,3 +216,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Successive jumps and finite sums, 22 December 2026
 
 [Note 52](../research/v52/README.md) includes [34 auxiliary results](../research/v52/formal/Pair52.lean) and the [Lean 4.35.0 compilation record](../research/v52/formal/Pair52.lean.log). They include a weighted Schur bound, a finite time sum, the noncommutative inverse identity and a scalar bound for the matched current. The analytical results and the registered theorem lack a complete formal proof here.
+
+## Four-width differences and the frequency windows, 22 December 2026
+
+[Note 53](../research/v53/README.md) includes [24 auxiliary results](../research/v53/formal/Pair53.lean) and a [Lean 4.35.0 compilation record](../research/v53/formal/Pair53.lean.log). Topics include noncommutative inverse identities, telescoping sums for the four residue classes, the scalar band budget, the exterior commutator and the minimum of two estimates. The analytic spin-chain arguments and the full registered theorem lack complete formal proofs here.

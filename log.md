@@ -201,3 +201,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 22 December 2026 · Successive jumps of thermal operator fronts
 
 [Note 52](research/v52/output/pdf/velocity-v52.pdf) combines different widths arriving at one site, uses thermal concentration for the next emission, and then fits the incoming components by a sequence of regularized inverses. Sections 8–10 apply these estimates to the current in note 51. Section 11 illustrates why the order matters and why extended inputs can still give large current. The two remaining alternatives in Corollary 10 have not been ruled out. [Eleven tables](research/v52/records) contain 532 numerical cases. Lean checks 34 auxiliary statements.
+
+## 22 December 2026 · Separation of thermal arrivals and the signed current
+
+[Note 53](research/v53/output/pdf/velocity-v53.pdf) uses compression of two spin multiplications and localization of the source before summing over the receiver. Sections 5–7 give tests of the measured and physical currents by positive differences of inverses. Section 9 derives a bandwise constraint on direct frequency transfer, exterior interference and signed leakage. The example in Section 10 rules out a global power inference from several abstract hypotheses alone. The uniform endpoint bound remains open. [Ten tables](research/v53/records) contain 738 numerical cases. Lean checks 24 auxiliary statements.
