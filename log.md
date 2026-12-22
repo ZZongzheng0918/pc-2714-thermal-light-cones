@@ -177,3 +177,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 22 December 2026 · Two endpoint tests for a thermal displacement
 
 [Note 46](research/v46/output/pdf/joint-v46.pdf) controls mixed matrix elements under the two-time reconstruction condition (9). It uses unitarity in (30), accounts for the cut projection defects and proves a mean square bound for a single retained trajectory in (45)–(47). Section 14 illustrates the gap between observation and reconstruction with an abstract rotation. The unresolved case includes emission from components with poor joint reconstruction. [Six tables](research/v46/records) contain 1156 finite cases.
+
+## 22 December 2026 · Propagation beyond the short-time window
+
+[Note 47](research/v47/output/pdf/propagation-v47.pdf) uses an absolute sum on the first sender group of the earlier recursion to estimate unrestricted prefix passage in (24). The two-time product identity (29) gives separate oriented comparisons in (8). Equations (43)–(47) revisit the common trajectory and joint reconstruction cost. Section 11 tests repeated emission under unit-time passage in an abstract model. Equation (53) allows a shorter step with the remaining scales charged to the equilibrium and trajectory spectra. [Seven tables](research/v47/records) contain 731 checks. The physical endpoint remains open.

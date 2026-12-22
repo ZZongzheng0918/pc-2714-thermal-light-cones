@@ -1,0 +1,697 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Propagation beyond the short-time window},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{16pt}\phantomsection\addcontentsline{toc}{section}{#1}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 22 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Thermal propagation}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000\raggedbottom\linespread{1.12}
+
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\J}{\mathsf J}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+
+\newcommand{\Vel}{\mathsf V}
+\newcommand{\W}{\mathsf W}
+\newcommand{\aaa}{\mathsf a}
+\newcommand{\cs}{\mathsf c}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\adH}{\mathcal H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\TI}{\mathfrak S}
+\newcommand{\Lat}{\mathbb Z}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\score}{\mathfrak C}
+\newcommand{\state}{\varrho}
+\newcommand{\osc}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\kk}{\mathsf K}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\const}{\mathsf C}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\MM}{\mathsf M}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\VV}{\mathsf V}
+\newcommand{\WW}{\mathsf W}
+\newcommand{\zz}{\mathsf z}
+\newcommand{\HHH}{\mathscr H}
+\newcommand{\bb}{\mathcal B}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\bj}{\mathcal B}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\La}{\Lambda}
+\newcommand{\vel}{\mathcal V}
+\newcommand{\Var}{\mathcal W}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Ims}{\operatorname{Im}}
+\newcommand{\lp}{\log_+}
+\newcommand{\adA}{\operatorname{ad}_A}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\sg}{\sigma}
+\newcommand{\Cal}{\mathcal L}
+\begin{document}
+\begin{center}
+{\sffamily\bfseries\color{ink}\Large Propagation beyond the short-time window}\\[6pt]
+{\sffamily\color{teal}A comparison of signed and one-sided currents in a thermal spin chain}\\[8pt]
+Zongzheng Zhang\quad Tsinghua University\\[3pt]
+{\small PC-2714\enspace$\cdot$\enspace Research note 47\enspace$\cdot$\enspace Partial analytical result}
+\end{center}
+
+\paragraph{Abstract.}
+For the positive saturated Ising chain at exponent $5/2$ we compare the distant part of a many-step displacement to a coherent sum of unit steps, separately in both spatial directions. Outside distance $C_\kappa T(1+\log(2+T))^\kappa$ for any fixed $\kappa>0$ the accumulated error, after division by $T$, is bounded in operator norm. We modify the earlier propagation recursion at its leftmost group, pass to the spectral measure of the sum of the Gibbs cuts and split the evolution into two time intervals at each level. A separate proof at $\kappa=1/2$ uses a unitary with bounded frequencies. For a single-site thermal orbit on $n$ cuts the resulting two-end reconstruction test needs accuracy only of order $(\log\log n)^{-\kappa}$ at a suitable step length. We also improve the norm bound on either oriented sum in note 45. We use the earlier transport, static, receiver and magnetic estimates. The propagation problem at a fixed linear speed remains open.
+
+\sect{1. Chain, cuts and the size of a step}
+For a finite open chain take
+\begin{equation}\label{model}
+ H=h\sum_i X_i+J_0\sum_{i<j}(j-i)^{-5/2}Z_i Z_j,\qquad
+ \Gamma=\e^{-\beta H}/\tr\e^{-\beta H},\quad h,J_0,\beta>0 .
+\end{equation}
+Parameters are fixed. On Hilbert--Schmidt space write $U_s X=\e^{\ii sH}X\e^{-\ii sH}$ with inner product linear in its second entry. Use $n\ge2$ consecutive physical cuts, numbered up to translation. At cut $j$, $P_j$ projects orthogonally onto
+$S_j(B\otimes\sqrt{\gamma_{>j}})S_j^*$, with arbitrary prefix matrix $B$, isolated suffix Gibbs state and the straight transport of \cite[Sec.~2]{v41}. Extend by zero on the left and identity on the right. Write
+\begin{equation}\label{pos}
+ Q_j=1-P_j,\quad D_i=P_{i+1}-P_i,\qquad A=\sum_{j=1}^n Q_j=\sum_{i=0}^n iD_i .
+\end{equation}
+Individual $D_i$ can be indefinite. For integer $T\ge1$ set
+\begin{align}
+ V&=U_\sg,\qquad U=V^T,\quad\sg=\pm1,\qquad L=(AU-UA)/T,\label{step}\\
+ \La&=1+\log(\e+n),\qquad M=1+\log(\e+T+\La),\quad
+ \ell_r=1+\log(2+r).\label{sizes}
+\end{align}
+A thermal test has $\HS X\le1$ and
+\begin{equation}\label{thermal}
+ \NN(X)=\max(\|\Gamma^{-p}X\|_k,\|X\Gamma^{-p}\|_k)
+       \le \e^B,\qquad 1/k=1/2-p,\quad B\ge1
+\end{equation}
+for the small fixed $p>0$ of \cite{v40}. Time shifts preserve this norm. It suffices to take $B$ constant on single-site orbits $U_s(A_x\sqrt{\Gamma})$ of Hermitian contractions by \cite[Sec.~7]{v42}. The bounds allow larger $B$. An unqualified map norm is the operator norm on this Hilbert space.
+
+Fix a real, even, smooth $\chi$ equal to one on $[-1,1]$ and zero outside $[-2,2]$. Define multipliers on maps $W$ by
+\begin{equation}\label{multipliers}
+ \Da_f(W)=\sum_{i,j} f(j-i)D_j W D_i,\quad
+ \Sa_f(W)=\sum_{\lambda,\mu} f(\lambda-\mu)E_\lambda W E_\mu ,
+\end{equation}
+where $E_\lambda$ are the distinct spectral projections of $A$. Write $x_\pm=\max(\pm x,0)$ and
+\begin{equation}\label{defs}
+ k_g(x)=x\chi(x/g),\quad r_g^\pm(x)=x_\pm(1-\chi(x/g)),\quad
+ K_g(U)=\Sa_{k_g}(U)/T .
+\end{equation}
+Thus $K_g(U)^*=-K_g(U^*)$. This cutoff differs from the autocorrelation of note 46.
+
+\sect{2. The propagation estimates}
+Set $a_s=\ell_s^\kappa$ for $0<\kappa\le 1/2$. Fix $\kappa$ before taking the large-chain limit.
+\begin{theorem}\label{transfer}
+Constants may depend on $\kappa$. For a sufficiently large fixed $C_0$ and $g\ge C_0 T a_T$ one has, separately for either sign,
+\begin{align}
+ \left\|\frac{\Sa_{r_g^\pm}(U)}{T}
+ -\frac1T\sum_{j=0}^{T-1}V^{T-1-j}\Sa_{r_g^\pm}(V)V^j\right\|
+          &\le C T(a_T+1+\lp(g/T))/g . \label{power}
+\end{align}
+At distances $b-a\ge C_0 T a_T$, increasing $C_0$ as needed,
+\begin{equation}\label{pass}
+                   \|Q_b U P_a\|\le CT/(b-a).
+\end{equation}
+On \eqref{thermal} the following additional bound holds:
+\begin{align}
+ \frac1T\HS{\Sa_{r_g^\pm}(U)X}+
+ \frac1T\HS{\Da_{r_g^\pm}(U)X}
+        &\le C\sqrt{1+\lp((\La+B)/g)} . \label{hotpass}
+\end{align}
+Here $\lp u=\max(0,\log u)$. All three statements apply to reversed time. In particular the right side of \eqref{hotpass} also bounds $\HS{(L-K_g(U))X}$ and $\HS{(L-K_g(U))^*X}$ up to constants.
+\end{theorem}
+
+For a comparison with \cite[Eq.~(5)]{v45}, define
+\begin{equation}\label{orient}
+ B_\sg=\frac1T\Da_{x_+}(U)-\Da_{\varphi(x/T-1)}(U),\qquad
+                      \varphi(x)=(1-|x|)_+ .
+\end{equation}
+The positive ramp telescoping identity in that note gives exactly this expression. The subtracted term has bounded norm. These are amplitudes added with their original phases.
+
+\begin{corollary}\label{orientbound}
+For $B\le2\La^2$ the two one-sided sums satisfy
+\begin{equation}\label{rootM}
+       \HS{B_\sg X}+\HS{B_\sg^* X}\le C\big(a_T+\sqrt{1+\lp((\La+B)/(T a_T))}\big) .
+\end{equation}
+The right side is $O(\sqrt M)$ in general and $O(M^\kappa)$ at the balanced step below. The earlier bound in \cite[Eq.~(19)]{v45} on the first term was $C M^{3/2}$.
+\end{corollary}
+\begin{proof}
+Take $g=C_0 T a_T$. The near part $x_+\chi(x/g)$ costs at most $Cg$ before division by $T$, by Fourier integration as justified in Section 3. The tent costs $C$. For the tail use \eqref{hotpass}. Adjunction exchanges the two spatial signs and reverses time.
+\end{proof}
+
+To use both endpoints choose, for sufficiently large $n$,
+\begin{equation}\label{balance}
+ B=\La,\qquad T=\left\lceil\La/\ell_\La^\kappa\right\rceil,
+ \qquad g=C_1\La,\qquad \epsilon=T/g\asymp M^{-\kappa}
+\end{equation}
+with $C_1$ sufficiently large. Then \eqref{hotpass} costs a constant. One can equally take $B=2\La^2$ with $\La$ replaced by $\La+ B$ in the definitions of $T,g$ in \eqref{balance}. In both cases $M\le T^{1/300}$ eventually. The accuracy in \cite[Eq.~(9)]{v46} was $T/\lceil(\e+T+\La)^{100}\rceil$ at that same step. The new transfer error is bounded, whereas the older one tends to zero. A bounded error suffices to test diverging velocities.
+
+\sect{3. Comparing the Gibbs cuts with a genuine spectral measure}
+The input here is the static bound of \cite[Sec.~2]{v41},
+$\|Q_bP_a\|\le C(b-a)^{-3/2}$ for $b>a$. In particular $\|[A,Q_b]\|\le C$ by summing commutators. We first show for $r\ge1$ that
+\begin{equation}\label{rotate}
+ \|Q_b\one_{A\le b-r}\|+\|P_b\one_{A\ge b+r}\|\le C r^{-4/3} .
+\end{equation}
+The first compression $Q_b A Q_b$ on its range is bounded below by $b-C$ by summing $\|P_i Q_b\|$ for $i<b$. Likewise $P_b A P_b$ on its range is bounded above by $b+C$. In the first case put $E=\one_{A\le b-r}$. The equation for $X=Q_b E$ is
+\[
+ (Q_b A Q_b) X-X(A|_E)= Q_b[A,Q_b]E
+\]
+as a map between the corresponding subspaces. For $r>2C$ this gives $\|X\|\le 2\|[A,Q_b]E\|/r$ by integrating the equation between opposite exponentials on the two sides. The second case uses the opposite order of the spectra. Thus both bounds hold first with exponent one.
+
+For $|i-b|\le r/2$ the norm of $[Q_i,Q_b]E$ is bounded by $C/r$ by this first estimate on the two rightmost factors. It is also bounded by $C(1+|i-b|)^{-3/2}$ by the static estimate. Sum their minimum, splitting at $r^{2/3}$, and use the static estimate alone farther than $r/2$. This costs $Cr^{-1/3}$. For the upper spectral interval use the commutators of $P_i,P_b$. Substitution proves \eqref{rotate}. Bounded $r$ costs a constant.
+
+\begin{lemma}\label{phase}
+For real $\theta$ let $D(\theta)=\sum_j \e^{\ii j\theta} D_j$. Then
+\begin{equation}\label{four}
+   \|D(\theta)-\e^{\ii\theta A}\|\le C\min(1,|\theta|^{4/3}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At each spectral value $x$ between two consecutive integers put linear interpolation weights on those integers, with unit weight at an integer when $x$ is integral. Denote the resulting operator weights by $\widetilde D_j$. They sum to identity and have first moment $A$. Set $\widetilde P_i=\sum_{j<i}\widetilde D_j$ and $H_i=P_i-\widetilde P_i$. Then
+$\sum_{i=1}^n H_i=0$. By \eqref{rotate}
+\[
+ \|H_i\one_{|A-i|\ge r}\|+\|\one_{|A-i|\ge r}H_i\|\le Cr^{-4/3}.
+\]
+For dyadic $r\ge1$ split $H_i$ into its central compression to $|A-i|\le1$ and differences of successive compressions at radii $r,2r$. A difference has norm at most $Cr^{-4/3}$ and both supports within $2r$ of $i$. The sum of such differences over $i$ costs $Cr^{-1/3}$ even with bounded scalar factors, by splitting the centers into at most $4r+1$ lists with disjoint spectral supports. This argument applies also with left factors that are functions of $A$.
+
+In $\sum_i\e^{\ii\theta i}H_i$ subtract $\e^{\ii\theta A}$ from each exponential, using the zero sum. Thus the cost of a shell is $Cr^{-1/3}\min(1,r|\theta|)$. Including the central term gives $C\min(1,|\theta|^{1/3})$. Summation by parts contributes the additional factor $\e^{-\ii\theta}-1$ for the difference of the two sums with weights $D_j,\widetilde D_j$. Linear interpolation of the scalar exponential costs $C\min(1,\theta^2)$ uniformly. This proves the claim.
+\end{proof}
+
+Use $f(x)=\int\widehat f(t)\e^{\ii tx}\dd t$. For an integrable transform, $\Da_f$ integrates $D(t) W D(t)^*$ and $\Sa_f$ integrates $\e^{\ii tA}W\e^{-\ii tA}$. Both cost $C\|\widehat f\|_1$. For $f(x)=a(x/r)$ the difference costs at most
+\begin{equation}\label{diff}
+ C\int|\widehat a(t)|\min(1,|t/r|^{4/3})\dd t .
+\end{equation}
+For $r\ge1$ this is $O(r^{-4/3})$ on smooth compact profiles and $O(r^{-1})$ on continuous compact piecewise smooth profiles with derivative of bounded variation, by a split at $r$. In particular, for $r_g^\pm$ the difference costs $O(g^{-1/3})$ by summing smooth annuli of sizes $g,2g,\ldots$ and amplitudes proportional to their sizes. This is a bound on maps of operators in operator norm. No thermal estimate is involved.
+
+\sect{4. The one-step estimate with two spatial signs}
+We spell out which part of the receiver argument is used. At integer spacing $d$, translate a grid uniformly modulo $d$, forming groups $I_k$ of the indices of $D_i$. Write $D_{I_k}=P_a-P_l$ for the group with endpoints $l,a$ and $\xi_k=P_a Q_l X$. Use the formal ends in \eqref{pos}. Define
+\[
+ R_{d,m}(V)=\avg_{\rm grid}\sum_k D_{I_{k+m}} V D_{I_k}
+              =\Da_{\varphi(x/d-m)}(V),\quad
+ C_d(V)=d(2R_{d,2}(V)+R_{d,3}(V)).
+\]
+Set $b(X)=\La+B$ on \eqref{thermal}. For a finite dyadic list $\mathcal I$ of positive integer spacings, unit-ball vectors $X,Y$ and $|a_d|\le1$ we use
+\begin{align}
+ \left|\sum_{d\in\mathcal I} a_d\langle Y,C_d(V)X\rangle\right|
+ &\le C\left(1+\sum_{d\in\mathcal I}|a_d|^2
+                       \min(1,b(X)/d)\right)^{1/2}.\label{receivers}
+\end{align}
+The minimum can be replaced by one without \eqref{thermal}. The constants are uniform for any initial spacing followed by doublings. We include details since taking absolute values before receiver summation would lose the square root.
+
+\paragraph{Using the earlier receiver estimate.}
+In the forward part of \cite[Sec.~6]{v41} use test vector $Y$ at the output. We recall the argument in terms of its last Cauchy--Schwarz step. At offset $m=2,3$ put $b'=a+(m-1)d$ and let $e'$ be the upper target boundary, extended to infinity at the formal right end. Up to dyadically summable errors, that calculation writes each pairing as a bounded combination of integrals of grid averages of
+\begin{equation}\label{pair}
+ \sum_{k,b'<y\le e'}
+ \left\langle E_{a,d} B_y^*Y,\,
+ d\,\mm\left(J_0\sum_{i\le a}(y-i)^{-5/2}\tau_u(Z_i)\right)
+                         V\xi_k\right\rangle .
+\end{equation}
+Here $\tau_u$ is the positive-sign rotation, $\mm$ is either multiplication, $E_{a,d}=P_{a+\lfloor d/4\rfloor}-P_{a-2d}$ with the first-source convention of that note, and $B_y^*$ are its localized receiver tests. The Gibbs means vanish by spin flip. We use the receiver Bessel bound and the summable substitution errors proved there. The first-order passage expansion uses $\|Q_b V P_a\|\le C/(b-a)$ on unrestricted vectors \cite[Secs.~2, 5]{v41}. The errors for replacing the source and target differences, localizing the receiver and inserting $E_{a,d}$ are each bounded by $C d^{-c}$ for some fixed $c>0$ after the factor $d$, allowing polynomial costs in $1+|u|$ against exponential tails. These reductions in the cited proof are made separately for each direction. No cancellation with the reverse pairing is used in them.
+
+For a fixed $y$ the intervals of $E_{a,d}$ at a fixed offset are a bounded-overlap dyadic family at distance comparable to $d$ behind the clipped receiver, with bounded square sum as in that proof. This gives a total squared length $C$ on the first side of \eqref{pair}, including the sum in $y$. Put $a_d$ on the second side. Moving $V$ past the multiplier only shifts $u$. On this side we need the grid mean of
+\[
+ d^2\sum_{k,y>a+d}
+ \HS{\mm\left(J_0\sum_{i\le a}(y-i)^{-5/2}\tau_{u-\sg}(Z_i)\right)
+                      \xi_k}^{\,2},
+\]
+where $a$ belongs to $k$ and formal upper ends are omitted. The trivial bound is $C$ by $\sum_k\HS{\xi_k}^2\le C$ and coefficient sum $O((y-a)^{-3/2})$.
+
+For $p_k=\HS{\xi_k}^2>0$, the normalized input has $\log\NN\le B+C+\frac12\log(1/p_k)$ by the bounded action of a cut on $\NN$. The measured Gaussian estimate and Schatten H\"older in \cite[Sec.~8]{v41} bound its squared measured norm by
+$C(y-a)^{-4}(1+B+\log(1/p_k))$ using the sum of the squared coefficients. After summing, use $\sum p_k\log(1/p_k)\le C\log(2+n)$ by normalization and entropy on at most $n+1$ entries. This gives $Cb(X)/d$. Cauchy--Schwarz also over the integration measures now proves \eqref{receivers}. It treats a single spatial direction, even for complex pairings.
+
+\sect{5. From translated grids to smooth spatial cutoffs}
+First, \eqref{rotate} and unit-step passage imply
+\begin{equation}\label{gap}
+ \|\one_{A\ge b} V \one_{A\le a}\|\le C/(b-a),\qquad b>a.
+\end{equation}
+Indeed insert $P$ after the first third of the gap on the input and $Q$ after the second third on the output, rounding to cuts. Bounded gaps are immediate. The same holds in reverse order by adjunction. Consequently for any fixed smooth profile $\psi$ compactly supported away from zero,
+\begin{equation}\label{ann}
+              \|\Sa_{\psi(x/r)}(V)\|\le C_\psi/r,\quad r\ge1 .
+\end{equation}
+Partition the spectrum into cells of width a small fixed fraction of $r$. Only a bounded number of cell pairs per row and column occur. The two spectral supports in each pair are separated by at least $cr$. Use \eqref{gap} on the pair and the integrable Fourier transform of the multiplier there. The same argument works uniformly with fixed support bounds and uniformly bounded Fourier $L^1$ norms, including continuous piecewise smooth profiles as in Section 3.
+
+For dyadic $d$ put $t_d(x)=d\varphi(x/d-1)$. Then
+\begin{equation}\label{tent}
+ \Da_{t_{2d}-t_d}(V)=C_d(V),\qquad t_d(x)=x_+\quad(|x|\le d).
+\end{equation}
+Choose dyadic $d\in[g,2g)$ for $g\ge1$. The difference between $t_d$ and $x_+\chi(x/g)$ is supported away from zero on scale $g$. By \eqref{ann} the difference costs $C$ under $\Sa$ on $V$, including the factor $g$. By \eqref{diff} switching a single tent of height $d$ between the two calculi also costs $C$ on any contraction. The switch for the whole $x_+$ costs $C$ as well. Use a continuous compact piecewise smooth part at size one, then smooth doubling annuli with summable costs $O(r^{-1/3})$. These comparisons also apply to the negative sign.
+
+It follows from \eqref{receivers} on spacings $1,\ldots,d/2$ and bounded cost for the initial tent that
+\begin{equation}\label{normstep}
+                      \|\Sa_{k_g}(V)\|\le C\sqrt{\ell_g}.
+\end{equation}
+The argument just given controls the positive half. Reverse time and take adjoints to get the negative half. For $x_+-t_d$ the spacings start at $d$ and stop once a tent covers $[-n,n]$. Using $\sum_{r\ge d,\ {\rm dyadic}}\min(1,b(X)/r)\le C(1+\lp(b(X)/d))$, we get
+\begin{equation}\label{thermalone}
+               \HS{\Sa_{r_g^\pm}(V)X}\le C\sqrt{1+\lp((\La+B)/g)}.
+\end{equation}
+For clarity about the minus sign, use the adjoint of the positive \emph{grid} tail on $V^*$, before the bounded comparisons. Normalize its output on $X$ to obtain the dual test if that output has norm larger than one. This test has $\NN\le C(n+1)^3\e^B$ by the double sum with coefficients at most $n$, the cut bounds on $\NN$ and invariance under $V$. Apply the positive estimate with this test as input, replacing $B$ by $B+C\La$. Smaller outputs already satisfy the bound. This argument needs no thermal stability of sharp spectral projections of $A$.
+
+\sect{6. Passage from an unrestricted prefix}
+The first step towards \eqref{power} concerns a single pair of cuts. For real $s$ and $S\ge\max(1,|s|)$ we show
+\begin{equation}\label{uniformpass}
+      \|Q_b U_s P_a\|\le C_\kappa S/D,\qquad
+                      D=b-a\ge C_\kappa S a_S .
+\end{equation}
+An unrestricted prefix may contain arbitrarily much relative entropy. The reduction below changes the initial threshold and the estimate of just one group in the earlier recursion. It uses the history estimates proved in \cite[Secs.~1--8]{v36} and the scalar and error induction of \cite[Secs.~3--7]{v32}. We give the substitution in detail because applying the single-site statement of \cite{v36} to a normalized prefix would not be justified.
+
+\paragraph{Inputs to the recursion.}
+Take $T_*$ the least dyadic allowance above or equal to $S$. For a fixed $q\ge3$ with $2/(3+q)\le\kappa$, let
+\[
+ w=w_0\ell_{T_*}^{\,2/(3+q)},\quad
+ \lambda=w^{-q},\quad \eta=\sqrt{\lambda/w},\quad
+ J_0=\min\{j:2^j\ge w^{12q+20}\}.
+\]
+Use the lists of \cite[Sec.~2]{v32} with root threshold $M_0=K_0(1+D)$, $K_0$ a sufficiently large fixed constant. The symbol $M_0$ here is independent of $M$ in \eqref{sizes}. At each node the initial cut is $x$, and its marks and thresholds obey
+\[
+ b_0=-\infty,\qquad b_1\le\cdots\le b_k\le x,\qquad
+ M_0\ge M_1\ge\cdots\ge M_k .
+\]
+Each finite mark was inserted at a prefix projection and advances by $w$ times the accumulated allowance. At an insertion of allowance $t_i=2^{j_i}$ the new threshold is $K t_i$ below $J_0$ and $K t_i\lambda$ at or above $J_0$, used only if it decreases the last threshold. Initial and final cuts for every subcall stay in the original interval. Indeed the two midpoint tests are at the two ends moved inward by $wt+R_{j-1}+\theta L$ at allowance $t=2^j$, with $L$ the remaining excess and $0<\theta<1/2$. The preliminary shift moves the left end inward by $L/4$. The static calls use the gaps between these tests. Marks are inserted inside the interval, move only right, and stay behind the current initial cut. This is the geometry of \cite[Secs.~5--6]{v32}. Integer parts change the following estimates by fixed constants.
+
+The required bound at a unit step, including static calls with $\tau=0$, is
+\begin{align}
+ \HS{Q_{x+l}U_\tau P_x Z}
+ &\le C\left(\sqrt{M_k}\,l^{-3/2}+F_x\right)\HS Z+C\mathcal E,\label{node}\\
+ F_x&=\sum_{i<k}\sqrt{M_i}(1+x-b_{i+1})^{-3/2}.\notag
+\end{align}
+When the initial cut in the test is later than $x$, take $l$ as the actual gap, keeping the old $F_x$. In the notation of \cite[Sec.~2]{v32}, $\mathcal E$ now contains \emph{only} errors of finite marks, with $t_i^{-20}\HS{Z_i}$ recorded at insertion on input $Z_i$ and the finite-height refinement of its Section 7. In particular the initial list has $\mathcal E=0$.
+
+\paragraph{Why the empty-mark error can be deleted.}
+In the one-step proof of \cite[Sec.~4]{v14}, \cite[Sec.~9]{v33} the sender columns are split into groups, with receiver covariance bounded on their squared sum. Finite marks use exactly the history input of \cite[Sec.~8]{v36}. In particular a surviving row has divergence at most $C_q t_i\lambda$ at high levels, after normalization. This estimate starts at the inserted projection on an arbitrary unit vector, with at most $12(1+j_i)$ operations and total allowance at most $2t_i$. The stationary comparison applies below $J_0$. Neither uses a bound on the empty-prefix moment. The non-survivor error is charged to the mark that created it. As in those estimates, commutator and interface errors are taken before splitting the columns.
+
+For the first group only, let $b'$ be its upper end, equal to $b_1$ if $k>0$ and the actual initial cut otherwise. Let $v$ be the receiver cut. The absolute coefficient sum of a centered column at $y>v$ on sites $i\le b'$ is at most $C(1+y-b')^{-3/2}$. This bounds either multiplication on the sender input, also after the free rotations used for recovery. Thus the receiver covariance estimate costs, in units of $\HS Z$,
+\begin{equation}\label{first}
+ C\left(\sum_{y>v}(1+y-b')^{-3}\right)^{1/2}
+ \le\frac C{1+v-b'}
+ \le\frac{C\sqrt{M_0}}{(1+v-b')^{3/2}} .
+\end{equation}
+The last inequality uses $0\le v-b'\le D+O(1)$, not a bound on the number of spins to the left. It applies to the static comparisons as well. If $k>0$ it is covered by the first summand of $F_x$. Otherwise it is covered by $\sqrt{M_0}l^{-3/2}$. The finite marks still use the squared coefficient estimate with their own thresholds. This proves \eqref{node} without any moment or additive error at the empty mark. The change increases no other error and requires no bound on $\NN(Z)$.
+
+\paragraph{Closing the induction.}
+Here are the parameters of the earlier induction that matter in this application. Put $R_0=0$, $R_j=2R_{j-1}+\Delta_j$. The increments at allowance $t=2^j$ are $D_0t$ before $J_0-1$, $D_0wt$ at $J_0-1$ and $D_0\eta t$ thereafter. There is no level with $t>M_0$. As in \cite[Sec.~8]{v36}, all comparisons at high levels hold with the stated $J_0$. The small argument is propagated using the two midpoint tests. The second half can introduce a fresh finite mark, and its old-group contribution is bounded by the $F_x$ term of \eqref{node}. The additive losses of new marks are paid at insertion by \cite[Sec.~7]{v32}. The threshold $M_0$ is used as the first weight and for determining the level range. The proof of the ordinary estimate there only requires the unit-step inequalities and the bounds for finite marks just specified. Removing the empty-mark summand in the error recursion preserves all its upper bounds.
+
+In particular the ordinary root conclusion of \cite[Sec.~4]{v32} uses argument $A_*T_*\sqrt{M_0}\,L^{-3/2}$ for $L=D-2wT_*-2R_{j-1}\ge\Delta_j$, $T_*=2^j$, since $F_a=0$. The norm bound is at most a constant times this argument by the cap at one and $\Phi(u)=u(1+4096u^{1/8})$ for $0\le u\le1$. At height zero use unit-step passage. Crucially, summing the increments only up to the actual height gives
+\[
+        R_j/T_*\le C_q(1+\log w+w+\eta\log(2T_*))\le C'_q w .
+\]
+Using $\log M_0$ instead would introduce an unnecessary dependence on the external gap. For the distance in \eqref{uniformpass}, with a sufficiently large constant, $L\ge D/2$ and $L\ge\Delta_j$. The root bound is $C T_*\sqrt{1+D}\,D^{-3/2}\le C'S/D$. This proves \eqref{uniformpass} and \eqref{pass}. All constants can deteriorate with $q$. There is no limit argument setting $\kappa=0$.
+
+\sect{7. A product estimate on each spatial annulus}
+Let $\psi$ be smooth with support in $1\le|x|\le4$ and put $\Psi_r=\Sa_{\psi(x/r)}$. By \eqref{rotate}, \eqref{uniformpass} and the cell proof of \eqref{ann}, for $|s|\le S$, $S\ge1$,
+\begin{equation}\label{longann}
+         \|\Psi_r(U_s)\|\le CS/r,\qquad r\ge C_\kappa S a_S .
+\end{equation}
+Use the same statement with any fixed inner and outer radii, increasing $C_\kappa$. To insert spectral supports at real positions use the inner thirds as in \eqref{gap}. At a distance $r$ split $X=U_s$ into
+\[
+ X_0=\Sa_{\chi(16x/r)}(X),\qquad X_1=X-X_0 .
+\]
+The support of $X_0$ in spectral differences is within $r/8$. Summing \eqref{longann} above $r/16$ gives $\|X_1\|\le CS/r$. For $\theta=u/r$ write $\delta_\theta X=\e^{\ii\theta A}X\e^{-\ii\theta A}-X$. Then
+\begin{equation}\label{inc}
+ \|\delta_\theta X_0\|+\|\delta_\theta X\|
+ \le C(1+|u|)\frac Sr(a_S+1+\lp(r/S)).
+\end{equation}
+Indeed the commutator of $A$ with the low part at radius $C_\kappa S a_S$ costs at most $C S a_S$ by the smooth multiplier bound. Above it each doubling shell costs $CS$ by \eqref{longann} with the extra distance weight. This proves the inequality by integrating the derivative and bounding the change of $X_1$ by $2\|X_1\|$. A bounded number of overlapping endpoint shells changes only the constants.
+
+For $X=U_s,Y=U_{s'}$ with both durations at most $S$, the exact identity
+\begin{align}
+ \Psi_r(XY)-\Psi_r(X)Y-X\Psi_r(Y)
+   &=\int\widehat\psi(u)(\delta_{u/r} X)(\delta_{u/r}Y)\dd u
+                                                       \label{leibniz}
+\end{align}
+follows by expansion and $\psi(0)=0$. The contribution with $X_0,Y_0$ integrates to zero, since neither factor nor their product has spectral differences in the support of the filter. Keep one factor of the remainder at cost $CS/r$ and use \eqref{inc} on the other. Thus the norm in \eqref{leibniz} is at most
+\begin{equation}\label{prod}
+                     C_\psi (S/r)^2(a_S+1+\lp(r/S)).
+\end{equation}
+
+Split the ordered product $V^T$ repeatedly into two powers whose lengths differ by at most one. Applying \eqref{leibniz} at each node leaves the unit-step terms with exactly their original preceding and following powers. The outside powers of a node have norm one. At depth $j$ with internal nodes there are at most $2^j$ of them and one may take $S=\lceil T/2^j\rceil\le 2T/2^j$. The log in \eqref{prod} is at most $\lp(r/T)+j\log2$. Summing $(1+j)2^{-j}$ yields
+\begin{align}
+ \|\Psi_r(V^T)-\Cal_T(\Psi_r(V))\|
+      &\le C_\psi (T/r)^2(a_T+1+\lp(r/T)),\label{oneann}\\
+ \Cal_T(H)&=\sum_{j=0}^{T-1}V^{T-1-j}HV^j .\notag
+\end{align}
+For this argument increase the initial constant in $r\ge C_0 T a_T$ once to cover the inner radius $1/16$. The pair identity itself has no probabilistic independence assumption.
+
+Use $\psi(x)=x_\pm(\chi(x/2)-\chi(x))$ and sum with weights $r/T$ over $r=g,2g,\ldots$. Since $\sum_r r\psi(x/r)=r_g^\pm(x)$, a geometric sum proves \eqref{power}. Its right side is bounded in the stated range. Each insertion in $\Cal_T$ acts on $V^j X$ with the original thermal budget. Use \eqref{thermalone} and then Section 3 for $\Da$ to obtain \eqref{hotpass}. This completes Theorem~\ref{transfer}. Subtracting the two tails from the full commutator gives
+\begin{equation}\label{near}
+ \|K_g(U)-T^{-1}\Cal_T(\Sa_{k_g}(V))\|
+               \le CT(a_T+1+\lp(g/T))/g .
+\end{equation}
+At \eqref{balance} the direct multiplier norm gives $\|K_g(U)\|\le C g/T\le C'M^\kappa$.
+
+\sect{8. Local measurements and the new reconstruction scale}
+We now work at \eqref{balance}. For transparency take fixed $R\ge1$, fixed $0<\delta\le1/2$ and width $T$. Use translated grids of that width as in Section 4. Omit formal upper endpoints. For each group $[l_i,a_i)$ choose a real sum $M_i$ of spins $Z_x$ on $a_i-RT<x\le a_i$ with absolute coefficient sum at most one and squared coefficient sum at most $C/T$. Use rows
+\begin{align}
+ F_i&=U_{v_i} f_i(S_{\nu_i}(M_i)) U_{-v_i} Q_{l_i}P_{a_i},\quad |v_i|\le T,\label{rows}\\
+ S_\nu(M)&=\tfrac12(\mm_L(M)-\mm_R(M))
+       +\tfrac12\tanh(\beta\nu/4)(\mm_L(M)+\mm_R(M)).\notag
+\end{align}
+The left and right multiplications can also be used separately. The functions are Borel, bounded by one and vanish on $[-\delta,\delta]$. We allow row deletions, complex averages of the multipliers of total variation at most one, and probability-weighted direct sums of observation columns $F$. We also allow the pre-shifts $F U_s$ with $|s|\le T$ and $\int(1+|s|)^2\dd\pi\le C T^2/M^{2\kappa}$ on each column mixture. A pre-shift acts before the cut test. Constants can depend on these fixed bounds.
+
+Choose two such observations $F_0,F_1$ at the two times, using subscripts now for the entire columns. For $Z$ arbitrary let
+\begin{align}
+ b_\epsilon(Z)^2
+   &=\min_{a,b}\left(\|a\|^2+\|b\|^2+
+          \frac{\HS{Z-F_0^*a}^2+\HS{UZ-F_1^*b}^2}{\epsilon^2}\right)
+          =\langle Z,\B Z\rangle ,\label{joint}\\
+ H_j&= F_j^*F_j+\epsilon^2\one,\qquad
+        \B=H_0^{-1}+U^*H_1^{-1}U .\notag
+\end{align}
+The equality follows from the minimum norm preimage under $(F_j^*,\epsilon\one)$ at each end. The coefficients can differ. The targets follow the same evolution.
+
+\begin{theorem}\label{jointthm}
+At \eqref{balance}, for all $Z$ and thermal tests $Y$,
+\begin{align}
+ \HS{K_g(U) Z}+\HS{K_g(U)^* U Z}&\le C b_\epsilon(Z),\label{lowmixed}\\
+ |\langle UY,LZ\rangle|+|\langle UZ,LY\rangle|&\le C b_\epsilon(Z).\label{mixed}
+\end{align}
+For the same observations, including the pre-shift mixtures,
+\begin{equation}\label{mixB}
+ |\langle UY,B_\sg Z\rangle|+|\langle Y,B_{-\sg} U Z\rangle|
+                  \le C b_\epsilon(Z).
+\end{equation}
+
+\end{theorem}
+
+\paragraph{Two estimates on observation rows.}
+Let $p$ multiply each row by its physical upper position. For an unshifted column we have
+\begin{equation}\label{inter}
+ \|F\|\le C,\qquad \|AF^*-F^*p\|\le C(T+\La/\sqrt T)\le C'T .
+\end{equation}
+Here is the array argument with its length dependence. For disjoint intervals of width $d$ the analysis maps with entries $P_aQ_l,Q_lP_a,P_a-P_l$ have norm bounded by $C$, and those with entries $P_lQ_a,Q_aP_l$ cost $Cd^{-3/2}$, by \cite[Sec.~4]{v46}. These estimates hold on the adjoint synthesis maps. For starts spaced by $T$ and widths $d>T$ multiply by $\sqrt{\lceil d/T\rceil}$ by splitting lists.
+
+Write $A-a_i$ on $F_i^*$ as the sum of $Q_{a_i+r}$ at $r>0$ minus the sum of $P_{a_i+r}$ at $r\le0$, with the formal extensions. For each $|r|\le2T$ the synthesis norm on these terms is bounded. For $r>0$ use $Q_{a_i+r}P_{a_i}$. For $r<0$ put $c=a_i+r$ and use
+$P_c P_{a_i}Q_{l_i}=P_c Q_{l_i}-P_c Q_{a_i}Q_{l_i}$. In the first term $c$ may be on either side of $l_i$, with zero product at equality. The single partial first group costs a constant and its far negative shifts give zero. For $|r|>2T$ both nonzero errors cost $C/(|r|\sqrt T)$ by splitting lists. This proves \eqref{inter} since $\La=O(TM^\kappa)$ under either choice of \eqref{balance}. The exponent $100$ from the old spatial taper is absent.
+
+Duhamel's formula for $\theta=u/g$ now gives
+\begin{equation}\label{phaseF}
+        \|\e^{\ii\theta A}F^*-F^*\e^{\ii\theta p}\|
+                    \le C(1+u^2)T/g .
+\end{equation}
+For pre-shifts use \eqref{inc} with $S=\max(1,|s|)$ and $r=g$. Since $g\asymp T a_T$, one has
+$S(a_S+1+\lp(g/S))\le C(S a_T+T)$ by $S\log(T/S)\le T$. Cauchy--Schwarz over the shifts and $a_T\asymp M^\kappa$ give \eqref{phaseF}.
+
+\paragraph{Quadratic cancellation.}
+Let $D=(UF_0^*,-F_1^*)$, $N=D^*D$ and let $p$ act on the union of the rows. For $z=(a,b)$ we claim
+\begin{equation}\label{two}
+ \tfrac12\sum_{\eta=\pm1}\HS{D\e^{\ii\eta\theta p}z}^2
+       \le \HS{Dz}^2+C(1+u^2)(T/g)^2\|z\|^2 .
+\end{equation}
+Indeed the change in the Gram matrix multiplies its entries by
+$\cos(\theta(p_i-p_j))-1$. By \cite[Secs.~4, 7, 12]{v46} all four blocks of $N$ outside a strip $|p_i-p_j|\le C_* T$ have norm $O(\e^{-c\sqrt T})$ even with deletions there. This uses unitarity for the diagonal blocks and the earlier magnetic event estimate ahead of a prefix for the off-diagonal ones. We use the shell estimate of the cited Section 7, which is uniform in $n$ and permits time differences up to $3T$. The cosine multiplier minus identity costs at most two on the discarded part. On equal and neighboring cells of length $\lceil C_* T\rceil$, differentiate the conjugation twice, subtracting a common center from $p$ on each cell pair. The second derivative costs $CT^2$ times that block norm. The two signs remove the first derivative. Sum the at most three blocks per cell and use $\e^{-c\sqrt T}\le C(T/g)^2$. This proves \eqref{two}, also after integrating grid pairs with probability weights.
+
+\paragraph{Time shifts of the oriented response.}
+The new passage bound replaces $\sqrt{\ell_T}(1+\log\ell_T)$ by $a_T$ in the shift cost in \cite[Eq.~(38)]{v45}. For a single unshifted column as above and $|s|\le T$ we claim
+\begin{equation}\label{improved}
+           \|F U_s B_\sg X\|\le C(1+|s|a_T/T).
+\end{equation}
+In fact the same proof allows the individually phased jumps of \cite[Sec.~11]{v45}. The constants here are for width $T$ and fixed spatial and clipping constants. Use \eqref{uniformpass} at $S=\max(1,|s|)$.
+
+Here are the changes to the summation in \cite[Sec.~12]{v45}. Use $h=zT$ for jump spacing with $z$ dyadic and set $p_z=\min(1,\sqrt{\ell_h}/z)$. Discard spacings $h<C_2(T+S a_T)$ at total cost $C(1+S a_T/T)$ by bounded array norms and the geometric sum of $z$. For larger spacings through $(\e+T+\La)^{60}$ use the input replacement and insert the second copy of the target difference $D'$ as there. Both replacement errors cost $Ch^{-3/2}$ per spacing before the weight $z$. On nearby rows the same history has length at most $3T$. The close-row estimates of \cite[Secs.~5, 6, 12]{v45} sum to a constant at width $T$. In applying them use $|f_i(x)|\le |x|/\delta$ with the original linear spin mean, allowing the fixed spatial tail constant of Section 3 of that note. Terms beyond the stated upper spacing have bounded total cost by the thermal outer estimate there and unitarity.
+
+On rows at distance $h'\le\operatorname{dist}(a_i,[b,e'])<2h'$ from the target group, $h'\ge h/4$, the input to $U_s D'$ is $D' U X_j$ of norm at most $C p_z\HS{X_j}$ for source group vector $X_j$. Insert the midpoint cut between the target and this shell, separately on each side. The norm to all these rows from one column is bounded by
+\[
+       C\big(S/h'+\sqrt{h'/T}\,(h')^{-3/2}\big)
+\]
+before the factor $p_z$. Indeed the first term uses \eqref{pass} at gap comparable to $h'$ and the observation array bound. Its distance condition holds by the choice of $C_2$. The other part uses static separation for each row and the row count. At most $Ch'/h$ columns contribute per row, hence the extra factor $C\sqrt{h'/h}$ by Cauchy--Schwarz. Sum the shells and multiply by $z$. The total is at most
+\[
+ C\frac{S+T^{-1/2}}T\sum_{z\ {\rm dyadic}}p_z
+ \le C'\frac{S}T(1+\log\ell_T).
+\]
+For the last sum split at $\sqrt{\ell_T}$ and use geometric decay with a square root logarithm thereafter. For fixed $\kappa>0$, $1+\log\ell_T\le C_\kappa a_T$. This proves \eqref{improved}. Integration of the squared bound gives a constant on the allowed pre-shift mixtures.
+
+\begin{proof}[Proof of Theorem~\ref{jointthm}]
+For minimizing coefficients $\|z\|\le b_\epsilon(Z)$, $\HS{Dz}\le\sqrt{2}\epsilon b_\epsilon(Z)$. Nonnegativity gives the estimate for either individual sign from \eqref{two}. Apply \eqref{phaseF} and put back the two residuals to obtain
+\[
+ \HS{(\e^{\ii\theta A}U-U\e^{\ii\theta A})Z}
+           \le C(1+u^2)(T/g)b_\epsilon(Z).
+\]
+Use $\e^{\ii\theta A}U\e^{-\ii\theta A}-U
+=\e^{\ii\theta A}(U\e^{-\ii\theta A}-\e^{-\ii\theta A}U)$ and integrate with $(g/T)\widehat{k_1}(u)$. Its constant term vanishes since $k_1(0)=0$. Reverse time and exchange the observations for the adjoint. This proves \eqref{lowmixed}. Move the tail to the thermal test in \eqref{mixed} using \eqref{hotpass} and $\HS Z\le C b_\epsilon(Z)$.
+
+Finally $L=B_\sg-B_{-\sg}^*$ up to a bounded adjacent term by \eqref{orient}. To control the reverse term pair $B_{-\sg} UY$ with $F_0^*a+(Z-F_0^*a)$. The response on $F_0$ costs a constant by \eqref{improved} and the pre-shift budget. The residual costs $CM^\kappa\,\epsilon b_\epsilon(Z)$ by \eqref{rootM}. This is bounded by $C'b_\epsilon(Z)$ at \eqref{balance}. The other direction follows by reversing time. At this precision the previous $M^{3/2}$ estimate would have left a factor $M^{3/2-\kappa}$.
+\end{proof}
+
+\sect{9. A common vector and the cost of its decomposition}
+Let $\mu$ be any probability law of edges $e=(s,t)$ with $t-s=\sg T$. Use $V_0=U_s,V_1=U_t$ on each edge and $U=V_1 V_0^*$. The subscript $e$ is implicit on these three maps and on the two observations. For a measurable schedule $\alpha$ of observations define
+\begin{align}
+ \B_\alpha&=\int\sum_{j=0,1} V_j^*H_j^{-1}V_j\,\dd\mu(e),&
+ W_e&=V_1^* K_g(U)V_0 .\label{both}
+\end{align}
+Choose any nonempty collection of allowed schedules with the same fixed bounds. Given a thermal input $X$ choose its nearest point $Z$ in
+\[
+      p(Z)=\sup_\alpha\|\B_\alpha^{-1/2}Z\|_2\le\rho,\qquad 0<\rho\le1,
+      \quad E=X-Z .
+\]
+This is projection onto a closed convex set in the initial Hilbert space. We keep the same vector $Z$ even for overlapping edges.
+
+\begin{theorem}\label{sim}
+One has $\HS Z\le\HS X$ and for every schedule a decomposition
+\begin{align}
+ Z&=\int\sum_{j=0,1}V_j^*z_{j,e}\,\dd\mu(e),\label{recon}\\
+ \int\sum_j(\|F_j z_{j,e}\|^2+\epsilon^2\HS{z_{j,e}}^2)\dd\mu(e)
+       &=\langle Z,\B_\alpha^{-1}Z\rangle\le\rho^2 .\label{dual}\\
+ \left(\int\sum_j\HS{z_{j,e}}^2\dd\mu(e)\right)^{1/2}
+       &\le CM^\kappa\,\rho .\label{cost}
+\end{align}
+On the original orbit the signed changes $v_e(X)=\Rea\langle V_1 X,L V_0 X\rangle$ satisfy
+\begin{equation}\label{rms}
+ \left\|v_e(X)-\Rea\langle Z,W_e Z\rangle\right\|_{L^2(\mu)}
+               \le C/\rho .
+\end{equation}
+The same $E$ also satisfies, for any measurable field of thermal tests $Y_e$,
+\begin{equation}\label{orientationrms}
+ \|\langle UY_e,B_\sg V_0 E\rangle\|_{L^2(\mu)}
+  +\|\langle Y_e,B_{-\sg} V_1 E\rangle\|_{L^2(\mu)}
+                       \le C/\rho .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Set $z_{j,e}=H_j^{-1}V_j\B_\alpha^{-1}Z$. Substitution proves \eqref{recon}--\eqref{dual}. The cross term against any change of decomposition vanishes, so this attains the minimum energy. Equation \eqref{cost} follows from the value of $\epsilon$. This replaces the coefficient $G/T$ in the component norm bound obtained from \cite[Eq.~(39)]{v46}.
+
+For any linear map $S$ satisfying $\|SY\|\le C\|\B_\alpha^{1/2}Y\|_2$ for every schedule, adjunction gives $p(S^*D)\le C\|D\|$. By the nearest point inequality,
+\[
+ \Rea\langle E,Y\rangle\le \Rea\langle E,Z\rangle
+        =\HS X^2/4-\HS{Z-X/2}^2\le1/4 \quad (p(Y)\le\rho).
+\]
+Taking $Y=0$ gives the norm bound on $Z$. Rotating and rescaling $S^*D$ gives $\|SE\|\le C/(4\rho)$. Use the stacked map with entries $W_e,W_e^*$ in $L^2(\mu)$ and \eqref{lowmixed}, then expand the difference of quadratic forms as $\langle X,W_e E\rangle+\langle E,W_e Z\rangle$. The transfer in \eqref{hotpass} is used only on $V_0X$. This proves \eqref{rms}. For \eqref{orientationrms} take the two scalar functionals as the stacked map and use \eqref{mixB}. They are linear in the input because the tests are held fixed. This combines the two directions of \cite[Eq.~(41)]{v46} with the single trajectory of \cite[Eq.~(47)]{v46}. The result controls the root mean square, hence also the mean absolute error.
+\end{proof}
+
+In particular one may use $Y_e=V_0X$. In the positive oriented pairing only the emitting input has been changed to $V_0Z$, and the reversed pairing changes the emitting input to $V_1 Z$. The other vectors remain thermal. In \eqref{rms} both vectors change, using the spatial cutoff. The two operations cannot be interchanged without justification.
+
+\sect{10. What a failure of the linear window would require}
+Use the single-site input, direction and $n$ middle cuts at distance $r\asymp n$ of \cite[Cor.~9]{v45}. The step in \eqref{balance} is admissible there. The omitted last interval costs $O(T\sqrt{\La})=o(r)$ by \cite[Thm.~1]{v41}. Thus failure implies a sequence with $v=r/|t|\to\infty$ and mean signed velocity at least $cv$ on complete steps with equal weights. The short-time bound also ensures there are complete steps. For fixed $0<\eta<1$ use $\rho=v^{-1+\eta}$. Theorem~\ref{sim} and \eqref{near} give
+\begin{align}
+  \Rea\int\langle Z,W_e Z\rangle\dd\mu &\ge c'v,
+     &\HS Z^2&\ge c'' v/M^\kappa,\label{bad}\\
+ \sup_\alpha\int\sum_j\|F_jz_{j,e}\|^2\dd\mu &\le v^{-2+2\eta},
+     &\sup_\alpha\int\sum_j\HS{z_{j,e}}^2\dd\mu
+                      &\le CM^{2\kappa} v^{-2+2\eta}.\label{twoexpenses}
+\end{align}
+There is a useful consistency check. Since $\B_\alpha\le 2\epsilon^{-2}\one$, every joint score dominates $\epsilon\HS Z/\sqrt2$. Equations \eqref{bad}--\eqref{twoexpenses} therefore constrain the norm from both directions. They are compatible with a velocity growing more slowly than every positive power of $M$. The decompositions may depend on the schedule. The vector $Z$ does not. The two estimates restrict the same components on each schedule. One can alternatively fix $\rho$ and use a uniform upper bound on the retained signed mean in \eqref{rms} as a sufficient condition for the linear window. The reduction to a commutator uses the middle-cut argument in \cite[Sec.~7]{v45}.
+
+A distinct consequence concerns the original orbit without any projected input. Let $X_e=V_0 X$ and choose a pair of observations for each edge. For arbitrary coefficients $a_e,b_e$ put
+\[
+ H^2=\int(\|a_e\|^2+\|b_e\|^2)\dd\mu,\qquad
+ D^2=\int(\HS{X_e-F_0^*a_e}^2+\HS{UX_e-F_1^*b_e}^2)\dd\mu .
+\]
+Equation \eqref{mixed} and Cauchy--Schwarz give
+\begin{equation}\label{direct}
+                  \|v_e(X)\|_{L^2(\mu)}\le C(H+M^\kappa\,D).
+\end{equation}
+Thus bounded coefficients on a failing sequence require root mean square mismatch at least $c v/M^\kappa$. The term $D$ is a reconstruction error. A magnetic response bounded below at every time does not imply that $D$ is small.
+
+\sect{11. Repeated emission in a diagnostic model}
+The two-level example in \cite[Sec.~14]{v46} violated unit-time passage. We give a different test of the argument. It obeys unit-time passage, unitarity, exact nesting and near-perfect reconstruction of a repeatedly emitting component at any asymptotically looser precision than \eqref{balance}. It is an abstract matrix example outside \eqref{model}.
+
+Take integer $T\to\infty$, $m=\ell_T^\kappa$, $n=\lceil\exp(Tm)\rceil$, so that $M^\kappa\asymp m$. Let $a\to\infty$, $a\le m$, and test the looser precision $\epsilon'=a/m$. Put
+\[
+ R=\lceil Tm/\sqrt a\rceil,\qquad r_j=R\,2^j\quad(0\le j<L_0),
+ \qquad L_0=1+\lfloor\tfrac12\log_2 a\rfloor .
+\]
+Use orthonormal vectors $e,f_0,\ldots,f_{L_0-1}$ at positions $0,r_0,\ldots,r_{L_0-1}$. $P_i$ is the projection onto positions strictly below $i$, and $A$ is the position. Define
+\[
+ \omega^2=\sum_j r_j^{-2},\qquad u=\omega^{-1}\sum_j r_j^{-1}f_j,
+ \qquad y=L_0^{-1/2}\sum_j f_j .
+\]
+Let $U_s$ rotate $e$ to $\cos(\omega s)e+\sin(\omega s)u$, fixing the orthogonal complement of the rotation plane. Observe only the coordinate of $e$ by $F$. Then $F B_\sg=0$ for \eqref{orient}. For any cuts $b>c$ with nonempty input and output,
+\[
+ \|Q_b U_s P_c\|
+ \le (|\sin(\omega s)|+|1-\cos(\omega s)|)\|Q_bu\|
+ \le C|s|/b\le C|s|/(b-c).
+\]
+Here $\|Q_bu\|\le C/(\omega b)$ by geometric summation. In particular this has the physical one-step distance dependence. Each arm above the first cut has zero measured response. A forward transition from any nonempty prefix to a more distant observed position is absent.
+
+For $0\le k\le\lfloor a^{1/4}\rfloor+1$ the distance of $U_{kT}e$ from $e$ is $O(kT/R)=o(\epsilon')$. Thus every complete edge of this list has joint cost $O(1)$ at $\epsilon'$, with coefficients equal to one. In contrast, uniformly on these edges,
+\begin{equation}\label{star}
+ \langle U_{(k+1)T}y,L U_{kT}e\rangle=(1+o(1))\sqrt{L_0}.
+\end{equation}
+Indeed let $q=\langle y,u\rangle=O(1/\sqrt{L_0})$. The displacement pairing at time $s$ before differencing is
+\[
+ \langle U_s y,A U_s e\rangle
+ =\sin(\omega s)\left(\sqrt{L_0}/\omega+
+             q(\cos(\omega s)-1)\langle u,A u\rangle\right).
+\]
+Since $\langle u,A u\rangle=O(R)$ and $k\omega T=o(1)$, differentiation gives \eqref{star} after averaging over each step. Also $U_s^* A U_s$ has derivative of norm at most $C\sqrt{L_0}$ by the rank-two generator. Therefore the signed velocity on $(e+y)/\sqrt2$ is $(1+o(1))\sqrt{L_0}$ on the same edges, by continuity of the rotated derivative and its value at zero. This last input is not reconstructed by $F$ at small error. The small residual statement applies only to the emitting component $e$.
+
+The mixed estimate at looser precision would fail on this family if based only on the displayed propagation and observation properties. The physical orbit has extra structure, including the initial locality, the Gibbs state and the fixed interaction. The example proves no optimal exponent for that chain.
+
+\sect{12. A choice of where to start the double-spectrum test}
+There is a second way to use the comparison. It allows a shorter step for reconstruction by charging only the omitted interval of scales to a spectral test. In this section take a single-site thermal orbit, $B$ bounded, and a duration $t$ with $t\ge n^{1/2}$. Let $T$ now be any sufficiently large integer with $M\le T^{1/300}$, $g=C_0T a_T\le\La$ and $\epsilon=T/g$. Use unshifted observations as in Section 8. Put $X_s=U_{\sg s}X$, $0\le s\le t$, and use the uniform law on those start times with step $\sg T$.
+
+Let $\lambda$ be the symmetrized equilibrium measure of normalized bulk magnetization in \cite[Sec.~2]{v42}. For centered Gaussian density $g_R$ of standard deviation $R$, the double-spectrum overlap of \cite[Eq.~(35)]{v43} is
+\begin{equation}\label{double}
+ D_R^{\rm sp}=\max_\rho\int\!\!\int \e^{-R^2(\nu+\xi)^2}
+  \left|\int\sqrt{g_R(s)}\,\rho(\tau_s Z_0)\e^{-\ii s\xi}\dd s\right|^2
+                    \frac{\dd\xi}{2\pi}\dd\lambda(\nu).
+\end{equation}
+The maximum is over spatially translation invariant infinite-chain states. For $J=1,2,4,\ldots$ put $D=2^J$, $R_J=(\sqrt3/2)D^\zeta$ with the sufficiently small fixed exponent of \cite{v43}. Let $m_J$ count dyadic widths $d\in[D,D^2)$ with $g\le d<\La$.
+
+\begin{proposition}\label{hybrid}
+For each of the indicated choices of $T$,
+\begin{align}
+ \frac{|\langle X_t,A X_t\rangle-\langle X,A X\rangle|}{t}
+ &\le C\left(1+
+ \left(\frac1t\int_0^t b_\epsilon(X_s)^2\dd s\right)^{1/2}
+                       +\sum_{J:m_J>0}\sqrt{m_J D_{R_J}^{\rm sp}}\right).
+ \label{combine}
+\end{align}
+The schedule used in $b_\epsilon$ may depend on $s$. The middle term can alternatively be replaced by $C/\rho$ and the absolute retained mean
+$|\int\Rea\langle Z,W_e Z\rangle\dd\mu|$ with the same step and $\epsilon$.
+\end{proposition}
+
+\begin{proof}
+First, \eqref{lowmixed} persists for these sizes. To avoid the $\La$ dependence of \eqref{inter}, decompose each column of $F^*$ by output spectral distance from its position $a_i$. Inside $2T$ there is bounded overlap, giving $C|u|T/g$ for \eqref{phaseF}. On a doubling shell $r\le|A-a_i|<2r$, $r\ge2T$, the column norm is $O(r^{-4/3})$ by \eqref{rotate}. For the lower side use $P_{a_i}Q_{l_i}=Q_{l_i}-Q_{a_i}Q_{l_i}$, with no low spectrum there for a partial first group. There are $O(r/T)$ overlapping spectral supports. By orthogonal spectral decomposition and pointwise Cauchy--Schwarz the shell synthesis norm for the phase difference is at most
+\[
+ C\sqrt{r/T}\,r^{-4/3}\min(2,2|u|r/g).
+\]
+Summing gives at most $C(1+|u|)g^{-5/6}/\sqrt T\le C'(1+|u|)T/g$. The proof of \eqref{two} applies unchanged since $M\le T^{1/300}$ and $g/T=C_0 a_T$. This proves the assertion about \eqref{lowmixed}.
+
+Average $\Rea\langle U X_s,L X_s\rangle$ over the start times. The two end intervals cost $CT\sqrt{\La}/t$ compared with the left side before taking absolute values, by the unit-step bound. The part with $K_g(U)$ uses \eqref{lowmixed}, or the stacked-map proof of Theorem~\ref{sim} before transfer. For the rest use \eqref{power}. Each inserted one-step pairing now has common shift $s+j$. Removing $j$ in the uniform mean costs at most $CT\sqrt{\La}/t$ by the unit-time norm bound on the full signed current and \eqref{normstep}. Use Section 5 to replace the remaining signed tail by the signed grid sum over dyadic $d\ge g$ with a bounded error. The part from $d\ge\La$ costs $C$ by \eqref{receivers} in both directions on the two thermal endpoints.
+
+For clarity, on each remaining block the orbit argument of \cite[Secs.~4--8]{v42} bounds the absolute signed mean by the sum of the root scores of \cite[Sec.~2]{v43} in both directions, up to summable errors. Restricting to the indicated widths is legitimate. The first-variation and time-shift errors are estimated per width. The receiver square sum in \cite[Secs.~5--6]{v42} only decreases on deleting widths. Its sender sum after almost orthogonality keeps precisely the surviving widths. The time-end cost summed here is bounded by $C\sum_{D\le\La} J D^\zeta/t=O(1)$. The spatial and filter errors are $O(D^{-c})$ per block for small enough $\zeta$. The posterior estimate of \cite[Sec.~5]{v43} bounds the root score by
+$C(\sqrt{m_J\kk(D^\zeta)}+D^{-c})$ because $d^2\sum_{N>d}N^{-3}\le C$ for each retained width. Here
+\[
+ \kk(L)=\max_\rho\int\left|\int g_L(s)\rho(\tau_s Z_0)
+                            \e^{\ii s\nu}\dd s\right|^2\dd\lambda(\nu).
+\]
+The Gaussian comparison of \cite[Sec.~10]{v43} gives $\kk(D^\zeta)\le\sqrt{3/2}\,D_{R_J}^{\rm sp}$. Summation proves \eqref{combine}.
+\end{proof}
+
+One may take the infimum in \eqref{combine} over the step, selecting the observation time scale and the remaining frequency test together. For example at $g\asymp\La^\gamma$ with fixed $0<\gamma<1$ there are only $O_\gamma(1)$ nonempty blocks. Boundedness of $(\log R)D_R^{\rm sp}$ then makes the last term bounded even though the full sufficient integral of \cite[Sec.~10]{v43} need not converge at that rate. This example still requires control of the first part of the displacement. No decay of the equilibrium overlap is assumed in Theorems~\ref{transfer}--\ref{sim}.
+
+\sect{13. Checks and remaining gap}
+Seven tables contain 731 finite cases. The physical tests use the Gibbs transport differential equation at each cut of a three- or four-spin chain, $h=0.64$, $J_0=1$, $\beta=0.73$, and the initial vector $U_{0.43}(Y_1\sqrt\Gamma)$. Both directions are tested. In 48 current decompositions the norm error in the signed split is below $2.5\,10^{-14}$. In 38 phase checks the summation by parts residual is below $1.1\,10^{-13}$. In 72 joint decompositions the largest reconstruction residual is below $1.3\,10^{-14}$. These use small test steps, effects and widths. They do not test an asymptotic inequality.
+
+Of the remaining cases, 90 check the ordered products in Section 7, including odd lengths. The largest residual for the tree expansion of the nonlinear term is below $1.5\,10^{-14}$. Another 363 check scalar corridor and summation estimates, 84 test the independent frequency argument in the appendix, and 36 test Section 11 in units of one whole step. The finite calculations distinguish the size of a nonzero remainder from the error in its identity. The Lean supplement has 34 auxiliary statements covering finite algebra and inequalities.
+
+The main point for independent review is the use of the old induction at \eqref{node} with no empty-prefix error. The appendix supplies a separate argument for the weaker exponent $1/2$. Even with \eqref{power}, neither a uniform bound on the signed mean in \eqref{bad} nor a sufficiently small reconstruction error in \eqref{direct} has been proved. The constants in the history estimates are not uniform as $\kappa$ decreases. The fixed-speed window at $5/2$, the broader interval $2<\alpha<5/2$ and the registered formal theorem remain open. The single-site propagation result of \cite{v36} already allows any fixed positive double-logarithmic power. The new estimates concern unrestricted prefix passage, oriented currents and joint reconstruction.
+
+\smallskip\noindent
+Zongzheng Zhang is the sole listed human contributor. OpenAI Codex assisted with analysis, drafting, formalization and numerical verification.
+
+\sect{Appendix. An independent comparison at the square root scale}
+This argument uses Sections 3--5 but does not use the propagation recursion of Section 6. It proves \eqref{pass} and \eqref{power} at $\kappa=1/2$, with the ratio in the latter bounded instead by $C T\sqrt{\ell_g}/g$.
+The following comparison is the reason the spatial scale can be chosen proportional to $T\sqrt{\ell_T}$. Put
+\[
+ F(\theta)=\e^{\ii\theta A} V\e^{-\ii\theta A},\qquad G_r=\Sa_{k_r}(V).
+\]
+For each $r\ge1$ there is a self-adjoint $J_r$ with $\|J_r\|\le C\sqrt{\ell_r}$ such that $W_r(\theta)=\e^{\ii\theta J_r}V$ satisfies
+\begin{equation}\label{linear}
+    \|F(u/r)-W_r(u/r)\|\le C(1+u^2)/r\qquad(u\in\R).
+\end{equation}
+To prove it use \eqref{ann} on the tails of $1-\chi(x/r)$ and on successive annuli below $r$ in $x^2\chi(x/r)$. The costs are respectively $C/r$ and $Cr$ since the latter sum has terms $O(s)$ at dyadic size $s\le 2r$ and a bounded central part. The twice differentiated conjugation of $\Sa_{\chi(x/r)}(V)$ therefore has norm at most $Cr$. The full high part before and after conjugation costs $C/r$. Taylor's formula on the low part gives
+\[
+           \|F(\theta)-V-\ii\theta G_r\|\le C/r+Cr\theta^2 .
+\]
+Use $F(1/r)F(1/r)^*=1$ and \eqref{normstep} to obtain
+$\|G_rV^*-V G_r^*\|\le C(1+\ell_r/r)\le C'$. Set
+\begin{equation}\label{tangent}
+              J_r=(G_rV^*+V G_r^*)/2 .
+\end{equation}
+Then $\|J_rV-G_r\|\le C$ and $\|J_r\|\le C\sqrt{\ell_r}$. The exponential remainder costs $C\theta^2\ell_r$. This proves \eqref{linear}.
+
+\paragraph{Filtering a power.}
+Keep a smooth $\psi$ supported on $1\le |x|\le4$. Its filter integrates against $\widehat\psi(u)\dd u$ at $\theta=u/r$. For $r\ge C_0 T\sqrt{\ell_T}$ one has $T\|J_r\|<r/2$ by increasing $C_0$. Expand $W_r(\theta)^T$ in spectral projections of $J_r$. Its frequencies are sums of $T$ eigenvalues of $J_r$, even though $V$ need not commute with $J_r$. Thus the filter annihilates the entire power. Unitarity and \eqref{linear} give
+\begin{equation}\label{simple}
+ \|\Sa_{\psi(x/r)}(V^T)\|\le CT/r .
+\end{equation}
+Summing a smooth partition outside a gap $b-a$ yields the bound $CT/(b-a)$ for $\one_{A\ge b}V^T\one_{A\le a}$ if the gap is a large enough multiple of $T\sqrt{\ell_T}$. For example sum consecutive differences of $\chi$ at radii starting at $(b-a)/3$. For the original cuts, replace the input $P_a$ by its part below the first third of the gap and the output $Q_b$ by its part above the second third using \eqref{rotate}. This proves \eqref{pass} at the indicated square root scale.
+
+\paragraph{Keeping the linear term.}
+Estimate \eqref{simple} alone costs a constant on every annulus of a velocity after weighting by $r/T$. To sum the errors set
+\[
+ \Cal_T(H)=\sum_{j=0}^{T-1} V^{T-1-j}H V^j .
+\]
+For any unitaries $F,W,V$,
+\begin{equation}\label{noncomm}
+ \|F^T-W^T-\Cal_T(F-W)\|
+ \le \tfrac12 T(T-1)\|F-W\|(\|F-V\|+\|W-V\|).
+\end{equation}
+Indeed first telescope $F^T-W^T$ with outside powers $F^{T-1-j},W^j$. Replace those powers separately by the powers of $V$. The two sums of replacement lengths each equal $T(T-1)/2$. This step retains the phases of the original evolution on both sides of each insertion.
+
+Take $F=F(u/r), W=W_r(u/r)$. By \eqref{linear} and $\|W-V\|\le C|u|\sqrt{\ell_r}/r$, the right side of \eqref{noncomm} is at most
+$CT^2(1+|u|^4)\sqrt{\ell_r}/r^2$. The same filter as above kills $W^T$ and $\Cal_T(W)$, while $F(\theta)^T$ is exactly the conjugate of $V^T$. It follows that
+\begin{equation}\label{alternate}
+ \|\Sa_{\psi(x/r)}(U)-\Cal_T(\Sa_{\psi(x/r)}(V))\|
+                         \le C_\psi T^2\sqrt{\ell_r}/r^2 .
+\end{equation}
+Sum the annuli as in Section 7. This proves the indicated version of \eqref{power}.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{v14} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f81a766ac3bf6c7457a46aa292608c150c7fef7b/research/v14/output/pdf/suffix-moments-v14.pdf}{\emph{Thermal moments on subintervals and propagation in a spin chain}}, research note 14.
+\bibitem{v32} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/85999d79f0b504400a5f8aff84574dfab372d239/research/v32/output/pdf/separated-senders-v32.pdf}{\emph{Separating old senders in thermal propagation}}, research note 32.
+\bibitem{v33} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/bdbc61367772f004bdd07f5b02f7bb6e28afe517/research/v33/output/pdf/conditional-windows-v33.pdf}{\emph{Thermal transport with conditional windows}}, research note 33.
+\bibitem{v36} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/d8a82aaf9b7b4c922d47b24b62269a221fd4a1aa/research/v36/output/pdf/small-powers-v36.pdf}{\emph{Thermal propagation with arbitrarily small double-logarithmic powers}}, research note 36.
+\bibitem{v40} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/e168ad7c59521595060740281bce2ea9d5ecb49c/research/v40/output/pdf/translation-v40.pdf}{\emph{Nearly complete transfer from excess thermal motion}}, research note 40.
+\bibitem{v41} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/e53d41d38f3c8973a9c09ae84fa113c3077d0226/research/v41/output/pdf/receiver-v41.pdf}{\emph{A square sum for thermal cut currents}}, research note 41.
+\bibitem{v42} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/41065fcff6a6c718fa1cc91e300914bc13ebe66b/research/v42/output/pdf/resonance-v42.pdf}{\emph{Thermal transport and the bulk magnetic spectrum}}, research note 42.
+\bibitem{v43} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/dd4c477d2970e8ecbc5cdba935c4e7bb75bac3ab/research/v43/output/pdf/overlap-v43.pdf}{\emph{A variational test for magnetic spectral overlap}}, research note 43.
+\bibitem{v45} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/3935b51c607de775ef29d7423a6902c6b78c4aa8/research/v45/output/pdf/current-v45.pdf}{\emph{Magnetic response of a signed displacement}}, research note 45.
+\bibitem{v46} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/4bdf8fa89ae83072a7c4a6ed13dbfa966ca63463/research/v46/output/pdf/joint-v46.pdf}{\emph{Two endpoint tests for a thermal displacement}}, research note 46.
+\end{thebibliography}
+\end{document}

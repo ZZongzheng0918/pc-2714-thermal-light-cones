@@ -192,3 +192,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Joint endpoint observations, 22 December 2026
 
 [Note 46](../research/v46/README.md) includes a [standalone file](../research/v46/formal/Pair46.lean) with 18 auxiliary statements and its [Lean 4.35.0 compilation record](../research/v46/formal/Pair46.lean.log). These cover elementary window, Gram, projection and reconstruction identities. The norm estimates, thermal arguments and registered theorem have no complete formal proof here.
+
+## Propagation and ordered products, 22 December 2026
+
+[Note 47](../research/v47/README.md) includes a [standalone file](../research/v47/formal/Pair47.lean) with 34 auxiliary statements and its [Lean 4.35.0 compilation record](../research/v47/formal/Pair47.lean.log). They include finite corridor, ordered-product, power and reconstruction identities. The propagation recursion, spectral estimates, thermal arguments and registered theorem have no complete formal proof here.
