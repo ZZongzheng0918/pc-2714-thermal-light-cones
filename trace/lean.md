@@ -220,3 +220,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Four-width differences and the frequency windows, 22 December 2026
 
 [Note 53](../research/v53/README.md) includes [24 auxiliary results](../research/v53/formal/Pair53.lean) and a [Lean 4.35.0 compilation record](../research/v53/formal/Pair53.lean.log). Topics include noncommutative inverse identities, telescoping sums for the four residue classes, the scalar band budget, the exterior commutator and the minimum of two estimates. The analytic spin-chain arguments and the full registered theorem lack complete formal proofs here.
+
+## Frequency differences and time order, 22 December 2026
+
+[Note 54](../research/v54/README.md) includes [27 auxiliary results](../research/v54/formal/Pair54.lean) and the [Lean 4.35.0 compilation record](../research/v54/formal/Pair54.lean.log). They cover the real finite signed kernel identity, orthogonal projection algebra, summation by parts, recurrence comparison and signed deletion. The analytic propagation and frequency estimates are outside this formal supplement. The full registered theorem remains open.

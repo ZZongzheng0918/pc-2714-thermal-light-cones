@@ -1,0 +1,529 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Coherent transfer between narrow frequency windows},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{16pt}\phantomsection\addcontentsline{toc}{section}{#1}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 22 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Narrow frequency windows}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000\raggedbottom\linespread{1.12}
+
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\J}{\mathsf J}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+
+\newcommand{\Vel}{\mathsf V}
+\newcommand{\W}{\mathsf W}
+\newcommand{\aaa}{\mathsf a}
+\newcommand{\cs}{\mathsf c}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\adH}{\mathcal H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\TI}{\mathfrak S}
+\newcommand{\Lat}{\mathbb Z}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\score}{\mathfrak C}
+\newcommand{\state}{\varrho}
+\newcommand{\osc}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\kk}{\mathsf K}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\const}{\mathsf C}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\MM}{\mathsf M}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\VV}{\mathsf V}
+\newcommand{\WW}{\mathsf W}
+\newcommand{\zz}{\mathsf z}
+\newcommand{\bb}{\mathcal B}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\bj}{\mathcal B}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\La}{\Lambda}
+\newcommand{\vel}{\mathcal V}
+\newcommand{\Var}{\mathcal W}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Ims}{\operatorname{Im}}
+\newcommand{\lp}{\log_+}
+\newcommand{\adA}{\operatorname{ad}_A}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\sg}{\sigma}
+\newcommand{\Cal}{\mathcal L}
+\newcommand{\dF}{\mathfrak d}
+\newcommand{\sh}{\mathcal Q}
+\newcommand{\corr}{\mathcal J}
+\newcommand{\hot}{\mathcal F}
+\newcommand{\cut}{\mathsf P}
+\newcommand{\sy}{\mathcal R}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\suppm}{\mathsf S}
+
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Ent}{\operatorname{D}}
+\newcommand{\calD}{\mathfrak D}
+\newcommand{\calF}{\mathfrak F}
+\begin{document}
+
+
+\begin{center}
+{\sffamily\bfseries\color{ink}\Large Coherent transfer between narrow frequency windows}\\[6pt]
+{\sffamily\color{teal}A local preparation, a signed identity and orthogonal receivers}\\[8pt]
+Zongzheng Zhang\quad Tsinghua University\\[3pt]
+{\small PC-2714\enspace$\cdot$\enspace Research note 54\enspace$\cdot$\enspace Partial analytical result}
+\end{center}
+
+\paragraph{Abstract.}
+A spin prepared far from a list of thermal cuts has negligible early emission. We use this fact to remove all equal input energies from the matrix of direct transfer powers between two disjoint frequency windows. The surviving transfers can be confined to a window of radius $2(1+m)^\varepsilon/n$, for any fixed $\varepsilon>0$, where $m$ grows doubly logarithmically with distance $n$. A small neighbourhood of equal inputs can be removed uniformly in the number of energy levels. A second argument groups the actual outputs by size and makes them exactly orthogonal in descending order of width. This gives a summable bound on direct transfer to subspaces of growing dimension. For the whole receiving window the residual bound involves a logarithmic moment of singular values and two signed exterior terms. An example realizes both exterior signs at once under continuous evolution. The example lacks spatial locality. We do not establish a linear light cone.
+
+\sect{1. Physical setting and the two slots}
+Use the finite open chain
+\begin{equation}\label{model}
+ H=h\sum_i X_i+J_0\sum_{i<j}(j-i)^{-5/2}Z_iZ_j,\qquad
+ U_s=\e^{\ii s\mathcal L},\quad \mathcal L=[H,\cdot],\quad
+ \Gamma=\e^{-\beta H}/\tr\e^{-\beta H}
+\end{equation}
+with Pauli matrices and fixed $h,J_0,\beta>0$. The Hilbert space is the Hilbert--Schmidt space with inner product linear in the second argument. The initial vector is $X=B_x\sqrt\Gamma$ for a one-site contraction. Use $n$ consecutive middle cuts a distance comparable to $n$ to its right, reflecting the chain when necessary. Write $\Lambda=1+\log(\e+n)$ and use dyadic widths.
+
+We use the Gibbs projections $P_j$ onto the transported prefix subspaces of \cite[Sec.~2]{v41}, and $Q_j=I-P_j$. Their ranges consist of $S_j(Y\otimes\sqrt{\Gamma_R})S_j^*$ for arbitrary prefix matrices $Y$, the isolated suffix density $\Gamma_R$ and the straight transport of that note. For the list labelled $1,\dots,n$ put $A=\sum_j Q_j$. We recall the maps of \cite[Eq.~(2)]{v53}. For the grid only, use formal $P_0=0$, $P_{n+1}=I$. Group $j=0,\dots,n$ according to $\lfloor(j+q')/d\rfloor$ with $q'$ uniform modulo $d$. A group $[l,a)$ gives $D_k=P_a-P_l$. Write $[b,e)$ for its target group $k+m$. Use existing pairs only and set
+\begin{align}
+ C_d^\pm&=d\,\mathbb E_{q'}\sum_{m=2,3}c_m
+               \sum_{k:\ e\le n}D_{k+m}U_{\pm1}D_k,\qquad c_2=2,\quad c_3=1,\notag\\
+ R_d&=U_{-1} C_d^+-C_d^- U_1 .\label{R}
+\end{align}
+The earlier inputs \cite[Secs.~1--4]{v53}, \cite[Sec.~2]{v52} give
+\begin{align}
+ U_{-1}AU_1-A&=\sum_{d\le n}(R_d+R_d^*)/2+O_{\rm op}(1),\notag\\
+ \left\|\sum_D R_D z_D\right\|&\le C\|(z_D)\|_2,\qquad \|C_d^\pm\|\le C,\label{syn}\\
+ \left\|R_d^* U_\tau\sum_{D\ge16d}R_D z_D\right\|
+       &\le C d^{-\eta}\|(z_D)\|_2,\qquad |\tau|\le4d^\theta .\label{gap}
+\end{align}
+Here $\|(z_D)\|_2^2=\sum_D\|z_D\|^2$ and $\theta,\eta>0$. These are analytic inputs subject to independent review.
+
+Fix $0<q<1/2$ and a nonzero nonnegative smooth function $\phi$ compactly supported in $(-q,q)$. Failure at fixed tolerance means that the thermal commutator norm $\|\Gamma^{1/4}[U_{t_0}B_x,B_y]\Gamma^{1/4}\|$ stays above a positive constant at distance comparable to $n$ with $v=n/|t_0|\to\infty$. Use the selected one-site component and orientation of \cite[Sec.~5]{v49}. By \cite[Sec.~2]{v50}, for some $S\ge\sqrt n$,
+\begin{equation}\label{witness}
+ -S^{-1}\int\Real\langle\phi(S\mathcal L-u)X,
+             A\phi(S\mathcal L-u-1)X\rangle\dd u\ge c v .
+\end{equation}
+Use the slots of \cite[Eq.~(31)]{v53}. Specifically define $h_S$ by
+\[
+ \int h_S(t)\e^{\ii t\xi}\dd t
+  =-\frac{\zeta(\xi)}{2\ii S\sin(\xi/(2S))}
+\]
+with a fixed smooth cutoff supported in $(0,3)$ equal to one on $[1-2q,1+2q]$, extending by zero. The functions $h_S$ are uniformly Schwartz for $S\ge2$. Take $\omega(t)=C(1+t^2)^{-4}\ge |h_S(t)|$. For $p=0,1$ set
+\begin{align}
+ d\nu&=\omega(t)\dd u\dd t,\quad a_1=h_S/\omega,\quad a_0=\overline{a_1},\notag\\
+ Z_p&=U_{St-1/2}\phi(S\mathcal L-u-p)X,\qquad \lambda_p=(u+p)/S,\notag\\
+ \Pi_p&=\one_{\{|\mathcal L-\lambda_{1-p}|\le q/S\}} .\label{slots}
+\end{align}
+Thus $\Pi_p Z_{1-p}=Z_{1-p}$, $\Pi_p Z_p=0$ and $\int\|Z_p\|^2d\nu\le C$. Below $\int_*$ denotes the sum over $p$ of these integrals, and $Z=Z_p$, $Y=Z_{1-p}$, $\Pi=\Pi_p$. We obtain
+\begin{equation}\label{current}
+             c v-C\le \tfrac12\int_*\Real\sum_{d\le\Lambda}
+                a_p(t)\langle Y,R_d Z\rangle .
+\end{equation}
+Indeed the centered displacement multiplies a row-column pair $(\lambda,\mu)$ of $A$ by $2\ii\sin((\mu-\lambda)/2)$. The multiplier with $\xi=S(\mu-\lambda)$ gives $-1/S$ on the forward pair. The adjoint gives the conjugate weight on the reverse pair. Centering \eqref{syn} accounts for the time shift $-1/2$. Plancherel in $u$ and the individual estimates proving \cite[Eq.~(26)]{v53} bound the discarded widths by a constant, as in the proof of Theorem 7 there. We keep the unsmoothed $R_d$.
+
+Write $\mathcal D=\{d\le\Lambda\}$ with the dyadic convention and $m=|\mathcal D|$. Let $B$ be the column map with columns $\Pi R_d Z$, depending on the slot, and set
+\begin{equation}\label{gram}
+                 G=\int_* B^*B,\qquad 0\le G\le C I_m .
+\end{equation}
+The bound follows from \eqref{syn}. The trace records the direct power. In \cite[Eq.~(33)]{v53} the maps were averaged on time intervals of radius at most $\Lambda$ for these widths. Between the two slots the difference costs $C\Lambda\|Z\|/S$ per column, by replacing the incoming and outgoing rotations by their central phases. The same comparison works in the power matrix by integration. A fixed lower cutoff only removes finitely many columns. The arguments below do not assume a bound on $\tr G$.
+
+\sect{2. A cancellation from the initial spin}
+
+Let $P^\mathcal L_\lambda$ be the spectral projections of $\mathcal L$. For a width $d$ define the vector-valued finite measure
+\begin{equation}\label{transfer}
+  T_d=\sum_{\lambda,\mu}
+   \e^{-\ii(\mu-\lambda)/2} P^\mathcal L_\lambda R_d P^\mathcal L_\mu X\,
+                  \delta_{S(\mu-\lambda)} .
+\end{equation}
+A sum of coefficients $z_d$ gives $T_z=\sum z_d T_d$ and $R_z=\sum z_d R_d$. Our estimates will not use total variation of these measures. Choose a real smooth cutoff $\chi=1$ on $[-1,1]$, supported in $[-2,2]$, with $0\le\chi\le1$.
+Put $M_*=1+m\asymp 1+\log(2+\Lambda)$. Choose fixed $b>\kappa>0$, $\kappa<1/2$, and set $N=n/M_*^b$. Use the two-window choice of \cite[Secs.~5--6]{v49} with this fixed $\kappa$. It gives $c n/M_*^\kappa\le S\le C|t_0|$ and $S\mathcal R(S)/n\ge c\sqrt{S/|t_0|}$, where $\mathcal R(S)$ is the left side of \eqref{witness}. This implies \eqref{witness} as in \cite[Sec.~2]{v50}, and $2N/S\le1$ for large $n$. Put $dT_d^0(x)=\chi(Nx/S)dT_d(x)$, and write $T_d(f)=\int f\,dT_d$.
+
+\begin{lemma}\label{early}
+There is $c_\kappa>0$ such that
+\begin{equation}\label{short}
+ \sup_{|\tau|\le c_\kappa n/M_*^\kappa}
+                  \|R_z U_\tau X\|\le C_\kappa n^{-1/4}\|z\|_2 .
+\end{equation}
+In particular, for every fixed $a>0$,
+$\|T_z^0(1)\|\le C_{a,b,\kappa}M_*^{-a}\|z\|_2$.
+\end{lemma}
+\begin{proof}
+We localize the displacement estimate of \cite[Theorem 1]{v47} to cuts preceding the main list. We give details to keep track of the norm of a small arriving component.
+
+\paragraph{A block of steps.}
+Use actual physical cuts throughout this proof. Take a secondary list $I$ of length $\ell$ between cuts $l$ and $r$, with length and gaps at least $c n/\Lambda$ and at most $C n$. All these cuts have distance at least $c n$ from the initial spin. Put $A_I=\sum_{i\in I} Q_i$. For $T=\lceil\Lambda\rceil$, either sign of time, $V=U_{\pm T}$ and $W=U_sX$, we claim
+\begin{align}
+ \|[A_I,V]P_l W\|&\le C\Lambda^5 n^{-1/2},\label{left}\\
+ \|[A_I,V]Q_l W\|&\le C_\kappa T M_*^\kappa\|Q_l W\|+C n^{-1}.
+ \label{right}
+\end{align}
+The constants are uniform in $s$ and in these lists. Use the weighted Schatten norm $\NN$ of \cite[Sec.~2]{v50}. In that notation $\NN(W)\le C$, each cut projection or complement has bounded cost, and real rotations preserve $\NN$.
+
+For \eqref{left} and each $i\in I$, place $T$ successive subintervals from $l$ to $i$ with gaps at least $c n/\Lambda^2$. Insert a projection at each subdivision after a unit rotation. The norm outside the last cut is bounded by the sum of the errors of these insertions, since all later rotations and projections contract the Hilbert norm. The intermediate $\NN$ norms are at most $C^{T+1}$. The input to each step is in the preceding prefix, so the one-step estimate of \cite[Sec.~2]{v50} with parameter $C_2\Lambda$ bounds each error by
+\[
+                  C\sqrt{\Lambda}\,(\Lambda^2/n)^{3/2}+n^{-4},
+\]
+choosing $C_2$ large enough. This argument compares the original unitary with the product with all projections inserted by telescoping at the first rejected insertion. It does not require nested cuts. Sum over the $T$ steps and at most $C n$ targets. The unrotated term uses $\|Q_iP_l\|\le C(i-l)^{-3/2}$ by \cite[Lemma 3]{v41}.
+
+For \eqref{right}, if $\|Q_l W\|\le n^{-2}$ use the norm bound $2\ell$. Otherwise normalize this vector. Its thermal budget in \cite[Sec.~1]{v47} is at most $C\Lambda$ since its weighted norm before normalization is bounded. Take $g=C_3T(1+\log(2+T))^\kappa$. The two tail multipliers in Theorem 1 there, after division by $T$, have bounded norm on this normalized input. The near multiplier with symbol $x\chi(x/g)/T$ has map norm at most $C g/T$ by Fourier inversion. Multiplying back proves \eqref{right}.
+
+\paragraph{Propagation to the start of the main list.}
+Choose $J=\lceil\Lambda\rceil$ successive pairs $(c_{j-1},c_j)$ with gaps comparable to $n/J$, using a fixed fraction of the interval between the source and the list. Leave distances comparable to $n$ both before $c_0$ and after $c_J$. For each pair use the middle third as $I_j$. By static separation,
+\[
+       \|Q_{c_j} A_{I_j}-|I_j|Q_{c_j}\|\le C|I_j|^{-1/2}.
+\]
+Write $\tau=\pm(r_0+kT)$, $0\le r_0<T$, and $W_i=U_{\pm(r_0+iT)}X$. At the start $\|A_{I_j}W_0\|\le C\Lambda^{3/2}$. Indeed the entry estimate used in \cite[Sec.~5]{v49} bounds each $\|Q_i X\|$ there by $C n^{-3/2}$, and each unit or shorter increment costs $C\sqrt\Lambda$ by \cite[Theorem 1]{v41}.
+
+Let $p_j(i)=\|Q_{c_j} W_i\|$. Telescope $A_{I_j}$ along the original orbit, using \eqref{left} and \eqref{right} separately at every block. For $kT\le n$ this gives
+\begin{equation}\label{rec}
+ p_j(k)\le A_n+D_n\sum_{i=0}^{k-1}p_{j-1}(i),\qquad
+ A_n=C_\kappa\Lambda^6 n^{-1/2},\quad D_n=C_\kappa JT M_*^\kappa/n .
+\end{equation}
+Here the cost of \eqref{left} is accumulated at most $n/T$ times and divided by $|I_j|\asymp n/J$. No $Q$-conditioned vector is fed to a later block. Starting at $p_0\le1$ and summing in increasing time order yields
+\[
+ p_J(k)\le A_n\sum_{j=0}^{J-1}\binom{k}{j}D_n^j
+              +\binom{k}{J}D_n^J
+        \le A_n\e^{kD_n}+(\e kD_n/J)^J .
+\]
+Take $c_\kappa$ so small that $kD_n\le J/32$ on the asserted time interval. Both terms are $O_\kappa(n^{-1/4})$.
+
+\paragraph{The actual emission.}
+Set $c=c_J$. For $C_d^\pm P_c$, every source difference other than the first costs $Cn^{-3/2}$ on $P_c$ by static separation. Multiplying by $d$ and summing $O(n/d+1)$ terms costs $Cn^{-1/2}$. In the first group replace the upper list projection applied to $P_c$ by $P_c$, with error $Cn^{-3/2}$ before the width factor. Passage from $c$ to either target boundary in one step costs $C/n$ by \cite[Eq.~(6)]{v53}. For $C_d^-U_1P_c$ insert a cut halfway through the gap after $c$. Its rejected part costs $C/n$ by passage and the bound for $C_d^-$. On its accepted part repeat the preceding estimate. Thus $\|R_d P_c\|\le Cn^{-1/2}$ for $d\le\Lambda$. Sum with Cauchy--Schwarz on $P_c$ and use \eqref{syn} on $Q_c$.
+
+Fourier inversion of the broad cutoff in $T_z^0(1)$ averages $U_{-s}R_z U_sX$ at $s=Nt-1/2$ against a fixed Schwartz function of $t$. Estimate \eqref{short} applies for $|t|\le c_\kappa M_*^{b-\kappa}/2$ for large $n$. On the complementary tail use \eqref{syn} and arbitrarily high fixed Schwartz decay, since $b>\kappa$.
+\end{proof}
+
+For $w\in[-q,q]$ and $p=0,1$ put
+\[
+ f_{p,w,t}(x)=\e^{\ii tx}\phi(x+w+1-2p),\qquad
+ K(x,y)=\tfrac12\sum_p\int_{-q}^q\!\int
+    |f_{p,w,t}(x)-f_{p,w,t}(y)|^2\omega(t)\dd t\dd w .
+\]
+This nonnegative kernel vanishes if both arguments are outside
+$1-2q\le |x|\le1+2q$. It is at most $C\min(1,|x-y|^2)$.
+For $0<\delta\le1$ form the Hermitian matrix $C_\delta$ by its quadratic form
+\begin{equation}\label{cross}
+ z^* C_\delta z=
+ -\iint K(x,y)\,[1-\chi((x-y)/\delta)]\,
+        \Real\langle dT_z^0(x),dT_z^0(y)\rangle .
+\end{equation}
+Each pair in this finite sum has a common output energy of $\mathcal L$ by orthogonality. In particular $x-y$ is $S$ times the difference of the two input frequencies.
+
+\begin{theorem}\label{signed}
+For any fixed $a>0$ the direct matrix of \eqref{gram} satisfies
+\begin{equation}\label{remove}
+          \|G-C_\delta\|\le C_{a,b,\kappa}(M_*^{-a}+\delta^2).
+\end{equation}
+In particular all equal inputs in frequency and all pairs at separation at most $\delta/S$ can be omitted in the signed representation with this cost. Both transfers have magnitude at most $2/N$ in physical frequency. At least one has magnitude between $(1-2q)/S$ and $(1+2q)/S$.
+\end{theorem}
+
+\begin{proof}
+Fix an output frequency $\lambda$ in \eqref{gram} and set $w=S\lambda-u-(1-p)$. Removing a common unit phase at that output gives exactly
+\begin{align}
+ z^*G z&=\sum_p\int_{-q}^q\!\int
+                  \|T_z^0(f_{p,w,t})\|^2\omega(t)\dd t\dd w .
+ \label{bandpass}
+\end{align}
+Indeed $S\mu-u-p=S(\mu-\lambda)+w+1-2p$. The cutoff in $T^0$ is identically one on these supports for large $n$. Since $\omega$ is even, averaging the integrand for $t$ and $-t$ gives the mean for $f$ and $\bar f$. Expanding the squared difference in $K$ therefore gives \eqref{cross} without the hole, plus
+\[
+ \sum_p\int_{-q}^q\!\int
+ \Real\langle T_z^0(1),T_z^0(|f_{p,w,t}|^2)\rangle\,\omega(t)\dd t\dd w .
+\]
+The first vector costs $C_{a,b,\kappa} M_*^{-a}\|z\|_2$ by Lemma~\ref{early}. The second costs $C\|z\|_2$ by \eqref{syn} and Fourier inversion.
+
+Here is the estimate for opening the hole. For any real $\alpha$,
+$\|T_z^0(\e^{\ii\alpha x})\|\le C\|z\|$ by \eqref{syn} and Fourier inversion of the cutoff, uniformly in $\alpha$. For a fixed $f$ as above write
+\[
+ f(x)-f(y)=(x-y)\int_0^1 f'(r x+(1-r)y)\dd r .
+\]
+The Fourier $L^1$ norm of $f'$ is at most $C(1+|t|)$ by translating the transform of the smooth profile. The factor $(x-y)^2\chi((x-y)/\delta)$ is a function of the difference with Fourier $L^1$ norm at most $C\delta^2$ by scaling. Hence the kernel of the removed part for this $f$ is an integral of products of two unit phases, one in each variable, with coefficient mass at most $C\delta^2(1+|t|)^2$. Apply the uniform vector bound to both phases and integrate. This avoids summing absolute values of individual energy matrix elements.
+\end{proof}
+
+\begin{corollary}\label{all}
+Fix $\varepsilon>0$ and take $b=\varepsilon$, $0<\kappa<\min(\varepsilon,1/2)$ and $\delta=M_*^{-1/2}$. Write $\mathbf u$ for the vector of $m$ ones. Then along the failure sequence
+\begin{equation}\label{allwidths}
+              \mathbf u^* C_\delta\mathbf u\ge c v^2-C .
+\end{equation}
+Thus the signed sum \eqref{cross} must grow already with both transfers at most $2M_*^{\varepsilon}/n$ and input separation at least $1/(S\sqrt{M_*})$.
+\end{corollary}
+\begin{proof}
+Since $\Pi Y=Y$, Cauchy--Schwarz in \eqref{current} gives $cv-C\le C(\mathbf u^*G\mathbf u)^{1/2}$. Now \eqref{remove} with $a=1$ costs at most $C m (M_*^{-1}+\delta^2)\le C$ in this quadratic form. This proves \eqref{allwidths}.
+\end{proof}
+A length-independent upper bound on this particular signed sum would therefore contradict failure for \eqref{model}. The shrinking interval is a frequency localization statement. It does not yet give such an upper bound.
+
+
+\sect{3. The same matrix from two emission times}
+
+Use $\phi(x)=\int b(s)\e^{\ii sx}\dd s$, including the normalization in $b$. Define $D_d(\tau)=U_{-\tau}R_d U_\tau X$. The vector under the square in \eqref{bandpass} is
+\begin{equation}\label{time}
+ \sum_d z_d\int b(s)\e^{\ii s(w+1-2p)}
+                D_d(S(t+s)-1/2)\dd s .
+\end{equation}
+The broad cutoff is redundant here. The weights integrate to zero since $\phi(w+1-2p)=0$. Thus one may subtract $D_d(St-1/2)$ from each integrand. In particular the matrix uses a difference of emissions on the same orbit. Its entries integrate pairings
+\[
+ \langle D_d(\tau),D_D(\tau')\rangle
+     =\langle R_d U_\tau X,U_{\tau-\tau'}R_D U_{\tau'}X\rangle .
+\]
+This identifies the backward rotation in \cite[Eq.~(27)]{v53}. Here the filter is complex and has zero integral. Interchanging it with a positive time density would change $G$.
+
+Theorem~\ref{signed} is stronger than just rejecting stationary output. For instance, for any fixed $z$ suppose the real inner products of the transfer vectors in \eqref{cross} are nonnegative on its support. Then $z^*Gz\le C_{a,b,\kappa}(M_*^{-a}+\delta^2)\|z\|^2$. This sign assumption is not known on the physical chain. The negative sign in \eqref{cross} comes from the local preparation in Lemma~\ref{early}. Without that lemma the omitted term can account for the whole power.
+
+\sect{4. Grouping by the size of an actual emission}
+
+We next bound the part of the power needed for the signed current. All grouping is performed separately for a fixed slot $(p,u,t)$ of \eqref{slots}. Nothing in this construction changes $Z$ or $Y$. We give details because estimates with a constant cost per arbitrarily large band do not have a uniform sum.
+
+Use $M\ge1$ with $\sup_d\|R_d\|\le M$ and omit zero slots. Take a free parameter $H_0\ge1$ controlling frequency resolution. Put
+\begin{equation}\label{groups}
+ s_k=2^{-k},\quad h_k=H_0/s_k,\quad b_k=B_0 h_k^K,\quad
+ C_k=\chi(h_k(\mathcal L-\lambda_p)),\qquad k\ge0 .
+\end{equation}
+Here $K$ and $B_0$ are sufficiently large fixed constants. Take $\chi$ even and nonincreasing on the positive half-line. A width is eligible at step $k$ when $d\ge b_k$. Assign $d$ to the first eligible step at which
+\begin{equation}\label{choice}
+            \|C_k R_d Z\|> M s_k\|Z\|/2 .
+\end{equation}
+If it fails before eligibility ends, leave it unassigned. Split a step into four groups by the exponent of $d$ modulo four. For a group $g=(k,r)$ write $v_d=C_k R_d Z$ for its columns. On every assigned width
+\[
+ M s_k\|Z\|/2<\|v_d\|\le M s_k\|Z\|,
+ \qquad \Pi v_d=\Pi R_d Z.
+\]
+The upper bound uses the preceding failure or $k=0$. The projection identity holds because $h_k\le\Lambda^{1/K}$ whenever there is an eligible width and $S\ge\sqrt n$.
+
+Widths below $b_0$ cost $C\sqrt{1+\log H_0}\|Y\|\|Z\|$ in absolute sum of pairings, by \eqref{syn} with independent phases. At most $C_K$ widths cease to be eligible between two successive steps. Each that failed at $k$ costs at most $M s_k\|Y\|\|Z\|/2$. Thus all omissions cost at most
+\begin{equation}\label{omit}
+            C\sqrt{1+\log H_0}\|Y\|\|Z\| .
+\end{equation}
+
+\begin{lemma}\label{orth}
+There are mutually orthogonal $w_d$ within each group $g$, in the spectral interval
+$O_k=\one_{\{|\mathcal L-\lambda_p|\le 2/h_k\}}$, such that
+\begin{align}
+ \sum_{d\in g}\|w_d-v_d\|&\le C s_k^3\|Z\|,\qquad
+        \|w_d\|\le M s_k\|Z\|,\label{pert}\\
+ \left\|\sum_{d\in g} z_d v_d\right\|&\le C s_k\|z\|_2\|Z\| .\label{bessel}
+\end{align}
+These vectors can be selected measurably.
+\end{lemma}
+\begin{proof}
+For some $\gamma>0$, fixed independently of $H_0$, we have
+\begin{equation}\label{filter}
+ \left\|R_d^* C_k^2\sum_{D\ge16d}R_D x_D\right\|
+                      \le C d^{-\gamma}\|(x_D)\|_2\quad(d\ge b_k).
+\end{equation}
+Use Fourier inversion of $\chi^2$. For times of absolute value up to $4d^\theta$ use \eqref{gap}. The remaining mass is $O_l((h_k/d^\theta)^l)$ for each fixed $l$ by rapid decay, and \eqref{syn} applies there. Take $K>2/\theta$, then choose $l$ large and $\gamma=\eta$ or a smaller positive number. Increase $K$ so that $K\gamma>6$.
+
+Let $e_d=v_d/\|v_d\|$. By \eqref{filter} the part of row $d$ of their Gram matrix at strictly larger widths has Euclidean norm at most $C s_k^{-2}d^{-\gamma}$. Indeed the next possible width is $16d$, and the vectors in \eqref{filter} can be taken to be scalar multiples of the same $Z$. The sum of these row norms is at most $C s_k^{-2}b_k^{-\gamma}$. Take $B_0$ sufficiently large to bound this by $1/8$. The strictly upper triangle has operator norm at most this sum, so the Gram spectrum lies in $[3/4,5/4]$. This also proves \eqref{bessel}.
+
+Project $v_d$ off the span of all $e_D$ in the group with $D>d$, obtaining $w_d$. The removed norm is at most $C\|v_d\|s_k^{-2}d^{-\gamma}$, by the lower Gram bound for that subfamily. Sum over $d$ to get \eqref{pert}. All later corrected vectors belong to the subspace removed at $d$, giving exact orthogonality. Inverses of the indicated nonsingular Gram matrices give measurable formulas on each finite assignment. Empty groups cause no problem.
+\end{proof}
+
+In particular $E_d$ equal to projection onto the line of $w_d$ satisfies $\sum_{d\in g}E_d\le I$. These projections differ from the inverses in note 53. Each is supported in $O_k$ and has $\|[\mathcal L,E_d]\|\le4/h_k$. There is no estimate here for commuting it through a sharp window of width $2q/S$.
+
+\sect{5. A uniform bound on the part seen by local probes}
+
+For any slot-dependent orthogonal projections $P_g\le\Pi$, define
+\[
+ p_g(P)=\int_*\sum_{d\in g}\|P_g R_d Z\|^2 .
+\]
+The group membership inside this expression varies with the slot. All projection choices below are measurable.
+\begin{theorem}\label{rank}
+If $\operatorname{rank}P_g\le r_k$ then
+\begin{equation}\label{rankcost}
+             \sum_g\sqrt{p_g(P)}\le C\sum_{k\ge0} 2^{-k}\sqrt{r_k}.
+\end{equation}
+The same bound holds using $w_d$ in place of $R_dZ$. For example one can use $r_k=C_0\,2^k$.
+\end{theorem}
+\begin{proof}
+At a fixed slot the map with columns $P_g R_d Z=P_g v_d$ has norm at most $C s_k\|Z\|$ by \eqref{bessel} and rank at most $r_k$. Its Hilbert--Schmidt norm is at most $\sqrt{r_k}$ times this bound. For the corrected vectors use their orthogonality. Integrate, take square roots and sum the four classes.
+\end{proof}
+
+One may include the span of all
+\begin{equation}\label{local}
+ U_{St-1/2}\phi(S\mathcal L-u-(1-p))\,B\sqrt\Gamma
+\end{equation}
+where $B$ is any matrix on a prescribed interval of $\ell$ sites containing $x$. This costs at most $4^\ell$ dimensions and includes $Y$. For $\ell=1+\lfloor k/2\rfloor$ this gives a summable direct contribution even when all local matrices are tested. Truncate at the chain boundary if necessary. More generally the interval can be adapted to the slot subject to the same dimension bound. This does not control the entire spectral projection $\Pi$.
+
+\sect{6. Signed exterior tests and direct transfer of high rank}
+
+Let $P_g\le\Pi$ contain $Y$ in its range. The full choice $P_g=\Pi$ is allowed. With $Q_g=O_k-P_g$, define
+\begin{align}
+ P'_g&=\int_*\sum_{d\in g}\|P_g w_d\|^2,\notag\\
+ F_g(P)&=-2\int_*\sum_{d<D\ {\rm in}\ g}
+                \Real\langle Q_g w_d,Q_g w_D\rangle,\notag\\
+ L_g(P)&=\tfrac12\int_*\Real\sum_{d\in g} a_p(t)
+                         \langle Q_g E_d Y,Q_g w_d\rangle .\label{exterior}
+\end{align}
+These are new tests. In particular the grouping, frequency cutoff and receiver projections have changed from \cite[Eq.~(33)]{v53}. With $P_g=\Pi$, the exterior region lies outside the receiving window. When using \eqref{local}, it includes directions in that window orthogonal to the probe span.
+
+\begin{theorem}\label{dichotomy}
+Write $r_+=\max(r,0)$. Under the failure assumption of Section 1,
+\begin{equation}\label{main}
+ cv\le C\sqrt{1+\log H_0}
+   +C\sum_g\left[\sqrt{p_g(P)}+
+             \min\{\sqrt{(F_g(P))_+},(L_g(P))_+\}\right].
+\end{equation}
+For the local choice of Theorem~\ref{rank}, the entire direct sum of square roots costs $O(1)$. In fact for small fixed $\epsilon>0$ one can take $H_0=\exp(\epsilon v^2)$ and $r_k\le C_0\,2^k+\epsilon v^2 2^k$. Then
+\begin{equation}\label{necessary}
+           \sum_g \min\{\sqrt{(F_g(P))_+},(L_g(P))_+\}\ge c'v
+\end{equation}
+for large $v$, uniformly over these choices containing $Y$.
+\end{theorem}
+\begin{proof}
+The total replacement error after \eqref{omit} is bounded by \eqref{pert}, since $Y=\Pi Y$ and $\int_*\|Y\|\|Z\|\le C$. The same estimate and the triangle inequality in the direct sum give $\sum_g|\sqrt{P'_g}-\sqrt{p_g(P)}|\le C$. Put $D_g=\tfrac12\int_*\Real\sum_{d\in g}a_p\langle Y,w_d\rangle$. Orthogonality gives exactly
+\begin{equation}\label{balance}
+       \int_*\left\|\sum_{d\in g}P_g w_d\right\|^2=P'_g+F_g(P).
+\end{equation}
+Hence $D_g\le C\sqrt{P'_g}+C\sqrt{(F_g(P))_+}$. Also $E_d w_d=w_d$. Insert $E_d$ on $Y$, then split both entries by $P_g,Q_g$. The inside contributes at most $C\sqrt{P'_g}$ by $\sum_{d\in g}E_d\le I$. The remaining part is precisely $L_g(P)$. Take the minimum and sum. For \eqref{necessary} use \eqref{rankcost} and absorb $C\sqrt\epsilon\,v$ on the left.
+\end{proof}
+
+There is a useful caution about the second estimate. For the line projection, its integrand is the original pairing multiplied by $1-\|P_g w_d\|^2/\|w_d\|^2$. Thus its sign is not independent of the observed current. Equation \eqref{balance} and the spectral restrictions carry additional information. One cannot infer cancellation merely from the fact that $Q_g E_d Y=[Q_g,E_d]Y$.
+
+\paragraph{A test using the full receiving window.}
+Let $\lambda_i$ in this paragraph be the eigenvalues of $G$. Fix $\rho>0$ and a constant $C_1>1+\|G\|$ independent of length, and set
+\[
+ \mathcal M_\rho(G)=\sum_i \lambda_i
+       (1+\log(C_1/\lambda_i))^{1+\rho},
+\]
+using the continuous value at zero.
+\begin{theorem}\label{moment}
+For the full spectral projection,
+\begin{equation}\label{momentest}
+           \sum_g\sqrt{p_g(\Pi)}\le C_\rho\sqrt{\mathcal M_\rho(G)}.
+\end{equation}
+Consequently with $H_0=\exp(\epsilon v^2)$ and sufficiently small $\epsilon$, either $\mathcal M_\rho(G)\ge c_\rho v^2$ or \eqref{necessary} holds for the actual exterior $O_k-\Pi$. Constants may depend on the fixed test functions.
+\end{theorem}
+\begin{proof}
+Let $T_j=\sum_{k\ge j,r} p_{(k,r)}(\Pi)$. At any slot the submatrix $B_j$ of $B$ made from these assigned columns has norm at most $C 2^{-j}\|Z\|$ by \eqref{bessel} and geometric summation. Also $B_j B_j^*\le BB^*$. For any rank-$l$ orthogonal projection $P$ on the fixed column domain of $B$, project the output onto the range of $BP$. This range has dimension at most $l$. The first part of $B_j$ thus costs at most $C l4^{-j}\|Z\|^2$ in squared Hilbert--Schmidt norm. The orthogonal part costs at most $\|B(I-P)\|_{\rm HS}^2$. This argument allows the selected columns to depend on the slot. Integrate and choose $P$ on the $l$ largest eigenvalues of $G$. Optimizing $l$ gives
+\begin{equation}\label{tail}
+             T_j\le C\sum_i\min\{4^{-j},\lambda_i\}.
+\end{equation}
+Use Cauchy--Schwarz with weights $(1+k)^{1+\rho}$ and four classes. By summation by parts the square of the left side of \eqref{momentest} is at most
+$C_\rho(T_0+\sum_{j\ge1}(1+j)^\rho T_j)$. In \eqref{tail} split the sum in $j$ at $\log_4(1/\lambda_i)$, or zero for $\lambda_i\ge1$. The initial part costs $C_\rho\lambda_i(1+\log(C_1/\lambda_i))^{1+\rho}$ and the geometric tail obeys the same estimate. This proves \eqref{momentest}.
+\end{proof}
+
+The matrix in Theorem~\ref{moment} can be tested by \eqref{cross}. For example take $a=4$ in \eqref{remove} and $\delta=(1+m)^{-2}$. The ordered eigenvalues of $G$ and of $(C_\delta)_+$ then differ by at most $C(1+m)^{-4}$ for large $n$ by \eqref{remove} and the variational principle. The moments differ by $o(1)$ because the scalar function defining the moment is H\"older continuous of exponent $1/2$ on a fixed bounded interval containing the spectra, as follows by integrating its derivative bounded by $C_\rho x^{-1/2}$. Increase $C_1$ if necessary. Removing the small differences thus gives an alternative to computing the original direct powers, while \eqref{time} gives a separate two-time representation.
+
+
+\sect{7. Can the two exterior signs coexist?}
+
+The answer is yes for an abstract continuous evolution satisfying the arrival estimates. We calculate the tests of \cite[Eq.~(33)]{v53} themselves. This also explains why the spatial hypothesis in Lemma~\ref{early} matters.
+
+Use $m_0$ widths separated successively by a factor of sixteen in a single band of \cite[Eq.~(19)]{v53}. Choose a band sufficiently far out for this to be possible. Fix orthogonal real unit vectors $e,f$. In $e^\perp$ take orthonormal $u_1,\dots,u_{m_0}$ with $m_0^{-1/2}\sum u_j=f$ and put $g_j=u_j-f/\sqrt{m_0}$. Then
+$\langle g_i,g_j\rangle=\delta_{ij}-1/m_0$. For a positive integer $n$ chosen very large after the widths, take $S$ given by
+\[
+       2n\sin(1/(2S))=\sqrt{m_0},\qquad S\asymp n/\sqrt{m_0}
+\]
+on the small-angle branch. In particular take $\Lambda$ above every width. Use $\mathcal L_0$ with eigenvalues $0,1/S,r/S$ on $e,f,\operatorname{span}\{g_j\}$ respectively, where $r=3$ or $1$, and $V_s=\exp(\ii s\mathcal L_0)$. Put
+\begin{align}
+ X_0&=(e+f)/\sqrt2,\qquad A_0=n|e-f\rangle\langle e-f|/2,\notag\\
+ B_j^0&=\ii |u_j\rangle\langle e|,\qquad
+ R_{d_j}^0=V_{-1/2} B_j^0 V_{1/2}.\label{example}
+\end{align}
+All unused maps are zero. Here $X_0$ can be taken as a single basis coordinate and $A_0 X_0=0$. The operators $A_0$ and $\mathcal L_0$ do not commute. The centered displacement is the Hermitian part of $\sum B_j^0$, by the displayed sine equation. Also
+\[
+        \langle V_s X_0,A_0 V_s X_0\rangle=n\sin^2(s/(2S)).
+\]
+The synthesis norm is one, a second forward emission from any arrival is zero, and \eqref{gap} holds. Indeed at lag zero the distinct ranges are orthogonal. At other lags the row costs at most $3|\tau|/S$, arbitrarily small at all the finitely many used widths on increasing $n$. The witness \eqref{witness} equals $n\|\phi\|_2^2/(4S)$, since only the row $e$ and column $f$ enter.
+
+First let the averaging measure of note 53 be a mass at zero. The difference of inverses used there, on the support of the $j$th map, is $a/(1+a)$ times the projection onto $V_{-1/2}u_j$, where $a$ is that band's regularization strength. No other used width belongs to $[d_j,16d_j)$. Put $c_\phi=\|\phi\|_2^2\int\omega/2$.
+For $r=3$ the forward source $e$ in slot zero emits into $f$ inside the receiving window and the $g_j$ outside it. The latter are still inside the broad interval of \cite[Eq.~(32)]{v53} for sufficiently large $S$. In the other orientation with a nonzero $e$ component the receiving window misses the whole output. Its exterior cross terms vanish by orthogonality and its bra is zero. Components along $f$ give no emission. Hence in that band's notation
+\begin{align}
+ P^{\rm in}&=c_\phi,\qquad F=(m_0-1)c_\phi,\notag\\
+ L&=\frac{a}{1+a}\left(1-\frac1{m_0}\right)
+                         \frac{n\|\phi\|_2^2}{4S}.
+ \label{both}
+\end{align}
+For $F$ sum the inner products $-1/m_0$ off the diagonal. For $L$ the projected receiver in the exterior keeps the fraction $\|g_j\|^2$ of each pairing. Thus both exterior quantities can be large and positive with bounded direct power. For $r=1$ the entire output of slot zero is received, $F=L=0$, and $P^{\rm in}=m_0 c_\phi$. For the active columns the matrix $G$ is now $c_\phi I$, whereas at $r=3$ it is $c_\phi$ times projection onto the normalized all-ones vector.
+
+The same conclusions up to $o(1)$ hold with the smooth lag laws of note 53. For each fixed finite band the difference of the rotated maps from their value at zero is at most $6|s|/S$. The Gram sums converge in norm, and the difference of inverses is at most $a$ times the Gram error. All slot integrals have bounded mass on their supports. Increase $n$ after each choice of $m_0$ and the band to make the errors at most $1/m_0$. This verifies simultaneous growth for the original smooth tests as well.
+
+This construction does not implement \eqref{R}. In particular $\|R_{d_j}^0 X_0\|=1/\sqrt2$ even at time zero, and the broad transfer cutoff of Lemma~\ref{early} retains that amplitude. Thus the example fails the remote preparation estimate for the spin chain. It cannot settle whether both signs grow in the physical model.
+
+\sect{8. A signed test at every intermediate duration}
+
+There is another consequence which does not require a choice of spectral subspace. Write $T=\lceil\Lambda\rceil$. The time direction below can be chosen once for the whole statement, and $V_t$ denotes $U_t$ in that direction. Take $l$ in a fixed interval between the original spin and the main list, leaving gaps comparable to $n$ on either side. For a duration $D$ put $B_D=V_D^* A V_D-A$.
+
+\begin{theorem}\label{blocks}
+On the failure sequence there is a time $t_*\le |t_0|$ in the chosen direction and constants $c_0,c_1,c_2>0$ such that the following holds. For every integer $T\le D\le c_0 n/M_*^\kappa$ and every $0\le s<D$, form the $K'=\lfloor(t_*-s)/D\rfloor$ complete blocks starting at $s$. Choose $l_i$ freely in the indicated interval at every start, and set $Y_i=Q_{l_i} V_{s+iD}X$. Then $K'\ge1$ and
+\begin{equation}\label{blocksigned}
+ \frac1{K'D}\sum_{\substack{0\le i<K'\\ \|Y_i\|^2\ge c_1 v/M_*^\kappa}}
+           \langle Y_i,B_D Y_i\rangle\ge c_2 v .
+\end{equation}
+The sum keeps the signs. Each projection is applied to the unmodified physical trajectory. The vectors from the preceding blocks are never used as new initial data for later tests.
+\end{theorem}
+
+\begin{proof}
+We first show, uniformly for every $W$ on the original orbit and the indicated $D,l$,
+\begin{equation}\label{passblock}
+ D^{-1}\|B_D P_l W\|=o(1),\qquad
+ D^{-1}\|B_D Q_l W\|\le C M_*^\kappa\|Q_l W\|+C/n .
+\end{equation}
+Partition $D$ into integer steps of lengths between $T$ and $2T$. Both \eqref{left} and \eqref{right} hold for these lengths with a uniform constant, and for any input of norm at most one and bounded $\NN$. For the second assertion normalize $Q_l W$ once when its norm exceeds $n^{-2}$. Every time translate of this normalized state retains the same thermal budget $O(\Lambda)$. Apply the full displacement estimate used in \eqref{right} on each step and telescope. Below this threshold use $\|B_D\|\le 2n$.
+
+For the first assertion start the propagation argument of Lemma~\ref{early} with $P_l W$ between $l$ and a cut $l'$ midway to the main list. This vector has bounded $\NN$. Its entry bound at every cut in the new construction is $C n^{-3/2}$ by static separation from $l$. Thus the proof through \eqref{rec} gives
+$\|Q_{l'} V_t P_l W\|\le C n^{-1/4}$ for $0\le t\le D$ on reducing $c_0$. At every step of the partition use \eqref{left} and \eqref{right} with $l'$ and the main list. The input is the corresponding time translate of $P_l W$. This bounds the norm per unit time by $C(\Lambda^5 n^{-1/2}+M_*^\kappa n^{-1/4}+n^{-1})$, which tends to zero. No normalization cost is charged repeatedly.
+
+By \cite[Lemma 4]{v49} select the time and direction with $\langle V_{t_*}X,A V_{t_*}X\rangle\ge c n$, while the initial value is $O(n^{-2})$. A time interval of length $d'$ on the original orbit changes this expectation by at most $C(\Lambda^{3/2}+d'M_*^\kappa)$ as in \cite[Sec.~5]{v49}. Thus $t_*\ge c n/M_*^\kappa$ and deleting both end pieces costs at most $c n/2$ for sufficiently small $c_0$. The sum on the full inputs divided by $K'D$ is at least $c'v$ since $K'D\le |t_0|$. By self-adjointness, replacing both entries by $Y_i$ costs $o(1)$ in this mean by the first bound in \eqref{passblock}. By the second, the discarded small entries cost at most $C c_1 v+C/n$. Choose $c_1$ small and absorb these errors.
+\end{proof}
+
+Thus one alternative sufficient estimate would be a constant upper bound for this signed mean for a single admissible duration, even with the cuts optimized separately at each block. In particular the threshold is imposed on the mass of one projected input, without a product of probabilities along a sequence of projections.
+
+\sect{9. Scope and checks}
+We obtain a cancellation across different input frequencies using a one-site preparation, a bound for all locally probed directions, and an alternative for the full window. It remains to bound the logarithmic moment in Theorem~\ref{moment} or otherwise control the high-rank transfer, and to control the signed exterior contribution. The finite tests include the two-frequency kernel, the order of the orthogonalization, the tail inequality, the two examples of Section 7, the time-ordered recursion and the signed block decomposition on small spin chains. The Lean supplement concerns auxiliary scalar and algebraic identities only. Section 8 also gives a signed test on projected inputs of nonnegligible norm at all intermediate durations. The analytic arguments, including the earlier inputs, require independent review. The endpoint loss and the full registered theorem remain open.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{v41} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f1783c9e1358a27041eb48f33ac4077d5309900f/research/v41/output/pdf/receiver-v41.pdf}{\emph{A square sum for thermal cut currents}}, research note 41.
+\bibitem{v47} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f1783c9e1358a27041eb48f33ac4077d5309900f/research/v47/output/pdf/propagation-v47.pdf}{\emph{Propagation beyond the short-time window}}, research note 47.
+\bibitem{v50} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f1783c9e1358a27041eb48f33ac4077d5309900f/research/v50/output/pdf/velocity-v50.pdf}{\emph{Velocity selection and coherent transmission on a thermal orbit}}, research note 50.
+\bibitem{v52} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f1783c9e1358a27041eb48f33ac4077d5309900f/research/v52/output/pdf/velocity-v52.pdf}{\emph{Successive jumps of thermal operator fronts}}, research note 52.
+\bibitem{v49} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f1783c9e1358a27041eb48f33ac4077d5309900f/research/v49/output/pdf/packets-v49.pdf}{\emph{Two disjoint frequency windows for thermal propagation}}, research note 49.
+\bibitem{v53} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/f1783c9e1358a27041eb48f33ac4077d5309900f/research/v53/output/pdf/velocity-v53.pdf}{\emph{Separation of thermal arrivals and the signed current}}, research note 53.
+\end{thebibliography}
+\end{document}

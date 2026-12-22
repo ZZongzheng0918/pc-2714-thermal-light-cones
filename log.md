@@ -205,3 +205,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 22 December 2026 · Separation of thermal arrivals and the signed current
 
 [Note 53](research/v53/output/pdf/velocity-v53.pdf) uses compression of two spin multiplications and localization of the source before summing over the receiver. Sections 5–7 give tests of the measured and physical currents by positive differences of inverses. Section 9 derives a bandwise constraint on direct frequency transfer, exterior interference and signed leakage. The example in Section 10 rules out a global power inference from several abstract hypotheses alone. The uniform endpoint bound remains open. [Ten tables](research/v53/records) contain 738 numerical cases. Lean checks 24 auxiliary statements.
+
+## 22 December 2026 · Coherent transfer between narrow frequency windows
+
+[Note 54](research/v54/output/pdf/velocity-v54.pdf) uses early propagation from a single spin to cancel equal input frequencies and bound the cost of removing small frequency differences. The same matrix has a two-time formula. Grouping by emission size gives a bound on direct power in subspaces of controlled dimension. A spectral moment controls the sum for the full window. The original exterior signs can coexist in a nonlocal example. Section 8 tests the actual signed displacement at many block lengths. The endpoint remains open. [Twelve tables](research/v54/records) contain 994 numerical cases. Lean checks 27 auxiliary statements.
