@@ -1,0 +1,20 @@
+8f576739a0addbfc11c3f3d5e4d2ce31b5cbd2c993d4865aa44f6ddfce60b005  Pair46.lean
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Joint46.signed_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint46.autocorrelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint46.gram_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint46.centered_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint46.second_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint46.gram_defect' depends on axioms: [propext]
+'Joint46.residual_cancel' depends on axioms: [propext]
+'Joint46.window_decomposition' depends on axioms: [propext]
+'Joint46.signed_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint46.removal' depends on axioms: [propext]
+'Joint46.both_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint46.regularized_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint46.parallel_split' does not depend on any axioms
+'Joint46.edge_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint46.shift_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint46.retained_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint46.kernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint46.dual_energy' depends on axioms: [propext, Classical.choice, Quot.sound]

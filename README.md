@@ -1,8 +1,14 @@
 # PC-2714 · Thermal propagation in one-dimensional spin chains
 
-Zongzheng Zhang · Tsinghua University · 21 December 2026
+Zongzheng Zhang · Tsinghua University · 22 December 2026
 
 **Partial analytical result.** For arbitrary interactions the unrestricted linear window at 2 < α ≤ 5/2 remains open here. There is no completed proof of the registered Lean theorem. The [local checker](check_output.txt) reports valid=false because Solution.lean is absent. It did not inspect the mathematics in the PDFs. Independent mathematical review is requested.
+
+## Two endpoint tests for a thermal displacement · 22 December
+
+[Research note 46](research/v46/output/pdf/joint-v46.pdf) · [中文证明导读](research/v46/ProofGuide.md) · [Reproduction guide](research/v46/README.md) · [Finite checks](research/v46/records)
+
+For the positive saturated Ising chain at $5/2$ with a fixed uniform transverse field, Theorem 1 bounds mixed matrix elements on components that can be reconstructed at both ends of the same evolution step. The accuracy required in (9) is stringent. Theorem 7 selects a single retained orbit for all the allowed observation choices and bounds the root mean square error over time steps in (47). A large response alone does not ensure reconstruction. The signed mean on the retained orbit and the critical light cone remain open. The supplement contains 1156 finite cases and [18 standalone auxiliary Lean statements](research/v46/formal/Pair46.lean). The analytical inputs and new estimates require independent review.
 
 ## Magnetic response of a signed displacement · 21 December
 
@@ -308,7 +314,7 @@ The comparison uses the bound stated in that issue. Neither priority nor accepta
 
 ## Checks and development
 
-Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the diagnostics from all 42 research snapshots from v4 through v45 and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Notes 7 through 44 use the shared formal directory. Note 45 has a standalone supplement with 18 auxiliary statements. The earlier snapshots preserve their original supplements. These modules prove individual lemmas under explicit hypotheses.
+Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the diagnostics from all 43 research snapshots from v4 through v46 and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Notes 7 through 44 use the shared formal directory. Notes 45 and 46 each have a standalone supplement with 18 auxiliary statements. The earlier snapshots preserve their original supplements. These modules prove individual lemmas under explicit hypotheses.
 
 [Work log](log.md) · [Selected redacted development record](trace/README.md) · [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2714)
 

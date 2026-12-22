@@ -173,3 +173,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 21 December 2026 · Magnetic response of a signed displacement
 
 [Note 45](research/v45/output/pdf/current-v45.pdf) returns to signed propagation on the original orbit in the saturated positive Ising chain. Equations (6) and (9) combine two time orientations with a uniform magnetic estimate on each outgoing sum. Section 10 identifies low-response tests on a hypothetical sequence of fast single-site orbits. Section 11 treats all the allowed measurements at once and bounds absolute errors in individual pairings. Section 12 gives a common time interval for the two retained trajectories. Input vectors in (40) are still unrestricted by this test. [Six tables](research/v45/records) contain 1042 finite cases.
+
+## 22 December 2026 · Two endpoint tests for a thermal displacement
+
+[Note 46](research/v46/output/pdf/joint-v46.pdf) controls mixed matrix elements under the two-time reconstruction condition (9). It uses unitarity in (30), accounts for the cut projection defects and proves a mean square bound for a single retained trajectory in (45)–(47). Section 14 illustrates the gap between observation and reconstruction with an abstract rotation. The unresolved case includes emission from components with poor joint reconstruction. [Six tables](research/v46/records) contain 1156 finite cases.
