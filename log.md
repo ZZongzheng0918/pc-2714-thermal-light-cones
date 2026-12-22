@@ -189,3 +189,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 22 December 2026 · Two disjoint frequency windows for thermal propagation
 
 [Note 49](research/v49/output/pdf/packets-v49.pdf) uses nested projections and a time split to connect the thermal commutator to two signed frequency tests. For the critical saturated Ising model, Sections 6–10 select a common set of physical packets and derive a necessary signed overlap at widely separated steps. Sections 11–13 give a real-time alternative, a stationary obstruction to unrestricted reconstruction and a modified test in (66). [Seven tables](research/v49/records) contain 432 finite checks. The fixed-speed endpoint and the registered challenge remain open.
+
+## 22 December 2026 · Velocity selection and coherent transmission on a thermal orbit
+
+[Note 50](research/v50/output/pdf/velocity-v50.pdf) turns agreement of physical vector increments into scalar motion of a selected component. Section 9 identifies the leading contribution to the signed correlation in note 49. Section 10 preserves the joint reconstruction test. Sections 11 and 12 derive survival, signed current and magnetic constraints under repeated Gibbs observations. Section 14 gives a bounded-generator example delimiting the role of the abstract cut estimates. [Nine tables](research/v50/records) contain 437 finite checks. The endpoint and the registered challenge remain open.

@@ -204,3 +204,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Nested cuts, disjoint windows and time intervals, 22 December 2026
 
 [Note 49](../research/v49/README.md) includes a [standalone file](../research/v49/formal/Pair49.lean) with 36 auxiliary statements and its [Lean 4.35.0 compilation record](../research/v49/formal/Pair49.lean.log). The statements cover product expansions, signs, scale conversion, variance, time boundaries, and a stationary row. The analytical estimates and the registered theorem have no complete formal proof here.
+
+## Velocity selection and repeated observations, 22 December 2026
+
+[Note 50](../research/v50/README.md) includes a [standalone file](../research/v50/formal/Pair50.lean) with 40 auxiliary statements and its [Lean 4.35.0 compilation record](../research/v50/formal/Pair50.lean.log). The statements include forward and backward accumulation of metric errors for finite sequences of contractions. The thermal estimates, construction of the trajectory and registered theorem have no complete formal proof here.
