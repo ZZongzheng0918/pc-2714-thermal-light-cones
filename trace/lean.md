@@ -212,3 +212,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Moving Gibbs cuts and entropy, 22 December 2026
 
 [Note 51](../research/v51/README.md) includes [44 auxiliary statements](../research/v51/formal/Pair51.lean) and a [Lean 4.35.0 compilation record](../research/v51/formal/Pair51.lean.log). Topics include threshold counting, entropy changes, the expansion of the commutator of a square and the order of inserted projections. The analytical estimates and the registered theorem have no complete formal proof here.
+
+## Successive jumps and finite sums, 22 December 2026
+
+[Note 52](../research/v52/README.md) includes [34 auxiliary results](../research/v52/formal/Pair52.lean) and the [Lean 4.35.0 compilation record](../research/v52/formal/Pair52.lean.log). They include a weighted Schur bound, a finite time sum, the noncommutative inverse identity and a scalar bound for the matched current. The analytical results and the registered theorem lack a complete formal proof here.

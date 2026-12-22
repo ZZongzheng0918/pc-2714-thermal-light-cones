@@ -197,3 +197,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 22 December 2026 · The least signed current through moving Gibbs cuts
 
 [Note 51](research/v51/output/pdf/velocity-v51.pdf) evaluates the minimum signed current of note 50. Section 4 retains the two frequency windows and joint reconstruction. Sections 5–7 bound entropy costs for the retained histories. Sections 8–10 use these costs and the signed current on moving intervals. Section 11 restricts the earlier inputs simultaneously for spatially distributed senders. The remaining uniform bound is open. [Ten tables](research/v51/records) contain 772 finite checks. The Lean supplement proves 44 auxiliary statements.
+
+## 22 December 2026 · Successive jumps of thermal operator fronts
+
+[Note 52](research/v52/output/pdf/velocity-v52.pdf) combines different widths arriving at one site, uses thermal concentration for the next emission, and then fits the incoming components by a sequence of regularized inverses. Sections 8–10 apply these estimates to the current in note 51. Section 11 illustrates why the order matters and why extended inputs can still give large current. The two remaining alternatives in Corollary 10 have not been ruled out. [Eleven tables](research/v52/records) contain 532 numerical cases. Lean checks 34 auxiliary statements.
