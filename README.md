@@ -4,6 +4,12 @@ Zongzheng Zhang · Tsinghua University · 23 December 2026
 
 **Partial analytical result.** For arbitrary interactions the unrestricted linear window at 2 < α ≤ 5/2 remains open here. There is no completed proof of the registered Lean theorem. The [local checker](check_output.txt) reports valid=false because Solution.lean is absent. It did not inspect the mathematics in the PDFs. Independent mathematical review is requested.
 
+## How quickly can a thermal cut record acquire information? · 23 December
+
+[Research note 63](research/v63/output/pdf/velocity-v63.pdf) · [中文证明导读](research/v63/ProofGuide.md) · [Reproduction guide](research/v63/README.md) · [Finite checks](research/v63/records)
+
+Theorem 1 bounds the change of the signed information gains down to any binary resolution on one physical orbit. Theorem 5 forces positive mean net changes on at least $\exp(c v^2)$ levels in any failure sequence of speed $v$, even after deleting both ends of the time interval at each level. Equation (26) combines the information and magnetic spectrum estimates. A three-site example proves that the same split can take both signs. Corollary 11 separates a family of nonlocal preparations from inputs with small record cost over an explicit time range. The middle intervals in (18) still allow logarithmically many contributions. The linear endpoint remains open. The [Lean supplement](research/v63/formal/Pair63.lean) checks 32 auxiliary statements. Independent mathematical review is requested.
+
 ## Persistent currents on a single tree of thermal cuts · 23 December
 
 [Research note 62](research/v62/output/pdf/velocity-v62.pdf) · [中文证明导读](research/v62/ProofGuide.md) · [Reproduction guide](research/v62/README.md) · [Finite checks](research/v62/records)
@@ -410,7 +416,7 @@ The comparison uses the bound stated in that issue. Neither priority nor accepta
 
 ## Checks and development
 
-Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the diagnostics from all 59 research snapshots from v4 through v62 and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Notes 7 through 44 use the shared formal directory. Notes 45 and 46 each have a standalone supplement with 18 auxiliary statements. Notes 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61 and 62 have 34, 32, 36, 40, 44, 34, 24, 27, 37, 41, 37, 47, 40, 41, 46 and 29 respectively. The earlier snapshots preserve their original supplements. These modules prove individual lemmas under explicit hypotheses.
+Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the diagnostics from all 60 research snapshots from v4 through v63 and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Notes 7 through 44 use the shared formal directory. Notes 45 and 46 each have a standalone supplement with 18 auxiliary statements. Notes 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62 and 63 have 34, 32, 36, 40, 44, 34, 24, 27, 37, 41, 37, 47, 40, 41, 46, 29 and 32 respectively. The earlier snapshots preserve their original supplements. These modules prove individual lemmas under explicit hypotheses.
 
 [Work log](log.md) · [Selected redacted development record](trace/README.md) · [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2714)
 

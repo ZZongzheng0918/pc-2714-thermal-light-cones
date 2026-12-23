@@ -256,3 +256,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Persistent sending intervals and weighted outcomes, 23 December 2026
 
 [Note 62](../research/v62/README.md) includes [29 auxiliary statements](../research/v62/formal/Pair62.lean) and a [Lean 4.35.0 compilation record](../research/v62/formal/Pair62.lean.log). These check algebraic identities for complementary projections and thermal commutators, removal of large ratios, finite probability allocation, a quadratic count, a shell sum and the restricted mean. The many-body estimates, proof of the signed filter comparison and the registered theorem are outside the formal supplement.
+
+## Time variation of a cut record, 23 December 2026
+
+[Note 63](../research/v63/README.md) includes [32 auxiliary statements](../research/v63/formal/Pair63.lean) and a [Lean 4.35.0 compilation record](../research/v63/formal/Pair63.lean.log). These cover a noncommuting decomposition, cancellation in two pairings, signed differences, finite counting, scalar frequency factors and margins in the three-site test. They do not formalize the many-body estimates, analytic interpolation or registered theorem.
