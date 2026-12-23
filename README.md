@@ -1,8 +1,14 @@
 # PC-2714 · Thermal propagation in one-dimensional spin chains
 
-Zongzheng Zhang · Tsinghua University · 22 December 2026
+Zongzheng Zhang · Tsinghua University · 23 December 2026
 
 **Partial analytical result.** For arbitrary interactions the unrestricted linear window at 2 < α ≤ 5/2 remains open here. There is no completed proof of the registered Lean theorem. The [local checker](check_output.txt) reports valid=false because Solution.lean is absent. It did not inspect the mathematics in the PDFs. Independent mathematical review is requested.
+
+## Single-site reachability and signed thermal currents · 23 December
+
+[Research note 58](research/v58/output/pdf/velocity-v58.pdf) · [中文证明导读](research/v58/ProofGuide.md) · [Reproduction guide](research/v58/README.md) · [Finite checks](research/v58/records)
+
+Can the diagonal example of note 57 be reached from a single site under the noncommuting field? Sections 7–8 give quantitative obstructions for the saturated Ising chain. For disjoint contiguous marker blocks of increasing minimum length the squared distance to the full orbit of one-site contractions in the thermal vector norm is $1-a^2-b^2+o(1)$. Here $b$ is the fallback probability and $a$ is the mean selected sign counted only on a hit. Exchanging two Gibbs path copies controls rare joint events. Corollary 11 bounds the contribution of the centered readouts against the physical orbit after Gaussian time averaging. Sections 2–6 give two estimates for interference at different jump widths and track the conditional entropy of an earlier arrival. Equation (43) leaves long signed returns and very widely separated widths unresolved. The endpoint and the registered theorem remain open. The [Lean supplement](research/v58/formal/Pair58.lean) checks 47 auxiliary statements. The analytical proofs require independent review.
 
 ## One-sided entropy transport · 22 December
 
@@ -380,7 +386,7 @@ The comparison uses the bound stated in that issue. Neither priority nor accepta
 
 ## Checks and development
 
-Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the diagnostics from all 54 research snapshots from v4 through v57 and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Notes 7 through 44 use the shared formal directory. Notes 45 and 46 each have a standalone supplement with 18 auxiliary statements. Notes 47, 48, 49, 50, 51, 52, 53, 54, 55, 56 and 57 have 34, 32, 36, 40, 44, 34, 24, 27, 37, 41 and 37 respectively. The earlier snapshots preserve their original supplements. These modules prove individual lemmas under explicit hypotheses.
+Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the diagnostics from all 55 research snapshots from v4 through v58 and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Notes 7 through 44 use the shared formal directory. Notes 45 and 46 each have a standalone supplement with 18 auxiliary statements. Notes 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57 and 58 have 34, 32, 36, 40, 44, 34, 24, 27, 37, 41, 37 and 47 respectively. The earlier snapshots preserve their original supplements. These modules prove individual lemmas under explicit hypotheses.
 
 [Work log](log.md) · [Selected redacted development record](trace/README.md) · [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2714)
 

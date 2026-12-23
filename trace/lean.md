@@ -236,3 +236,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## One-sided entropy transport, 22 December 2026
 
 [Note 57](../research/v57/README.md) includes [37 scalar lemmas](../research/v57/formal/Pair57.lean) and the [Lean 4.35.0 record](../research/v57/formal/Pair57.lean.log). These cover exponent comparisons, strip estimates at the scalar level, delay margins, localization powers and sample exponents. The operator estimates and the registered theorem are outside this supplement.
+
+## Single-site reachability, 23 December 2026
+
+[Note 58](../research/v58/README.md) includes [47 auxiliary lemmas](../research/v58/formal/Pair58.lean) and the [Lean 4.35.0 compilation record](../research/v58/formal/Pair58.lean.log). These cover parameter margins, finite scalar inequalities, distance minimization, a swap comparison, the exponent in a Gaussian shift and a convex minimization step. The quantum estimates and registered theorem are outside their scope.
