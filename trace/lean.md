@@ -240,3 +240,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Single-site reachability, 23 December 2026
 
 [Note 58](../research/v58/README.md) includes [47 auxiliary lemmas](../research/v58/formal/Pair58.lean) and the [Lean 4.35.0 compilation record](../research/v58/formal/Pair58.lean.log). These cover parameter margins, finite scalar inequalities, distance minimization, a swap comparison, the exponent in a Gaussian shift and a convex minimization step. The quantum estimates and registered theorem are outside their scope.
+
+## Thermal response to rare magnetization, 23 December 2026
+
+[Note 59](../research/v59/README.md) includes [40 auxiliary lemmas](../research/v59/formal/Pair59.lean) and the [Lean 4.35.0 compilation record](../research/v59/formal/Pair59.lean.log). They check identities and scalar inequalities in the two-copy expansion, normalization, variance estimates, count truncation, two Gaussian shifts and time-frequency bounds. The many-body results and registered theorem are outside their scope.

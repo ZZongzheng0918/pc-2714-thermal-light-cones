@@ -4,6 +4,12 @@ Zongzheng Zhang · Tsinghua University · 23 December 2026
 
 **Partial analytical result.** For arbitrary interactions the unrestricted linear window at 2 < α ≤ 5/2 remains open here. There is no completed proof of the registered Lean theorem. The [local checker](check_output.txt) reports valid=false because Solution.lean is absent. It did not inspect the mathematics in the PDFs. Independent mathematical review is requested.
 
+## Non-diagonal thermal response and long delays · 23 December
+
+[Research note 59](research/v59/output/pdf/velocity-v59.pdf) · [中文证明导读](research/v59/ProofGuide.md) · [Reproduction guide](research/v59/README.md) · [Finite checks](research/v59/records)
+
+For the saturated chain at exponent $5/2$, Theorems 1–2 bound a square sum of conditional responses to rare magnetization. A selected block and a common left memory may undergo arbitrary joint quantum operations. Theorem 5 treats a single projection with a modified weight. Theorem 6 shows that the conditional deviations in (15)–(17) are summable over the diagonal and remote pairs of note 58, at arbitrary real delays after time smoothing. The unconditioned scalar mean survives. Independently, Theorem 7 shows that unless the minimum powers are large in sum, a failure requires positive remote correlations over an entire range of long delays. Neither term in (20) is yet controlled uniformly. The [Lean supplement](research/v59/formal/Pair59.lean) checks 40 auxiliary statements. The analytical results require independent review.
+
 ## Single-site reachability and signed thermal currents · 23 December
 
 [Research note 58](research/v58/output/pdf/velocity-v58.pdf) · [中文证明导读](research/v58/ProofGuide.md) · [Reproduction guide](research/v58/README.md) · [Finite checks](research/v58/records)
@@ -386,7 +392,7 @@ The comparison uses the bound stated in that issue. Neither priority nor accepta
 
 ## Checks and development
 
-Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the diagnostics from all 55 research snapshots from v4 through v58 and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Notes 7 through 44 use the shared formal directory. Notes 45 and 46 each have a standalone supplement with 18 auxiliary statements. Notes 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57 and 58 have 34, 32, 36, 40, 44, 34, 24, 27, 37, 41, 37 and 47 respectively. The earlier snapshots preserve their original supplements. These modules prove individual lemmas under explicit hypotheses.
+Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the diagnostics from all 56 research snapshots from v4 through v59 and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Notes 7 through 44 use the shared formal directory. Notes 45 and 46 each have a standalone supplement with 18 auxiliary statements. Notes 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58 and 59 have 34, 32, 36, 40, 44, 34, 24, 27, 37, 41, 37, 47 and 40 respectively. The earlier snapshots preserve their original supplements. These modules prove individual lemmas under explicit hypotheses.
 
 [Work log](log.md) · [Selected redacted development record](trace/README.md) · [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2714)
 

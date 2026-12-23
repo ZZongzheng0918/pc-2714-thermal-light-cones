@@ -1,0 +1,576 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Rare magnetization and noncommuting thermal currents},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{16pt}\phantomsection\addcontentsline{toc}{section}{#1}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 23 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Rare magnetization}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000\raggedbottom\linespread{1.12}
+
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\J}{\mathsf J}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+
+\newcommand{\Vel}{\mathsf V}
+\newcommand{\W}{\mathsf W}
+\newcommand{\aaa}{\mathsf a}
+\newcommand{\cs}{\mathsf c}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\adH}{\mathcal H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\TI}{\mathfrak S}
+\newcommand{\Lat}{\mathbb Z}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\score}{\mathfrak C}
+\newcommand{\state}{\varrho}
+\newcommand{\osc}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\kk}{\mathsf K}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\const}{\mathsf C}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\MM}{\mathrm M}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\VV}{\mathsf V}
+\newcommand{\WW}{\mathsf W}
+\newcommand{\zz}{\mathsf z}
+\newcommand{\bb}{\mathcal B}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\bj}{\mathcal B}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\La}{\Lambda}
+\newcommand{\vel}{\mathcal V}
+\newcommand{\Var}{\mathcal W}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Ims}{\operatorname{Im}}
+\newcommand{\lp}{\log_+}
+\newcommand{\adA}{\operatorname{ad}_A}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\sg}{\sigma}
+\newcommand{\Cal}{\mathcal L}
+\newcommand{\dF}{\mathfrak d}
+\newcommand{\sh}{\mathcal Q}
+\newcommand{\corr}{\mathcal J}
+\newcommand{\hot}{\mathcal F}
+\newcommand{\cut}{\mathsf P}
+\newcommand{\sy}{\mathcal R}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\suppm}{\mathsf S}
+
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Ent}{\operatorname{D}}
+\newcommand{\calD}{\mathfrak D}
+\newcommand{\calF}{\mathfrak F}
+\newcommand{\Law}{\mathbb P}
+\newcommand{\flag}{\mathrm E}
+\newcommand{\mg}{\mathrm M}
+\newcommand{\Lc}{\mathcal L}
+\begin{document}
+
+\begin{center}
+{\sffamily\bfseries\color{ink}\Large Rare magnetization and noncommuting}\\[4pt]
+{\sffamily\bfseries\color{ink}\Large thermal currents}\\[7pt]
+{\sffamily\color{teal}Two imaginary-time slices and a bound for real-time returns}\\[9pt]
+Zongzheng Zhang \quad Tsinghua University\\[3pt]
+{\small PC-2714 \enspace$\cdot$\enspace Research note 59 \enspace$\cdot$\enspace 23 December 2026}
+\end{center}
+
+\noindent\textbf{Abstract.}
+We analyze the thermal response of non-diagonal operators selected by rare magnetization events in a transverse-field Ising chain. A comparison of two copies allows an arbitrary quantum operation on a selected interval and a common memory of any length. We prove a square sum of trace norms, weighted by inverse event probabilities, without a bound on the number or total probability of the tests. The proof uses a relative mixing estimate with quantum insertions, a strict loss between two imaginary times, and an imaginary shift in a real-time average. Applied to the signed return test of note 58, it controls conditional deviations on the diagonal and on all remote pairs, uniformly in the real delays. A separate argument forces either large minimum return powers or positive remote correlations that persist over a long range of delays. The critical endpoint remains open.
+
+\sect{1. The response to a local measurement}
+On a finite chain of qubits take
+\[
+ H=-h\sum_x X_x+\sum_{x<y}J_0|x-y|^{-5/2} Z_xZ_y,\qquad
+ \Gamma=\e^{-\beta H}/\tr(\e^{-\beta H}),\quad \Omega=\sqrt\Gamma .
+\]
+Here $h,J_0,\beta>0$ are fixed. Conjugation by the product of $Z$ matrices changes the field convention of \cite{v58}. Use the ordinary Hilbert--Schmidt norm on matrices, the inner product linear in its second slot and
+\[
+       \Lc Y=[H,Y],\qquad U_s=\e^{\ii s\Lc},\qquad
+       |Y|_\lambda=\|\e^{\lambda\Lc}Y\| .
+\]
+The trace norm is $\|\cdot\|_1$ and the operator norm $\|\cdot\|_{\rm op}$.
+
+Let $L$ be any prefix, possibly empty. To its right choose disjoint intervals $I_i$, ordered from left to right. Their lengths lie in $[M,C_0 M]$, and the distance from $L$ and between intervals is at least $M$. The length of $L$ and the number of intervals are unrestricted. Put $\Gamma_S=\tr_{S^c}\Gamma$ for a \emph{marginal} in this note. Each $\flag_i$ is a diagonal orthogonal projection on $I_i$. Set
+\[
+ p_i=\tr(\Gamma\flag_i),\qquad
+ q_i=\tr(\Omega\flag_i\Omega\flag_i),\qquad
+ \Delta=\max_i(p_i+q_i/p_i).
+\]
+Omit zero projections. We allow different tests on different intervals.
+
+For a matrix $Y$ on the entire system put $W=Y\Omega$ and define
+\begin{equation}\label{moment}
+ \mathcal D_i(Y)=\flag_i\big[W_{L I_i}-W_L\otimes\Gamma_{I_i}\big]\flag_i,
+ \qquad W_S=\tr_{S^c} W .
+\end{equation}
+This is a linear response. Neither positivity nor Hermiticity of $W$ is required. It can be tested by arbitrary operators on both the memory and the selected block, including entangling operations. For example it detects an off-diagonal transition between two spin configurations that both pass the test.
+
+\begin{theorem}[A square sum independent of the number of tests]\label{main}
+For $0<\lambda\le\beta/4$, $\Delta\le1$,
+\begin{equation}\label{square}
+  \left(\sum_i \frac{\|\mathcal D_i(Y)\|_1^2}{p_i}\right)^{1/2}
+             \le C\,\Delta^{2\lambda/\beta}|Y|_\lambda .
+\end{equation}
+The same conclusion holds if the adjacent intervals touch, provided the distance to $L$ is at least $M$. In this case split into two alternating lists.
+\end{theorem}
+For $\lambda$ small the right side is uniformly bounded times $\Delta^{2\lambda/\beta}$ on the true orbit $Y=(U_tB_x)\Omega$ for any one-site contraction $B_x$. We will also use products of two time-averaged current maps, at two arbitrarily separated times.
+
+\begin{theorem}[Large magnetization and prescribed words]\label{mag}
+Fix $0<\zeta<1/2$. On an interval let $S=\sum_j w_j Z_j$ with real coefficients, $|w_j|\le C$ and $\sum w_j^2\ge c M$. Take the event $S\ge z$ with
+\begin{equation}\label{range}
+             M^{1/2+\zeta}\le z\le c_0 M
+\end{equation}
+for a sufficiently small fixed $c_0>0$. Then $\Delta\le C\exp(-c M^{2\zeta})$ uniformly for such choices. The same holds with $|S|\ge z$, or for matching a prescribed pattern on at least $cM$ specified spins.
+\end{theorem}
+
+In particular the profile $w_j=M^{5/2}(y-j)^{-5/2}$ on any interval of order $M$ at distance comparable with $M$ satisfies the coefficient assumptions. These are the normalized profiles in the sender column of \cite[Sec.~2]{v52}. A common real rotation of all the tests is allowed in the dual formulation since $U_t$ commutes with $\Lc$.
+
+The distinction between $q_i$ and $p_i$ matters. Rarity at one time alone does not imply \eqref{square} with a small constant. In a commuting model diagonal events have $q_i=p_i$. Section 4 establishes a quantitative gap using the transverse field. Section 5 treats a different geometry in which the memory can grow from one trial to the next. Sections 6--10 relate the result to actual return amplitudes.
+
+\sect{2. A comparison with quantum insertions}
+We give the comparison in detail. It extends the positive path exchange of \cite[Sec.~8]{v58} to insertions whose entries can have either sign or a complex phase.
+
+\paragraph{The positive measure.}
+Use a circle of length $\beta$ at each site. Give a path an initial sign and an even number $k$ of flips at ordered times with weight $h^k\,dt_1\cdots dt_k$. Use equal initial weights and normalize. Tilt the product of these laws by
+\[
+   \prod_{x<y}\exp\left(-J_{xy}\int_0^\beta z_x(s)z_y(s)\dd s\right),
+      \qquad J_{xy}=J_0 |x-y|^{-5/2}.
+\]
+The ordered exponential expansion in the field gives the trace divided by the free partition function. The probability of a diagonal event at zero is $p$, and that of the same event at both $0$ and $\beta/2$ is $q$. This follows by splitting the exponential into its two half steps. The expansion is absolutely convergent in finite volume. The total crossing strength at any cut is at most $J_0\sum_{k\ge1} k^{-3/2}$. Deleting the edges leaving a bounded number of intervals therefore changes any diagonal path probability by a bounded factor, including probabilities involving two slices. Partition functions themselves change by a bounded factor.
+
+\paragraph{An independent graph bound.}
+On the integer line join sites independently with probabilities $1-\exp(-K|x-y|^{-5/2})$, for fixed $K<\infty$. Its connection probability is at most
+\begin{equation}\label{perc}
+                 C_K(1+|x-y|)^{-5/2}.
+\end{equation}
+Here is an elementary proof. Collapse intervals of a fixed large integer length $l$ to vertices. Edges between distinct block pairs are independent. Nearest neighbors are linked with probability at most $p<1$ independent of $l$ by bounded crossing strength. At block distance $k\ge2$ the probability is at most $C_K l^{-1/2}(1+k)^{-5/2}$. A simple path consists of monotone nearest-neighbor stretches separated by long links. For each such simple path multiply probabilities, then majorize the sum by unrestricted convolutions
+\[
+   \sum_{j\ge0} g*(f*g)^{*j},\qquad
+    g(k)=p^{|k|},\qquad f(k)=C_K l^{-1/2}(1+|k|)^{-5/2}.
+\]
+The term $j=0$ is $g$. For $b(k)=(1+|k|)^{-5/2}$ one has $b*b\le Cb$ by splitting at half the distance, and $g\le C_p b$. Choose $l$ so the geometric series converges in this bound. Returning to sites costs a constant since $l$ is fixed. This proof is uniform over finite subgraphs by domination.
+
+For disjoint sets $A,B$ each a union of boundedly many intervals write
+\[
+  \eta(A,B)=\min\left(1,\sum_{x\in A,y\in B}(1+|x-y|)^{-5/2}\right).
+\]
+For an interval $B$ to the right of $A$ at distance $r\ge1$ it is bounded by $C\min(r^{-1/2},|B|r^{-3/2})$.
+
+\begin{lemma}[Relative decoupling]\label{dec}
+Let $P,Q$ be diagonal projections on $A,B$, with probabilities $p,q$ at a single slice. Let $C=PCP$ on $A$, $T=QTQ$ on $A\cup B$ be contractions. Put $T_A=(\operatorname{id}\otimes\Gamma_B)(T)$, where the second factor denotes expectation in the marginal. For $s=\beta/2$, and also for $s=0$ provided $[T,P]=0$,
+\begin{equation}\label{decouple}
+ \left|\tr(\Gamma^{1-s/\beta} C^*\Gamma^{s/\beta}(T-T_A))\right|
+                         \le C_1 p q\, \eta(A,B).
+\end{equation}
+The identity is allowed for $P$ or $Q$. Constants depend on the number of interval components and physical parameters, not on the dimensions.
+\end{lemma}
+
+\begin{proof}
+In two copies place $C^*$ and the $A$ indices of $T$ in copy one. Compare putting the $B$ indices of $T$ in copy one or in copy two. In either case insert $T$ at the slice zero and $C^*$ at $s$, with the displayed order if the slices coincide. The normalized traces give the two terms of \eqref{decouple}. Moving the $B$ indices means using a tensor-factor permutation. It preserves the operator norm, including for entangled $T$.
+
+Keep the internal Hamiltonians on $A,B$ intact in each copy. On the remaining sites use the positive paths above. For bonds internal to this remainder, expand the product of the two path factors $w,w'$ into
+\[
+             \e^{-2\beta J_{xy}}+(ww'-\e^{-2\beta J_{xy}}).
+\]
+Call the second term open. Conditional on the remaining paths in the positive reference law, these labels are independent with open probabilities at most $1-\exp(-4\beta J_{xy})$. For every edge touching $A$ or $B$ but not internal to either, use instead the ordered expansion in that edge in each copy. An occurrence inserts diagonal $Z$ operators at its two ends, or their path values. Call the edge open when there is at least one occurrence in either copy. The product expansion follows by time ordering all occurrences and field flips on the remaining sites. Absolute convergence follows from the bounds below.
+
+Collapse $A$ and $B$ to two vertices for the connection test. If they are disconnected, exchange the two copies on the component containing $B$, including the occurrence labels and times there. Closed edges have constant weight, the internal edge expansions are symmetric under the exchange, and occurrence signs are preserved. The exchange takes the first placement of $T$ to the second. Equivalently conjugate the doubled matrix product by the swap of the $B$ factors and swap the path data in its component. The disconnected contributions cancel exactly.
+
+\paragraph{Cost on the connected event.}
+For each half step on a quantum region the absolute values of the entries of its propagator with any sequence of diagonal $Z$ insertions are bounded by the entries of $\exp(-\beta H_{\rm region}/2)$. Indeed the latter semigroups have nonnegative entries and every inserted diagonal has modulus one. Divide each half step by the square root of its isolated partition function. The Hilbert--Schmidt norm is then at most one. With a diagonal projection at one end it is at most the square root of its isolated probability. These statements follow by squaring entries.
+
+If $s=\beta/2$, put $P$ at the $C$ end of both half steps in the first $A$ copy and $Q$ at the $T$ end in the chosen $B$ copy. The product of the two doubled half-step norms costs at most the product of the isolated probabilities. The intervening operators have norm at most one. If $s=0$, $Q$ commutes with $C$ and the product has the projection $PQ$ on its left. In general it need not have $P$ on the right. Under the extra commutation hypothesis at $s=0$ it has $PQ$ on both sides. With this hypothesis split the other side of the circle at $\beta/2$ and use the same estimate. Replace the isolated probabilities by $Cp,Cq$ using the path comparison.
+
+After these bounds the remaining absolute expansion, up to a bounded normalization, is dominated by the positive path law on the remainder and independent Poisson occurrences on each edge touching a quantum region, at rate $J_{xy}$ per copy. Indeed the integrated weight of $k$ occurrences on an edge in one copy is $(\beta J_{xy})^k/k!$. The exponential normalization is bounded by the crossing-strength bound. The graph is thus dominated by the one in \eqref{perc} with $K=4\beta J_0$. Any connection between collapsed vertices contains an ordinary path from a site of $A$ to a site of $B$ with all internal vertices outside the two regions. A union bound using \eqref{perc} completes the proof.
+\end{proof}
+
+For two ordinary one-site path functions bounded by one, the same exchange gives a covariance bound $C(1+|x-y|)^{-5/2}$. In this assertion no quantum regions are needed. Both copies may have any identical positive single-site tilts: the paired site weights are preserved by exchange and the conditional bound on edges is unchanged.
+
+\sect{3. From two copies to a trace-norm square sum}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose arbitrary contractions $B_i$ on $L I_i$, and put
+\[
+ A_i=\flag_i B_i\flag_i,\qquad
+ D_i=(\operatorname{id}_L\otimes\Gamma_{I_i})(A_i),\qquad G_i=A_i-D_i .
+\]
+The completely positive compression gives $\|D_i\|_{\rm op}\le p_i$: take matrix elements on unit vectors of $L$ and use Cauchy--Schwarz on the two projected factors in a purification of the marginal. Then
+\begin{equation}\label{dual}
+          \langle G_i\Omega,Y\rangle=\tr B_i^*\mathcal D_i(Y).
+\end{equation}
+The subtraction retains the operator on the entire common memory.
+
+Consider the Gram matrices of $G_i\Omega/\sqrt{p_i}$ in the ordinary norm and after applying $\exp(-\beta\Lc/4)$. The ordinary diagonal is at most four. In the second matrix it is at most $2(q_i/p_i+p_i)$ since
+\[
+ \|\Gamma^{1/4}A_i\Gamma^{1/4}\|^2
+   =\tr\big[(\flag_i\Omega\flag_i) B_i^*
+                      (\flag_i\Omega\flag_i) B_i\big]\le q_i .
+\]
+For $i<j$ apply Lemma~\ref{dec} with $A=L\cup I_i$, $B=I_j$, $T=A_j$ and $C=A_i$. The commutation with $\flag_i$ holds because the newer operator touches $L$ and $I_j$ only. For the $D_i$ term use $P=I$ and the bound on $D_i$. Both normalized entries thus have magnitude at most
+\[
+ C\sqrt{p_i p_j}\,\eta(L\cup I_i,I_j)
+          \le C\Delta M^{-1/2}(j-i)^{-3/2}.
+\]
+This estimate is summable in both row directions. The absolute row bound for a Hermitian matrix controls its operator norm. Consequently for arbitrary complex coefficients $c_i$ and $Z=\sum_i c_i G_i\Omega/\sqrt{p_i}$,
+\[
+      \|Z\|\le C\|c\|_2,\qquad
+      \|\exp(-\beta\Lc/4)Z\|\le C\sqrt\Delta\,\|c\|_2 .
+\]
+Spectral H\"older interpolation and duality bound $|\langle Z,Y\rangle|$ by $C\Delta^{2\lambda/\beta}\|c\|_2 |Y|_\lambda$. Optimize first over $c$, then independently over every contraction $B_i$ in \eqref{dual}. For touching intervals use the two sublists separately, since the intervening interval has length at least $M$.
+\end{proof}
+
+\paragraph{Larger local support.}
+The measured event need only involve spins in a subinterval of $I_i$. One may enlarge each $I_i$ to length at most $M^a$ for any fixed $a\ge1$, keeping gaps at least $M$. In the row sum one now pays at most an additional polynomial in $M$ by using $|I_j|r^{-3/2}$. This loss is absorbed for the exponential rates below. Thus $B_i$ may include a long stretch after the tested magnetization, for example an actual noncommuting evolution generated by the Hamiltonian restricted to the enlarged interval. The time of that restricted evolution is arbitrary.
+
+\sect{4. A strict loss at the second slice}
+\begin{proof}[Proof of Theorem~\ref{mag}]
+Let $S_0,S_1$ be the two copies of the weighted magnetization on the \emph{same} path at times $0,\beta/2$. Define
+\[
+        \Phi(u,v)=\log\avg\exp(u S_0+v S_1),\qquad
+        \phi(u)=\Phi(u,0).
+\]
+There are fixed $c,C>0$ such that, for $|u|,|v|\le1$,
+\begin{equation}\label{hess}
+                c M I_2\le \nabla^2\Phi(u,v)\le C M I_2 .
+\end{equation}
+The upper bound follows by summing the tilted covariance estimate at the end of Section 2. For the lower bound use any real unit vector $(a,b)$. At site $i$ put $f_i=w_i(az_i(0)+bz_i(\beta/2))$ and let $e_i$ be its difference from its conditional expectation given the full paths off $i$, in the tilted law. Each sign pair has conditional probability bounded below since the one-site tilt and total incident interaction are bounded and both signs can change in a half period. Thus $\avg e_i^2\ge c w_i^2$ and
+\[
+   \avg\left[\left(\sum_i f_i\right)\left(\sum_i e_i\right)\right]
+                   =\sum_i\avg e_i^2\ge c M .
+\]
+For $i\ne j$, $\avg e_i f_j=0$. Changing path $i$ in the conditional expectation of $f_j$ changes it by at most $C|w_j|\,J_{ij}$ by comparison of the normalized one-site densities. Subtract the value at a fixed path $i$ and use the centering of $e_i$ to obtain $|\avg e_i e_j|\le C|w_iw_j|J_{ij}$. Hence the variance of $\sum e_i$ is at most $CM$. Cauchy--Schwarz proves \eqref{hess}.
+
+Spin flip gives $\phi'(0)=0$. For a positive threshold in \eqref{range} the usual exponential bound gives $p\le\exp(-c z^2/M)$ by the upper Hessian bound. Select $t\in(0,1)$ with $\phi'(t)=z+A\sqrt M$ for a sufficiently large fixed $A$. For large $M$ this is possible by \eqref{hess} and small $c_0$, and $t$ is comparable with $z/M$. In the law tilted by $tS_0$, Chebyshev gives probability at least one half to $z\le S_0\le z+2A\sqrt M$. Thus
+\[
+                p\ge\tfrac12\exp(\phi(t)-tz-2At\sqrt M).
+\]
+By symmetry of the two slices and strong convexity,
+\[
+    \Phi(t/2,t/2)\le\phi(t)-cMt^2,\qquad
+    q\le\exp(\phi(t)-tz-cMt^2).
+\]
+It follows that $q/p\le C\exp(-c' M^{2\zeta})$, as $t\sqrt M\to\infty$. With opposite signs use the segment from $(t,0)$ to $(0,-t)$ and the same marginal by spin flip. This also treats the absolute-value event by summing four choices. For a prescribed word both the probability at one slice and the conditional probability at the next slice are exponentially small by successive exposure and the same one-site lower bound for either alternative. This proves the theorem.
+\end{proof}
+
+\paragraph{Why the loss matters.}
+A bound $q\le p$ would only yield a constant in the second Gram matrix. The ratio $q/p$ here controls arbitrary complex matrix elements on the selected subspace. The argument does not bound an operator that merely has a selected input and unrestricted output.
+
+\sect{5. Access to a growing past}
+Consider ordered intervals of length at least $M$, separated by gaps at least $M$. Replace $L$ by a prefix $L_j$ for each $j$ that contains all previous intervals and ends at least $M$ sites before $I_j$. Use the corresponding marginal in \eqref{moment}. The new operator may change every earlier flag. The same-slice commutation condition in Lemma~\ref{dec} may now fail.
+
+\begin{theorem}\label{past}
+Let $N=\sum_j p_j$, $\theta=4\lambda/\beta$ and $0<\lambda<\beta/4$. Take $Y=(U_tB_x)\Omega$ with $B_x$ a one-site contraction. For any integer $K\ge C_*(1+N)$,
+\begin{equation}\label{variable}
+ \sum_j\|\mathcal D_j(Y)\|_1
+ \le C (K+1+N)^{1-\theta}
+      (\Delta N + M^{-1/2}N^2)^{\theta/2}|Y|_\lambda
+      +C \e^{-c K} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use $B_j,A_j,D_j$ as in Section 3 with $L_j$ in place of $L$. Write $N_f=\sum_j\flag_j$ and $S_j=\one_{\{\sum_{i<j}\flag_i<K\}}$. These projections commute with all flags. For the moment use $S_j B_j S_j$ in place of $B_j$. For the new centered sum, its ordinary operator norm is at most $K+N$. Indeed each compressed $A_j$ is supported on both sides by $\flag_j S_j$, the sum of these projections is at most $K I$, and Cauchy--Schwarz in the matrix elements gives the result. The $D_j$ terms cost at most $N$.
+
+For its norm at $-\beta/4$ the diagonal Gram entries before normalization sum to at most $2\Delta N$. For $i<j$ use Lemma~\ref{dec} at the opposite slice with $A=L_j$, $B=I_j$, and $P=\flag_i$ for the old $A_i$. The split uses the whole new prefix and the new gap. The old $D_i$ again costs $p_i$. The bound now involves $C p_i p_j M^{-1/2}$, independently of the number of sites accessed by the newer operator. Interpolation proves the first term of \eqref{variable} for the compressed tests, for any $Y$.
+
+To remove $S_j$ we need the physical hypothesis. For the Gibbs state, successive conditioning on exterior paths bounds any joint hit probability on a subset by the product of $C p_i$ on that subset. Hence
+\[
+        \tr(\Gamma \e^{N_f})\le \exp(C' N).
+\]
+The left density $YY^*$ of our orbit satisfies $\tr(YY^* E)\le C\tr(\Gamma E)^b$ for some $b>0$ and any projection $E$. To check this, $\|\exp(uH) U_t B_x \exp(-uH)\|_{\rm op}\le C$ for fixed small $u>0$ by the nested commutator estimate in Section 7. For $s=u/\beta<1/2$ this gives $\|\Gamma^{-s}Y\|_{2/(1-2s)}\le C$ by Schatten H\"older. Also $\|E\Gamma^s\|_{1/s}\le(\tr E\Gamma)^s$ by interpolation between $0$ and $1/2$ with imaginary powers unitary. Thus $\|EY\|^2\le C(\tr E\Gamma)^{2s}$ as required. Summing exponential tails at integer thresholds gives
+\[
+ \tr[(\Gamma+YY^*)N_f\one_{\{N_f\ge K\}}]\le C\e^{-c K}
+\]
+for the stated range of $K$.
+
+Write $A_j-S_jA_jS_j=(1-S_j)A_j+S_jA_j(1-S_j)$. The sum of the absolute pairings of the first term times $\Omega$ with $Y$ is bounded by
+\[
+       \sqrt{N}\left(\sum_j\|\flag_j(1-S_j)Y\|^2\right)^{1/2}.
+\]
+For the second term use $\sum_j\|\flag_j(1-S_j)\Omega\|^2$ and $\sum_j\|\flag_j Y\|^2\le K+C$. Both products are exponentially small after decreasing $c$. For the $D_j$ terms use $\|D_j\|_{\rm op}\le p_j$, and $1-S_j\le\one_{\{N_f\ge K\}}$ on either side. This proves the claimed removal and taking the dual tests independently proves the theorem.
+\end{proof}
+
+For $N\le C\log M$ one can use $K=C'\log M$ in \eqref{variable}. The result decays as a power of $M$ for the events of Theorem~\ref{mag}. The compressed version above needs no tail estimate on $Y$. In particular all current tests below admit a growing memory when restricted to these bounded-count histories. We do not apply the last removal step to an arbitrary current vector.
+
+\sect{6. A single magnetization projection}
+The sender column of \cite{v52} involves multiplication on just one side. Requiring a second flag on the other side could exclude a large transition. There is a different normalization for a single flag. Use the common memory of Theorem~\ref{main} and set
+\begin{align}
+ A_i&=\flag_i B_i,\quad D_i=(\operatorname{id}_L\otimes\Gamma_{I_i})(A_i),
+       \quad G_i=A_i-D_i,\notag\\
+ r_i&=\tr(\Gamma B_i^*\flag_i B_i),\qquad s_i=p_i+r_i,\qquad
+ \chi=\sqrt\Delta+M^{-1/2}.
+ \label{weights}
+\end{align}
+Here $B_i$ is any contraction on the memory and its interval.
+
+\begin{theorem}[One-sided insertions]\label{oneflag}
+If $\Delta\le1$ and $0<\lambda\le\beta/4$, then
+\begin{equation}\label{onesquare}
+ \left(\sum_i\frac{|\langle G_i\Omega,Y\rangle|^2}{s_i}\right)^{1/2}
+                        \le C\chi^{2\lambda/\beta}|Y|_\lambda .
+\end{equation}
+For $A_i=B_i\flag_i$ use the same result with $r_i=\tr(\Gamma B_i\flag_i B_i^*)$. In particular the sum of squared trace norms in \eqref{moment} with just one exterior projection and \emph{without} the inverse probability weights is at most $C\chi^{4\lambda/\beta}|Y|_\lambda^2$.
+\end{theorem}
+\begin{proof}
+The proof of \eqref{decouple} gives a single-projection variant. When a projection occurs on one side of an insertion only, replace its probability factor by the square root of that probability. It pins only one half step. At coincident slices this requires that the projection can be commuted past the other insertion when necessary. This holds for the distinct intervals in the common memory geometry. The positive reference graph and its normalization do not change.
+
+The marginal expectation satisfies $\|D_i\|_{\rm op}\le\sqrt{p_i}$ by one-sided Cauchy--Schwarz. The ordinary squared norm of $A_i\Omega$ is $r_i$ for a left projection and at most $p_i$ for a right projection. For the symmetric norm of the left projection,
+\begin{align*}
+ \|\Gamma^{1/4}A_i\Gamma^{1/4}\|^2
+ &=\tr[(\flag_i\Omega\flag_i)(\flag_i B_i\Omega B_i^*\flag_i)]\\
+ &\le \sqrt{q_i}\sqrt{r_i}\le \sqrt{\Delta}\,s_i .
+\end{align*}
+Indeed the second factor in the trace has Hilbert--Schmidt norm at most $\|\flag_i B_i\Omega\|$. Taking adjoints gives the right case.
+
+The memory subtraction also needs a bound. Denote $\|\Gamma^{1/4}D_i\Gamma^{1/4}\|$ by $x$. Apply the single-projection comparison at $s=\beta/2$ with first insertion $D_i$ on $L$, second $A_i$ on $L I_i$. By Cauchy--Schwarz,
+\[
+        x^2\le x\Delta^{1/4}\sqrt{s_i}+C p_i M^{-1/2}.
+\]
+For empty memory the comparison is exact. Hence $x^2\le C\chi s_i$. The normalized symmetric diagonal for $G_i$ is thus at most $C\chi$ and its ordinary diagonal is bounded. For the two off-diagonal estimates in Section 3 the numerator now costs at most $C\sqrt{p_i p_j}\,\eta(L\cup I_i,I_j)$ by the single-projection variant. Dividing by $\sqrt{s_i s_j}$ leaves a summable row of size $C M^{-1/2}$. Interpolate the two Gram estimates as before. Lastly $s_i\le2$, and the dual test for the trace norm can be chosen independently on each interval.
+\end{proof}
+
+One can use inverse $p_i$ weights if the new masses obey $r_i\le C p_i$. For a general operation this comparison is not imposed. In particular the proof never exchanges input and output Gibbs weights under an arbitrary global unitary.
+
+\paragraph{An improved rate for empty memory.}
+If $L$ is empty, $D_i$ is the scalar $\tr(\Gamma A_i)$. Its modulus is at most $\|\Gamma^{1/4} A_i\Gamma^{1/4}\|$ by testing against $\Omega$. Thus the normalized symmetric Gram diagonal is at most $C\sqrt\Delta$, without a spatial error. Off diagonal take the minimum of $C\sqrt\Delta$ by Cauchy--Schwarz and $C M^{-1/2}|i-j|^{-3/2}$ by separation. Raising these bounds to powers $1/4,3/4$ respectively and multiplying gives a summable row bounded by $C\Delta^{1/8}$ since $9/8>1$. After taking the square root and interpolating, the factor $\chi^{2\lambda/\beta}$ in \eqref{onesquare} can be replaced by $\Delta^{\lambda/(4\beta)}$. The denominator still includes the new mass.
+\sect{7. Imaginary shifts of real-time maps}
+For a one-site contraction, expanding the $k$-fold commutator with $H$ costs at most $C^k k!$ in operator norm. Each term at step $j$ has support on at most $j+1$ sites, so the sum of incident term norms is at most $C(j+1)$. Thus for fixed sufficiently small $0<\lambda<\beta/4$,
+\begin{equation}\label{analytic}
+ \|\exp(\lambda H)(U_t B_x)\exp(-\lambda H)\|_{\rm op}\le C,
+        \qquad |U_t X|_\lambda\le C,\qquad X=B_x\Omega .
+\end{equation}
+The bound applies also to adjoints, and a bounded number of left multiplications by such evolved observables have bounded cost on $|\cdot|_\lambda$.
+
+Let $R$ be any bounded map on matrix space and define its Gaussian time average of width one by
+\[
+ \mathcal G R=\int_{\mathbb R}g(s) U_{-s}R U_s\dd s,
+             \qquad g(s)=(2\pi)^{-1/2}\exp(-s^2/2).
+\]
+For any real $t$ one has
+\begin{equation}\label{map}
+ |U_{-t}(\mathcal G R)U_t Y|_\lambda
+       \le \exp(\lambda^2/2)\|R\|_{2\to2}\,|Y|_\lambda .
+\end{equation}
+In finite volume shift to $s=u-\ii\lambda$. The vertical sides vanish by Gaussian decay. The exponential on the output cancels with the imaginary shift and $\exp(\lambda\Lc)$ appears on the input. Integrating $|g(u-\ii\lambda)|$ proves the bound. This also holds for the adjoint. Unlike a bound on a single matrix element, \eqref{map} can be composed at arbitrary spacings.
+
+\paragraph{Relation to the earlier current.}
+For precision we recall the convention of \cite[Sec.~1]{v58}. Work with a list of $n$ middle cuts. $P_j$ is the orthogonal projection onto
+$S_j(Y\otimes\sqrt{\Gamma^{\rm iso}_{>j}})S_j^*$, with arbitrary prefix matrices $Y$ and the straight cut transport $S_j$ of that reference. The superscript denotes an isolated Gibbs state. Set $P_0=0$, $P_{n+1}=I$ formally. Group indices $k=0,\ldots,n$ by $\lfloor(k+q)/d\rfloor$ for $q$ uniform modulo dyadic $d$. For a group $[l,a)$ put $D_k=P_a-P_l$, now indexing by the group label. Retain pairs of existing groups $k,k+m$ for $m=2,3$ with target upper edge at most $n$. Write
+\begin{align*}
+ C_d^\pm&=d\,\avg_q\sum_{m=2,3} c_m\sum_k D_{k+m}U_{\pm1}D_k,
+                         \qquad c_2=2,\quad c_3=1,\\
+ R_d&=U_{-1}C_d^+-C_d^-U_1,\qquad R_d(t)=U_{-t}R_dU_t,\\
+ T_d(t)&=U_{-t}(\mathcal G R_d)U_t .
+\end{align*}
+Use the uniform one-width bound $\|R_d\|_{2\to2}\le C$ of \cite[Sec.~2]{v52}. In particular for all real $u,v$,
+\begin{equation}\label{two}
+            |T_d(u)^* T_D(v) X|_\lambda\le C.
+\end{equation}
+No comparison of $|u-v|$ with $d$ or $D$ enters. Both signs in the physical current are retained.
+
+\sect{8. Long returns and remote pairs on one physical orbit}
+For $d\le D$ and arbitrary real $u,v,r$ consider the actual kernel
+\begin{align}
+ k_{dD}(u,v)&=\langle T_d(u)X,T_D(v)X\rangle,\notag\\
+ Y_{dD}(u,v;r)&= (U_{-r} B_x)^*\,U_{-r}T_d(u)^*T_D(v)X .\label{kernel}
+\end{align}
+For all $r$, $\tr(Y_{dD}\Omega)=k_{dD}$. Thus \eqref{moment} with empty memory compares the response conditioned on a local event with the original response times the Gibbs marginal.
+
+\begin{theorem}[A relative estimate on the return kernel]\label{persist}
+Fix $\gamma>0$ and $0<\zeta<1/2$. For each pair use $M\ge D^\gamma$, the events of Theorem~\ref{mag}, and the geometry of Theorem~\ref{main}. For sufficiently large $D$, with $Y=Y_{dD}(u,v;r)$,
+\begin{equation}\label{ret}
+ \left(\sum_i \frac{\|\mathcal D_i(Y)\|_1^2}{p_i}\right)^{1/2}
+                     \le C \exp(-c D^{2\gamma\zeta}).
+\end{equation}
+The tests, the memory and the time $r$ may depend on both scales and both lags. The sum of these bounds over \emph{all} dyadic $d\le D$ with $D\ge D_0$ tends to zero as $D_0\to\infty$, uniformly in volume. In particular this covers long diagonal returns and all the remote pairs of \cite[Eq.~(43)]{v58}.
+\end{theorem}
+\begin{proof}
+By \eqref{analytic} and \eqref{two}, $|Y|_\lambda\le C$. Apply Theorems~\ref{main} and \ref{mag}. At most $1+\log_2 D$ smaller dyadic widths occur per $D$. This count can be absorbed in the exponential. All constants are uniform in real time.
+\end{proof}
+
+\paragraph{One-sided version on the same orbit.}
+For the $G_i,s_i$ of Section 6 put $M\ge D^\gamma$ as before. Applying \eqref{onesquare} to \eqref{kernel} gives
+\begin{equation}\label{onetime}
+    \left(\sum_i\frac{|\langle G_i\Omega,Y\rangle|^2}{s_i}\right)^{1/2}
+                        \le C D^{-\gamma\lambda/\beta}
+\end{equation}
+at large $D$. When $L$ is empty the refinement in Section 6 improves this to $C\exp(-c D^{2\gamma\zeta})$. Even the polynomial version sums over every pair because the widths are dyadic. It also bounds the corresponding family of unweighted trace norms in square sum. When each interval merely touches its neighbor we use alternating classes for both versions.
+
+\paragraph{What is subtracted.}
+For example, take $L$ empty, put $r=0$ and let $B_i$ be any contractions on the measured intervals. Then
+\begin{align}
+ b_i&=\tr(\Gamma\flag_i B_i\flag_i),\notag\\
+ j_i&=\langle T_d(u)(B_x\flag_i B_i\flag_i\,\Omega),
+                                       T_D(v) X\rangle,\notag\\
+ \sum_i |j_i-\overline{b_i}\, k_{dD}|^2/p_i
+          &\le C\exp(-cD^{2\gamma\zeta}).\label{insert}
+\end{align}
+This follows from \eqref{dual}. A shift of the entire test by $U_r$ is permitted, equivalently inserting a rotated operator on the right of $B_x$ before multiplying by $\Omega$. For $B_i=1$, the response $j_i/p_i$ is the signed conditional amplitude, and the subtracted value is $k_{dD}$. For example the total $p_i$ weight of tests where $|j_i/p_i-k_{dD}|>\epsilon$ is at most $C\epsilon^{-2}\exp(-cD^{2\gamma\zeta})$. No statistical independence of the tests is needed. When $b_i=0$ one obtains direct suppression. With nonempty memory the centering is the operator $D_i$ in Section 3. These conclusions do not assume that the probe is a function of the flags.
+
+\paragraph{The time averages in the signed test.}
+For clarity we give the passage to the earlier test, allowing the extra Gaussian smoothing. Suppose a fixed-tolerance signal occurs at distance comparable to $n$ at $t_0=o(n)$ and put $v_* = n/|t_0|$, $\Lambda=1+\log(\e+n)$. Use the one-site vector $X$ of definite conjugation parity and the physical block $I$ of length $T\ge2^{\Lambda/8}$ from \cite[Sec.~9]{v58}. The input is
+\[
+       cv_*-C\le\sum_{d\le\Lambda}\av_{t\in I}
+                         \Real\langle X,R_d(t)X\rangle .
+\]
+The reduction from propagation to this inequality and the independent lag bound below rely on previous analytical work. Theorems~\ref{main} and \ref{mag} do not require them.
+
+For fixed $0<\epsilon<1$ put $H_d=d^{1-\epsilon}$ and
+\[
+    F_d(t)=\frac2{H_d}\int_0^{H_d/2}T_d(t+s) X\dd s .
+\]
+Translation of the time mean changes the signed sum by $O(\sum_{d\le\Lambda}(1+H_d)/T)=o(1)$. Set $S_b=\sum_{\log_2d\equiv b\ (4)} F_d$, $0\le b<4$, over the same widths. Use the real Hilbert space pairing $(F,G)_I=\av_I\Real\langle F,G\rangle$. Let $P_-$ be the orthogonal projection onto the odd part under entrywise conjugation times the parity sign of $X$. Put
+\[
+   \mathcal E=\sum_b\left[\av_I\|S_b-\av_I S_b\|^2+
+                                      \|P_-\av_I S_b\|^2\right].
+\]
+Then for some $\sigma>0$,
+\begin{equation}\label{old}
+ c v_*^2+\mathcal E\le C+\sum_d(F_d,F_d)_I+
+  2\!\!\sum_{\substack{D/d=16^k,\ k\ge1\\D>\exp(d^\sigma)}}(F_d,F_D)_I .
+\end{equation}
+Indeed $P_- X=0$. Apply Cauchy--Schwarz to the four class means, add $\mathcal E$ and expand their squared norms. By \cite[Theorem 2]{v58} the other off-diagonal terms cost a bounded sum for lags bounded by $H_d,H_D$. Truncate each Gaussian just for these pairs at $H_d/2,H_D/2$, respectively. The additional row error is $C(1+d^\sigma)\exp(-cH_d^2)$, summable on dyadic $d$.
+
+Each term on the right uses \eqref{kernel} at the independent shifted times. For the diagonal one can omit $|u-v|\le H_D/(1+\log(2+D))^3$ at bounded total cost, and likewise for every remote pair. Indeed the probability of this set relative to the two uniform averages is $O((1+\log(2+D))^{-3})$ and there are $O(1+\log(2+D))$ partners. The bound \eqref{ret} is pointwise even on the remaining large-delay region.
+
+\sect{9. A direct restriction on the scalar returns}
+
+A different argument removes any readout hypothesis from a necessary condition. It forces the remote term to persist after \emph{independent} changes of the long delay at every pair, over a range much larger than the averaging window. This is useful because a positive value at an isolated delay is insufficient.
+
+Write $E_d(t)=R_d(t)X$ for the unsmoothed history, and define on the physical interval $I$ the scalar box average
+\begin{equation}\label{box}
+ C_{dD}(\ell,w)=\av_{t\in I}\frac1w\int_0^w
+             \Real\langle E_d(t),E_D(t+\ell+s)\rangle\dd s .
+\end{equation}
+Let $P_d^*$ be the minimum of
+$\av_I\|\int E_d(t+s)\dd\mu(s)\|^2$ over probability laws on $[-H_d,H_d]$. The minimum exists by compactness in the finite-dimensional span of the time frequencies. We allow a different law for every width.
+
+\paragraph{Spatial bands.}
+Starting at a sufficiently large fixed dyadic $b_1$, let $b_{j+1}$ be the largest power of two at most $\exp(b_j^\sigma)$, with $\sigma$ from \eqref{old}. Use bands $[b_j,b_{j+1})$ truncated to $d\le\Lambda$. Split by band index modulo two and by $\log_2 d$ modulo four. Call $\mathcal R$ the pairs $d<D$ in the same one of the eight classes but different bands. Then every such pair has $D>\exp(d^\sigma)$: indeed $d\le b_{j+1}/2$ and $D\ge b_{j+2}>\exp((b_{j+1}/2)^\sigma)$ for large $b_1$. Within one band the separated pairs are all in the controlled range of \cite[Theorem 2]{v58}.
+
+\begin{theorem}[A long interval of delays for the scalar kernel]\label{plateau}
+Fix any $0<\alpha_0<\alpha_1<1$. Under the failure assumption used in Section 8, put $Q=\exp(c_1\sqrt{\log T})$, with $c_1>0$ sufficiently small. There are scales
+\[
+              T^{\alpha_0}\le A<B\le T^{\alpha_1},
+              \qquad B/A\ge Q^5 ,
+\]
+common to all pairs, such that
+\begin{equation}\label{min}
+ c v_*^2\le C+\sum_d P_d^*+
+    2\sum_{(d,D)\in\mathcal R}\ \min_{\substack{QA\le w\le Q^2 A\\
+                  Q^3 A\le|\ell|\le B/Q}} C_{dD}(\ell,w).
+\end{equation}
+Moreover, over the same range of lags and window lengths, the sum over $\mathcal R$ of the oscillations (maximum minus minimum) is $o(1)$. The latter remains true over all ordered pairs of widths, including the diagonal. There is no assumption of stationarity on the orbit. The times in \eqref{box} are actual times, without periodic continuation.
+\end{theorem}
+
+\begin{proof}
+Only in the proof, restrict each $E_d$ to $I$ and periodize it with period $T$, writing $e_d$ for this history. Use normalized time measure. There are $m\le C(1+\log(2+\Lambda))$ widths. Each history is bounded uniformly in norm. Ignore the fixed number below $b_1$ in the mean, at bounded cost.
+
+Use $K=\lfloor c_2\sqrt{\log T}\rfloor$ consecutive multiplicative intervals $[A,B]$ of ratio $Q^5$ starting at $T^{\alpha_0}$. Choose $5c_1 c_2<\alpha_1-\alpha_0$. Their temporal frequency shells $1/B<|\omega|\le1/A$, $\omega=2\pi k/T$, are disjoint. By Parseval there is one shell $J$ on which
+\begin{equation}\label{shell}
+        \sum_d\|\one_J e_d\|_{L^2}^2\le C m/K .
+\end{equation}
+Here and below frequency indicators act on the time variable. Write $P$ for the orthogonal frequency projection to $|\omega|\le1/B$ including zero.
+
+A shift by $\ell$ followed by a box average of length $w$ has multiplier
+$\exp(\ii\omega\ell)(\exp(\ii\omega w)-1)/(\ii\omega w)$, with value one at zero. On the low range its difference from one is at most $(|\ell|+w)/B\le2/Q$. Above $1/A$ its magnitude is at most $2A/w\le2/Q$. On $J$ its magnitude is at most one. Consequently
+\begin{align}
+ &\sum_{d,D}\ \sup_{\ell,w}
+       |C_{dD}(\ell,w)-(P e_d,P e_D)_I| \notag\\
+ &\hspace{12mm}\le C m^2(Q^{-1}+B/T)
+          +\left(\sum_d\|\one_J e_d\|_{L^2}\right)^2
+        \le C m^2(Q^{-1}+B/T+K^{-1})=o(1).\label{flat}
+\end{align}
+The first $B/T$ cost covers the endpoints where periodization changed the second history. The estimate uses orthogonality of temporal frequency ranges, so both factors pay the shell restriction even for different lags at each pair. The last limit uses $\log T\ge c\Lambda$. This proves the oscillation assertion and identifies a common reference value for each pair.
+
+The temporal projection preserves the mean. Cauchy--Schwarz in the eight classes applied to the signed mean of Section 8 gives
+\[
+ cv_*^2\le C+\sum_{\text{classes }a}
+                         \left\|\sum_{d\in a}P e_d\right\|_{L^2}^2 .
+\]
+Expand between bands but keep each individual band together inside its class. The cross terms are exactly the pairs of $\mathcal R$. Equation \eqref{flat} allows their independent minima in \eqref{min} with total error $o(1)$.
+
+For the within-band squares, write $f_d(t)=\int E_d(t+s)\dd\mu_d(s)$ with minimizing laws and $f_d^{\rm per}$ for the same averages of $e_d$. Below $1/B$, these multipliers differ from one by at most $H_d/B$. Thus in every projected sum replace $P e_d$ by $P f_d^{\rm per}$, at total squared-expansion error $O(m^2\Lambda/B)$. Drop $P$ by contraction on each sum. The physical instead of periodic averages change the resulting squares by $O(m^2\Lambda/T)$ by boundedness on the endpoint strips. In each square the off-diagonal terms sum absolutely at bounded total cost over all bands by the independent lag estimate of \cite[Theorem 2]{v58}. The diagonal terms are $P_d^*$. This proves \eqref{min}.
+\end{proof}
+
+\paragraph{Two alternatives with definite signs.}
+For a minimizing average $f_d$ one has
+\[
+       (f_d,E_d(\cdot+s))_I\ge P_d^*,\qquad |s|\le H_d .
+\]
+Differentiate the squared norm on the segment to one shift. An unconditional long-lag upper test uses instead the uniform law on $[0,H_d]$: the part with lag magnitude at most $H_d/(1+\log(2+d))^2$ has summable total absolute cost. Thus \eqref{min} requires either large summed single-width minimum power or a large sum of positive remote minima. In the latter case the positive correlations persist throughout the displayed range, for both signs of delay and for the same pair labels. The theorem does not bound the zero or very low temporal frequencies. A constant history would pass the oscillation test.
+\sect{10. A sufficient approximation and its limitation}
+Here is one precise consequence for the still missing scalar estimate. Use the two time averages above, including the mean over $I$. For each retained pair write $V=T_d(u)^*T_D(v)X$. Let $\mathcal Z_D$ consist of sums
+\[
+  Z=B_x U_r\!\left[\left(\sum_i c_i G_i/\sqrt{p_i}\right)\Omega\right],
+       \qquad \sum_i|c_i|^2\le1 ,
+\]
+with the admissible measurements and centered operators of Theorem~\ref{persist}. Equations \eqref{dual} and \eqref{ret} bound $|\langle Z,V\rangle|$ uniformly by the same exponential. The same conclusion holds for their absolutely convex hull. Thus in \eqref{old} one may replace $k_{dD}$ by
+\begin{equation}\label{residual}
+                 \langle X-Z_{dD}(u,v), V\rangle
+\end{equation}
+at bounded total cost for arbitrary measurable choices from that hull, even multiplied by a fixed polynomial in $D$. The choices need not agree across time or across scales. A uniform upper bound on this residual sum with the coefficients of \eqref{old} after subtracting $\mathcal E$ would suffice for this model.
+
+There is a reason not to approximate $X$ itself in norm by these centered vectors. The same imaginary shift, now with $V=X$, bounds $|\langle Z,X\rangle|$ by the same type of exponential. They can explain a fluctuation conditioned on a rare outcome but generally miss the unconditioned direction. Theorem~\ref{plateau} additionally excludes an explanation by isolated remote peaks when the minimum powers are bounded in sum. A proof must still control the surviving low-frequency mean or produce cancellation with the actual temporal loss. Theorem~\ref{oneflag} also treats a one-sided multiplier but does not control the additional mass in \eqref{weights} relative to the rare probability. The endpoint and the registered problem remain open.
+
+\paragraph{A test of the mean obstruction.}
+For the identity map in each slot and a unitary one-site $B_x$, the kernel in \eqref{kernel} is identically one and the response matrix there is exactly $\Omega$. For empty memory every $\mathcal D_i$ then vanishes. For general memory it reduces to a compressed equilibrium covariance. This is an algebraic check on a proposed inference from \eqref{ret} to decay of the mean. Identity maps do not satisfy the spatial jump hypotheses. A proof for the true scalar response must use more of those hypotheses than the norm bound in \eqref{map}.
+
+\paragraph{Verification.}
+The accompanying finite calculations test the two imaginary slices, covariance curvature, ordered products, trace duality, centered responses and the joint frequency window. The return calculation uses a genuine four-spin jump at width one. The wider frequency grids are synthetic and test the multiplier bounds separately. The Lean file checks auxiliary identities and inequalities. These checks do not establish the many-body bounds, their earlier inputs or the registered theorem.
+\begingroup\linespread{1.0}\selectfont
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\bibitem{v52} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/d4ff3bb13eeef4be9a2c717a7a3f106b54d5fc41/research/v52/output/pdf/velocity-v52.pdf}{\emph{Successive jumps of thermal operator fronts}}, research note 52.
+\bibitem{v58} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/d4ff3bb13eeef4be9a2c717a7a3f106b54d5fc41/research/v58/output/pdf/velocity-v58.pdf}{\emph{Signed thermal currents and the evolution of a Gibbs interval}}, research note 58.
+\end{thebibliography}
+\endgroup
+\end{document}
