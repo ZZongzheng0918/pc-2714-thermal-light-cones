@@ -264,3 +264,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Consolidated thermal propagation argument, 23 December 2026
 
 [Paper 64](../research/v64/README.md) includes [33 auxiliary statements](../research/v64/formal/Pair64.lean) and a [Lean 4.35.0 log](../research/v64/formal/Pair64.lean.log). These cover noncommuting projection identities, composition, delay margins, the one-sided spatial induction and scalar steps in the record bounds. The analytical proofs and the registered theorem remain outside this compilation.
+
+## Thermal cut predictions, 23 December 2026
+
+[Note 65](../research/v65/README.md) contains [33 auxiliary Lean statements](../research/v65/formal/Pair65.lean) and the [Lean 4.35.0 axiom report](../research/v65/formal/Pair65.lean.log). These check the noncommuting triangular identity, derivative and shell algebra, probability allocation and scalar inequalities under response weighting. The thermal estimates and the registered goal remain outside the formal supplement.

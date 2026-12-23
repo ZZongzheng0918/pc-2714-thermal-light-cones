@@ -249,3 +249,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 23 December 2026 · Consolidated paper and postselection
 
 [Paper 64](research/v64/output/pdf/velocity-v64.pdf) reconstructs the common proof from the three earlier windows. The [audit](research/v64/Audit.md) records the scope of review. The shortest critical layer now uses the unfiltered vector. A common spectral resolution replaces the earlier comparison with several smoothing widths. The supplement bounds signed production by the conditional entropy of the observation at the final time. Under the current hypothesis of note 63 it also forces large position entropy on the selected event. The strictly linear window at and below 5/2 remains open. The [checks](research/v64/records) include 623 finite rows, with [33 Lean statements](research/v64/formal/Pair64.lean) for auxiliary algebra.
+
+## 23 December 2026 · Predicting positions and spin patterns
+
+[Note 65](research/v65/output/pdf/velocity-v65.pdf) extends the position cost in paper 64 to guesses made after reading a growing prefix. A separate short-time estimate controls whole lists of strings on the exact single-site orbit at nonzero transverse field. Theorem 13 applies both bounds to one response-weighted law. The uniform bound in equation (24) remains open. The [audit](research/v65/Audit.md) describes six finite tables with 380 rows and the [33 auxiliary Lean results](research/v65/formal/Pair65.lean).

@@ -1,0 +1,592 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=23mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Predicting thermal cut positions from a growing spin record},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{16pt}\phantomsection\addcontentsline{toc}{section}{#1}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}THERMAL CUT RECORDS}
+\fancyhead[R]{\small\sffamily\color{ink}PREPRINT\enspace / \enspace 23 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Predicting cut positions}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000\raggedbottom\linespread{1.04}
+
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\J}{\mathsf J}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+
+\newcommand{\Vel}{\mathsf V}
+\newcommand{\W}{\mathsf W}
+\newcommand{\aaa}{\mathsf a}
+\newcommand{\cs}{\mathsf c}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\adH}{\mathcal H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\TI}{\mathfrak S}
+\newcommand{\Lat}{\mathbb Z}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\score}{\mathfrak C}
+\newcommand{\state}{\varrho}
+\newcommand{\osc}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\kk}{\mathsf K}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\const}{\mathsf C}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\MM}{\mathrm M}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\VV}{\mathsf V}
+\newcommand{\WW}{\mathsf W}
+\newcommand{\zz}{\mathsf z}
+\newcommand{\bb}{\mathcal B}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\bj}{\mathcal B}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\La}{\Lambda}
+\newcommand{\vel}{\mathcal V}
+\newcommand{\Var}{\mathcal W}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Ims}{\operatorname{Im}}
+\newcommand{\lp}{\log_+}
+\newcommand{\adA}{\operatorname{ad}_A}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\sg}{\sigma}
+\newcommand{\Cal}{\mathcal L}
+\newcommand{\dF}{\mathfrak d}
+\newcommand{\sh}{\mathcal Q}
+\newcommand{\corr}{\mathcal J}
+\newcommand{\hot}{\mathcal F}
+\newcommand{\cut}{\mathsf P}
+\newcommand{\sy}{\mathcal R}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\suppm}{\mathsf S}
+
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Ent}{\operatorname{D}}
+\newcommand{\calD}{\mathfrak D}
+\newcommand{\calF}{\mathfrak F}
+\newcommand{\Law}{\mathbb P}
+\newcommand{\flag}{\mathrm E}
+\newcommand{\mg}{\mathrm M}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\suf}{\mathcal N}
+\newcommand{\de}{d_H}
+\newcommand{\Mtil}{\widetilde{\mathcal N}}
+\newcommand{\Ralg}{\mathfrak R}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\vk}{\varkappa}
+\newcommand{\cost}{\mathfrak C}
+\newcommand{\lc}{\le_{\log}}
+\newcommand{\bA}{\mathcal A}
+\newcommand{\aG}{\overline{G}}
+\newcommand{\bud}{\mathcal B}
+\begin{document}
+
+\color{ink}
+\begin{center}
+{\LARGE\bfseries Predicting thermal cut positions\\[3pt]from a growing spin record\par}
+\medskip
+Zongzheng Zhang\\
+{\small Tsinghua University}
+\end{center}
+\noindent\textbf{Abstract.}
+A large entropy of position need not mean that the position is hard to predict from the spins behind it. We prove a bound for that prediction problem on an open transverse-field Ising chain at interaction exponent $5/2$. The observer may read an increasing prefix of a commuting spin measurement, choose a different prediction rule at every scale, and know the coarse position and the event under study. On a genuine orbit from a single spin, large magnetization at a correctly predicted position has small total weight. The error is independent of the number of candidate positions. Applied to the current criterion in earlier work, this forces a large residual prediction cost at a diverging number of widths. An independent dynamical estimate bounds the probability of matching any $K$ prescribed strings on $m$ sites, even when the position is known, by $C\sqrt{(1+\log K)/m}$. Both costs must be large on the same response-weighted samples. Patterns with positive entropy per site remain possible. The strictly linear thermal cone remains open.
+
+\sect{1. What an observer is allowed to know}
+Fix $h,J_0,\beta>0$. Use a finite open chain with Pauli matrices $X_i,Z_i$,
+\begin{equation}\label{model}
+ H=h\sum_i X_i+J_0\sum_{i<j}(j-i)^{-5/2}Z_iZ_j,\qquad
+ \Gamma=\e^{-\beta H}/\tr\e^{-\beta H},\qquad \Omega=\sqrt\Gamma .
+\end{equation}
+Write $U_t=\tau_t=\exp(\ii t[H,\cdot])$. The former acts on Hilbert--Schmidt vectors, the latter on observables. Use $\HS{\cdot}$ for Hilbert--Schmidt norm and $\|\cdot\|$ for operator norm. The physical input is $V(t)=U_t(B_x\Omega)$ for any single-site contraction $B_x$. Constants are uniform in volume and time. All logarithms are natural unless a base is indicated.
+
+Use the dyadic observation of \cite[Supplement]{N64} on $n$ consecutive cuts in the middle of the chain, recalling its definition below. The unit outcome is a position $z$ of mass $\HS{X_z}^2$, where $X_z$ is the unnormalized terminal vector. Write $J_f$ for its ancestor at width $f$. A null outcome completes the probability. No projection is inserted into the evolution preparing $V(t)$.
+
+At given width $d$ and time offset $u$ choose one orientation. In the first, measure the commuting spins $\tau_u Z_i$ on $X_zX_z^*$, in the second on $X_z^*X_z$. Thus for a diagonal event $M$ the first joint mass is $\HS{M U_{-u}X_z}^2$. Denote the resulting sign string by $\sigma$. These are separate experiments. The rule does not require two noncommuting records on the same sample.
+
+For $d\le k\le4d$ define the magnetic column
+\begin{equation}\label{column}
+ m_{z,k}=J_0 d^{3/2}\sum_{j\le z-r_0}
+                 (z+k-j)^{-5/2}\sigma_j,\qquad
+ r_0=2^{\lceil\log_2(4\sqrt d)\rceil}.
+\end{equation}
+Only physical sites are summed, translating the position together with the list of cuts. Use $m_z=\max_k|m_{z,k}|$. A predictor knows the time, the grids, $u$, the orientation and $J_B$ for a given coarse width $B$. It can also know the selection rule. To guess $z$, it can read all spins through $z-L$, where $L=\lceil d^{5/4}\rceil$. In each parent it assigns numbers
+\begin{equation}\label{rule}
+ 0\le\pi_z(\sigma_{\le z-L})\le1,\qquad
+             \sum_{z\ \mathrm{in\ parent}}\pi_z(\sigma_{\le z-L})\le1
+              \quad\text{for every string}.
+\end{equation}
+The information cost of the realized guess is $\ell_z=-\log\pi_z$, infinite at zero. A deterministic rule can stop once. Other rules can distribute a unit budget across positions as they read. A predictor using only the external data is included. For example, the position can have large conditional Shannon entropy even if the first spins in every admissible prefix already specify its exact value. Such a record would cost zero in \eqref{rule}.
+
+\begin{theorem}[Prediction and magnetic response]\label{predict}
+Take the common grid shift uniform, dyadic $b=2^{\lfloor(\log_2 d)/3\rfloor}$ and $B\ge b$ dyadic. The input and time may be fixed independently of that shift. Allow a mixture of such experiments. Let $I_B$ be the mean mass-weighted sum of the two relative entropies at the coarse width, defined in Section 4. For $s\ge1$,
+\begin{align}
+ \Pr\left\{m_z^2>C\left[d^{-3/4}
+       +\frac{s+\log(2d)+\ell_z}{d}\right]\right\}
+ &\le C\left(\frac{1+I_B}{s}
+       +\frac{(1+|u|)^k}{b}+\e^{-s}\right).\label{prediction}
+\end{align}
+Null outcomes are excluded. For a single-site input with the whole tree as a single parent, the first term on the right can be replaced by $C\e^{-cs}$. The bounds hold separately for either orientation and also after averaging an independent $u$ with finite $k$th absolute moment for a fixed $k\ge2$.
+\end{theorem}
+
+The first conclusion holds for any input of norm at most one. The second uses a uniform high-frequency bound on the actual spin. In the current application, $I_B=O(1)$ for a much finer parent than the root by the dynamical estimate of \cite{N63}. For $s=\sqrt d$ and $\av (1+|u|)^k\le C d^{1/8}$, the error is summable over dyadic widths. In particular a predictable position with $\ell_z=O(\sqrt d)$ cannot carry a fixed magnetic amplitude on a set of fixed probability at large $d$.
+
+The main difficulty is that testing the same input separately at every cut can incur a factor of the chain length. We first prove an estimate for arbitrary diagonal prefix tests. Its proof uses a triangular identity for a transported multiplier and a summable estimate on the opposite off-diagonal block. Section 5 gives the consequence for the signed current, including the dependence on the probability of selection.
+
+\sect{2. Cut maps and a distant prefix}
+At cut $i$ let $K_i$ consist of the crossing bonds, $F_i=H-K_i$. Take $S_i=S(1)$ with
+\[
+ S'(w)=-\tfrac{\beta}4\int g(t)\tau_t^{F_i+wK_i}(K_i)\dd t\, S(w),
+ \quad S(0)=1,\qquad
+ \widehat g(\xi)=\tanh(\beta\xi/4)/(\beta\xi/4).
+\]
+The kernel is nonnegative, has mass one and has an exponential moment. Use normalized isolated Gibbs states $\gamma_A$ and $\Omega_A=\sqrt{\gamma_A}$. With $L_i=\{\text{sites}\le i\}$, $R_i=L_i^c$, put
+\[
+ P_i=\operatorname{proj}\{S_i(C\otimes\Omega_{R_i})S_i^*:C\text{ arbitrary}\},
+ \qquad Q_i=1-P_i.
+\]
+Belief propagation gives $\Omega=c_i S_i(\Omega_{L_i}\otimes\Omega_{R_i})S_i^*$ with $c_i,c_i^{-1},\|S_i^{\pm1}\|\le C$. In list coordinates let $P_0=0$ and $P_{n+1}=1$ be formal endpoints. Group $0,\ldots,n$ by $\lfloor(z+q)/f\rfloor$ for dyadic widths $f$, with $q$ uniform modulo a power of two above $n$ covering the widths used. Starting at the root, a split at $i$ sends the incoming vector through $P_i$ on the left and $Q_i$ on the right. A sole child inherits the vector. The sum of the squared output norms equals the squared input norm.
+
+\paragraph{Inputs from the earlier estimates.}
+For an interval $I=[l,a)$ of grid width $b$ put $D_I=P_a-P_l$. We use the following statements, including on clipped lists.
+\begin{align}
+ \|Q_j P_i\|&\le C(j-i)^{-3/2}\quad(j>i),\qquad
+      \sum_I\HS{D_I Y}^2\le C\HS Y^2,\notag\\
+ \sum_I\HS{Q_a P_l Y}^2+\sum_I\HS{P_l Q_a Y}^2
+     &\le C b^{-3}\HS Y^2,\qquad
+ \sum_i\HS{[U_u,P_i]Y}^2\le C(1+|u|)^2\HS Y^2 .
+ \label{arrays}
+\end{align}
+These are the static, array and real-time estimates of \cite[Secs.~2,3,7]{N41}. The first three also apply to isolated sublists using formal outer endpoints. The difference estimates at spacing $r$ hold for intervals of length $r$ with left endpoints separated by $r$ or more. This follows by the same block sum and absorption argument in Section 3 there. End intervals clipped at a formal endpoint have zero insertion error. For the actual descendants $Y_I$ of any unit input $Y$, with the root of that tree assigned formal endpoints,
+\begin{equation}\label{tree}
+          \sum_I\HS{Y_I-D_I Y}^2\le C b^{-3}.
+\end{equation}
+Indeed a split of $[l,a)$ at $i$ contributes $-P_i Q_a+Q_i P_l$ or its negative to the difference comparison. Apply \eqref{arrays} at that spacing, propagate the errors isometrically and sum their root norms over the coarser levels, as in \cite[Sec.~6]{N62}.
+
+Use the one-sided suffix norm of \cite[Sec.~3]{N64}
+\[
+ N_j(Y)=\|\gamma_{R_j}^{-\eta}\mathcal R_j Y\|_k,\qquad
+              1/k=1/2-\eta ,
+\]
+where $\mathcal R_j$ puts the right physical row index on rows and all remaining indices on columns. At sufficiently small fixed $\eta>0$, $N_j(P_j Y)\le C\HS Y$, and $N_j(P_iY)\le C\HS Y$ also for $i<j$ by discarding sites \cite[Secs.~3,6]{N64}. One can equivalently use the product weight split at $j$ inside $R_i$ and apply Schatten H\"older on the discarded indices. An arbitrary prefix contraction costs at most one in $N_j$. The partial transports $S_k^{\pm1}$ and their adjoints acting by left multiplication have bounded cost at any mark $j$. This follows from the multiplier argument in the proof of \cite[Lemma 5]{N64}, also for truncated interactions. If $E$ is an event in the suffix then
+\[
+ \HS{EY}\le(\tr \gamma_{R_j}E)^\eta N_j(Y).
+\]
+Consequently $\HS{(\sum_{s>j}c_s Z_s)Y}\le C\|c\|_2 N_j(Y)$ for real coefficients by integrating the Gaussian tail of \cite[Theorem 3]{N64}. Spin flip makes the mean zero.
+
+\begin{lemma}[Truncating the transport on vectors]\label{truncate}
+Let $k\le i<j$ be physical cuts, $r=j-i\ge8$. On inputs with $N_i(Y)\le A$, left multiplication by $S_k^{\pm1}$ or its adjoint can be replaced by a bounded prefix operator through $i+\lfloor r/2\rfloor$ at Hilbert error $CA/r$. On inputs with $N_j(Y)\le A$, the same four multipliers at $j$ can be replaced by bounded operators entirely to the right of $i+\lfloor r/2\rfloor$ at error $CA/r$.
+\end{lemma}
+\begin{proof}
+For the first assertion retain in the generator only crossing bonds whose right endpoint is at most $i+\lfloor r/4\rfloor$. Evolve these with the Hamiltonian split at $i+\lfloor r/2\rfloor$. The change in the rotation costs $C(1+|t|)^C r^{-3/2}$ in operator norm by Duhamel. Indeed the incident profile of bonds deleted in that split is bounded by $C(1+|s-i-\lfloor r/2\rfloor|)^{-3/2}$ at site $s$. Convolve this with the single-site commutator envelope $C(1+|t|)^C(1+|s-s'|)^{-5/2}$ from \cite[Lemma 4]{N64} and use separation and bounded total retained strength.
+
+For the omitted bonds group the right endpoints by each fixed left site $a\le k$. Their coefficient Euclidean norm is $O((1+i+\lfloor r/4\rfloor-a)^{-2})$. The preceding measured bound and summation in $a$ give $CA/r$. For the rotated sum first act on the input by the inverse rotation. It costs $C\e^{C\eta |t|}$ on $N_i$ by the split evolution estimate of \cite[Sec.~3]{N64}. The forward rotation is isometric in Hilbert norm. Choose $\eta$ small enough and integrate against $g$. In the second assertion retain left endpoints strictly above $i+\lfloor 3r/4\rfloor$ and split at the midpoint. For the omitted left endpoints $a$, the right columns now cost $C(1+j-a)^{-2}$ in the mark $j$ norm, giving the same sum. All retained generators have bounded ordinary operator norm. Variation of constants places the exact partial transport next to the input and the truncated one on the output side. This works in either time direction and for adjoints, by the bounded multiplier costs above.
+\end{proof}
+
+\begin{lemma}[Triangular estimates]\label{tri}
+Suppose $M$ is a diagonal projection supported through $l-R$ for $R\ge1$, and put $N=S_l M S_l^{-1}$, with left multiplication understood. When $l$ is the formal left endpoint put $N=M$, keeping the physical support restriction relative to that endpoint. Then $Q_l N P_l=0$. For physical $i\ge l$,
+\begin{align}
+ \|N-M\|+\|[P_i,M]\|+\|P_i N Q_i\|&\le C R^{-1/2},\label{near}\\
+             \|P_i N Q_j\|&\le C(j-i)^{-1}\quad(j>i).\label{far}
+\end{align}
+\end{lemma}
+\begin{proof}
+The invariant range at $l$ follows by cancelling the inverse. For \eqref{near} use the second truncation in Lemma~\ref{truncate} with the ordinary norm throughout. Summing absolute coefficients of the removed bonds gives $O(R^{-1/2})$. Equivalently truncate to the right of the midpoint between the support edge and each cut. Thus the transports commute with $M$ up to this error. The range formula gives $\|Q_i M P_i\|\le C R^{-1/2}$, and adjunction gives the other block. Bounded gaps need no truncation.
+
+For \eqref{far} take the adjoint and start with $P_iY$ for a unit vector $Y$. Replace both factors of $N^*$ around $M$ by the first truncation at cost $C/(j-i)$. Use the exact factors on the input side of each telescoping term. The result is a bounded multiplier $A$ supported through the midpoint. To bound $Q_j A P_iY$, insert $P_j$ before $A$ using \eqref{arrays}. On $P_jP_iY$ and on $A P_j P_iY$ the mark $j$ norm is bounded. The second truncation therefore allows commuting $S_j^{-1}$ past $A$ on $P_jP_iY$ at the stated cost. After applying $S_j^{-1}$ on the left, vectors of the $P_j$ range have the form $(C\otimes\Omega_{R_j})S_j^*$. This space is invariant under $A$. Restore $S_j$ and apply $Q_j$. A formal right edge gives zero directly.
+\end{proof}
+
+\sect{3. A sum of prefix tests without a volume factor}
+Let $\mu$ be the distribution of all $Z$ spins measured in $\Gamma$. Two facts about this distribution are used. Deleting the crossing bonds at any one cut changes the probability of every diagonal event by a factor between $C^{-1}$ and $C$. For an event $E$ on one side and a nonnegative diagonal function $f$ on the other,
+\begin{equation}\label{pathlaw}
+                       \mu(f\one_E)\le C\mu(f)\mu(\one_E).
+\end{equation}
+Indeed conjugate by the product of all $Z$'s to make the field negative without changing the diagonal. In the ordered flip expansion of the trace, a site has a periodic sign path with an even number of flips, with weight $h^m$ on the ordered simplex of $m$ flip times. Each pair contributes the exponential of $-J_{ij}$ times the integral of the product of the two paths from zero to $\beta$, with $J_{ij}=J_0|i-j|^{-5/2}$. All terms are nonnegative and the expansion is absolutely convergent in finite volume. The deleted factors together lie between $\exp(\pm\beta\sum_{\rm cross}J_{ij})$ and the same comparison holds for the normalizing constants. The sum is uniformly bounded. The isolated measures factor, proving both assertions. No pointwise order on the noncommuting densities is being assumed.
+
+\begin{proposition}[Moving prefix tests]\label{transfer}
+Work within a single tree with formal outer endpoints. At width $b$ let $M_I$ be arbitrary diagonal projections supported through $l-R$ for each $I=[l,a)$. If
+$\HS Y\le1$ and $YY^*\le K\Gamma$, then
+\begin{equation}\label{bound}
+      \sum_I\HS{M_I D_I Y}^2
+          \le C K\sum_I\mu(M_I)+C(R^{-1}+b^{-2}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $N_I=S_l M_I S_l^{-1}$ as before. Since $S_l^{-1}\Omega=c_l(\Omega_{L_l}\otimes\Omega_{R_l})S_l^*$,
+\[
+ \HS{N_IY}^2\le K\HS{N_I\Omega}^2
+    \le C K\tr(\gamma_{L_l} M_I)\le C K\mu(M_I).
+\]
+Use $N_I=M_I$ at a formal left edge. It is essential here that the power of the event probability is one.
+
+For $i=l$ or $i=a$ we claim
+\begin{equation}\label{tailarray}
+             \left(\sum_I\HS{P_i N_I Q_iY}^2\right)^{1/2}
+                     \le C(R^{-1/2}+b^{-1}).
+\end{equation}
+Formal terms vanish. Resolve $Q_i$ into $P_{i+b}-P_i$ followed by $P_{i+2r}-P_{i+r}$ for $r=b,2b,\ldots$, using the formal end if exceeded. For the first piece $D$, insert $Q_i$ on $D$ and pay the error $P_iD=-P_i Q_{i+b}$ by \eqref{arrays}. The remaining term uses \eqref{near}. For the $r$ piece insert $Q_{i+r}$ on its difference and use \eqref{far}. At most $C r/b$ lists of spacing $r$ suffice for the centers. Hence its root cost is at most
+\[
+                    C\sqrt{r/b}\,(r^{-1}+r^{-3/2}).
+\]
+Sum geometrically. The power $r^{-1/2}$ from ordinary locality alone would not suffice.
+
+Here is the triangular identity that avoids a second copy of the full input at every position. Suppress the index on $N_I$. As $Q_l N P_l=0$,
+\begin{equation}\label{identity}
+ P_a N (P_a-P_l)
+     =P_a Q_l N-P_a N Q_a+P_a P_l N Q_l .
+\end{equation}
+This is exact even when $P_l$ and $P_a$ do not commute. The three terms are bounded in the array by the thermal probabilities and \eqref{tailarray}. Replacing $P_a N D_I$ by $P_a M_I D_I$ costs $C R^{-1/2}$ in root norm by \eqref{near} and \eqref{arrays}. In $Q_a M_I D_I$ commute $M_I$ through $Q_a$ at the same cost, then use $Q_a D_I=-Q_aP_l$. This proves \eqref{bound} after squaring.
+\end{proof}
+
+\begin{lemma}[Going back to the observation]\label{record}
+Suppose each unit label has a test $E_z$ supported through $z-r_0$. Put $M_I=\bigvee_{z\in I} E_z$, the ordinary union of diagonal events. If $b\le r_0/2$, then for any input $Y$ of norm at most one with descendants $Y_z$,
+\begin{align}
+ \sum_z\HS{E_z U_{-u}Y_z}^2
+ &\le C\sum_I\HS{M_I D_I U_{-u}Y}^2
+    + C\sum_I\HS{[U_{-u},D_I]Y}^2\notag\\
+ &\quad+C\left(b^{-3}+(1+|u|)^{C_1}
+                             r_0^{-1}(1+\log b)^2\right).\label{pull}
+\end{align}
+\end{lemma}
+\begin{proof}
+First enlarge each event to $M_I$. In the subtree inside $I$ commute $\tau_u M_I$ up to its root. At every split $i$ there,
+\[
+          \|[P_i,\tau_u M_I]\|\le C(1+|u|)^k r_0^{-1/2}.
+\]
+To see this, split the rotation midway between the support and the cut. The norm change is bounded by integrating the commutator of the evolved crossing family with $M_I$. A rotated one-site letter at distance $a$ from the prefix has commutator cost $C(1+|u|)^k(1+a)^{-3/2}$ by summing the single-site estimate over that prefix, using site twirls. For endpoints inside the prefix use the trivial bound. Sum against the incident profile at the middle split, bounding the far half by its total $O(r_0^{-1/2})$ and the near half by the separated estimate. Apply \eqref{near} to the split rotation. This argument allows arbitrary prefix size. At each level the squared incoming norms sum to at most one and later splits preserve the sum. There are at most $\log_2 b$ levels. Replace $Y_I$ by $D_I Y$ via \eqref{tree} and move $U_{-u}$ through $D_I$. This gives \eqref{pull}.
+\end{proof}
+
+\sect{4. Prediction with a coarse position and a time offset}
+For a nonzero vector $Y$ put $w=\HS Y^2$ and
+\[
+ \mathcal D(Y)=w\big[D(YY^*/w\Vert\Gamma)+D(Y^*Y/w\Vert\Gamma)\big],
+ \qquad \mathcal D(0)=0 .
+\]
+Here $D$ is quantum relative entropy. Write $I_B=\av\sum_{A:\,\mathrm{width}\ B}\mathcal D(X_A)$ for the actual parent vectors, averaging over the external data before selection. This cost is unchanged on replacing every $X_A$ by $U_{-u}X_A$.
+
+\begin{proof}[Proof of Theorem~\ref{predict}]
+We first take a fixed $u$. Apply Lemma~\ref{record} to the whole tree through the point just before commuting the rotation with the width-$b$ differences. Thus the main terms are $M_I U_{-u}X_I$. We need differences with formal outer edges \emph{inside} the width-$B$ parents. Write $X_I'$ and $X_A'$ for nodes of the full tree started on $U_{-u}V(t)$. For $f=b,B$,
+\begin{equation}\label{shift}
+ \av_q\sum_{C:\,\mathrm{width}\ f}\HS{U_{-u}X_C-X_C'}^2
+              \le C(1+|u|)^2/f .
+\end{equation}
+Indeed compare both arrays by \eqref{tree} to the full-list differences. Each internal edge occurs with probability $1/f$ and multiplicity at most two. Use the last estimate of \eqref{arrays}. This step precedes conditioning on the parent. In particular it never averages a grid-dependent input as if that input were fixed.
+
+Replace $U_{-u}X_I$ by $X_I'$, then use \eqref{tree} inside each parent to replace $X_I'$ by $D_I^A X_A'$ with formal parent edges. Finally use \eqref{shift} at $B$ and the difference array bound to replace $X_A'$ by $U_{-u}X_A$. The resulting squared error, including the lower tree in Lemma~\ref{record}, is bounded by $C(1+|u|)^k/b$ for some fixed $k$. Here $r_0\asymp d^{1/2}$ and $b\asymp d^{1/3}$, so the squared logarithm is absorbed. The varying tests are contractions throughout.
+
+\paragraph{Converting a parent to a thermal comparison.}
+Normalize each $U_{-u}X_A$ of positive mass to $Y$. For $s\ge1$ choose $Y'$ with
+\begin{equation}\label{clip}
+ \HS{Y'}\le1,\qquad Y'Y'^*\le C\e^{C_0 s}\Gamma,\qquad
+ \HS{Y-Y'}^2\le (2+\mathcal D(Y))/s.
+\end{equation}
+In the row basis of $\Gamma$ and column basis of $Y^*Y$ use the random variable
+$X_{ij}=\log(Y^*Y)_j-\log\Gamma_i$ of weights $|Y_{ij}|^2$ on nonzero columns. Its mean is the first relative entropy and $\av\e^{-X}\le1$ by column orthogonality after normalization. Hence $\av|X|\le 2+\mathcal D(Y)$. Multiply entries by $f(X/s)$ for a smooth cutoff in $[0,1]$, equal to one on $[-1,1]$ and zero outside $[-2,2]$. For the operator norm of $\Gamma^{-1/2}Y'$ apply the multiplier $\e^{X/2}f(X/s)$ to $Y(Y^*Y)^{-1/2}$ on the support. Fourier inversion costs at most $C\e^{Cs}$ by the $L^2$ norms of the symbol and its first derivative. The phases are two unitary multiplications. This proves \eqref{clip}. The difference array bound pays the discarded norm only once per parent.
+
+For a single root on the physical orbit one can use the same cutoff with exponentially small error. In the energy basis the input is $\tau_{t-u}(B_x)\Omega$ in the first orientation. Cut off energy differences outside $[-2s,2s]$ with a smooth plateau on $[-s,s]$. The norm of the discarded observable is $C\e^{-cs}$ by the single-site commutator estimate of \cite[Sec.~5]{N64}. The retained observable has bounded norm and its conjugation by $\Gamma^{-1/2}$ and $\Gamma^{1/2}$ costs $C\e^{Cs}$ by the same Fourier argument. Rescale by a fixed constant in Proposition~\ref{transfer} if necessary. In the adjoint orientation the input is already $\Omega\tau_{t-u}(B_x)^*$ and the left density is bounded by $\Gamma$. All projection maps respect adjoints, which also proves the general two-orientation assertion.
+
+\paragraph{Paying for the guesses.}
+For each parent separately let $E_z$ be the strict exceedance in \eqref{prediction} and use its union $M_I$ in each descendant at $b$. For large $d$ this test uses spins only through $z-r_0$, so the gap in Proposition~\ref{transfer} is at least $r_0/2$. Omit from \eqref{column} the spins through $z-L$. The omitted absolute sum is at most $C(d/L)^{3/2}\le C d^{-3/8}$. The retained column has squared coefficient norm at most $C/d$. In the isolated interval to the right of $z-L$ its mean is zero and its measured tail above $w$ in absolute value is at most $2\e^{-cdw^2}$ by \cite[Theorem 3]{N64}. Condition on the spins through $z-L$, using the diagonal comparison of Section 3. Sum over the at most $4d$ offsets. For any fixed $C_2$ we can take the constant in \eqref{prediction} large enough that
+\[
+ \mu(E_z)\le C\e^{-C_2s}\mu(\pi_z),\qquad
+            \sum_{I\subset A}\mu(M_I)\le C\e^{-C_2s}.
+\]
+The last inequality follows from the pointwise budget \eqref{rule}. At a zero prior the event is empty. Take $C_2>C_0+1$ in \eqref{clip}. Apply Proposition~\ref{transfer} to the clipped inputs, multiply by the parent masses and sum. Their sum is at most one. The clipping error integrates to $C(1+I_B)/s$. Bounded widths are absorbed by increasing the constant in the tail threshold. This proves the theorem.
+\end{proof}
+
+\paragraph{A useful consequence for lists.}
+If a rule proposes at most $K$ positions on every spin string and the proposal decision for $z$ uses the allowed prefix, give each proposed position weight $1/K$. For $s=\sqrt d$, on the event that the true position is proposed,
+\[
+ m_z^2\le C\left(d^{-1/2}+\frac{\log K}{d}\right)
+\]
+except for a set of mass at most $C(1+I_B)d^{-1/2}+C(1+|u|)^k/b$. In particular the number of sites in the chain does not enter the exception probability. This applies to rules chosen with knowledge of which external times and grids are favorable.
+
+\sect{5. How much uncertainty survives on the current event?}
+We make explicit the only current input. This section is conditional on the earlier reduction \cite[Secs.~10--11]{N62}, \cite[Sec.~6]{N63}. It is separate from the proof of Theorem~\ref{predict}.
+
+Suppose one-site contractions at separation comparable to $n$ give a signal
+\[\HS{\Gamma^{1/4}[\tau_T(B_x),B_y]\Gamma^{1/4}}\ge c_*>0\]
+with $v=n/T\to\infty$. Use the orientation, middle interval and probability measure of those notes. The time $t$ is independent of the shifted grids and comparable to $S\gg\Lambda=1+\log(\e+n)$. Use $B$ the first dyadic width above $(1+S)\log^\kappa(\e+S)$ with fixed $\kappa>0$. A width covering the root can use the formal parent convention. The estimate $I_B\le C$ follows from the initial and time comparison bounds of \cite[Secs.~4--6]{N63}, as used in \cite[Corollary 28]{N64}. The two grids may be included in the external data.
+
+Let $\mathcal G$ be the event of large positive allocation there, of probability $p>0$. Given the time, grids and label it is fixed before measuring any new spin string. Write $D_0=2^{\lfloor c_0 v^2\rfloor}$ with small $c_0>0$. For each dyadic $D_0\le d\le\Lambda$ choose $J$ with $2^J\le d<2^{2J}$, $J$ a power of two. Draw $u$ from a centered Gaussian of standard deviation $T_J=2^{\epsilon J}$, with $\epsilon>0$ sufficiently small, and take either orientation with probability $1/2$. Use $\mathbb E_d$ for this extended experiment. We need
+\begin{equation}\label{current}
+       c_*'v^2\le\sum_{D_0\le d\le\Lambda}
+             \mathbb E_d[\one_{\mathcal G} m_z^2] +o(1).
+\end{equation}
+Indeed, the selected integral of the sum of squared thermal commutators in \cite[proof of Theorem 5]{N63} is at least $c v^2$, without another factor $p$. The comparison with the two ordinary multiplications in \cite[Sec.~10]{N62} costs $C/T_J^2$ per width. A row has $d$ targets with offsets in $[d,4d]$. Its normalized sum is bounded by twice the orientation mean of the squared maximum in \eqref{column}, and there is at most one selected row at a width on each label. The comparison errors sum to $o(1)$. We need no assumption about a sign on individual leaves. This use of \eqref{current} only goes in one direction.
+
+\paragraph{A cost after reading the spins.}
+For dyadic $F\le B$ define $\mathcal H_{F,d}^{\rm read}$ as the infimum of the mean log loss $-\log\pi_{J_F}$ under the law conditional on $\mathcal G$. In each parent, a candidate width-$F$ cell $C$ may use spins through $\min C-L$ and the external information of Section 1. The pointwise budget \eqref{rule} is imposed on cells. This cost is no larger than the conditional Shannon entropy in \cite[Corollary 28]{N64}, since one can ignore the spin record. The optimum has a concrete expression. Order the candidates from left to right. Let $R_C$ denote that the true cell has not yet been passed. On $R_C$, set $h_C$ equal to the conditional probability of the current cell given the permitted record, the external data, $R_C$ and $\mathcal G$. Then
+\begin{equation}\label{hazard}
+ \mathcal H_{F,d}^{\rm read}
+   =\sum_C\mathbb E_d\big[\one_{R_C} H_2(h_C)\mid\mathcal G\big],
+ \qquad H_2(x)=-x\log x-(1-x)\log(1-x).
+\end{equation}
+Use zero contributions for candidates outside the known parent. Allocate $h_C$ times the remaining budget at each step. Conversely divide each proposed weight by its remaining budget, assigning any leftover to the last candidate. The prefixes are increasing, so this is an allowed sequence. The loss splits into binary losses until the realized candidate, minimized at each step by its conditional probability. This proves \eqref{hazard}, with arbitrary choices off the support.
+
+\begin{theorem}[Many widths with residual uncertainty]\label{many}
+Assume \eqref{current} and $I_B\le C$ in the setting above. There are fixed positive $c_1,c_2,c_3$ such that, writing
+\[
+        M=pD_0\exp(c_1 v^2/p),\qquad F=2^{\lfloor c_2 M\rfloor},
+\]
+one has $F<B$, and for at least $c_3 v^2/p$ distinct dyadic widths $d$,
+\begin{equation}\label{result}
+         p\mathcal H_{F,d}^{\rm read}\ge c_3 M .
+\end{equation}
+The widths can all be taken above $M/p$. Each experiment permits its own optimal prediction rule.
+\end{theorem}
+\begin{proof}
+First take $F=1$. Choose $s=\sqrt d$ and $\epsilon$ so small that $\mathbb E_d(1+|u|)^k\le C d^{1/8}$. Since $m_z\le C$, Theorem~\ref{predict}, restricted after the fact to $\mathcal G$, yields for any $F\le B$
+\begin{equation}\label{width}
+ \mathbb E_d[\one_{\mathcal G} m_z^2]\le
+ C p\min\left(1,\frac{\mathcal H_{F,d}^{\rm read}+\log F}{d}\right)
+             + C d^{-\delta}
+\end{equation}
+for a fixed $\delta>0$. For this assertion extend a cell guess uniformly to its at most $F$ unit labels. The allowed prefix for the cell is contained in every permitted unit prefix. The exception probability is paid under the original law. In particular no division by $p$ enters that error.
+
+Put $w=v^2/p$ and $D_*=D_0\exp(c_1w)=M/p$. The widths at or below $D_*$ contribute at most $Cp(1+c_1w/\log 2)$ by boundedness. Choose $c_1$ small enough that this is below $c_*'v^2/3$ for large $v$. If $\log B\le D_*$, use $F=1$ and $\mathcal H_{1,d}^{\rm read}\le\log B$ on the remaining widths. Since $\sum_{d>D_*}1/d\le 2/D_*$ over dyadic widths, their total is $O(p)+o(1)$, impossible. Thus $\log B>D_*$. Take $c_2>0$ with $c_2\log 2<1$ so $F<B$. For widths above $D_*$ with $\mathcal H_{F,d}^{\rm read}< D_*$, the same sum in \eqref{width} is $O(p)+o(1)$. Every other width contributes at most $Cp$. Comparing with \eqref{current} proves the count and \eqref{result}.
+\end{proof}
+
+\begin{corollary}[A test using successful lists]\label{lists}
+For each $d$ allow any rule proposing at most $\exp(\sqrt d)$ unit positions as in Section 4. Let $A_d$ be the event of missing the true position. Then on the same sequence
+\[
+        \sum_{D_0\le d\le\Lambda}
+        \mathbb E_d[\one_{\mathcal G}\one_{A_d}m_z^2]\ge c v^2 .
+\]
+\end{corollary}
+\begin{proof}
+The complementary sum is $o(1)$ by the list bound, boundedness and dyadic summation. Subtract from \eqref{current}.
+\end{proof}
+
+Large losses assigned to samples with negligible magnetic response cannot by themselves supply this last lower bound. The result concerns separate measurements indexed by $d$. It does not give a common classical record of incompatible spin measurements.
+
+\sect{6. A dynamical bound for whole sets of spin strings}
+The next argument is independent of the prediction theorem. It controls concentration even if the position has already been given to the observer. Write $\mathcal L=[H,\cdot]$ on Hilbert--Schmidt space.
+
+\begin{theorem}[Residual spread on a known branch]\label{spread}
+At every position $z$ choose any contiguous interval of $m$ physical sites and any list of at most $K$ binary strings on that interval. Let $\Pi_z$ be the diagonal projection onto the list. These choices may depend on time, grids, orientation and position, without seeing the spin string. Then uniformly in $t,u$,
+\begin{equation}\label{listword}
+    \av_q\sum_z\HS{\Pi_z U_{-u}X_z}^2
+                \le C\sqrt{\frac{1+\log K}{m}} .
+\end{equation}
+The same holds for right multiplication. There is no restriction on the other sites or on phases within a list. The constant is allowed to depend on the fixed nonzero field. In particular every list with $\log K=o(m)$ captures vanishing total mass, even if a different list is supplied at every possible position.
+\end{theorem}
+
+\begin{lemma}[Energy differences after observation]\label{diffpower}
+For the actual tree,
+\begin{equation}\label{branch}
+           \av_q\sum_z\HS{\mathcal L X_z}^2\le C .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First consider $P_i(s)=U_sP_i U_{-s}$. Its first three derivatives have bounded operator norm uniformly in the cut and volume. Here are details because the unrestricted generator has extensive norm. The undressed projection $E_i$ commutes with $[F_i,\cdot]$. Its iterated commutators through order three with $\mathcal L$ thus cost a constant by the product rule, since $K_i$ and its fixed-order commutators with $H$ have bounded norm. The latter follows by summing the incident strengths of successive local terms starting with a crossing bond. For a rotated generator letter $\tau_t^{F_i+wK_i}K_i$ the same derivative bounds hold uniformly in $t$. First commute with $F_i+wK_i$ through the rotation and then expand commutators with the remaining $(1-w)K_i$ by the product rule. Thus $S_i$ and its adjoint have the bounds by differentiating the transport equation. Finally with $G(Y)=S_i Y S_i^*$,
+\[
+ P_i=G E_i(E_iG^*G E_i+1-E_i)^{-1}E_iG^* .
+\]
+The inverse is uniformly bounded by invertibility of $G$. Differentiating its defining identity proves the assertion.
+
+Put $T_i=[\mathcal L,P_i]$. For $r\ge1$, $|s|\le1$,
+\[
+ \|(P_i(s)-P_i)P_{i-r}\|+\|(P_i(s)-P_i)Q_{i+r}\|\le C/r .
+\]
+This uses the unit-time estimate of \cite[Proposition 6]{N64} in both directions, taking adjoints, and the static bound. The central difference at $s=r^{-1/3}$ thus gives
+\begin{equation}\label{derivative}
+ \|T_i P_{i-r}\|+\|T_i Q_{i+r}\|\le C r^{-2/3}.
+\end{equation}
+Use formal edges when the gap exceeds the list. Resolve the input into $P_{i+1}-P_{i-1}$ and the differences at distances $[r,2r]$ on either side for dyadic $r$. As in \eqref{tailarray}, insert $P_{i-r}$ on the left shell or $Q_{i+r}$ on the right, paying the ordered errors of \eqref{arrays}. For centers separated by at least $b$, the root cost per shell is at most
+\[
+     C(1+r/b)^{1/2}(r^{-2/3}+r^{-3/2})\HS Y .
+\]
+For $b=1$ summation proves $\sum_i\HS{T_i Y}^2\le C\HS Y^2$. For $b$-separated centers, summation starting at $r=b$ proves the root bound $C b^{-2/3}\HS Y$ for the two exterior arrays $T_i P_{i-b}$ and $T_i Q_{i+b}$.
+
+At a split into width-$b$ children the energy derivative of the incoming vector is split isometrically, and the extra pair is $\pm T_i X_{\rm parent}$. Replace the parent by its full-list difference applied to $V(t)$ via \eqref{tree}, at root cost $C b^{-3/2}$. Subtract that difference from the identity. Its two exterior terms have root cost $C b^{-2/3}$ by the preceding estimate, with a missing formal term equal to zero. The remaining $T_i V(t)$ terms have mean squared sum $O(1/b)$ because each split site occurs with probability at most $1/b$. This includes the top split of the translated grid. Sum the root costs over dyadic levels in the mean-square space. Finally $\HS{\mathcal L V(t)}=\HS{[H,B_x]\Omega}\le C$ by the incident strength. This proves \eqref{branch}.
+\end{proof}
+
+\begin{lemma}[A short-time transition estimate]\label{strings}
+Let $H_I$ be the isolated Hamiltonian on $m$ sites. For fixed $h>0$ there are $t_0,c>0$ independent of $m$ such that for any two $Z$ strings $a,b$,
+\begin{equation}\label{transition}
+         |\langle b|\e^{\ii tH_I}|a\rangle|\le\e^{-c m t^2}
+                                  \qquad (|t|\le t_0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We prove the return estimate first, allowing additional real time-dependent diagonal one-site fields of uniformly bounded strength. It suffices to treat $t>0$. Expand in field flips, retaining the diagonal evolution exactly. In a return every site flips an even number of times. After dividing out the phase of the constant path, put $\delta_i(s)=z_i(s)-a_i$ on a sign path. Absorb the linear terms of the diagonal phase into one-site weights, leaving a pair factor
+\[
+      1+u_{ij}=\exp\left(\ii J_{ij}\int_0^t\delta_i(s)\delta_j(s)\dd s\right),
+       \qquad |u_{ij}|\le4t|J_{ij}|.
+\]
+This factor is one if either path is constant. The no-flip weight is one. The absolute mass of nonempty even paths at one site is at most $\cosh(ht)-1\le Ct^2$. Their complex integral $w_i$ satisfies $w_i=-h^2t^2/2+O(t^3)$ uniformly, since the two-flip simplex has area $t^2/2$, its phase differs from one by $O(t)$ and all higher orders cost $O(t^4)$.
+
+Expand the pair factors and group by connected components of active sites. For a set $S$ let $w(S)$ be the integral over nonempty even paths there of the product of the one-site weights times the sum over connected graphs of products of $u_{ij}$ on their edges. In particular $w(\{i\})=w_i$. With all one-site weights fixed as in the original system, the sum $Z_A$ over disjoint components in $A$ has $Z_\varnothing=1$ and
+\[
+ Z_A=Z_{A\setminus\{i\}}+
+             \sum_{i\in S\subseteq A} w(S) Z_{A\setminus S}.
+\]
+The full return amplitude divided by the constant phase is $Z_I$. All rearrangements converge absolutely in finite volume.
+
+For $k\ge2$,
+\[
+          \sum_{S\ni i,\ |S|=k}|w(S)|
+                       \le (C t^2)^k(Ct)^{k-1}.
+\]
+Indeed overcount each connected graph by a spanning tree. Summing the remaining edges costs at most $\exp(Ctk)$ by bounded incident strength. For each labeled tree with first vertex fixed at $i$, sum the other sites from leaves inward at cost $(Ct)^{k-1}$. The count $k^{k-2}/(k-1)!$ is bounded by $C^k$, after dividing by relabelings of the other vertices. These estimates integrate against the absolute one-site masses.
+
+Induct on $|A|$ for all choices of deleted site. If all smaller ratios $|Z_B/Z_{B\setminus\{j\}}|$ are at least $1/2$, the sum of all terms of size at least two in $Z_A/Z_{A\setminus\{i\}}$ costs at most
+$\sum_{k\ge2}2^{k-1}(Ct^2)^k(Ct)^{k-1}=O(t^5)$.
+Thus the ratio is $1-h^2t^2/2+O(t^3)$, of modulus between $1/2$ and $\e^{-ct^2}$ for small fixed $t_0$. This also starts the induction. Multiply the ratios.
+
+If $a,b$ differ on $r$ sites, first fix the odd-flip paths on those sites. They produce only bounded real time-dependent fields on the returning sites, since the incident strength is bounded. Their own diagonal phase has modulus one. Sum their absolute path weights to get
+$\sinh(ht)^r\e^{-c(m-r)t^2}$. Shrink $t_0$ so $\sinh(ht)\le\e^{-ct^2}$. Negative time follows by adjunction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{spread}]
+Fix an interval and a list. Delete its two boundary interactions, writing $H'$ for the split Hamiltonian, $\mathcal L'=[H',\cdot]$ and $U'_s=\exp(\ii s\mathcal L')$. The deleted norm is bounded, so $\HS{\mathcal L'Y}\le\HS{\mathcal L Y}+C\HS Y$. For left projection $\Pi$ onto the list,
+\[
+             \|\Pi U'_s\Pi\|\le\min(1,K\e^{-cms^2})\quad(|s|\le t_0).
+\]
+Indeed the row evolution on the interval has at most $K$ selected indices and the remaining actions are unitary. For any scalar weight $|f|\le C$ on $[0,t_0]$, multiply the map $\int f(s)\Pi U'_s\dd s$ by its adjoint and use the last bound. Its squared norm is at most
+\[
+ C\int_0^{t_0}\min(1,K\e^{-cms^2})\dd s
+             \le C\sqrt{(1+\log K)/m}.
+\]
+The last estimate follows by splitting at $\sqrt{2(1+\log K)/(cm)}$. The fundamental theorem of calculus gives the exact identity
+\[
+ \Pi Y=\frac1{t_0}\int_0^{t_0}\Pi U'_sY\dd s
+      -\ii\int_0^{t_0}(1-s/t_0)\Pi U'_s\mathcal L'Y\dd s .
+\]
+Thus $\HS{\Pi Y}^2$ costs at most $C\sqrt{(1+\log K)/m}$ times $\HS Y^2+\HS{\mathcal L Y}^2$. Apply this separately to $Y=U_{-u}X_z$, for which the generator norm is unchanged. Sum and use Lemma~\ref{diffpower}. Adjunction gives the other orientation.
+\end{proof}
+
+\paragraph{Near saturation.}
+For any list of $\exp(o(m))$ prescribed patterns, allowing $o(m)$ spin errors around each still gives $\exp(o(m))$ strings by the binomial bound. In particular the mass of absolute mean magnetization at least $1-2\epsilon$ on such intervals is at most $C\sqrt{m^{-1}+H_2(\epsilon)}$ for $0\le\epsilon\le1/2$. For a single pattern the probability bound in \eqref{listword} is $O(m^{-1/2})$. This control uses the nonzero field and is independent of the cost of guessing the position.
+
+\sect{7. A static obstruction and a dynamical separation}
+We now set $\beta=0$ only in this section. We keep the Hamiltonian \eqref{model}, in particular the fixed nonzero $h$. Write $\|\cdot\|_{\rm tr}$ and $\langle\cdot,\cdot\rangle_{\rm tr}$ for the normalized trace Hilbert norm and product. Here the projections are ordinary normalized partial traces with the identity restored. This example tests whether the new information requirement and the signed magnetic difference can coexist. It also permits an independent test of dynamical reachability.
+
+Take $N=\lceil 1/q\rceil$ disjoint consecutive blocks, each with $m$ word sites and one marker, $q=2^{1-m}$, followed by one fallback site. Use cut labels immediately before the markers as candidate positions. On each word let $P$ be the diagonal projection onto its two constant strings. Put $R=1-P$, $D=X^{\otimes m}P$. Let
+\[
+ W=\sum_{j=1}^N\left(\prod_{i<j}R_i\right)D_j X_{\mathrm{mark},j},
+ \qquad
+ F_0=W+\left(\prod_{i=1}^N R_i\right)X_{\rm fallback}.
+\]
+Indices on $R,D$ refer to words. This self-adjoint permutation flips the first constant word and its marker, or just the fallback. Its square is one and its trace vanishes, so it is unitarily conjugate to a single Pauli spin. Let $p_0=1-(1-q)^N$ be the hit probability.
+
+\begin{proposition}[Large response and large prediction cost]\label{obstruct}
+Use the whole list with a single parent and the event of a hit. For all sufficiently large $m$, at every dyadic $m^{17/20}\le d\le m/32$ the following assertions hold at $u=0$.
+\begin{enumerate}
+ \item On every hit leaf the normalized squared commutator with the magnetic column \eqref{column} at $k=d$ is bounded below by a positive constant.
+ \item The mean log loss for guessing the width-$f$ cell given a hit, with the prefix in Section 5, is at least $\log(p_0/(fq))$ for either orientation. In particular this is of order $m$ even at $f=2^{\lfloor m/2\rfloor}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The partial traces are nested. A term survives exactly after its marker, so the term indexed by $j$ is its own terminal vector, with mass $q(1-q)^{j-1}$ in trace normalization. Its two matrix indices have opposite signs throughout the word and agree on the earlier sites. In the difference of the column values all contributions from earlier words cancel. Already the sites at distances between $\lceil d/2\rceil$ and $d$ from the label give a fixed lower bound, since $r_0\le d/2$ for large $d$. The other terms inside the word have the same sign.
+
+In this range $L>m+2$. For either index the law of the record and the first hit is the uniform product law with that stopping rule. Under the uniform law, the event of a hit at a given word is contained in its being constant, independent of the allowed prefix for its candidate cell. Hence the expectation of the weight assigned to the correct cell, restricted to hits, is at most $fq$ by summing first over words in a cell and then using the pointwise budget. Divide by $p_0$ and apply Jensen.
+\end{proof}
+
+\begin{corollary}[Uniform separation from an actual orbit]\label{separate}
+In the tracial model,
+\[
+ \sup_{x,t,\ \|B_x\|\le1}|\langle \tau_t B_x,W\rangle_{\rm tr}|
+       \le C m^{-1/4},\qquad
+ \inf_{x,t,\ \|B_x\|\le1}\|\tau_t B_x-F_0\|_{\rm tr}^2
+       \ge p_0-C m^{-1/4}.
+\]
+\end{corollary}
+\begin{proof}
+At $\beta=0$ Lemma~\ref{diffpower} holds directly by the same proof with $S_i=1$ and exact nesting. The unit-time off-diagonal bound in that proof follows also by the argument of \cite[Sec.~4]{N64} with all Gibbs transports equal to the identity and the suffix covariance given by the normalized trace. All terminal projections are then the same for every grid. Apply Theorem~\ref{spread} at each marker with the two constant strings on its word. The projected terms of $W$ lie in these spaces. By orthogonality of the terminal projections and Cauchy--Schwarz the overlap is at most $\sqrt{p_0}\,(C/\sqrt m)^{1/2}$. Project the difference onto $W/\sqrt{p_0}$ and use $\langle F_0,W\rangle_{\rm tr}=p_0$.
+\end{proof}
+
+\sect{8. What the two estimates leave open}
+Theorem~\ref{many} forces uncertainty about the position even after reading distant spins. Theorem~\ref{spread} forces uncertainty about the local spins even after learning the position. They concern the same orbit, and they can be applied without independence. For example, fix one interval of length $m_d\asymp d$ per position and a list of at most $\exp(d^{1-\rho})$ strings on it, for any fixed $0<\rho<1$. In the experiment of Section 5 allow the list also to depend on the orientation and $u$. Write $B_d$ for the event that the measured string misses this list. Then Corollary~\ref{lists} strengthens to
+\begin{equation}\label{joint}
+  \sum_{D_0\le d\le\Lambda}
+    \mathbb E_d[\one_{\mathcal G}\one_{A_d}\one_{B_d}m_z^2]\ge c v^2 .
+\end{equation}
+Indeed even on all outcomes the removed response is bounded by $C\sum_{d\ge D_0} d^{-\rho/2}=o(1)$ over dyadic widths. This includes a list of all patterns with at most $d^{1-\rho}$ minority spins, by reducing $\rho$ in the bound. Each excluded mechanism has a summable cost.
+
+\begin{theorem}[Two costs on the same response-weighted samples]\label{double}
+Assume the hypotheses of Theorem~\ref{many} and fix $0<\rho<1$. Normalize the magnetic column by a fixed $C_m\ge1$ such that $W_d=m_z^2/C_m\le1$. Write
+\[
+ a_d=\mathbb E_d[\one_{\mathcal G}W_d],\qquad
+ \dd\nu_d=a_d^{-1}\one_{\mathcal G} W_d\dd\mathbb P_d
+\]
+when $a_d>0$, where $\mathbb P_d$ is the original experiment. Let $H_d^{\rm pos}$ be the optimal width-$F$ prediction cost of Section 5 under $\nu_d$. For a specified interval of $d$ sites at each position, let $H_d^{\rm spin}$ be the Shannon entropy of its string under $\nu_d$ conditional on the exact position, time, grids, $u$ and orientation. The interval may depend on this conditioning data. On at least $c v^2/p$ widths above $D_*=M/p$, for all large $v$,
+\begin{equation}\label{doublecost}
+       H_d^{\rm pos}\ge D_*,\qquad
+       H_d^{\rm spin}\ge c d^{1-\rho},\qquad
+       H_d^{\rm spin}\ge c d a_d^2-1 .
+\end{equation}
+The constants in the definitions of $M,F$ may be decreased. Only one orientation is measured on a draw, with its value included in the data.
+\end{theorem}
+\begin{proof}
+The spin estimate holds at every width with positive $a_d$. For each value of the conditioning data, list the strings whose conditional probability under $\nu_d$ is at least $\exp(-2H_d^{\rm spin})$. The length is at most $\exp(2H_d^{\rm spin})$, and Markov's inequality applied to the realized surprisal gives mean success at least $1/2$ under $\nu_d$. The zero entropy case is deterministic. Under the original experiment success is at least $a_d/2$ since the change of measure has density at most $1/a_d$. Apply Theorem~\ref{spread} and square.
+
+For position use the rule optimal under $\nu_d$, extending a cell weight to unit labels. Theorem~\ref{predict} still controls the exceptions under the original law. Multiply its pointwise bound outside the exceptions by $\one_{\mathcal G}W_d$ and integrate. By Cauchy--Schwarz,
+\[
+ \frac{a_d^2}{p}\le\mathbb E_d[\one_{\mathcal G} W_d^2]
+  \le C a_d\,\frac{H_d^{\rm pos}+\log F}{d}+C d^{-\delta}.
+\]
+Consequently $a_d\le C p(H_d^{\rm pos}+\log F)/d+C d^{-\delta/2}$, by considering which term is at least half the left side. Repeat the count in Theorem~\ref{many} using $\sum a_d\ge c v^2$, $a_d\le p$. Above $D_*$ the widths with $H_d^{\rm pos}<D_*$ cost $O(p)+o(1)$. Also delete those with $a_d<d^{-\rho/2}$ at total cost $o(1)$ by dyadic summation. The remaining widths give both assertions by the spin estimate.
+\end{proof}
+
+In particular, the large position cost cannot be supplied just by irrelevant labels in $\mathcal G$, or the local spin entropy just by other labels outside the response-weighted law. The reweighting uses a positive magnetic moment. It does not identify a signed current with a probability.
+
+The remaining patterns are important. Strings with a fixed positive fraction of minority spins below one half can still have order-one magnetization and positive entropy per site. For example on $m$ sites the class with $\lfloor m/4\rfloor$ negative signs has $\exp(mH_2(1/4)+o(m))$ elements. Uniform sampling from it misses every subexponential list with probability tending to one while its mean spin tends to $1/2$. This counting fact is not a claim of reachability. It shows the missing step in using \eqref{listword} alone.
+
+A uniform bound on the left side of \eqref{joint} for a suitable pair of rules would contradict the current criterion. We have no such bound. In particular the argument does not turn an order-one magnetic response into near saturation. The time window of \cite[Theorem 1]{N64} is unchanged. Neither a counterexample to a linear cone nor a proof of the registered problem follows.
+
+\paragraph{Verification.}
+The companion files test the triangular identity on noncommuting cut projections, compare diagonal probabilities, compute prediction losses, and check the energy and short-time transition calculations on small instances. The Lean supplement covers auxiliary algebra and scalar inequalities. The analytical estimates require mathematical review.
+
+\begin{thebibliography}{9}
+\bibitem{N41} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/51c421bbceb23502c0fd61c78a5f0731109a4bc7/research/v41/output/pdf/receiver-v41.pdf}{\emph{A square sum for thermal cut currents}}, PC-2714, note 41 (2026).
+\bibitem{N62} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/51c421bbceb23502c0fd61c78a5f0731109a4bc7/research/v62/output/pdf/velocity-v62.pdf}{\emph{Persistent currents on a single tree of thermal cuts}}, PC-2714, note 62 (2026).
+\bibitem{N63} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/51c421bbceb23502c0fd61c78a5f0731109a4bc7/research/v63/output/pdf/velocity-v63.pdf}{\emph{How quickly can a thermal cut record acquire information?}}, PC-2714, note 63 (2026).
+\bibitem{N64} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/51c421bbceb23502c0fd61c78a5f0731109a4bc7/research/v64/output/pdf/velocity-v64.pdf}{\emph{Thermal light cones in long-range spin chains from local entropy transport}}, PC-2714 (2026).
+\end{thebibliography}
+\end{document}

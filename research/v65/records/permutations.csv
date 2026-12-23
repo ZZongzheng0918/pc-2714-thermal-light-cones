@@ -1,0 +1,6 @@
+m,words,dimension,hit,orthogonality,hermitian,involution,marker_correct,trace
+2,2,128,0.75,1,1,1,1,0
+3,2,512,0.4375,1,1,1,1,0
+4,2,2048,0.234375,1,1,1,1,0
+2,3,1024,0.875,1,1,1,1,0
+5,1,128,0.0625,1,1,1,1,0
