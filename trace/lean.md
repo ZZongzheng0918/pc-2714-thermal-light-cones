@@ -248,3 +248,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Forward delays and signed minima, 23 December 2026
 
 [Note 60](../research/v60/README.md) includes [41 auxiliary statements](../research/v60/formal/Pair60.lean) and a [Lean 4.35.0 compilation record](../research/v60/formal/Pair60.lean.log). They cover algebra for the choice of scale, positive coefficients, signed variation, discarded directions, lattice balance and the count of products. The full spectral argument, the spin construction and the registered theorem are outside their scope.
+
+## Grouped overlap and interval weights, 23 December 2026
+
+[Note 61](../research/v61/README.md) includes [46 auxiliary results](../research/v61/formal/Pair61.lean) and a [Lean 4.35.0 compilation record](../research/v61/formal/Pair61.lean.log). The interval_measure theorem constructs a dominating discrete measure from a bound on every disjoint collection. Further checks cover signed selection, allocation, receiver geometry, grouping and time margins. The analytical Gram bound, the spectral comparison, the dynamical obstruction and the registered theorem remain outside the formal proof.

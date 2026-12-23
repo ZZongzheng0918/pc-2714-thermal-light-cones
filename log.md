@@ -233,3 +233,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 23 December 2026 · Forward delays and the same pairs
 
 [Note 60](research/v60/output/pdf/velocity-v60.pdf) selects one time scale by maximizing a weighted mean displacement. A gap in the actual transfers permits a positive-delay sign test. Time reversal gives a common average for the same labels in (32). Signed delay measures and the uniform column bound lead to the rank estimates (27) and (30). An artificial position on a commuting spin chain illustrates the remaining need for spatial information. [Ten tables](research/v60/records) contain 321 rows. The [Lean supplement](research/v60/formal/Pair60.lean) checks 41 auxiliary statements. The endpoint remains open.
+
+## 23 December 2026 · A spectral criterion and simultaneous signed currents
+
+[Note 61](research/v61/output/pdf/velocity-v61.pdf) groups arrivals before applying the magnetic estimate. Equations (26)–(29) control the two alternatives of note 60. Theorems 8 and 9 delimit the positive tests on globally rotated spins. Sections 12 and 13 use a single interval measure to allocate the signed current of one physical trajectory at each time. A hypothetical failure would require many common labels during a long interval, with no persistence assumption on any individual label. [Fourteen tables](research/v61/records) contain 707 rows. The [Lean supplement](research/v61/formal/Pair61.lean) checks 46 auxiliary results. The endpoint remains open.
