@@ -244,3 +244,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Thermal response to rare magnetization, 23 December 2026
 
 [Note 59](../research/v59/README.md) includes [40 auxiliary lemmas](../research/v59/formal/Pair59.lean) and the [Lean 4.35.0 compilation record](../research/v59/formal/Pair59.lean.log). They check identities and scalar inequalities in the two-copy expansion, normalization, variance estimates, count truncation, two Gaussian shifts and time-frequency bounds. The many-body results and registered theorem are outside their scope.
+
+## Forward delays and signed minima, 23 December 2026
+
+[Note 60](../research/v60/README.md) includes [41 auxiliary statements](../research/v60/formal/Pair60.lean) and a [Lean 4.35.0 compilation record](../research/v60/formal/Pair60.lean.log). They cover algebra for the choice of scale, positive coefficients, signed variation, discarded directions, lattice balance and the count of products. The full spectral argument, the spin construction and the registered theorem are outside their scope.

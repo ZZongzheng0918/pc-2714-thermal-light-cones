@@ -229,3 +229,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 23 December 2026 · Non-diagonal response and long delays
 
 [Note 59](research/v59/output/pdf/velocity-v59.pdf) treats arbitrary quantum operations on magnetization-selected blocks with a shared memory. The proof uses a relative two-copy comparison, a strict loss between imaginary-time slices and two Gaussian contour shifts. It controls deviations from the mean on the physical returns. A separate argument reduces the unconditioned scalar problem to (20), with the long delay and averaging length chosen independently for each remote pair. The minimum powers and persistent mean remain open. [Eight tables](research/v59/records) contain 250 rows. Lean verifies 40 auxiliary statements.
+
+## 23 December 2026 · Forward delays and the same pairs
+
+[Note 60](research/v60/output/pdf/velocity-v60.pdf) selects one time scale by maximizing a weighted mean displacement. A gap in the actual transfers permits a positive-delay sign test. Time reversal gives a common average for the same labels in (32). Signed delay measures and the uniform column bound lead to the rank estimates (27) and (30). An artificial position on a commuting spin chain illustrates the remaining need for spatial information. [Ten tables](research/v60/records) contain 321 rows. The [Lean supplement](research/v60/formal/Pair60.lean) checks 41 auxiliary statements. The endpoint remains open.

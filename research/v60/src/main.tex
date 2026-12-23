@@ -1,0 +1,633 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Forward delays and thermal currents at a record scale},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{16pt}\phantomsection\addcontentsline{toc}{section}{#1}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}PHYSICS COMMONS\enspace / \enspace PC-2714}
+\fancyhead[R]{\small\sffamily\color{ink}MATHEMATICAL PHYSICS\enspace / \enspace 23 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Forward delays}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000\raggedbottom\linespread{1.12}
+
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\J}{\mathsf J}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+
+\newcommand{\Vel}{\mathsf V}
+\newcommand{\W}{\mathsf W}
+\newcommand{\aaa}{\mathsf a}
+\newcommand{\cs}{\mathsf c}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\adH}{\mathcal H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\TI}{\mathfrak S}
+\newcommand{\Lat}{\mathbb Z}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\score}{\mathfrak C}
+\newcommand{\state}{\varrho}
+\newcommand{\osc}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\kk}{\mathsf K}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\const}{\mathsf C}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\MM}{\mathrm M}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\VV}{\mathsf V}
+\newcommand{\WW}{\mathsf W}
+\newcommand{\zz}{\mathsf z}
+\newcommand{\bb}{\mathcal B}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\bj}{\mathcal B}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\La}{\Lambda}
+\newcommand{\vel}{\mathcal V}
+\newcommand{\Var}{\mathcal W}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Ims}{\operatorname{Im}}
+\newcommand{\lp}{\log_+}
+\newcommand{\adA}{\operatorname{ad}_A}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\sg}{\sigma}
+\newcommand{\Cal}{\mathcal L}
+\newcommand{\dF}{\mathfrak d}
+\newcommand{\sh}{\mathcal Q}
+\newcommand{\corr}{\mathcal J}
+\newcommand{\hot}{\mathcal F}
+\newcommand{\cut}{\mathsf P}
+\newcommand{\sy}{\mathcal R}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\suppm}{\mathsf S}
+
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Ent}{\operatorname{D}}
+\newcommand{\calD}{\mathfrak D}
+\newcommand{\calF}{\mathfrak F}
+\newcommand{\Law}{\mathbb P}
+\newcommand{\flag}{\mathrm E}
+\newcommand{\mg}{\mathrm M}
+\newcommand{\Lc}{\mathcal L}
+\begin{document}
+
+
+\begin{center}
+{\sffamily\bfseries\color{ink}\Large Forward delays and thermal currents}\\[4pt]
+{\sffamily\bfseries\color{ink}\Large at a record scale}\\[7pt]
+{\sffamily\color{teal}Return powers, singular values and a test using positive delays}\\[9pt]
+Zongzheng Zhang \quad Tsinghua University\\[3pt]
+{\small PC-2714 \enspace$\cdot$\enspace Research note 60 \enspace$\cdot$\enspace 23 December 2026}
+\end{center}
+
+\noindent\textbf{Abstract.}
+For the saturated transverse-field Ising chain at exponent $5/2$, we derive necessary conditions for faster than linear propagation at a fixed thermal tolerance. A scale maximizing a weighted mean displacement gives a forward current pulse. Removing actual frequency differences below $\delta/S$ costs $O(\sqrt\delta)$ relative to the pulse, up to a bounded additive error, independently of the number of widths. The remaining fixed annulus gives a large current of the opposite sign at a positive delay beyond any prescribed multiple of $S$. We combine this observation with a minimization over signed delay laws. Either a sum of remote scalar products has both signs on separated intervals, or the minimizing vector histories have a large singular-value tail and nearly constant overlaps throughout their allowed delay intervals. For a time-symmetric filter at least $cV^4$ ordered pairs reverse at a common positive delay, where $V$ is the selected current scale. The sum of the individual scalar powers is uniformly bounded. The vector powers and a signed sum between bands remain uncontrolled. A commuting example with an artificial position explains why the spatial structure of the jumps is essential.
+
+\sect{1. The setting and the two alternatives}
+Use the open qubit chain with Pauli matrices
+\begin{equation}\label{model}
+ H=-h\sum_i X_i+J_0\sum_{i<j}(j-i)^{-5/2}Z_i Z_j,\qquad
+ \Gamma=\e^{-\beta H}/\tr(\e^{-\beta H}),\quad \Omega=\sqrt\Gamma ,
+\end{equation}
+with fixed $h,J_0,\beta>0$. The field sign is changed by a product of $Z_i$ if needed. On Hilbert--Schmidt space let $\Lc Y=[H,Y]$ and $U_t=\exp(\ii t\Lc)$. The norm is Hilbert--Schmidt on vectors and the operator norm on maps. Use the real part of the inner product, linear in the second slot before taking real parts.
+
+A failure sequence consists of one-site contractions $B_x,B_y$ at distance tending to infinity with
+\[
+ \|\Gamma^{1/4}[U_T B_x,B_y]\Gamma^{1/4}\|\ge c_0>0,\qquad
+                       T=o(|y-x|),\quad T>0 .
+\]
+We take the orientation and conjugation parities of \cite[Sec.~5]{v49}. Let $n$ denote the number of chosen middle cuts, comparable to the distance, and $v=n/T$. We give the analytical inputs in Section 2. The constants below can depend on tolerance and model parameters. All asymptotic statements concern the failure sequence.
+
+Here is the result in terms of quantities defined explicitly in Sections 3--7. A width is a dyadic spatial scale $d\le\Lambda=1+\log(\e+n)$. The number of widths is of double-logarithmic order. Each width has a vector history $E_d$ and the directly observed real current $j_d(t)=\Real\langle X,E_d(t)\rangle$ for a common one-site input $X$. The coefficients $a_d(r)$ are integrals of $j_d$ against the same smooth frequency filter translated by $rS$.
+
+\begin{theorem}[Return power or a signed change between bands]\label{main}
+There are $S\le CT$, $S\ge c_\epsilon n/(1+\log(2+\Lambda))^\epsilon$ for every fixed $\epsilon>0$, and a scale of current $V\ge cv$ with the following properties.
+\begin{enumerate}
+\item The coefficients use only actual transfers $\delta/S\le|\omega|\le 2B/S$ for fixed $0<\delta<B$. Uniformly in $r$,
+$\sum_d a_d(r)^2\le C$. Put $F(r)=\sum_d a_d(r)$. For each fixed $L\ge 1$ there are intervals $I_+\subset[0,1]$ starting at zero and $I_-\subset[L,C_L]$ of lengths bounded below in terms of $L$ on which
+\[
+        F(r)\ge c V\quad(r\in I_+),\qquad
+        F(r)\le -c_L V\quad(r\in I_-).
+\]
+The first interval can be fixed independently of $L$.
+\item Let $M$ be the sum of the minimum vector powers in \eqref{minimum}, and $\mathcal C(s,r)$ the ordered sum over different bands in \eqref{remote}. For some $\eta_L>0$, if $M\le\eta_L V^2$, then
+\begin{equation}\label{both}
+ \inf_{s,r\in I_+}\mathcal C(s,r)\ge c_L V^2,\qquad
+ \sup_{s\in I_+,\,r\in I_-}\mathcal C(s,r)\le -c_L V^2 .
+\end{equation}
+The second sign can also be forced in a fixed weighted mean over preassigned positive delays beyond $L$.
+\item Otherwise, for the column map $Y$ of minimizing histories,
+\begin{equation}\label{tail}
+           \sum_{j>k}\sigma_j(Y)\ge c M,\qquad
+           0\le k\le c' M .
+\end{equation}
+Here $\sigma_j$ are decreasing singular values. Moreover the individual overlaps obey \eqref{flat} for every allowed lag. The lower bound survives projection off arbitrary common output directions in the sense of \eqref{omit}.
+\end{enumerate}
+\end{theorem}
+
+The choice of a positive delay in the second interval matters. Merely reflecting a pulse using time reversal would place it at a negative time. The filter itself uses both signs of time. The analogous statement for the unfiltered forward window is a drop in height, proved in Section 4. A product in \eqref{both} uses two independently integrated currents on the same orbit. It differs from the common-time vector kernel in \cite[Eq.~(20)]{v59}. In particular, this theorem does not assert a sign change of every term of that equation.
+
+\sect{2. Input from the transported cuts}
+Write $P_i$ for the orthogonal projection onto matrices of the form $S_i(C\otimes\sqrt{\gamma_{>i}})S_i^*$ with $C$ arbitrary, isolated suffix state $\gamma_{>i}$ and straight Gibbs transport $S_i$ as in \cite[Sec.~1]{v52}. Use the reflected convention if required. Put $A=\sum_{i=1}^n(1-P_i)$, $X=B'_x\Omega$ with the selected probe and
+\[
+        f(t)=\langle U_t X,A U_t X\rangle .
+\]
+The following estimates are the earlier analytical inputs. They require independent review. We use $\|X\|\le1$, $0\le f\le n$, $f$ even and, for each fixed $0<\kappa<1/2$, with $m=1+\log(2+\Lambda)$,
+\begin{equation}\label{position}
+  \int_0^T f(t)\dd t\ge cnT,\qquad
+  f(t)\le C_\kappa(\Lambda^{3/2}+m^\kappa |t|)
+\end{equation}
+from \cite[Sec.~5]{v49}. In particular $v\le C_\kappa m^\kappa$.
+
+For clarity, in the convention of \cite[Sec.~1]{v52}, group consecutive differences $P_{i+1}-P_i$ on a width-$d$ grid with uniform offset modulo $d$, including formal ends $P_0=0$, $P_{n+1}=1$. Write $D_k$ for the sum in cell $k$ and omit targets containing the formal last difference. Use
+\[
+ C_d^\pm=d\,\avg_{\rm grid}\sum_k(2D_{k+2}+D_{k+3}) U_{\pm1}D_k,
+ \qquad R_d=U_{-1}C_d^+-C_d^- U_1 .
+\]
+Each unavailable target is separately set to zero. With $R_d(t)=U_{-t}R_d U_t$, center time by writing
+\begin{align}
+ E_d(t)&=R_d(t-1/2)X,\qquad j_d(t)=\Real\langle X,E_d(t)\rangle ,\notag\\
+ E_d(-t)&=-\cK E_d(t),\qquad j_d(-t)=-j_d(t).\label{real}
+\end{align}
+Here $\cK$ is entrywise conjugation times the parity sign of $X$, so that $\cK X=X$. Indeed the cut projections are real, conjugation interchanges $C_d^\pm$ and sends $R_d$ to $-U_1R_dU_{-1}$.
+
+Fix a sufficiently large constant dyadic $b_1$. Retain the widths $\mathcal D=\{b_1\le d\le\Lambda\}$ in all subsequent sums. By \cite[Secs.~1--2]{v52} and \cite[Sec.~9]{v58},
+\begin{align}
+ f(t+1/2)-f(t-1/2)&=\sum_d j_d(t)+O(1),\label{step}\\
+ \left\|\sum_d R_d z_d\right\|&\le C\Big(\sum_d\|z_d\|^2\Big)^{1/2}.\label{syn}
+\end{align}
+The first identity uses the norm-summable larger widths on this input and discards a fixed number of small widths. In particular $\|E_d(t)\|\le C$ and $\sum_d j_d(t)^2\le C$ by unitarity and duality.
+
+Use the independent delay estimate of \cite[Theorem 2]{v58} with $H_d=\sqrt d$. For some $\sigma,\rho_0>0$,
+\begin{equation}\label{ind}
+ \sum_{16d\le D\le \exp(d^\sigma)}
+ \sup_{|s|\le H_d,\,|t|\le H_D}
+ \|R_d(s)^*R_D(t)\|\le C d^{-\rho_0}.
+\end{equation}
+A common translation of the two time arguments leaves the norm unchanged. No estimate of this form for unrestricted large pairs will be assumed.
+
+
+\sect{3. Selecting the scale with a forward observation}
+Fix a nonzero smooth $g\ge0$ supported in $(1,2)$. For $s\ge1$ set $G(s)=\int g(u) f(su)\dd u$. Choose
+\begin{equation}\label{record}
+ S\in\arg\max_{s\ge1}\frac{G(s)}{\sqrt s},\qquad
+ A_0=G(S),\qquad V=A_0/S .
+\end{equation}
+The maximum exists by boundedness. Integrating $G$ from 1 to $T$ and changing variables gives a lower bound $cnT$ by \eqref{position}, since $[2,T]\subset[u,uT]$ on the support for large $T$. Consequently
+\[
+  A_0\ge cn\sqrt{S/T},\qquad S\le CT,\qquad V\ge cv .
+\]
+As $T\le n$ eventually, $A_0\ge c\sqrt n$. The additive term in \eqref{position} can be absorbed, giving $cn\sqrt{S/T}\le C_\kappa m^\kappa S$. Thus $S\ge c_\kappa n/m^{2\kappa}$, proving the scale bounds of Theorem~\ref{main}. In particular the maximum is interior, $n/S^2=o(1)$ and $S G'(S)=A_0/2$.
+
+We need the following integral bound, including times well past the observation period.
+\begin{equation}\label{growth}
+       \int_{|u|\le R} f(Su)\dd u\le C A_0 R^{3/2},\qquad R\ge1 .
+\end{equation}
+Indeed $\int_1^{RS} G(s)\dd s\le C A_0 S R^{3/2}$ by maximality. On changing variables this controls $\int_2^{RS}f(t)\dd t$ as before. Use evenness and \eqref{position} for the omitted part.
+
+For a smooth real rapidly decreasing test $q$, write
+\[
+ J(q)=\int q(u)\sum_d j_d(Su)\dd u,\quad q_r(u)=q(u-r),
+ \qquad b(u)=u g(u).
+\]
+Moving the centered difference in \eqref{step} onto $q$ gives
+\begin{equation}\label{move}
+ J(q)=-\frac1S\int q'(u)f(Su)\dd u+
+       O\left(\|q\|_1+\frac n{S^2}\|q''\|_1\right).
+\end{equation}
+The Taylor remainder follows by integrating the translation error of $q'$ in $L^1$. Integration by parts and the derivative at the maximum give
+\begin{equation}\label{high}
+         J(b)=V/2+O(1).
+\end{equation}
+For each fixed $R$ the same argument gives $\sup_{|r|\le R}|(d/dr)^k J(q_r)|\le C_{q,k,R}V$. More generally it bounds $|J(q)|$ by $CV$ times $\max_{0\le i\le2}\sup_u(1+|u|)^4|q^{(i)}(u)|$ by a dyadic sum in \eqref{growth}. In particular convergence in these test norms is uniform after dividing by $V$.
+
+\sect{4. What a forward observation can exclude}
+The unfiltered pulse $J(b_r)$ stays above $V/3$ on $0\le r\le r_0$ for some fixed $r_0>0$. For a smooth probability density $p$ supported in $(1,2)$ and each fixed $R\ge1$,
+\begin{equation}\label{fall}
+ \left|\int p(x) J(b_{Rx})\dd x\right|\le C V R^{-1/2}+O(1).
+\end{equation}
+In fact the averaged test is $b*(R^{-1}p(\cdot/R))$, supported in $[1+R,2+2R]$. Its derivative has supremum $O(R^{-2})$, and its first and second derivative and its value have bounded $L^1$ norms. Apply \eqref{growth} and \eqref{move}. This forces a drop below $V/6$ on some interval in $[R,2R]$ for sufficiently large fixed $R$ and $n$. Its length can be bounded below for fixed $R$ by the derivative estimate. It does not force a negative value.
+
+For instance, the bounded even scalar function $f(t)=1-\cos(\epsilon t)$ has a centered difference $2\sin(\epsilon/2)\sin(\epsilon t)$ which stays positive for $0<t<\pi/\epsilon$. This already occurs as a multiple of the probability of the second level in a real two-level evolution from the first level with generator $\epsilon X_1/2$. Arbitrarily long intervals of a fixed sign are therefore consistent with time reversal and unitarity alone. The example has no claim to the scale or size of a failure sequence.
+
+\paragraph{A uniform exclusion of very small transfers.}
+Use $\widehat q(\xi)=\int \e^{-\ii \xi u}q(u)\dd u$. Let $\chi$ be smooth, real and even, equal to one on $[-1,1]$, supported on $[-2,2]$. Denote multiplication by $\chi(\xi/a)$ in frequency by $L_a$ on tests. For $0<\delta\le1$, $B\ge2$, put
+\begin{equation}\label{w}
+ w=L_B b-L_\delta b,\quad
+ a_d(r)=\int w_r(u)j_d(Su)\dd u,\quad F(r)=J(w_r).
+\end{equation}
+By \eqref{real}, only the odd part $(w_r(u)-w_r(-u))/2$ contributes to every $a_d$. The operator entering the integral before the real part has the exact expansion
+\begin{equation}\label{actual}
+ \int w_r(u)E_d(Su)\dd u=
+ \sum_{\lambda,\mu}\widehat w(-S\omega)\,
+ \e^{\ii (Sr-1/2)\omega}\Pi_\lambda R_d\Pi_\mu X,
+ \qquad \omega=\mu-\lambda,
+\end{equation}
+where $\Pi_\lambda$ are spectral projections of $\Lc$. Thus the transfer is a difference of Liouvillian eigenvalues. All degeneracies are retained in the projections. In particular this deletes a neighborhood of zero in the actual spectrum without periodization. It does not delete all frequencies tending to zero as $n$ grows.
+
+\begin{lemma}\label{freq}
+Uniformly for $|r|\le 1/\delta$,
+\[
+ |J((L_\delta b)_r)|\le C V\sqrt\delta+O(1).
+\]
+For $|r|\le R$ with fixed $R$,
+$|J((b-L_B b)_r)|\le C_{N,R} V B^{-N}$ for every fixed $N$.
+\end{lemma}
+\begin{proof}
+The derivative of the low test is at most $C_N\delta^2(1+\delta|u|)^{-N}$ by convolution and the bound on $r$. Its $L^1$ norm and those of the test and second derivative are bounded. Sum \eqref{growth} starting at radius $1/\delta$ in \eqref{move}. This costs $C V\delta^2\delta^{-3/2}$. The high estimate follows from rapid decay of $\widehat b$ and its derivatives by Fourier inversion and the test norm after \eqref{high}.
+\end{proof}
+
+Choose fixed $\delta$ small and $B$ large so that $F(0)\ge V/3$ for large $n$. Then $F\ge V/4$ on a fixed $I_+$ by the derivative bound. Importantly the constants in the low estimate were paid on the sum before any absolute values over widths. For any translated test $q_r$ one also has
+\begin{equation}\label{scalar}
+       \sum_d\left|\int q_r(u) j_d(Su)\dd u\right|^2\le C\|q\|_1^2
+\end{equation}
+by \eqref{syn} and the triangle inequality. Thus the scalar diagonal, including its minimum over probability averages containing the zero shift, is bounded independently of $m$. This uses one observed direction and does not bound the vector diagonal.
+
+\sect{5. Positive delays beyond an arbitrary threshold}
+We use only the gap of the test and the aggregate test bound. The following elementary construction gives a sign test in one direction of time.
+
+\begin{lemma}\label{poly}
+Let $0<\delta<2B$ and $L>0$. There is $h_1>0$ and there are finite polynomials
+\[
+ P_N(z)=1+\sum_{kh_1\ge L}p_{Nk}z^k,\qquad p_{Nk}\ge0,
+\]
+such that $P_N(\e^{-\ii h_1\xi})$ tends to zero with every fixed number of derivatives on $\delta\le|\xi|\le2B$.
+\end{lemma}
+\begin{proof}
+Take $2Bh_1<\pi$. On this arc $z=\e^{-\ii h_1\xi}$ is separated from one. Choose an integer $J_0'$ large enough that
+\[
+ D(z)=\sum_{j=1}^{J_0'}(1-j/(J_0'+1))z^j,\qquad
+ 1+2\Real D(z)=\frac{|1+z+\cdots+z^{J_0'}|^2}{J_0'+1}\le 1/2 .
+\]
+The geometric sum is uniformly bounded on the arc. Hence $Q=1+\tau D$ satisfies $|Q|\le\theta<1$ there for sufficiently small fixed $\tau>0$, by squaring. Take an odd integer $l$ with $lh_1\ge L$ and put
+\[
+                P_N=1+(Q^N-1)^l .
+\]
+The inner polynomial $Q^N-1$ has zero constant term and nonnegative coefficients. All powers in its $l$-th power have degree at least $l$. On the arc, derivatives of order $j$ of $Q^N$ are $O_j(N^j\theta^{N-j})$. Oddness of $l$ gives the asserted limit.
+\end{proof}
+
+Take $P_N$ from Lemma~\ref{poly}. The transform of $w+\sum_k p_{Nk}w_{kh_1}$ equals $\widehat w$ times that polynomial on the arc. The test norm after \eqref{high} tends to zero by integration by parts in Fourier inversion. Choose $N$ once, independently of $n$, large enough that
+\begin{equation}\label{reverse}
+ \left|F(0)+\sum_k p_{Nk}F(kh_1)\right|\le V/12 .
+\end{equation}
+The coefficient sum $P_*=\sum_k p_{Nk}>0$ is fixed. With probabilities $\pi_k=p_{Nk}/P_*$ this gives
+\[
+ \sum_k\pi_k F(kh_1)\le -V/(4P_*).
+\]
+Some delay in the finite list has this bound. The uniform derivative bound on a fixed compact interval supplies $I_-$, extending to the right if necessary. The constants can deteriorate rapidly with $L$ and the gap. No bound uniform as $L\to\infty$ is asserted.
+
+This proof only uses forward shifts of the fixed filter. Replacing signed Fourier coefficients by their total variation in the many-body spectrum could lose a volume-dependent factor. Equation \eqref{move} is what allows the polynomial accuracy to be fixed before taking the limit in volume.
+
+
+\sect{6. The minimum over signed delays}
+Use the Hilbert space $\cH=L^2(\R,\dd u;\mathrm{HS})$ with real inner product, $\rho(u)=(1+u^2)^{-2}$, and
+\[
+ x_d(s)(u)=\sqrt{\rho(u)}E_d(Su+s),\qquad K_d=(1+\log d)^3 .
+\]
+For any common $s$ the map $X_s$ with columns $x_d(s)$ has operator norm at most $C$ by \eqref{syn}. Indeed one can first synthesize pointwise using inputs proportional to the common unitary translate of $X$ and then integrate. Individual columns are uniformly bounded for all $s$.
+
+For each $d$ allow real signed measures on $[-H_d,H_d]$ with mass one and total variation at most $K_d$. Define
+\begin{equation}\label{minimum}
+  M_d=\min_{\mu_d}\left\|\int x_d(s)\dd\mu_d(s)\right\|^2,\quad
+  y_d=\int x_d(s)\dd\mu_d^*(s),\quad M=\sum_d M_d .
+\end{equation}
+Write $Y$ for the map with columns $y_d$. The images are compact convex sets since the histories are finite sums of fixed frequencies, and the positive and negative masses are bounded. Thus the minimizing vectors exist and are unique. The measures need not be unique. Taking a point mass at zero shows $M_d\le C$. This enlarges the optimization in the probability-law test for the same time weight. The time weight itself has changed from \cite[Eq.~(20)]{v59}.
+
+
+Put $p_d=\langle y_d,x_d(0)\rangle$ and $P=\sum_d p_d$. These quantities are signed overlaps before optimization is used. They have a useful one-sided relation to the powers.
+
+\begin{proposition}[Two-sided control around the observed overlap]\label{constant}
+For every $|s|\le H_d$ one has
+\begin{equation}\label{flat}
+ M_d\le \langle y_d,x_d(s)\rangle,\qquad
+ |\langle y_d,x_d(s)\rangle-p_d|\le C/(K_d-1).
+\end{equation}
+In particular $P\ge M$ and the errors sum to a constant over dyadic $d$.
+\end{proposition}
+\begin{proof}
+For any admissible image $z$, differentiation at $y_d$ towards $z$ gives $\langle y_d,z\rangle\ge M_d$. Use a point mass for the lower bound. Next take $z=(1+a)x_d(t)-a x_d(s)$, $a=(K_d-1)/2$. This gives
+\[
+ a\big(\langle y_d,x_d(s)\rangle-\langle y_d,x_d(t)\rangle\big)
+ \le \langle y_d,x_d(t)\rangle-M_d\le C .
+\]
+Interchange $s,t$ and put one lag at zero. The sum of the errors converges by the cubic power.
+\end{proof}
+
+The center $p_d$ cannot simply be replaced by $M_d$. For example, on a real line take the available vectors filling $[1,1+1/K]$, the vector at zero lag equal to 1, and total variation budget $K>1$. The minimizing vector is $1-(K-1)/(2K)$. Its overlap with the first vector tends to $1/2$ while its squared norm tends to $1/4$. This example tests the convex inference only. In particular, replacing a probability measure by a signed optimizer after proving a small oscillation can lose the full total variation.
+
+\sect{7. Controlling nearby bands without absolute values on the pulse}
+Choose $0<\sigma_1<\min(\sigma,\rho_0/6)$. Starting at $b_1$ let $b_{i+1}$ be the largest power of two at most $\exp(b_i^{\sigma_1})$. Use bands $B_i=[b_i,b_{i+1})$ truncated to $\mathcal D$. Take $b_1$ large enough for strict increase and for the inequalities below. In each band split by $\log_2 d$ modulo four, giving classes $B_{ia}$. Within a class, $16d\le D$ for $d<D$. The bounds on variation in \eqref{minimum} cost
+\begin{equation}\label{tv}
+ \sum_{i,a}\sum_{\substack{d<D\\d,D\in B_{ia}}}
+ |\langle y_d,y_D\rangle|
+ \le C\sum_d K_d d^{3\sigma_1-\rho_0}<\infty .
+\end{equation}
+Indeed $D\le\exp(d^{\sigma_1})$ and $K_D\le C d^{3\sigma_1}$. Apply \eqref{ind} at fixed $u$, with the common translation $Su-1/2$, then integrate. Allowing variation $D^\nu$ with a fixed $\nu>0$ in this argument would exceed the available row estimate. In particular
+\[
+ \sum_{i,a}\left\|\sum_{d\in B_{ia}}y_d\right\|^2\le M+C .
+\]
+
+For a fixed smooth rapidly decreasing real test $q$ and a shift $r$, put
+\[
+ A_i(q,r)=\sum_{d\in B_i}\int q_r(u) j_d(Su)\dd u,\qquad A_i(r)=A_i(w,r).
+\]
+In testing $y_d$ against $Z(q,r)(u)=q_r(u)X/\sqrt{\rho(u)}$ the total error against the unshifted observations satisfies
+\begin{equation}\label{change}
+ \sum_d\left|\langle Z(q,r),y_d-x_d(0)\rangle\right|
+ \le \frac{C\|q'\|_1}{S}\sum_{d\le\Lambda}K_d H_d=o(1).
+\end{equation}
+This uses mass one and translation of $q_r$ instead of differentiation of an operator. The test norm is uniformly bounded on every fixed compact set of shifts. Thus by Cauchy--Schwarz over the four classes,
+\begin{equation}\label{band}
+                \sum_i A_i(q,r)^2\le C_{q,R}(M+1),\qquad |r|\le R .
+\end{equation}
+The same estimate holds for the low test $L_\delta b$ with constants depending on the fixed $\delta$.
+
+Define the ordered sum
+\begin{equation}\label{remote}
+       \mathcal C(s,r)=\sum_{|i-j|\ge2}A_i(s) A_j(r).
+\end{equation}
+If $d\in B_i,D\in B_j,j\ge i+2$, then $D>\exp(d^{\sigma_1})$ since $d\le b_{i+1}/2$. The separator is set by the reduced exponent $\sigma_1$. By \eqref{band} and Cauchy--Schwarz at each of the three offsets $-1,0,1$,
+\begin{equation}\label{compare}
+       |\mathcal C(s,r)-F(s)F(r)|\le C_R(M+1),\qquad |s|,|r|\le R .
+\end{equation}
+There is no sign assumption on a single band. This is why all four classes were recombined before the comparison.
+
+For the compact range chosen in Section 5 take $\eta_L$ sufficiently small compared with the constants in \eqref{compare}, the two sign bounds, and $1/P_*$. Equations \eqref{reverse} and \eqref{compare} give \eqref{both} and also
+\begin{equation}\label{fixed}
+         \sup_{s\in I_+}\sum_k\pi_k\mathcal C(s,kh_1)\le -c_L V^2
+\end{equation}
+when $M\le\eta_L V^2$ and $n$ is large. Thus either of two one-sided bounds, an upper bound on the first rectangle or a lower bound on the fixed delayed mean, would rule out this alternative. For the full ordered scalar sum, deleting the diagonal and any fixed number of dyadic neighbors changes either sign test by $O(1)$ by \eqref{scalar}, without a hypothesis on $M$.
+
+\sect{8. Arbitrary discarded directions and a common delay}
+A consequence of unitarity and the minimum condition is that the large-power alternative also has to persist beyond any fixed common delay. No frequency restriction on the discarded directions is needed.
+
+\begin{theorem}\label{rank}
+Let $\Pi$ be any real orthogonal projection in $\cH$ of rank at most $k$, let $s$ be real and put $D_s=\{d\in\mathcal D:|s|\le H_d\}$. Then
+\begin{equation}\label{omit}
+ \left|\sum_{d\in D_s}\langle(1-\Pi)y_d,x_d(s)\rangle-P\right|
+ \le C\left(1+\log(2+|s|)+\sqrt{kM}\right).
+\end{equation}
+If $P$ is sufficiently large, the left pairing sum is at least $P/2$ for every $|s|\le\exp(cP)$ and every $k\le cP^2/M$, for a small fixed $c>0$. The conclusion also holds if one discards all widths $d<\exp(2cP)$ in advance for that entire delay interval, decreasing $c$ as needed. In particular for large $P$,
+\begin{equation}\label{nuclear}
+ \sum_{j>k}\sigma_j(Y)\ge c_1 P,\qquad k\le cP^2/M .
+\end{equation}
+\end{theorem}
+\begin{proof}
+At most $C(1+\log(2+|s|))$ widths are excluded. Each $p_d$ is bounded. Use \eqref{flat} for the retained terms. The projection costs at most
+\[
+ \left(\sum_d\|y_d\|^2\right)^{1/2}
+ \left(\sum_d\|\Pi x_d(s)\|^2\right)^{1/2}
+             \le C\sqrt{k M}
+\]
+since $\|X_s\|_{\op}\le C$ by synthesis at one common time shift. The same proof works with the stated fixed truncation at cost $O(1+cP)$. For the singular values take $s=0$ and project off the first $k$ left singular vectors. Trace duality against $X_0$ bounds the remaining pairing by $C\sum_{j>k}\sigma_j(Y)$. If $M=0$ then $P=0$, so no division by zero is required.
+\end{proof}
+
+Since $P\ge M$, this proves \eqref{tail} and completes Theorem~\ref{main}. A choice of different $s$ at each width is valid in \eqref{flat}. The projected sum in \eqref{omit} uses a common $s$ for the synthesis bound. The $k$-dimensional space may depend on $s$, on the entire Hamiltonian and on all the minimizers. The estimate is on the sum of singular values. Many tiny singular values can contribute, so a comparable lower bound on their squared sum after projection does not follow.
+
+
+\sect{9. Genuine separation of times and slow spectral power}
+There are two different ways of smoothing the last comparison. The distinction is important because the measure defining $y_d$ already has its own shift. A large common $s$ alone need not keep the two physical times apart.
+
+Fix a nonnegative even Schwartz probability density $k$ with $\widehat k$ supported in $[-1,1]$. One may square the inverse transform of a real even smooth bump supported in $[-1/2,1/2]$ and normalize. Write $k_a(t)=a^{-1}k(t/a)$. We state the results when $P$ tends to infinity. Choose $c_2>0$ sufficiently small, set $R=\exp(c_2 P)$ and use the fixed set $\mathcal D'=\{d\in\mathcal D:d\ge R^4\}$. Discarding the other widths costs $O(1+c_2P)$ in the sum of the $p_d$.
+
+\begin{theorem}\label{separate}
+For $d\in\mathcal D'$ define
+\begin{align}
+ z_d(u)&=\sqrt{\rho(u)}\iint E_d(Su+t+r) k_{d^{1/3}}(r)\dd r\dd\mu_d^*(t),
+ \notag\\
+ h_d(s)(u)&=\sqrt{\rho(u)}\int E_d(Su+s+r) k_R(r)\dd r .\label{slow}
+\end{align}
+These histories use only actual transfers of magnitude at most $d^{-1/3}$ and $R^{-1}$ respectively before multiplication by $\sqrt\rho$. For all $|s|\le R$,
+\begin{align}
+ &\sum_{d\in\mathcal D'}\langle z_d,x_d(s)\rangle\ge P/2,\qquad
+   \sum_{d\in\mathcal D'}\|z_d\|^2\le C M+o(1),\label{sep}\\
+ &\sum_{d\in\mathcal D'}\|(1-\Pi) h_d(s)\|^2\ge c_3 P^2/M
+                        \quad\mathrm{if}\ \operatorname{rank}\Pi\le c_4 P^2/M .
+ \label{hs}
+\end{align}
+In the first pairing in \eqref{sep} one may delete, at total absolute cost $o(1)$, all terms except those with
+\begin{equation}\label{physical}
+                       d^{1/4}<|t+r-s|\le 2\sqrt d .
+\end{equation}
+The support in frequency applies to the full formula before deletion. The bound \eqref{hs} is on the squared singular values of a common smoothing of the original histories, in contrast to \eqref{nuclear} for the optimizers.
+\end{theorem}
+
+\begin{proof}
+Spectral support follows by inserting the finite spectral expansion as in \eqref{actual}. To handle $z_d$, change the integration variable from $u$ to $u+r/S$ in the pairing. The difference from
+\[
+       \int k_{d^{1/3}}(r)\langle y_d,x_d(s-r)\rangle\dd r
+\]
+is at most $C K_d d^{1/3}/S$ by $\|\rho(\cdot-a)-\rho\|_1\le |a|\|\rho'\|_1$. These errors sum to $o(1)$. On $|r|\le H_d/2$ use \eqref{flat} since $R\le d^{1/4}$. The omitted tails cost $O_N(d^{-N/6})$ for each $d$ by rapid decay and bounded column norms. Summing starts at $R^4$. For the norm, Jensen and the same translation of $\rho$ give
+\[
+       \|z_d\|^2\le M_d+C K_d^2 d^{1/3}/S .
+\]
+These errors are again summable with sum tending to zero. For fixed $t,s$ the density in $r$ gives mass at most $C d^{1/4-1/3}$ to the short separations. Separations above $2\sqrt d$ require $|r|\ge H_d/2$ for large $d$. Thus removing both costs at most
+\[
+             C\sum_{d\in\mathcal D'}K_d(d^{-1/12}+d^{-2})=o(1).
+\]
+This proves \eqref{sep} and \eqref{physical}, including uniformity in the chosen delay.
+
+For $h_d$, use \eqref{flat} directly at $s+r$. The integrated errors from $|r|>H_d/2$ are bounded by $C_N(R/\sqrt d)^N$, summable from $d\ge R^4$ with sum $o(1)$. Thus
+\[
+              \sum_{d\in\mathcal D'}\langle y_d,h_d(s)\rangle\ge P/2 .
+\]
+The column map with columns $h_d(s)$ has norm at most $C$ because it averages the common maps $X_{s+r}$. As in \eqref{omit}, projection of rank $k$ costs at most $C\sqrt{kM}$. Cauchy--Schwarz on the remaining pairing proves \eqref{hs}. Here the density has the same scale $R$ for all widths. Averaging at different widths in this last argument would not justify the operator norm bound.
+\end{proof}
+
+\paragraph{A consequence on the current scale.}
+In the large-power alternative, $P\ge M\ge\eta_L V^2$. Equation \eqref{hs} forces at least $c_L V^2$ squared mass outside any $c'_L V^2$ common directions, with actual transfer at most $\exp(-c_L V^2)$. This is a necessity on a common low-frequency component. Exact zero is allowed here. It is excluded in the scalar pulse \eqref{actual}. Confusing these two tests would give an unwarranted conclusion. In particular $1/S$ can be far smaller than $1/R$.
+
+
+\sect{10. A common positive delay for the same pairs}
+A change of sign in a sum can result from two entirely different lists of labels. For a time-symmetric observation one can prove more. Set
+\[
+ w_o(u)=\tfrac12(w(u)-w(-u)),\qquad
+ b_d(r)=\int w_o(u-r)j_d(Su)\dd u
+        =\tfrac12(a_d(r)+a_d(-r)).
+\]
+Time reversal \eqref{real} gives the last equality. In particular $b_d$ is even and $b_d(0)=a_d(0)$. The observation at $r$ uses an odd test translated to $r$. Its spectral support in $r$ is still $\delta\le|\xi|\le2B$.
+
+\begin{lemma}[An exact average for every width]\label{exact}
+For each fixed $L\ge1$ there are a step $h_1>0$, a constant $\lambda_L>0$ and rapidly decreasing probabilities $\nu_k$ on positive integers with $kh_1\ge L$ such that
+\begin{equation}\label{lattice}
+              \sum_k\nu_k b_d(kh_1)=-\lambda_L b_d(0)
+\end{equation}
+for every width, with the same weights in every volume.
+\end{lemma}
+\begin{proof}
+Choose $h_1$ with $2\pi/h_1>2B+\delta$. Take an even nonnegative Schwartz function $p$ with $p(0)>0$ and Fourier support in $[-\delta/2,\delta/2]$, by squaring an inverse transform as in Section 9. Form
+\[
+ p_L(t)=p(t)\prod_{1\le j<L/h_1}(t^2-j^2h_1^2)^2.
+\]
+It retains nonnegativity, rapid decay, the support in frequency and a positive value at zero. The sum $\sum_{k\in\Lat}p_L(kh_1)\e^{\ii kh_1\xi}$ vanishes on the annulus. Indeed periodizing $\widehat p_L$ at spacing $2\pi/h_1$ gives this Fourier series times $h_1$ by integration over one period, and none of the translated supports meets the annulus. Apply this identity term by term to the finite spectrum of $b_d$. By evenness the negative and positive indices give equal contributions. With $D=\sum_{k\ge1}p_L(kh_1)$ take $\nu_k=p_L(kh_1)/D$ for $k\ge1$ and $\lambda_L=p_L(0)/(2D)$. If $D=0$, the Fourier series would be a positive constant, a contradiction.
+\end{proof}
+
+\begin{theorem}[Many simultaneous reversals]\label{labels}
+Fix $L\ge1$ and any $\epsilon>0$. For all sufficiently large members of a failure sequence there is one $r$ with
+\begin{equation}\label{delay}
+                 L\le r\le m^\epsilon
+\end{equation}
+and at least $c_L V^4$ distinct ordered pairs $(d,D)$ satisfying
+\begin{align}
+ |\log_2 D-\log_2 d|&\ge c V^2,\notag\\
+ b_d(0)b_D(0)&>0,\qquad b_d(0)b_D(r)<0 .\label{labels2}
+\end{align}
+The initial product of each selected pair is at least $c V^2/m^2$ and the sum of the absolute final products over these pairs is at least $c_L V^2$.
+If $M+1\le c_5 V^2$ for sufficiently small fixed $c_5$, one may additionally require that the band indices differ by at least
+\begin{equation}\label{height}
+               \left\lfloor c_6 V^2/(M+1)\right\rfloor\ge 2 .
+\end{equation}
+In particular if $M$ stays bounded the required number of iterations of the spatial band growth rule diverges.
+\end{theorem}
+
+\begin{proof}
+First consider only $|\log_2 D-\log_2 d|\ge cV^2$. The sum of initial products over all pairs is $F(0)^2\ge V^2/9$. Deleting one fixed offset in the dyadic index costs at most $C$ in absolute sum by \eqref{scalar}. Under the extra condition on $M$, first delete the band offsets excluded by \eqref{height}. Each costs at most $C(M+1)$ in absolute value of its signed sum by \eqref{band}. Next delete the small dyadic offsets from the remaining pairs, still at absolute cost $C$ per offset. Choose $c_6,c$ small and then $c_5$ small. The retained signed sum is at least $c_7 V^2$.
+
+There are at most $C m^2$ pairs. Keep only those whose initial product is at least $\zeta V^2/m^2$, for sufficiently small fixed $\zeta>0$, forming $G$. Their initial sum is still at least $c_7 V^2/2$. Applying \eqref{lattice} to the second factor gives
+\[
+ \sum_k\nu_k\sum_{(d,D)\in G} b_d(0)b_D(kh_1)\le -\lambda_L c_7 V^2/2 .
+\]
+At each $r$ the sum of the absolute products over all pairs is at most $Cm$ by \eqref{scalar} and Cauchy--Schwarz. The cost of $kh_1>m^\epsilon$ is $o(1)$ by rapid decrease. Hence at one retained $r$ the sum over $G$ is at most $-c_L V^2$. Restricting to the negative terms gives the two signs in \eqref{labels2}. The number of such terms is at least $c'_L V^4$, since
+\[
+       \sum_{d,D}|b_d(0)b_D(r)|^2
+          =\sum_d b_d(0)^2\sum_D b_D(r)^2\le C .
+\]
+This proves the assertion with the same pair labels and the same delayed center.
+\end{proof}
+
+\paragraph{A comparison with a purely forward test.}
+Use $b$ from Section 3 instead of $w$ in \eqref{remote}, and call the result $\mathcal C_b$. Equation \eqref{band} and the same argument as \eqref{compare} apply. If $M=o(V^2)$, then $\mathcal C_b(0,0)=V^2/4+o(V^2)$ while
+\[
+ \left|\int p(x)\mathcal C_b(0,Rx)\dd x\right|
+       \le C V^2 R^{-1/2}+o_R(V^2)
+\]
+for $p$ as in \eqref{fall} and each fixed $R\ge1$. This uses the forward windows $[S,2S]$ and $[(1+Rx)S,(2+Rx)S]$. It gives a drop for sufficiently large fixed $R$. The exact reversal in Theorem~\ref{labels} uses the symmetric filtered observation. Its delay is $rS$ in physical time, and can exceed the original propagation time.
+
+
+\sect{11. Which spatial input is still needed?}
+We next test how much can follow from the abstract inequalities alone. We keep a one-site Pauli probe in a genuine finite-temperature spin evolution. We change the Hamiltonian and are free to choose the position and jump maps. This separates information about the physical clock from information about the spatial meaning of a cut.
+
+\begin{proposition}\label{clock}
+There are real commuting two-body qubit Hamiltonians with a uniform inverse five-halves interaction bound, a Gibbs input $X=X_1\Omega$ at fixed $\beta>0$, a position which is a sum of $n$ complementary nested projections, and artificial jumps such that \eqref{position}--\eqref{ind} hold with $n/T\to\infty$. In fact the off-diagonal products in \eqref{ind} vanish at all lags. For some fixed $a_0>0$ and every $p>0$,
+\[
+ f(0)+\sum_d\sup_{|t|\le a_0 T}\|E_d(t)\|\le C_p n^{-p}.
+\]
+Nevertheless the sum in \eqref{minimum} diverges at the scale selected by \eqref{record}. The operators are not the Gibbs cuts and spatial jumps of Section 2. In this example a probe sufficiently far from the first site commutes with the evolved Pauli at all times.
+\end{proposition}
+
+\begin{proof}
+Take $n+1$ sites. Set $q=\lfloor\log(2+m)\rfloor$, $\omega=\sqrt q/n$ and let $N$ be the largest even integer at most $n^{1/4}$. Use
+\[
+               H^\circ=-\frac{\omega}{4}Z_1\sum_{i=2}^{N+1}Z_i,
+               \qquad T=\pi/\omega .
+\]
+The bound on all bonds follows from $\omega N^{5/2}=O(1)$. Let $\ell=z_1\sum_{i=2}^{N+1}z_i/2$ in the computational basis. A flip of the first site changes energy by $\omega\ell$. All these transition spaces in Hilbert--Schmidt space have real orthonormal bases and multiplicity at least $q$ by the spectator sites. Choose $q$ real directions per $\ell$ so that, on their direct sum, the input has the representation
+\begin{align}
+ X&=u\otimes\phi,\qquad u=q^{-1/2}(1,\ldots,1),\qquad
+ \phi(x)=\sum_{\ell=-N/2}^{N/2}v_\ell \e^{\ii\ell x},\notag\\
+ v_\ell&>0,\qquad v_\ell^2=
+ \frac{\binom N{N/2+\ell}\e^{\beta\omega\ell/2}}
+ {\sum_j\binom N{N/2+j}\e^{\beta\omega j/2}} .
+ \label{clockstate}
+\end{align}
+Indeed this is the squared mass of the corresponding part of $X_1\Omega$, and a real orthogonal change of basis sends its normalized vector to $u$. Use normalized circle measure. Evolution translates $x$ by $\omega t$ and conjugation acts as $\phi(x)\mapsto\overline{\phi(-x)}$ on each component.
+
+\paragraph{Localization of the actual input.}
+For every fixed $\eta>0$ the $L^2$ norm of $\phi$ on $\eta\le|x|\le\pi$ is $O_{\eta,p}(n^{-p})$ for all $p$. Here are details to avoid assuming a continuum packet. Extend $v$ by zero. Outside $|\ell|\le N^{3/5}/2$ the squared tail is $O(\exp(-cN^{1/5}))$. The tilt is bounded above and below since $\omega N=o(1)$. For the untilted law use its exponential moment $(\cosh(t/2))^N\le\exp(Nt^2/8)$ at $t$ of order $N^{-2/5}$ and both signs. On $|\ell|\le N^{3/5}$ put
+\[
+ r_\ell=\frac{v_{\ell+1}}{v_\ell}-1=
+ \e^{\beta\omega/4}\sqrt{\frac{N/2-\ell}{N/2+\ell+1}}-1.
+\]
+It is $O(N^{-2/5})$ and its forward differences of fixed order $j\ge1$ are $O_j(N^{-j})$ in the central range by differentiating the displayed function. Let $\Delta$ denote the forward difference. The product rule applied to $\Delta v=rv$ gives $\|\Delta^k v\|_2\le C_k N^{-2k/5}$ for each fixed $k$. In detail, over $|\ell|\le N^{3/5}/2$ a term of order $k$ is a bounded shift of $v$ times factors $\Delta^{j_i}r$ with $\sum_i(1+j_i)=k$. Each factor costs $O_k(N^{-2(1+j_i)/5})$. Outside the central range use the exponential tail with a fixed shift of at most $k$. Parseval applied to $(\e^{-\ii x}-1)^k\phi$ proves localization.
+
+\paragraph{The position and the jumps.}
+Let $a$ be smooth, even, $2\pi$-periodic, valued in $[0,1]$, zero in a fixed neighborhood of zero and positive somewhere. Write $[a]$ for multiplication compressed to the indicated Fourier modes. Put
+\[
+ A^\circ=n\,|u\rangle\langle u|\otimes[a],\qquad A=\lfloor A^\circ\rfloor
+\]
+by spectral calculus, with zero extension outside the chosen spaces. Then $A=\sum_{i=1}^n \one_{[i,\infty)}(A)$ is of the asserted form. Choose any $q$ distinct retained widths, assigning one to each coordinate $e_j$ of the first factor. At these widths put
+\begin{align}
+ a_\omega(x)&=(a(x-\omega/2)-a(x+\omega/2))/\omega,\notag\\
+ B_d&=|e_j\rangle\langle u|\otimes[a_\omega],\qquad
+ R_d=U_{-1/2}B_d U_{1/2} .\label{art}
+\end{align}
+Set other maps to zero. The centered histories are $U_{-t}B_d U_t X$. The output coordinates are orthogonal at all lags, giving both synthesis and zero mixed products. Oddness of $a_\omega$ gives \eqref{real}. Direct summation gives
+\[
+ \sum_d B_d=U_{-1/2} A^\circ U_{1/2}-U_{1/2} A^\circ U_{-1/2}
+\]
+since $n\omega=\sqrt q$. Rounding costs at most two in the step identity.
+
+The early estimates follow from localization, $0\le A\le A^\circ$ and the support of $a$ and $a_\omega$. For the mean over $[0,T]$, $f(t)/n$ differs uniformly from $a(-\omega t)$ by $o(1)$ by localization, continuity and rounding. The mean is bounded below. For $|t|\ge a_0T$ use $f\le n$ and $\sqrt q=O_\kappa(m^\kappa)$ for every fixed $\kappa>0$. This proves \eqref{position}.
+
+\paragraph{Why optimization cannot remove the power.}
+At the maximizing scale $S$ one has $S\asymp T$ here. The upper comparison is Section 3. If $2S\le a_0T$, the early estimate contradicts $G(S)\ge c\sqrt n$. At every active width the scalar function in the output coordinate is $[a_\omega(\cdot-\omega t)]\phi$. Its distance to $-a'(-\omega t)\phi$ tends uniformly to zero by localization, convergence of the finite difference and the norm-one Fourier projection. Thus the squared norm of $x_d(0)$ in $\cH$ is bounded below uniformly. Indeed
+$\int \rho(u)|a'(-\omega S u)|^2\dd u$ has positive minimum for $\omega S$ in a compact subset of $(0,\infty)$. Also
+\[
+ \sup_{|s|\le H_d}\|x_d(s)-x_d(0)\|\le C\omega H_d
+\]
+by the bounded derivative of $a_\omega$. Even after multiplying by $K_d$ the right side tends uniformly to zero. Consequently $M\ge c q\to\infty$.
+
+The construction never couples to the distant spectator sites. Its position is assigned in energy coordinates rather than by physical cuts. The large abstract displacement is therefore compatible with vanishing distant commutators.
+\end{proof}
+
+\sect{12. What would settle the special case}
+A sufficient pair of bounds is now quite explicit. On the record scales, a uniform bound on the smoothed square sum in \eqref{hs} for all large $R$ with $d\ge R^4$ would bound $P$ and hence $M$. It would suffice even to have $o(\log R)$ uniformly as $R\to\infty$, since $P^2/M\ge P$. With that input, a uniform lower bound on the signed, delayed mean in \eqref{fixed} for one fixed $L$ would contradict failure. Equivalently for this step one can control its negative part. Both bounds are open. No estimate on the raw product at a single selected lag has been used to assert either of them.
+
+The argument leaves two possibilities worth distinguishing in future estimates. A persistent vector component could occupy many directions even though the scalar diagonal is bounded. Alternatively, scalar products between very distant bands could be positive at short shifts and negative at later ones. The positive-delay construction rules out an explanation by a scalar signal of one sign throughout the tested range on the fixed annulus. It does not show that correlations on the shorter delay interval of \cite[Eq.~(20)]{v59} must already change sign, nor that all pairs reverse individually.
+
+\paragraph{Scope and checks.}
+The computations supplement the proof with a four-spin transported jump, a finite spectrum calculation, a positive-delay polynomial, an exact lattice average, finite signed optimization and tests of the two different rank estimates and the finite clock of Section 11. The accompanying Lean file checks auxiliary algebra and inequalities only. The analytical inputs and the theorems here have not been formalized as a chain. Neither linear propagation for \eqref{model} nor the unrestricted registered theorem is claimed.
+
+\begingroup\linespread{1.0}\selectfont
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\bibitem{v49} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/c58975d258cdaa3373919bbe987888941c3338e5/research/v49/output/pdf/packets-v49.pdf}{\emph{Two disjoint frequency windows for thermal propagation}}, research note 49.
+\bibitem{v52} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/c58975d258cdaa3373919bbe987888941c3338e5/research/v52/output/pdf/velocity-v52.pdf}{\emph{Successive jumps of thermal operator fronts}}, research note 52.
+\bibitem{v58} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/c58975d258cdaa3373919bbe987888941c3338e5/research/v58/output/pdf/velocity-v58.pdf}{\emph{Signed thermal currents and the evolution of a Gibbs interval}}, research note 58.
+\bibitem{v59} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/c58975d258cdaa3373919bbe987888941c3338e5/research/v59/output/pdf/velocity-v59.pdf}{\emph{Rare magnetization and noncommuting thermal currents}}, research note 59.
+\end{thebibliography}
+\endgroup
+\end{document}
