@@ -1,0 +1,502 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=23mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Oscillations of thermal currents under frequency shifts},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{16pt}\phantomsection\addcontentsline{toc}{section}{#1}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}THERMAL FREQUENCY RESPONSE}
+\fancyhead[R]{\small\sffamily\color{ink}PREPRINT\enspace / \enspace 23 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Frequency shifts}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000\raggedbottom\linespread{1.04}
+
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\J}{\mathsf J}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+
+\newcommand{\Vel}{\mathsf V}
+\newcommand{\W}{\mathsf W}
+\newcommand{\aaa}{\mathsf a}
+\newcommand{\cs}{\mathsf c}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\adH}{\mathcal H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\TI}{\mathfrak S}
+\newcommand{\Lat}{\mathbb Z}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\score}{\mathfrak C}
+\newcommand{\state}{\varrho}
+\newcommand{\osc}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\kk}{\mathsf K}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\const}{\mathsf C}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\MM}{\mathrm M}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\VV}{\mathsf V}
+\newcommand{\WW}{\mathsf W}
+\newcommand{\zz}{\mathsf z}
+\newcommand{\bb}{\mathcal B}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\bj}{\mathcal B}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\La}{\Lambda}
+\newcommand{\vel}{\mathcal V}
+\newcommand{\Var}{\mathcal W}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Ims}{\operatorname{Im}}
+\newcommand{\lp}{\log_+}
+\newcommand{\adA}{\operatorname{ad}_A}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\sg}{\sigma}
+\newcommand{\Cal}{\mathcal L}
+\newcommand{\dF}{\mathfrak d}
+\newcommand{\sh}{\mathcal Q}
+\newcommand{\corr}{\mathcal J}
+\newcommand{\hot}{\mathcal F}
+\newcommand{\cut}{\mathsf P}
+\newcommand{\sy}{\mathcal R}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\suppm}{\mathsf S}
+
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Ent}{\operatorname{D}}
+\newcommand{\calD}{\mathfrak D}
+\newcommand{\calF}{\mathfrak F}
+\newcommand{\Law}{\mathbb P}
+\newcommand{\flag}{\mathrm E}
+\newcommand{\mg}{\mathrm M}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\suf}{\mathcal N}
+\newcommand{\de}{d_H}
+\newcommand{\Mtil}{\widetilde{\mathcal N}}
+\newcommand{\Ralg}{\mathfrak R}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\vk}{\varkappa}
+\newcommand{\cost}{\mathfrak C}
+\newcommand{\lc}{\le_{\log}}
+\newcommand{\bA}{\mathcal A}
+\newcommand{\aG}{\overline{G}}
+\newcommand{\bud}{\mathcal B}
+\begin{document}
+
+\color{ink}
+\begin{center}
+{\LARGE\bfseries Oscillations of thermal currents\\[2pt]under frequency shifts\par}
+\medskip
+{\large\color{teal}A test using the early evolution of one spin\par}
+\medskip
+Zongzheng Zhang\\
+{\small Tsinghua University}
+\end{center}
+\noindent\textbf{Abstract.}
+We study the signed interference in equation (45) of \cite{N66} for a chain at exponent $5/2$. Fix one frequency packet of a one-site input and translate the other. We prove a uniform upper bound on the contribution from carriers where the resulting signed response changes sign too few times on even one of a family of one-sided intervals. In particular, a violation of linear propagation would require at least $c_\epsilon\log n/(\log\log n)^\epsilon$ alternations on a single interval for every fixed $\epsilon>0$. For triangular moving windows we also obtain this order of distinct contributing energy differences. This applies to the sum, to individual observation records and to individual receivers. The proof uses an interval of small early response and real functions of limited Fourier support with prescribed signs outside an approximation interval. A second estimate forces opposite ordered contributions with a much smaller amplification factor. A finite-dimensional example shows that these restrictions alone still permit coherent addition over spatial scale labels. The uniform bound for the physical chain remains open.
+
+\sect{1. The question}
+Consider a finite open chain of qubits with fixed $h,J_0,\beta>0$ and Pauli matrices $X_i,Y_i,Z_i$. Put
+\[
+ H=h\sum_i X_i+J_0\sum_{i<j}(j-i)^{-5/2} Z_i Z_j,\qquad
+ \Omega=(\e^{-\beta H}/\tr\e^{-\beta H})^{1/2},
+ \qquad \mathcal L=[H,\cdot],\quad U_t=\e^{\ii t\mathcal L}.
+\]
+On matrices use the Hilbert--Schmidt inner product linear in the second slot, with norm $\HS{\cdot}$. A failure sequence has one-site contractions at distance comparable to $n$, and times $T=o(n)$ with
+\begin{equation}\label{failure}
+         \HS{\Omega^{1/2}[U_T B_x,B_y]\Omega^{1/2}}\ge c_*>0 .
+\end{equation}
+Take $T>0$. We use $n$ for the number of middle cuts in \cite{N66}, $v=n/T$, $\Lambda=1+\log(\e+n)$ and $N$ for the number of dyadic widths up to $\Lambda$. Thus $N\asymp1+\log\log(\e+n)$.
+
+A necessary condition from \cite[Theorem 10]{N66} uses two packets from one vector. The numerator $n$ in $v$ counts cuts, whereas $N$ counts widths. Our interest is a bound independent of both. We keep the packet weights before normalization. All constants may depend on the fixed physical data, test functions and fixed exponents. The large lower bounds below are implications of \eqref{failure}. The upper bounds on restricted currents do not require a failure.
+
+\paragraph{Why translate one packet?}
+A single pair might give a large value by a phase choice. The same spin has very small amplitude in the middle during a whole interval about time zero. This imposes linear relations between a packet and its translates at many other carriers. Positivity at the original pair and at all the other pairs would conflict with some of these relations. We make this observation quantitative while keeping one receiver fixed. The result counts signs in a frequency sweep. It does not count reversals as a function of physical time or of spatial width.
+
+\sect{2. Two packets and their channels}
+We list the inputs used from the preceding papers. Start with $\xi=Y_x\Omega$, after the bounded changes of sites and times and choice of orientation in \cite[Lemma 1 and Section 2]{N66}. Let $\eta=\phi(\mathcal L)\xi$ where $\phi$ is a fixed real even smooth cutoff in a compact annulus away from zero, as in that paper. For $S>0$, $u=S\omega$ and a real function $f$ write
+\[
+                 V_f(u)=f(S\mathcal L-u)\eta .
+\]
+Take $b$ real even smooth, supported in $(-1/32,1/32)$ with $\int b^2=1$. For $0<a_*<1/32$ choose the triangular density $q_0(x)=a_*^{-1}(1-|x|/a_*)_+$. Set $g=q_0*b^2$ with ordinary convolution. The triangle makes the sweep piecewise affine, while $g$ is smooth. In particular $g$ satisfies the support condition of \cite[Section 10]{N66}. Write
+\begin{equation}\label{packets}
+           P=V_g(u),\qquad R=V_g(u+1),\qquad W=P+\ii R.
+\end{equation}
+These are unnormalized vectors. They use the same phase convention throughout. The spectral filters are real in the spin basis, so $P,R$ are purely imaginary. The two supports are disjoint.
+
+\paragraph{Observation.}
+Use the transported cut projections $P_i$ of \cite[Section 2]{N66}, $Q_i=1-P_i$, $A=\sum_{i=1}^n Q_i$ and $D=U_{-1} A U_1-A$. Indices here and below are translated to the physical sites. Recall that $P_i$ projects onto the image of arbitrary prefix matrices tensored with the isolated suffix Gibbs square root, under the two-sided Gibbs transport at $i$. Use the common random grid $q$ and ordered binary split maps $T_z$ on labels $0,\ldots,n$, so that $\sum_z T_z^*T_z=1$. For $\alpha=(z,\sigma,\tau)$ and side $\ell$ let
+\[
+ a_\alpha(V)=(T_z V)_{\sigma\tau},\qquad
+ b_{\alpha y\ell}(V)=(T_z B_{y,\ell}^* V)_{\sigma\tau} .
+\]
+The receiver map $B_{y,\ell}$ is the one in \cite[Section 4]{N41}. Each multiplier by $Z_y$ is applied on the indicated side. These maps and the path products preserve real matrices.
+
+Use the admissible receiver sites $y$ at width $d\le\Lambda$ in \cite[Section 3]{N66}. A channel $c$ fixes $q,\alpha,d,y$. With the two sides combined its real quadratic form is
+\begin{equation}\label{jc}
+ J_c(V)=d^{-1/2}\Real\sum_\ell \ii m_{c\ell}
+          \overline{b_{\alpha y\ell}(V)}a_\alpha(V) .
+\end{equation}
+Here the real $m_{c\ell}$ absorb $2c_p$, the two opposite signs, the mask and the column
+$J_0 d^{3/2}\sum_{j\le z-r_d}(y-j)^{-5/2}\sigma^\ell_j$ of that reference. In particular $|m_{c\ell}|\le C$, there are at most $2d$ receivers at fixed $(q,\alpha,d)$ and each $(q,\alpha,y)$ occurs at boundedly many widths. We include the grid probability in the sum over $c$. We always delete the first label $z=0$. This is one deterministic position guess, allowed by \cite[Section 4]{N66}. Other deletions there may be used as well, with rules fixed before the carrier sweep.
+
+Write $\mathcal J_c$ for the Hermitian representative of $J_c$, and sum to get $\mathcal J$. For a group $G$ of channels define $\mathcal J_G$ by the corresponding sum, including grid weights. Our choices of partitions include all channels together, separate widths, each $(q,\alpha,d)$ and single channels. For purely imaginary vectors define
+\[
+       B_G(L,R')=-2\Ims\langle L,\mathcal J_G R'\rangle
+                    =J_G(L+\ii R').
+\]
+This is real bilinear and alternating on the indicated real vector space. Put
+\begin{equation}\label{cur}
+ C_G(u)=B_G(P,R),\qquad C(u)=\sum_G C_G(u),\qquad
+ C_D(u)=-2\Ims\langle P,D R\rangle .
+\end{equation}
+The last formula uses the cross term only. The displacement need not vanish on one packet.
+
+\paragraph{The previous lower bound.}
+For a failure sequence there is a scale $c n/N^{1/4}\le S\le C T$ with
+\begin{equation}\label{obstruction}
+ \int \min(C_D(u),C(u))\,\dd u\ge cv,\qquad
+                  \int|C_D(u)-C(u)|\dd u\le C .
+\end{equation}
+These are (45) and (52) of \cite{N66}, with the change of variable $u=S\omega$. This convention is important for all mass estimates. We use only the scale range until Section 7. In particular all upper bounds below apply for $0<S\le Cn$.
+
+\sect{3. A uniform bound when sign changes are scarce}
+With $s\in\{-1,1\}$ define the two possible sweeps of a real variable $x$ by
+\begin{align}
+ F_G(u,x)&=B_G(P,V_{q_0}(u+s x)), &a&=s,\notag\\
+ \text{or}\qquad F_G(u,x)&=B_G(V_{q_0}(u+1+s x),R),& a&=-s .
+ \label{sweep}
+\end{align}
+For either choice
+\begin{equation}\label{center}
+                C_G(u)=\int b(x-a)^2 F_G(u,x)\dd x .
+\end{equation}
+Thus the four tests can be applied to the same number. At $x\ge4$ each tested pair is disjoint in frequency. The sign convention keeps the two slots in their original order even if the moving band goes below the fixed one.
+
+Here is a convenient envelope. Let $L$ denote an entry map in \eqref{jc}, and put
+\begin{equation}\label{envelope}
+ M_L(u)^2=\int_{\mathbb R}\frac{|L V_{q_0}(u+t)|^2}{1+t^2}\dd t .
+\end{equation}
+Define $B_G^*(u)$ as the grid-weighted sum in $G$ of
+$d^{-1/2}\sum_\ell |m_{c\ell}|M_{a_\alpha}(u)M_{b_{\alpha y\ell}}(u)$.
+Then
+\begin{equation}\label{total}
+ |C_G(u)|\le C B_G^*(u),\qquad
+                   \int\sum_G B_G^*(u)\dd u\le C\sqrt N .
+\end{equation}
+Indeed the first bound uses \eqref{packets} and Cauchy--Schwarz on the two fixed short translates of $b^2$. For the second use Cauchy--Schwarz over indices and carriers, with $d^{-1}$ on the squared sender side. The tree and receiver square bounds give $CN$ and $C$ respectively, since $\int\HS{V_{q_0}(u)}^2\dd u\le C$ by the spectral theorem.
+
+Fix $0<\delta<1/10$, set $H_*=N^\delta$ and take any finite list of at most $N^2$ radii
+\[
+  4H_*^4\le L\le\Lambda,\qquad r=L/H_*^4,\qquad
+                   \theta_L=\exp(-L/\sqrt{H_*}) .
+\]
+Here $L$ as a scalar denotes the outer radius. The distance variable $x$ measures a frequency shift in units of $1/S$. At fixed $(G,u)$ read the signs of $F_G(u,x)$ along $[r,L]$ ignoring values with magnitude at most $\theta_L B_G^*(u)$. Count alternations by the largest number of successive sign changes in a finite ordered subsequence of the remaining points. The count is zero if there are no such points.
+
+\begin{theorem}[Restricted interference]\label{main}
+Call $(G,u)$ deficient if for any one of the listed radii and any one of the four sweeps the count is at most $\lfloor L/H_*^5\rfloor$. For every fixed $p>0$,
+\begin{equation}\label{small}
+       \int \sum_{G:\ (G,u)\ {\rm deficient}} |C_G(u)|\dd u
+                             \le C_{p,\delta} N^{-p}.
+\end{equation}
+The constants are uniform in the partition. In particular, with one group the part of the left side of \eqref{obstruction} from these carriers is bounded above by the same quantity. A fixed finite number of partitions can be tested separately.
+\end{theorem}
+
+Choose $L=\Lambda$. For any fixed $\epsilon>0$, taking $5\delta<\epsilon$ forces at least $c_\epsilon\log n/N^\epsilon$ alternations on every surviving record. One may also start at $4H_*^4$ and multiply the outer radius successively by $2H_*^4$. There are order $N/\log N$ disjoint intervals. The same record must pass every test. At the largest radius the detection threshold is small, of order $n^{-o(1)}$ relative to the envelope. We do not infer comparable amplitude at all changes of sign. Section 6 gives a different estimate for the size of opposite contributions.
+
+\sect{4. What the common initial spin supplies}
+We need one short-time estimate in physical time and an averaging argument in the carrier. These prevent the constants from depending on the number of channels.
+
+\begin{lemma}[Small entry arrays]\label{early}
+There exists $\gamma>0$ such that, uniformly for $|t|\le c n/N^{\delta/2}$, the sender and receiver entry arrays on $U_t\eta$ satisfy
+\begin{equation}\label{silence}
+ \av_q\sum_{\alpha:z\ge1}|a_\alpha(U_t\eta)|^2+
+ \av_q\sum_{\alpha,y,\ell}|b_{\alpha y\ell}(U_t\eta)|^2
+                     \le C n^{-2\gamma}.
+\end{equation}
+Only sites $y$ in the middle list are used here, once each.
+\end{lemma}
+
+\begin{proof}
+Take a physical cut $i$ between the initial spin and the middle list, at distance comparable with $n$ from both. The proof of \cite[Section 15, completion of Theorem 1]{N64} gives
+$\HS{Q_i U_t\xi}\le Cn^{-1/4}$ in this time range, with a sufficiently small constant in the time bound. It is the passage estimate before the exit test, using the global mark and endpoint exponent $\delta/2$. One may choose an auxiliary starting cut between the spin and $i$ with both gaps of order $n$. Integrating against the fixed rapidly decreasing inverse Fourier kernel of $\phi$ gives the same bound for $\eta$ after halving the time constant.
+
+For a unit input in $\operatorname{ran}P_i$, every physical middle projection $P_j$ differs from the identity on this input by $O(n^{-3/2})$, by ordered static separation \cite[Section 3]{N41}. Compare the path to label zero with the unchanged vector at each split. There are $O(1+\log n)$ splits, and every split is contractive. Thus its lost squared mass is $O(n^{-3/2}(1+\log n))$ by the tree isometry. For the receiver use \cite[Section 4]{N41}. At physical scale $g'\le c'n$ with $c'$ small, the two edges of each receiver difference are well to the right of $i$. This includes each child difference. The cost per site and scale is $O(n^{-3/2})$ by the same static bound. Sum first in scales, then in squared norm over the $O(n)$ sites. The remaining receiver map has norm $O(n^{-\gamma'})$ for some $\gamma'>0$ by the tail estimate there. Applying the tree after this map preserves its squared sum. Use the unrestricted square bounds on $Q_iU_t\eta$ and reduce $\gamma$ as needed.
+\end{proof}
+
+For any entry map $L'$ write $f_{L'}(u)=L' V_{q_0}(u)$. Its Fourier transform in $u$ is, up to the sign convention, the product of $\widehat q_0(t)$ and $L' U_{\pm St}\eta$. Set $h_*=C_*/H_*$ with a sufficiently large fixed $C_*$ determined by Section 5. Let $f_{L'}^0$ be its orthogonal Fourier restriction to $|t|\le h_*$. Replace $f_{L'}$ by $f_{L'}^0$ in \eqref{envelope} to get $M_{L'}^0$. In $B_G^*$ replace either one of the two factors by this version and add the results, obtaining $B_G^0$. Since $S h_*\le c n/N^{\delta/2}$ for all sufficiently large $n$, Plancherel and \eqref{silence} give
+\begin{equation}\label{earlyenv}
+             \int\sum_G B_G^0(u)\dd u\le C\sqrt N\,n^{-\gamma}.
+\end{equation}
+This is where one common physical input is essential.
+
+Write $|e|_w^2=\int(1+x^2)|e(x)|^2\dd x$. For any sweep \eqref{sweep} we have
+\begin{align}
+ \left|\int e(x)F_G(u,x)\dd x\right|&\le C |e|_w B_G^*(u),\notag\\
+ \left|\int E(x)F_G(u,x)\dd x\right|&\le C |E|_w B_G^0(u)
+             \quad\text{if }\operatorname{supp}\widehat E\subset[-h_*,h_*].
+ \label{tests}
+\end{align}
+The first line follows by Cauchy--Schwarz, since shifting the weight by one or reflecting it changes the bound by at most a constant. In the second line replace only the moving entry by its Fourier restriction, using orthogonality in the integration variable $x$. Both estimates hold pointwise for the continuous representatives. In particular the test function may be chosen after $u,G$ have been fixed. No Fourier transform is taken of a family of adaptively selected tests as a function of $u$.
+
+\sect{5. A real test with prescribed signs}
+We give the approximation argument because a uniform loss on a long interval, or a separate constant for every sign pattern, would be too large here.
+
+\begin{lemma}[One-sided approximation]\label{approx}
+Let $H_*,L,r,a$ be as above, $m=\lceil L/H_*\rceil$ and
+$r\le t_1\le\cdots\le t_k\le L$ with $k\le L/H_*^5$. Choose $\sigma\in\{-1,1\}$. There is a real $E$ with Fourier support in $[-C_*/H_*,C_*/H_*]$ such that
+\begin{align}
+ &\sigma E(x)\prod_{j=1}^k(1-x/t_j)\ge0\qquad(r\le x\le L),\notag\\
+ &|E|_w+\|E\|_1\le \e^{C m},\qquad
+   |\one_{\mathbb R\setminus[r,L]}E-b(\cdot-a)^2|_w
+                         \le C_p N^{-p}\quad(p>0).
+ \label{approxbound}
+\end{align}
+The constants are independent of the locations of the $t_j$, even when they are arbitrarily close. The convention for the Fourier transform is $\widehat f(t)=\int f(x)\e^{-\ii tx}\dd x$.
+\end{lemma}
+
+\begin{proof}
+Write $B=H_*$ temporarily. Set $b_1=\sum_j t_j^{-1}\le1/B$ and $j_0=\lceil L b_1/2\rceil$. Let $\iota=0$ for $\sigma=1$ and $\iota=1$ otherwise. With a sufficiently large fixed even integer $K$, use the factor
+\begin{equation}\label{factor}
+  V(x)=(1-x/r)^\iota\prod_j(1-x/t_j)
+            (1+x/L)^{2j_0}\sinc(x/L)^{K m},
+      \qquad \sinc z=\sin(z)/z .
+\end{equation}
+The value at zero is taken by continuity. This has the desired signs on $[r,L]$. On $[-L,r]$ it is nonnegative and at most $C(1+|x|)$. Indeed the logarithm of the product without the optional factor and the sinc is bounded above by
+$x(2j_0/L-b_1)\le2$ using $\log(1+y)\le y$. At zeros use continuity. On $[-2,2]$ the factor is bounded below by a positive constant and its inverse square root has uniformly bounded derivatives of every fixed order. This follows by differentiating the logs, since $\sum 1/t_j\le1/B$, $2j_0/L\le1/B+2/L$ and $m/L^2=O(1)$.
+
+\paragraph{Polynomial on the retained interval.}
+On $[-L,r]$ set $f(x)=b(x-a)/\sqrt{V(x)}$ on the support of the numerator and use zero off it. Map this interval to the circle by
+\[
+   x(\theta)=\tfrac12(r-L)+\tfrac12(L+r)\cos\theta,\qquad
+   A_0=\sqrt{rL}=L/B^2 .
+\]
+On the support the absolute first derivative is comparable to $A_0$ because $|x'|^2=(r-x)(L+x)$. All derivatives of order $j\ge2$ are $O_j(A_0^j)$. The even periodic function $f(x(\theta))$ is supported on two arcs of length $O(1/A_0)$, with derivatives of order $j$ bounded by $C_j A_0^j$. Its Fourier coefficients thus satisfy
+\[
+        |c_l|\le C_j A_0^{-1}(1+|l|/A_0)^{-j}.
+\]
+Take a fixed real even smooth frequency cutoff equal to one on $[-1/2,1/2]$ and zero outside $[-1,1]$ and multiply $c_l$ by that cutoff at $l/m$. The result is an even trigonometric polynomial, hence a real polynomial $P_m(x)$ of degree at most $m$. Its coefficient sum in the cosine basis is bounded, and its uniform approximation error is $O_j((m/A_0)^{-j})$ for every $j$ by increasing the derivative order. Here $m/A_0\ge B$.
+
+We also need decay away from the two arcs. The convolution kernel of the cutoff satisfies $C_j m(1+m\,\mathrm{dist}(\theta,2\pi\mathbb Z))^{-j}$ as an upper bound on its modulus. This follows by taking $j$ finite differences of its coefficients, whose absolute sum is $O_j(m^{1-j})$, and also using the trivial bound $C m$. If $|x|>3$ and $\theta'$ is on a support arc, Taylor's formula gives
+\[
+   |x-x(\theta')|\le C(A_0 h+L h^2),
+     \qquad h=\mathrm{dist}(\theta-\theta',2\pi\mathbb Z).
+\]
+Consequently $h\ge c\sqrt{|x|}/A_0$ since $L\le A_0^2$. Integrating the kernel over the arcs yields
+\[
+    |P_m(x)|\le C_j (m/A_0)(1+c(m/A_0)\sqrt{|x|})^{-j}
+                                 \qquad (3<|x|,\ -L\le x\le r).
+\]
+Together these estimates give $|V P_m^2-b(\cdot-a)^2|_w\le C_p N^{-p}$ on $[-L,r]$, by taking $j$ sufficiently large depending on $p,\delta$. The spatial decay in this step avoids any factor growing as a power of $L$.
+
+\paragraph{Extension and bandwidth.}
+Put $E=V P_m^2$ on the full line. For $z=|x|/L$, the cosine polynomial bound by the Chebyshev recurrence gives $|P_m(x)|\le(C(1+z))^m$. The root product is at most $\exp(L b_1)(1+z)^k$, since $1+|x|/t_j\le(1+L/t_j)(1+z)$. The optional factor costs at most $(1+B^4)(1+z)$. The compensator has degree at most $L/B+2$. Thus the nonsinc part is bounded by $(C(1+z))^{C' m}$ with fixed constants independent of $K$. For $z\ge1$, $|\sinc z|\le\min(\rho,1/z)$ with $\rho<1$. Choose $K$ large to give $|E|\le\e^{-m}(1+z)^{-m}$ there. This tail satisfies the required weighted estimate since $L\le m B$ and $m\ge4B^3$. On $|x|\le L$ we have the claimed exponential cost. Finally $\sinc(x/L)$ is the characteristic function of the uniform law on $[-1/L,1/L]$. Products convolve and polynomial multiplication differentiates in the Fourier variable, preserving the support bound $K m/L$. The tail already ensures integrability, and $C_*=2K$ suffices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix a deficient pair with $C_G(u)\ne0$. Choose an offending interval and sweep. The retained sign sequence has at most $k=\lfloor L/H_*^5\rfloor$ switches. Separate successive runs by roots $t_j$ in order, using no more than $k$ roots. Such points exist by continuity, or by taking the supremum of each run before the next. Choose the initial sign so that the test in Lemma~\ref{approx} satisfies
+$\operatorname{sgn}(C_G(u))E(x) F_G(u,x)\ge0$
+wherever the threshold is exceeded in the interval. The explicit construction vanishes at the roots. The empty sign sequence imposes no restriction. The count can be tested on rational points by continuity, so deficiency is measurable.
+
+Use \eqref{tests} on the full test and the approximation error in \eqref{approxbound}. The integral on $[r,L]$ has the sign of $C_G(u)$ except for an error bounded by $\theta_L \|E\|_1 B_G^*(u)$. Thus
+\begin{equation}\label{bad}
+ |C_G(u)|
+  \le C\e^{C m} B_G^0(u)+
+             (C_p N^{-p}+C\e^{C m-L/\sqrt{H_*}}) B_G^*(u) .
+\end{equation}
+This step uses the sign before estimating absolute errors. No spacing assumption on the switches enters. Uniformly in the sweep and interval, $\e^{C m}\le n^{o(1)}$ and $\e^{C m-L/\sqrt{H_*}}$ decays faster than every fixed inverse power of $N$. Integrate \eqref{bad} with \eqref{earlyenv} and \eqref{total}, increasing the chosen error exponent. The bound is pointwise uniform, so there is no cost for picking which interval witnesses deficiency. This proves \eqref{small}.
+\end{proof}
+
+\begin{corollary}[Distinct contributing frequencies]\label{lines}
+For a nondeficient $(G,u)$ and each sweep, the moving slot must have at least $c L/H_*^5$ distinct contributing Liouvillian eigenvalues in the swept interval enlarged by $a_*$ at both ends in scaled coordinates, whenever $L/H_*^5\ge 4$. Multiplicities do not count. Moreover at least $c L/H_*^5$ distinct affine knots are needed even if one ignores all values below the threshold.
+\end{corollary}
+\begin{proof}
+For example the first sweep is
+\[
+      F_G(u,x)=\sum_\lambda B_G(P,E_\lambda\eta)
+                                  q_0(S\lambda-u-sx).
+\]
+Combine all terms at the same eigenvalue first. Each nonzero coefficient introduces at most three knots and only the indicated frequencies can contribute. On an affine piece there is at most one sign change. More explicitly, between successive points of a strictly alternating sequence the function has to cross zero. A single affine piece containing a crossing in its interior cannot contain another one unless identically zero. Equivalently, piecewise linear interpolation of the values at the endpoints and knots gives at most one more alternation than the number of interior knots, including zero plateaus. This proves both claims. The other fixed slot and both directions work in the same way.
+\end{proof}
+The eigenvalues in this corollary are energy differences. They need not be equally spaced or have comparable individual coefficients. The lower bound counts only those seen in a specified current, which is stronger than counting the full spectrum.
+
+\sect{6. Opposite ordered contributions with a smaller cost}
+The previous test can amplify the unobserved frequencies by $\exp(Cm)$. We now give a second comparison of size $O(H_*^2)$ in integrated absolute current. It involves ordered microscopic pairs before individual packet normalization.
+
+Let $E_\lambda$ be the spectral projections of $\mathcal L$ and $X_\lambda=E_\lambda\eta$. At fixed $(G,u)$ define the real linear functional
+\[
+  \mathcal C(f)=\sum_{\lambda<\mu}
+       B_G(X_\lambda,X_\mu)\,f(S\lambda-u,S\mu-u).
+\]
+The weight of the original current is
+\[
+ A_0(x,y)=g(x)g(y-1)-g(y)g(x-1),\qquad \mathcal C(A_0)=C_G(u).
+\]
+On $x<y$ the second term vanishes. Choose $k$ real smooth nonnegative, equal to one on $[-1,1]$ and zero off $[-2,2]$. With $B=H_*$ set
+\begin{equation}\label{positive}
+ A_1(x,y)=c_g(y-x) k(x/B) k(y/B)-A_0(x,y).
+\end{equation}
+For a sufficiently large fixed $c_g$, $A_1\ge0$ on $x<y$ for all large $n$, since $y-x\ge 7/8$ on the contributing part of $A_0$. Put $C'_G(u)=\mathcal C(A_1)$.
+
+\begin{theorem}[Matched ordered currents]\label{opposed}
+For every $p>0$ and any partition,
+\begin{equation}\label{ordered}
+ \int\sum_G |C_G+C'_G|\dd u\le C_p N^{-p},\qquad
+ \int\sum_G |C'_G|\dd u\le C B^2\sqrt N .
+\end{equation}
+The second estimate also holds by direct estimation of the two products in \eqref{positive} before using the first estimate.
+\end{theorem}
+\begin{proof}
+Let $l(x)=k(x/B)$ and $m(x)=x k(x/B)$, using $m$ here only for a function. By antisymmetry
+\[
+                 C_G+C'_G=c_g B_G(V_l(u),V_m(u)).
+\]
+The integrated squared norms of the two vectors are at most $C B,C B^3$. For either array in \eqref{silence} these integrated squared norms after applying the array are smaller than $C_p N^{-p}$. Indeed use Plancherel as in Section 4 with $\widehat l(t)=B\widehat k(Bt)$ and $\widehat m(t)=\ii B^2\widehat k'(Bt)$. Use \eqref{silence} out to $|t|\le c' N^{-\delta/2}$, since $S\le Cn$. The remaining Fourier tails satisfy the required estimate by rapid decrease, since $B N^{-\delta/2}=N^{\delta/2}$. Use the same Cauchy--Schwarz sum as in \eqref{total}. Without the early improvement the cost is $C B^2\sqrt N$.
+\end{proof}
+
+Both tests in \eqref{positive} assign nonnegative weights to ordered pairs. The bound on their sum is taken in absolute value separately for each group and carrier. For example, the integral of
+$\sum_G\min((C_G)_+,(-C'_G)_+)$
+is at least the integral of $\sum_G(C_G)_+$ minus $C_pN^{-p}$. This follows from the scalar triangle inequality. If the microscopic entries on each support all had the same sign within each group and carrier, their contribution would be negligible. The weights may overlap and vary across the original pair of bands. Thus the opposite contribution need not lie wholly outside those bands. Theorem~\ref{main} addresses exterior frequencies with the larger cost of Lemma~\ref{approx}.
+
+\sect{7. Repeated spin records carrying the oscillations}
+We explain how the restrictions interact with the sign and entropy tests in \cite[Theorems 8 and 11]{N66}. The issue is that net signs at a width and signs at its different receivers are two separate operations. They must not be interchanged.
+
+Take the scale of \eqref{obstruction}. Use the following partitions in Theorems~\ref{main} and \ref{opposed}:
+\[
+ \text{the whole sum},\qquad
+ \text{each }d,\qquad \text{each }(q,\alpha,d),\qquad
+ \text{each }(q,\alpha,d,y).
+\]
+Call a group accepted at $u$ if it passes all the sweeps and
+$|C_G+C'_G|\le |C_G|/2$. The absolute current lost on the rejected groups in any one partition has integral $O_p(N^{-p})$ for every fixed $p$. All grid weights are positive, so the tests are unchanged by removing the grid probability from a single row or channel.
+
+\begin{theorem}[Simultaneous tests]\label{persistence}
+On a failure sequence the conclusions of \cite[Theorem 11]{N66} hold on a subset of carriers accepted for the whole sum, counting only accepted records $(q,\alpha,d)$ and accepted matched receivers on each such record. In particular there is a set of records with sender weight at least $cv^2/N$ on which at least $cv^2$ widths have a matched receiver. At each counted width the original two net signs still hold. Every counted channel passes all four frequency sweeps and the opposite ordered test at the original carrier. The two entropy costs of that theorem hold on the newly retained laws.
+\end{theorem}
+\begin{proof}
+First restrict to $0<C\le2 C_D$. By \eqref{obstruction} the lost positive current is bounded. Discard carriers rejected for the whole sum and use the same finite partition into bins used in \cite[Theorem 11]{N66}, retaining a bin of integrated current at least $cv$. Carriers in the bin are measured with $\dd u$ and the grid is averaged. The exact carrier is still hidden from the position predictor.
+
+For clarity recall the match. At a fixed receiver put
+$k_y(s)=\Real\langle W,\mathcal J_c U_sW\rangle$ without grid weights. The Hermitian representative gives the symmetrized product on the real vector space. There are common bounded intervals $I_+,I_-$ of fixed positive minimum length with $0\in I_+$ and $\cos(\omega s)$ at least $3/4$ and at most $-3/4$, respectively. For
+\[
+    p_y=\inf_{I_+}\frac{k_y(s)}{|\cos(\omega s)|},\qquad
+    d_y=\sup_{I_-}\frac{k_y(s)}{|\cos(\omega s)|}
+\]
+both $p_y$ and $-d_y$ are at least $k_y(0)-e_y$, where the sum and integral of the nonnegative errors is $O(\sqrt N/S)$. This is the derivative estimate in that theorem. Use the notation $\mathfrak E$ for integration over the retained carriers, grid averaging and summation over $\alpha$. For each accepted row define
+\begin{equation}\label{retained}
+ L_d=\min\left\{\left(\sum_y p_y\right)_+,
+          \left(-\sum_y d_y\right)_+,
+          \sum_{y\ {\rm accepted}}\min((p_y)_+,(-d_y)_+)\right\}.
+\end{equation}
+Set $L_d=0$ on rejected rows. In each accepted row the right side is at least the original row current minus $\sum_y e_y$ and minus the absolute zero-lag currents of the rejected receivers. Removing rejected rows costs only their absolute \emph{net} zero-lag currents in this lower bound. Hence $\mathfrak E\sum_d L_d\ge cv$. A separate application to the width partition shows that the integrated signed sum over accepted width groups is also at least $cv$. We do not filter the individual rows by that separate net test.
+
+Write $U=|a_\alpha(W)|$, $B_d^2=\sum_{y,\ell}|b_{\alpha y\ell}(W)|^2$ and $M_d=\max_{y,\ell}|m_{c\ell}|$. For $\theta_d$ equal to the number of accepted matched sites divided by $d$ we have
+\[
+ L_d\le C\sqrt{\theta_d}M_d U B_d,\qquad
+ \mathfrak E U^2+\mathfrak E\sum_d B_d^2\le C.
+\]
+Indeed $p_y\le k_y(0)$. Keep $L_d$ only where $L_d\le(K/v)\theta_d M_d^2 U^2$, with $K$ a sufficiently large fixed constant. On the discarded set the loss is at most $C v B_d^2/K$ by squaring the preceding bound. Denote the retained value by $L'_d$. Restrict to the event $\mathcal G$ where $U>0$ and $\sum_d L'_d\ge c_1 v U^2$ with $c_1$ small. Its retained mass is at least $cv$. Since $\theta_d\le2$, $M_d\le C$, we obtain the width count, $\sum_d\theta_d\ge cv^2$ there, and
+\[
+    p=\mathfrak E[\one_\mathcal G U^2]\ge c v^2/N,\qquad
+    w_d=\mathfrak E[\one_\mathcal G L'_d]\le C p/v .
+\]
+
+For the entropy assertion the law at a width is proportional to $\one_\mathcal G L'_d$ in $\mathfrak E$. The argument of \cite[Section 8 and Theorem 11]{N66} needs the last inequalities, $\sum_d w_d\ge cv$ and the pointwise clipping bound. Its exceptional sets for the position prediction are tested on the full sender array, integrating first over all carriers. The same applies to our smaller set, since the proposal is fixed within the bin. The prediction estimate of \cite[Theorem 1]{N65} applies as before. The test on lists of spin strings uses
+\[
+    \av_q\sum_z \HS{\mathcal L T_z W}^2\le C\HS W^2 ,
+\]
+by the bounded annular support and \cite[Lemma 9]{N65} as explained in \cite[Theorem 10]{N66}. This is uniform before restricting the samples. Consequently, for $D_*=\exp(c_2v^2/p)$, cell size $2^{\lfloor c_3D_*\rfloor}$ and each fixed $0<\rho<1$, the same calculation gives
+\[
+    H_d^{\rm pos}\ge D_*,\qquad
+    H_d^{\rm spin}\ge\max\{c d^{1-\rho},c d (v w_d)^2-1\}
+\]
+on at least $c v^2/p$ widths above $D_*$. Here position loss uses the growing prefix on the chosen side and the spin entropy is conditional on the stated data and exact position, as defined in that reference. The filters do not give the observer the opposite spin string or precise carrier.
+\end{proof}
+
+\sect{8. Why the estimates do not finish the proof}
+We give a finite-dimensional test of an inference from frequency oscillation to cancellation across scale labels. It keeps the same initial vector for both packets, including a long interval of small entry arrays. It lacks the geometry of the spin receiver.
+
+\begin{proposition}\label{example}
+For $N\asymp\log\log n$ there are real diagonal generators of uniformly bounded norm, a purely imaginary unit initial vector, $0\le A\le n$, and imaginary Hermitian current matrices split into $N$ equal summands with bounded receiver square sum. They satisfy the early array bound and the two estimates in \eqref{obstruction} with $v=\log(2+N)$. All summands are positive at every carrier of positive current.
+\end{proposition}
+\begin{proof}
+Set $v=\log(2+N)$, $S=n/v$, $K=\lfloor S/4\rfloor$. Take the Fourier modes $\e^{\ii jx}$, $|j|\le K$, on the circle with normalized measure and real structure given by conjugating their coefficients. Let $\mathcal L$ have entries $1+j/S$ and take
+\[
+       \eta_j=\xi_j=\ii c_K\psi(j/K),\qquad
+     c_K^{-2}=\sum_j\psi(j/K)^2 ,
+\]
+where $\psi$ is a fixed nonnegative smooth bump supported in $(-1,1)$, positive about zero. The evolving function translates by $t/S$ up to a phase. Its norm on $2\le |x|\le3$ is smaller than every fixed inverse power of $S$ for $|t|\le S/2$. Indeed finite differences of the smooth coefficient sequence give the bound $C_p K^{1/2-p}$ away from the translated origin. This interval covers $|t|\le c n/N^{\delta/2}$ for every fixed $\delta>0$ for large $n$.
+
+Let $f$ be smooth, even, $0\le f\le1$, nonzero and supported in $2<|x|<3$. Compress multiplication by $nf(x)$ and by $-v f'(x)$ to the indicated modes to define $A$ and $\mathcal J$ respectively. The latter is imaginary Hermitian. The displacement $D$ is the compression of $n(f(x-1/S)-f(x))$, so $\|D-\mathcal J\|\le C n/S^2$. By Cauchy--Schwarz in $u$ this costs $o(1)$ in the absolute comparison of \eqref{obstruction}.
+
+The adjacent entry is $\mathcal J_{j,j+1}=\ii v f_1$. Here $f_1$ is the negative first cosine coefficient $\int f(x)\cos(x)\dd x/(2\pi)$. At each carrier only a single adjacent pair can occur because the separation in scaled frequency is one. Therefore
+\begin{equation}\label{toy}
+ \int C(u)\dd u=-2 v f_1\|g\|_{L^2}^2
+         c_K^2\sum_{j=-K}^{K-1}\psi(j/K)\psi((j+1)/K)\ge c v .
+\end{equation}
+The last normalized sum tends to one by translation continuity, or directly by Riemann sums.
+
+For a mode polynomial $w$ on $2\le x\le3$ use the real entry maps
+\[
+ a(w)=(w(x)+w(-x))/2,\qquad
+ b(w)=(w(x)-w(-x))/(2\ii).
+\]
+They preserve real coefficients in the indicated sense. The difference of the two squared moduli is $-4\Real(\ii\overline{b(w)}a(w))$. Thus the current is an integral of such products with the same sender at every width. For a label $d=1,2,\ldots,2^{N-1}$ restricted to powers of two, use $d$ identical receiver copies $v b/(N\sqrt d)$, each with multiplier $4 f'(x)/\sqrt d$. Integrate with $\dd x/(2\pi)$ over the positive arc. Each width gives exactly $\mathcal J/N$, and the sum of receiver squares is bounded by $C v^2/N$ on unit inputs. The sender and receiver arrays obey \eqref{silence}. The auxiliary array index $x$ is continuous, but the evolving space has dimension $2K+1$. The sign tests use only the square bounds, early estimate and real structure, so their proofs apply also to this example by integration. There is no spatial cut tree in the example.
+\end{proof}
+
+\paragraph{Remaining task.}
+The restricted upper bound in Theorem~\ref{main} leaves carriers with many alternating signs. Theorem~\ref{opposed} controls the sum against two different nonnegative weights, not the original weight on its own. The example has all scale labels contributing with the same sign even though each label must pass the oscillation tests in the integrated sense. It shows the need for an additional physical restriction. One such target is to estimate the original current after projecting its receiver onto histories with the required frequency oscillations, using that a true arrival at $y$ has a thermally prepared gap behind it. Copies of one unrestricted receiver, as in the example, do not have this property. The propagation bounds in \cite{N64} remain unchanged.
+
+\paragraph{Checks and disclosure.}
+The supplement tests the sign identities, passage from the common orbit to translated packets, polynomial tests and the auxiliary example. Lean checks selected algebraic consequences under explicit hypotheses. The continuum estimates and the registered problem are not formalized. OpenAI Codex assisted with derivations, writing and computational checks. Independent mathematical review is requested.
+
+\begin{thebibliography}{9}
+\bibitem{N41} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/12c8bf599b0948ef5da8653db9f7e110945c8864/research/v41/output/pdf/receiver-v41.pdf}{\emph{A square sum for thermal cut currents}}, PC-2714, note 41 (2026).
+\bibitem{N64} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/12c8bf599b0948ef5da8653db9f7e110945c8864/research/v64/output/pdf/velocity-v64.pdf}{\emph{Thermal light cones in long-range spin chains from local entropy transport}}, PC-2714, note 64 (2026).
+\bibitem{N65} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/12c8bf599b0948ef5da8653db9f7e110945c8864/research/v65/output/pdf/velocity-v65.pdf}{\emph{Predicting thermal cut positions from a growing spin record}}, PC-2714, note 65 (2026).
+\bibitem{N66} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/12c8bf599b0948ef5da8653db9f7e110945c8864/research/v66/output/pdf/velocity-v66.pdf}{\emph{Signed thermal currents at a common receiver}}, PC-2714, note 66 (2026).
+\end{thebibliography}
+\end{document}

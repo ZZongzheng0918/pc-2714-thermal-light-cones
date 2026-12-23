@@ -272,3 +272,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Signed thermal currents, 23 December 2026
 
 [Note 66](../research/v66/README.md) includes [40 auxiliary Lean statements](../research/v66/formal/Pair66.lean) and their [Lean 4.35.0 axiom report](../research/v66/formal/Pair66.lean.log). The supplement checks selected spin and scalar identities, opposite-sign matching and clipping, support separation and the imaginary-part convention. The thermal estimates, the continuum argument and the registered goal remain outside this formalization.
+
+## Frequency shifts, 23 December 2026
+
+[Note 67](../research/v67/README.md) includes [29 auxiliary statements](../research/v67/formal/Pair67.lean) and their [Lean 4.35.0 axiom reports](../research/v67/formal/Pair67.lean.log). They cover scalar and complex identities for the sweep, sign weights, compensator and example. The analytic approximation and the registered theorem remain outside the formal supplement.

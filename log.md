@@ -257,3 +257,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 23 December 2026 · Signed currents at a common receiver
 
 [Note 66](research/v66/output/pdf/velocity-v66.pdf) resolves both slots of a signed current on the same observation tree. Theorem 7 matches opposite contributions at fixed receiver on the original orbit, in integrals over a time block that can grow. Theorem 11 gives two common bounded lag intervals after filtering, with the two information costs retained under the specified observation rules. Equation (45) identifies an open uniform bound. The [audit](research/v66/Audit.md) covers 492 rows in seven finite tables and [40 auxiliary Lean results](research/v66/formal/Pair66.lean).
+
+## 23 December 2026 · Oscillations under frequency shifts
+
+[Note 67](research/v67/output/pdf/velocity-v67.pdf) bounds the contribution of sign-deficient sweeps in the two-band test. With one packet fixed, opposite ordered responses are necessary even at individual receivers. The finite-dimensional example tests the limit of this inference. The [audit](research/v67/Audit.md) covers 316 rows across six numerical tables and [29 auxiliary Lean statements](research/v67/formal/Pair67.lean). The fully oscillatory part of the original signed integral remains open.
