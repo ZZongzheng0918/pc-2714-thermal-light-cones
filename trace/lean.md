@@ -252,3 +252,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Grouped overlap and interval weights, 23 December 2026
 
 [Note 61](../research/v61/README.md) includes [46 auxiliary results](../research/v61/formal/Pair61.lean) and a [Lean 4.35.0 compilation record](../research/v61/formal/Pair61.lean.log). The interval_measure theorem constructs a dominating discrete measure from a bound on every disjoint collection. Further checks cover signed selection, allocation, receiver geometry, grouping and time margins. The analytical Gram bound, the spectral comparison, the dynamical obstruction and the registered theorem remain outside the formal proof.
+
+## Persistent sending intervals and weighted outcomes, 23 December 2026
+
+[Note 62](../research/v62/README.md) includes [29 auxiliary statements](../research/v62/formal/Pair62.lean) and a [Lean 4.35.0 compilation record](../research/v62/formal/Pair62.lean.log). These check algebraic identities for complementary projections and thermal commutators, removal of large ratios, finite probability allocation, a quadratic count, a shell sum and the restricted mean. The many-body estimates, proof of the signed filter comparison and the registered theorem are outside the formal supplement.
