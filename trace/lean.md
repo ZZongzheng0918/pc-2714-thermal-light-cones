@@ -268,3 +268,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Thermal cut predictions, 23 December 2026
 
 [Note 65](../research/v65/README.md) contains [33 auxiliary Lean statements](../research/v65/formal/Pair65.lean) and the [Lean 4.35.0 axiom report](../research/v65/formal/Pair65.lean.log). These check the noncommuting triangular identity, derivative and shell algebra, probability allocation and scalar inequalities under response weighting. The thermal estimates and the registered goal remain outside the formal supplement.
+
+## Signed thermal currents, 23 December 2026
+
+[Note 66](../research/v66/README.md) includes [40 auxiliary Lean statements](../research/v66/formal/Pair66.lean) and their [Lean 4.35.0 axiom report](../research/v66/formal/Pair66.lean.log). The supplement checks selected spin and scalar identities, opposite-sign matching and clipping, support separation and the imaginary-part convention. The thermal estimates, the continuum argument and the registered goal remain outside this formalization.

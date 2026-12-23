@@ -253,3 +253,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 23 December 2026 · Predicting positions and spin patterns
 
 [Note 65](research/v65/output/pdf/velocity-v65.pdf) extends the position cost in paper 64 to guesses made after reading a growing prefix. A separate short-time estimate controls whole lists of strings on the exact single-site orbit at nonzero transverse field. Theorem 13 applies both bounds to one response-weighted law. The uniform bound in equation (24) remains open. The [audit](research/v65/Audit.md) describes six finite tables with 380 rows and the [33 auxiliary Lean results](research/v65/formal/Pair65.lean).
+
+## 23 December 2026 · Signed currents at a common receiver
+
+[Note 66](research/v66/output/pdf/velocity-v66.pdf) resolves both slots of a signed current on the same observation tree. Theorem 7 matches opposite contributions at fixed receiver on the original orbit, in integrals over a time block that can grow. Theorem 11 gives two common bounded lag intervals after filtering, with the two information costs retained under the specified observation rules. Equation (45) identifies an open uniform bound. The [audit](research/v66/Audit.md) covers 492 rows in seven finite tables and [40 auxiliary Lean results](research/v66/formal/Pair66.lean).
