@@ -4,6 +4,14 @@ Zongzheng Zhang · Tsinghua University · 23 December 2026
 
 **Partial analytical result.** For arbitrary interactions the unrestricted linear window at 2 < α ≤ 5/2 remains open here. There is no completed proof of the registered Lean theorem. The [local checker](check_output.txt) reports valid=false because Solution.lean is absent. It did not inspect the mathematics in the PDFs. Independent mathematical review is requested.
 
+## Thermal light cones in long-range spin chains from local entropy transport · 23 December
+
+[Consolidated paper, 46 pages](research/v64/output/pdf/velocity-v64.pdf) · [Proof audit](research/v64/Audit.md) · [中文导读](research/v64/ProofGuide.md) · [Reproduction](research/v64/README.md)
+
+Theorem 1 gives a common proof of the linear window above 5/2, the arbitrary positive double-log power at equality and the strict logarithmic threshold below 5/2. Theorem 22 gives a separate suffix bound with a constant additive error at superlinear distances. The paper includes revised proofs of the core claims of notes 4, 36 and 57.
+
+In the supplement, Lemma 26 bounds the thermal cost of an individual dyadic path independently of depth. Theorem 27 controls the signed gain of a whole subtree and permits selection of rare leaves. Applied to the current estimate of note 63, Corollary 28 requires large conditional position entropy among the selected samples themselves. A uniform bound on that entropy remains open. [Seven tables](research/v64/records) and [33 auxiliary Lean results](research/v64/formal/Pair64.lean) accompany the paper. Mathematical review is invited.
+
 ## How quickly can a thermal cut record acquire information? · 23 December
 
 [Research note 63](research/v63/output/pdf/velocity-v63.pdf) · [中文证明导读](research/v63/ProofGuide.md) · [Reproduction guide](research/v63/README.md) · [Finite checks](research/v63/records)
@@ -416,7 +424,7 @@ The comparison uses the bound stated in that issue. Neither priority nor accepta
 
 ## Checks and development
 
-Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the diagnostics from all 60 research snapshots from v4 through v63 and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Notes 7 through 44 use the shared formal directory. Notes 45 and 46 each have a standalone supplement with 18 auxiliary statements. Notes 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62 and 63 have 34, 32, 36, 40, 44, 34, 24, 27, 37, 41, 37, 47, 40, 41, 46, 29 and 32 respectively. The earlier snapshots preserve their original supplements. These modules prove individual lemmas under explicit hypotheses.
+Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the diagnostics from all 61 research snapshots from v4 through v64 and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Notes 7 through 44 use the shared formal directory. Notes 45 and 46 each have a standalone supplement with 18 auxiliary statements. Notes 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63 and 64 have 34, 32, 36, 40, 44, 34, 24, 27, 37, 41, 37, 47, 40, 41, 46, 29, 32 and 33 respectively. The earlier snapshots preserve their original supplements. These modules prove individual lemmas under explicit hypotheses.
 
 [Work log](log.md) · [Selected redacted development record](trace/README.md) · [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2714)
 

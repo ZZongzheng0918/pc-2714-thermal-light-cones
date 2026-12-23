@@ -260,3 +260,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Time variation of a cut record, 23 December 2026
 
 [Note 63](../research/v63/README.md) includes [32 auxiliary statements](../research/v63/formal/Pair63.lean) and a [Lean 4.35.0 compilation record](../research/v63/formal/Pair63.lean.log). These cover a noncommuting decomposition, cancellation in two pairings, signed differences, finite counting, scalar frequency factors and margins in the three-site test. They do not formalize the many-body estimates, analytic interpolation or registered theorem.
+
+## Consolidated thermal propagation argument, 23 December 2026
+
+[Paper 64](../research/v64/README.md) includes [33 auxiliary statements](../research/v64/formal/Pair64.lean) and a [Lean 4.35.0 log](../research/v64/formal/Pair64.lean.log). These cover noncommuting projection identities, composition, delay margins, the one-sided spatial induction and scalar steps in the record bounds. The analytical proofs and the registered theorem remain outside this compilation.
