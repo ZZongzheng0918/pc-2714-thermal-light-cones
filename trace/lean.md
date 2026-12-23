@@ -276,3 +276,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Frequency shifts, 23 December 2026
 
 [Note 67](../research/v67/README.md) includes [29 auxiliary statements](../research/v67/formal/Pair67.lean) and their [Lean 4.35.0 axiom reports](../research/v67/formal/Pair67.lean.log). They cover scalar and complex identities for the sweep, sign weights, compensator and example. The analytic approximation and the registered theorem remain outside the formal supplement.
+
+## Magnetization loss, 23 December 2026
+
+[Note 68](../research/v68/README.md) includes [33 auxiliary statements](../research/v68/formal/Pair68.lean) and [axiom reports from Lean 4.35.0](../research/v68/formal/Pair68.lean.log). They cover scalar and algebraic steps in the comparison, one-sided bound, example and recovery test. The analytic estimates and registered theorem remain outside the formal supplement.

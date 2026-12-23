@@ -261,3 +261,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 23 December 2026 · Oscillations under frequency shifts
 
 [Note 67](research/v67/output/pdf/velocity-v67.pdf) bounds the contribution of sign-deficient sweeps in the two-band test. With one packet fixed, opposite ordered responses are necessary even at individual receivers. The finite-dimensional example tests the limit of this inference. The [audit](research/v67/Audit.md) covers 316 rows across six numerical tables and [29 auxiliary Lean statements](research/v67/formal/Pair67.lean). The fully oscillatory part of the original signed integral remains open.
+
+## 23 December 2026 · Score comparison and repopulation
+
+[Note 68](research/v68/output/pdf/velocity-v68.pdf) gives a size-independent comparison on the full receiver array. It restricts the signed current to decreasing score entries, reduces the problem to a one-sided moment of actual spin records and tests both the weight threshold and short-time recovery. The physical recovery example requires nonlocal data. The [audit](research/v68/Audit.md) covers 316 rows of finite checks and [33 auxiliary Lean statements](research/v68/formal/Pair68.lean). The single-site moment bound remains open.
