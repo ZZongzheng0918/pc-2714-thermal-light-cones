@@ -288,3 +288,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Projected thermal correlations, 24 December 2026
 
 [Note 70](../research/v70/README.md) includes [42 auxiliary statements](../research/v70/formal/Pair70.lean) and [compiler reports from Lean 4.35.0](../research/v70/formal/Pair70.lean.log). They cover scalar inequalities, the finite geometric identity, spectral factors, conditional variance and commutator algebra. The analytic estimates and the registered theorem remain outside the supplement.
+
+## Common spectral windows, 24 December 2026
+
+[Note 71](../research/v71/README.md) adds [38 auxiliary statements](../research/v71/formal/Pair71.lean) and [Lean 4.35.0 reports](../research/v71/formal/Pair71.lean.log). These verify algebra for the source, spectral weights, marginal identities and rank thresholds. The analysis, operator duality and the registered theorem are not formalized by this supplement.

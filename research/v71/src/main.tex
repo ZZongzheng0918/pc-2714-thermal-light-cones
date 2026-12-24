@@ -1,0 +1,609 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=23mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={A common spectral window for thermal cut currents},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{16pt}\phantomsection\addcontentsline{toc}{section}{#1}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}THERMAL CUT CURRENTS}
+\fancyhead[R]{\small\sffamily\color{ink}PREPRINT\enspace / \enspace 24 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace A common spectral window}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000\raggedbottom\linespread{1.04}
+
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\J}{\mathsf J}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+
+\newcommand{\Vel}{\mathsf V}
+\newcommand{\W}{\mathsf W}
+\newcommand{\aaa}{\mathsf a}
+\newcommand{\cs}{\mathsf c}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\adH}{\mathcal H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\TI}{\mathfrak S}
+\newcommand{\Lat}{\mathbb Z}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\score}{\mathfrak C}
+\newcommand{\state}{\varrho}
+\newcommand{\osc}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\kk}{\mathsf K}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\const}{\mathsf C}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\MM}{\mathrm M}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\VV}{\mathsf V}
+\newcommand{\WW}{\mathsf W}
+\newcommand{\zz}{\mathsf z}
+\newcommand{\bb}{\mathcal B}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\bj}{\mathcal B}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\La}{\Lambda}
+\newcommand{\vel}{\mathcal V}
+\newcommand{\Var}{\mathcal W}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Ims}{\operatorname{Im}}
+\newcommand{\lp}{\log_+}
+\newcommand{\adA}{\operatorname{ad}_A}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\sg}{\sigma}
+\newcommand{\Cal}{\mathcal L}
+\newcommand{\dF}{\mathfrak d}
+\newcommand{\sh}{\mathcal Q}
+\newcommand{\corr}{\mathcal J}
+\newcommand{\hot}{\mathcal F}
+\newcommand{\cut}{\mathsf P}
+\newcommand{\sy}{\mathcal R}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\suppm}{\mathsf S}
+
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Ent}{\operatorname{D}}
+\newcommand{\calD}{\mathfrak D}
+\newcommand{\calF}{\mathfrak F}
+\newcommand{\Law}{\mathbb P}
+\newcommand{\flag}{\mathrm E}
+\newcommand{\mg}{\mathrm M}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\suf}{\mathcal N}
+\begin{document}
+
+\color{ink}
+\begin{center}
+{\LARGE\bfseries A common spectral window\\[2pt] for thermal cut currents\par}
+\medskip
+{\large\color{teal}Source localization, receiver rank and two thermal marginals\par}
+\medskip
+Zongzheng Zhang\\
+{\small Tsinghua University}
+\end{center}
+\noindent\textbf{Abstract.}
+We study the putative fast signals of note 70 in a one-dimensional Ising chain with interaction exponent $5/2$. We keep the inhomogeneous resolvent equation. Averaging its translates with an exactly normalized scalar kernel confines a signal to $N^\delta/T$ in frequency for every fixed $\delta>0$, where $N$ counts the short dyadic scales and grows as a double logarithm. The same carriers retain displacement, positive current and exceptional records. At spacing $2/T$ the even component has a uniform Bessel bound for every spectral law. A second argument controls the full localized covariance by the ordered masses of the original thermal spectrum at that spacing. We combine these estimates with exact left and right thermal constraints, including identities at all frequency translates. Keeping the real covariance instead gives an exact trace-norm optimization over a larger class of states. We obtain a rank requirement for the time-averaged current. Finally we construct a comparison with an exact single-spin orbit and a different observation. It explains why the spatial form of the Gibbs cuts still matters. We do not prove the linear endpoint.
+
+\sect{1. What changes in the rank test}
+The working model on a finite open chain is
+\begin{equation}\label{H}
+ H=h\sum_j X_j+J_0\sum_{i<j}(j-i)^{-5/2}Z_i Z_j,\qquad
+ \Gamma=\e^{-\beta H}/\tr\e^{-\beta H},\quad\Omega=\sqrt\Gamma,
+\end{equation}
+with $h,J_0,\beta>0$ fixed. Only the comparison in Section 10 sets $h=0$. Write $\mathcal L=[H,\cdot]$, $U_t=\exp(\ii t\mathcal L)$, and put
+\[
+         Y=\ii Y_x,\qquad \xi=Y\Omega,\qquad V(t)=U_t\xi.
+\]
+The extra phase makes $\xi$ real in the spin basis. It changes no quadratic observation. Inner products are linear in the second slot. We use the Hilbert--Schmidt norm on vectors and the induced norm on maps. The symbol $^*$ denotes the adjoint.
+
+The earlier rank test \cite[Eq.\ (31)]{N70} used bins of width $\sqrt N(1+\log(2+N))/n$ and common output directions in each interval. The new bins have width $b=2/T$. In the regime tested here $n/T\le C N^{1/4}$, so the improvement in resolution diverges. The new local estimate uses a padded interval. Padding has bounded overlap even when the interval is only $O(N^\delta/T)$ wide. We also obtain an unpadded test directly on the signed current.
+
+\sect{2. Inputs and quantifiers}
+Here are the precise earlier estimates we use. The list consists of $n$ consecutive cuts to the right of the initial site, at distances comparable to $n$. Let $P_j$ project orthogonally onto
+$\{S_j(C\otimes\Omega_{>j})S_j^*: C\text{ arbitrary}\}$, using the isolated suffix Gibbs square root and the cut transport of \cite[Sec.~2]{N70}. In that definition one integrates the Gibbs differential from zero to full crossing interaction. Define
+\[
+  A=\sum_{j=1}^n(1-P_j),\qquad D=U_{-1} A U_1-A,\qquad 0\le A\le n.
+\]
+The tree $\mathcal T$ stacks the isometric dyadic measurements on translated grids with square root probability weights. At a split at $j$ its two children use $P_j$ and $1-P_j$. Let $B$ delete label zero after this tree. The operators $A,B$ are real. Indeed the thermal transport has a real generator by the even real averaging kernel and the reality of $H$.
+
+The disjoint record projections $\Pi_r$ use the largest successful dyadic level of \cite[Sec.~2]{N70}. For clarity, at label $z>0$ and spin strings $\sigma^\ell$ in the two slots set
+\[
+ f_i=i^{-1}\sum_{k=i}^{4i}\sum_{\ell=1}^2
+ \bigg(J_0 i^{3/2}\sum_{j\le z}(z+k-j)^{-5/2}\sigma^\ell_j\bigg)^2 .
+\]
+Here $i$ runs over the $N$ dyadic widths through $1+\log(\e+n)$ and only physical spins enter. Success requires $\sum_i f_i\ge r/2$ and $\sum_{i\le 2^{\lfloor\delta_0 r\rfloor}} f_i\le K_0\log(2+r)$, with the fixed parameters there. Set
+\[
+     W=\sum_r w_r\Pi_r,\qquad w_r=r(1+\log r)^2,\qquad
+       \|W\|\le C N(1+\log(2+N))^2 .
+\]
+The selected sender in \cite[Sec.~3]{N69} has the form $\ii S B$, with $S$ real, $\|S\|\le C\sqrt N$. Indeed the selected widths use only positive input labels, and the output projection and grid weights are already in this notation. Write
+\begin{equation}\label{sel}
+ J=\tfrac{\ii}{2}B^*(S-S^*)B,\qquad
+ |\langle x,Jx\rangle|\le C\|x\|\,\|W^{1/2}Bx\|.
+\end{equation}
+The inequality follows from the dyadic channel bound $C\sqrt r$ and Cauchy--Schwarz as in \cite[Thm.~1]{N69}. The unselected current differs by a form of bounded norm. These are static inputs from notes 66, 68 and 69.
+
+On the conditional failure sequence of \cite[Sec.~1 and Thm.~5]{N70}, with constants independent of the volume,
+\begin{align}
+ &v=n/T\longrightarrow\infty,\qquad v\le C N^{1/4},\qquad
+ T^{-1}\int_0^T\langle V(t),A V(t)\rangle\dd t\ge c n,\label{fail}\\
+ &\|B V(t)\|+\|(A/n)^{1/2}V(t)\|\le C n^{-\gamma}
+ \quad(|t|\le \tau=c_\epsilon n/N^\epsilon).\label{early}
+\end{align}
+Here $0<\epsilon<1$ is fixed before taking the limit. The early estimate uses \cite{N41,N64,N65,N67} as detailed in note 70. We can take $\tau\le T$ by \eqref{fail}. All conclusions about fast signals are implications under these inputs.
+
+Let $\mu$ be the spectral probability of $\mathcal L$ at $\xi$. Use
+\begin{equation}\label{X}
+ X(u)=\sqrt{b/\pi}\int_0^\infty \e^{-(b+\ii u)t} V(t)\dd t,\quad
+ p(u)=\|X(u)\|^2=\int\frac{b\,\dd\mu(\lambda)}{\pi(b^2+(u-\lambda)^2)} .
+\end{equation}
+Thus $\int p=1$. Two further inputs from \cite[Lemma 4 and Thm.~5]{N70} are
+\begin{align}
+ &\int |\langle X,(J-(\e^{2b}-1)A)X\rangle|\dd u\le C,\label{input}\\
+ &\langle X, AX\rangle\ge c n p,\quad
+ \langle X,JX\rangle\ge c v p,\quad
+ \|W^{1/2} B X\|^2\ge c v^2 p\qquad (u\in F).\label{common}
+\end{align}
+The set $F$ is contained in a fixed annulus $c_1\le|u|\le C_1$ and $\int_F p\ge c$. To use the selected form in \eqref{common} we absorb the bounded error for large $v$. No selection of one carrier per spatial scale is made.
+
+\sect{3. Localizing the inhomogeneous equation}
+Take $0<\delta<1$ fixed and $\epsilon=\delta/4$ in \eqref{early}. Use
+\[
+     w=bN^\delta,\qquad b\tau\le2,\qquad w\tau\ge c_\delta N^{3\delta/4}.
+\]
+Fix a smooth even nonnegative density $g$ supported in $[-1/2,1/2]$. Put $g_\tau(s)=\tau^{-1}g(s/\tau)$, $m=\int g_\tau(s)\e^{bs}\dd s\in[1,\e]$ and
+\[
+ \phi(x)=m^{-1}\int g_\tau(s)\e^{\ii sx}\dd s,\qquad
+ f(x)=\phi(x)\chi(x/w),
+\]
+where $\chi$ is smooth, even, between zero and one, supported in $[-1,1]$ and equal to one on $[-1/2,1/2]$. Both filters are real on the real axis. Our localized packet is
+\begin{equation}\label{Y}
+ Z(u)=f(\mathcal L-u)X(u),\qquad \|Z(u)\|\le\sqrt{p(u)} .
+\end{equation}
+We do not renormalize this packet to unit mass. All carrier probabilities in this paper continue to use $p$.
+
+\begin{theorem}[Common localization]\label{loc}
+For $C=B$ or $(A/n)^{1/2}$ and every fixed $k$,
+\begin{equation}\label{cost}
+ \int\|C(X-Z)\|^2\dd u\le C_k N^{-k}.
+\end{equation}
+For every fixed $k$ the integral of the absolute change in each of
+\[
+ n^{-1}\langle X,AX\rangle,\qquad
+ \langle X,JX\rangle,\qquad \|W^{1/2}BX\|^2
+\]
+is at most $C_k N^{-k}$. In particular all three bounds in \eqref{common} hold on the same subset of $F$ of mass at least $c/2$ with $Z$ in place of $X$ and smaller constants.
+\end{theorem}
+\begin{proof}
+The exact source and its integrated version are
+\begin{align}
+ (\mathcal L-u+\ii b)X&=\ii\sqrt{b/\pi}\,\xi,\label{src}\\
+ \e^{-\ii us}U_s X&=\e^{bs}(X-Y_s),\qquad
+ Y_s=\sqrt{b/\pi}\int_0^s\e^{-(b+\ii u)t}V(t)\dd t.\label{shift}
+\end{align}
+The integral for negative $s$ is oriented. By Plancherel, for $|s|\le\tau$,
+\[
+ \int\|C Y_s\|^2\dd u
+ =2b\int_{\min(0,s)}^{\max(0,s)}\e^{-2bt}\|C V(t)\|^2\dd t
+ \le C' b|s| n^{-2\gamma}.
+\]
+The factor $m$ makes $X-\phi(\mathcal L-u)X$ exactly the average of $Y_s$ with probability weights $m^{-1}g_\tau(s)\e^{bs}$. Jensen gives the desired estimate before compact truncation. For every $j$ the last truncation changes the vector by at most $C_j(w\tau)^{-j}\sqrt p$ since $g$ is smooth. This proves \eqref{cost}. For the forms, polarize, apply Cauchy--Schwarz in $u$ and use \eqref{sel}. All prefactors grow at most polynomially in $N$. Markov's inequality with density $p$ gives the common subset.
+\end{proof}
+
+The localized packet satisfies
+\[
+       (\mathcal L-u+\ii b)Z=\ii\sqrt{b/\pi}\,f(\mathcal L-u)\xi .
+\]
+In general $X-Z$ need not be small before applying the observations. In particular it would be invalid to multiply \eqref{cost} by $n$ to localize $D$ directly.
+
+\sect{4. Keeping the sign while averaging the physical current}
+Use $A_s=U_{-s} A U_s$ and let
+\begin{equation}\label{avg}
+  D_g=\int g_\tau(s)(A_{s+1/2}-A_{s-1/2})\dd s
+      =\int h_\tau(s) A_s\dd s,\quad
+  h_\tau(s)=g_\tau(s-1/2)-g_\tau(s+1/2).
+\end{equation}
+The oddness of $h_\tau$ and the reality of $A,\mathcal L$ make $D_g$ purely imaginary and self-adjoint. The mean value estimate gives
+\[
+      \|D_g\|\le n\|h_\tau\|_1\le C n/\tau .
+\]
+
+\begin{theorem}[Two signed forms at one resolution]\label{smooth}
+With $d_g=2\sinh(b)\int g_\tau(s)\e^{2bs}\dd s\asymp b$, for every fixed $k$,
+\begin{equation}\label{dcomp}
+ \int\big|\langle Z,D_g Z\rangle-d_g\langle X,A X\rangle\big|\dd u
+            \le C_k N^{-k}.
+\end{equation}
+Consequently the common subset in Theorem~\ref{loc} can be chosen to satisfy $\langle Z,D_g Z\rangle\ge c v p$. Moreover
+\begin{equation}\label{twocomp}
+ \int\left|\langle Z,(J-\kappa D_g)Z\rangle\right|\dd u\le C,\qquad
+                 \kappa=(\e^{2b}-1)/d_g\asymp 1 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use \eqref{shift} for $X$ in \eqref{avg}. For each $s$ in the support the integrated absolute error replacing $\langle X,A_s X\rangle$ by $\e^{2bs}\langle X,A X\rangle$ is $O(n^{1-\gamma})$ by the bound on $Y_s$. Integrate against $|h_\tau|$, at cost $O(n^{1-\gamma}/\tau)$. The coefficient of the main term is exactly $d_g$.
+
+To justify substituting $Z$ on the left, we need a shifted estimate. For $|s|\le\tau/2+1/2$ the times $s+t$, with $|t|\le\tau/2$, can slightly exceed $\tau$. In Sections 3--4 choose $c_\epsilon$ half as large as the available constant in \eqref{early}, so that the input holds through $2\tau$. Apply the same Plancherel calculation to $U_sY_l$ for $|l|\le\tau/2$ with the test $(A/n)^{1/2}$. This gives \eqref{cost} for $C=(A/n)^{1/2}U_s$ uniformly over those $s$. The operator norm error from compact truncation is unchanged. Now $n\|h_\tau\|_1\le C N^\epsilon$ so arbitrary powers suffice. This proves \eqref{dcomp}. The other claims follow from \eqref{common}, \eqref{input} and Theorem~\ref{loc}.
+\end{proof}
+
+The estimate \eqref{twocomp} is in absolute integral on the actual packets. It does not give an operator norm bound on the difference or permit a new projection inside either form.
+
+\sect{5. A signed estimate without spectral padding}
+The next estimate also holds for the original $X$, taking $f=1$ throughout this section. Write $Z=R+\ii Q$ with real vectors. From \eqref{src},
+\begin{equation}\label{poles}
+ R=\sqrt{b/\pi}\,\frac{b f(\mathcal L-u)}{b^2+(\mathcal L-u)^2}\xi,
+ \qquad Q=b^{-1}(\mathcal L-u)R .
+\end{equation}
+For any real skew matrix $K$,
+\begin{equation}\label{skew}
+       \langle Z,\ii K Z\rangle=-2\langle R,KQ\rangle .
+\end{equation}
+In particular one of the two slots always contains the faster decaying factor. This argument would fail for a general self-adjoint current with a real symmetric part.
+
+\begin{lemma}[The even component at full resolution]\label{even}
+For every $b$-separated finite list $u_j$ and every spectral probability,
+\begin{equation}\label{bess}
+ \left\|\sum_j a_j R(u_j)/\sqrt{p(u_j)}\right\|^2\le C\sum_j |a_j|^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the cyclic representation $L^2(\mu)$ let $d_j=b^2/(b^2+(\lambda-u_j)^2)$. Then $\sum_j d_j\le C$ by separation. The integrand on the left is bounded by
+\[
+       \frac{\sum_j d_j}{\pi b}\sum_j\frac{|a_j|^2 d_j}{p(u_j)}
+\]
+by Cauchy--Schwarz. Integrate using $\int d_j\,\dd\mu=\pi b p(u_j)$. In contrast a one-point law and distant carriers can make the normalized odd components almost parallel.
+\end{proof}
+
+For an interval $I$ divide it into consecutive bins of length $b$ with a possible shorter last bin. Denote the decreasing rearrangement of their $p(u)\dd u$ probabilities by $a_{Ij}$, extending by zeros. Write $s_j(M)$ for decreasing singular values. For each $I$ let $K_I$ be any fixed real skew matrix.
+\begin{theorem}[Ordered signed bound]\label{signed}
+For every measurable $E\subset I$,
+\begin{equation}\label{signedbound}
+ \int_E\frac{|\langle Z,\ii K_I Z\rangle|^2}{p(u)}\dd u
+           \le C\sum_j a_{Ij}s_j(K_I)^2 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The integrand is at most $4\|K_I^*R\|^2$ by \eqref{skew}. For any rank $k$ projection, the squared projections of $R/\sqrt p$ are at most one. Their suprema on the bins sum to at most $2Ck$, by choosing approximate maximizing points, separating the bins by parity and applying \eqref{bess} to each basis direction. Filling the largest bin masses first proves an integral bound of $C'\sum_{j\le k}a_{Ij}$. Sum over the nested leading projections of $K_I K_I^*$ with coefficients $s_k^2-s_{k+1}^2$.
+\end{proof}
+
+In particular a real orthogonal projection $D_I$ on a \emph{common receiver} of rank $k_I$ contributes the Hermitian form
+\[
+ J_{D_I}=\tfrac{\ii}{2}B^*(D_I S-S^*D_I)B,
+ \qquad \operatorname{rank}J_{D_I}\le2 k_I,\quad
+ \|J_{D_I}\|\le C\sqrt N .
+\]
+The total cost in \eqref{signedbound} for disjoint intervals is at most $C N\sum_I\sum_{j\le 2k_I}a_{Ij}$. This bound needs no early-time hypothesis, no other bin outside $I$ and no knowledge of how $D_I$ was fitted. A different fit for each individual frequency would change the bound.
+
+\sect{6. Ordered masses for both slots}
+We now bound the full packet covariance. Let $I$ have length $w$, and let $I^+$ be its enlargement by $w$ at each end. In the spectral variable divide the real line into bins of length $b$. Denote by $m_{Ij}$ the decreasing list of $\mu$ masses of the intersections of these bins with $I^+$. These are masses of the \emph{raw} spectrum. Endpoints are assigned once in each list. Write $E_I$ for the projection onto the span of $\xi_\lambda$ with $\lambda\in I^+$, where $\xi_\lambda$ is the full spectral component at one gap. Use $\mathcal M_I=\operatorname{ran} E_I$.
+
+\begin{theorem}[Full packet covariance]\label{cov}
+For $F_I\subset I$ measurable, put $\rho_I=\int_{F_I}|Z(u)\rangle\langle Z(u)|\dd u$. It is supported on $\mathcal M_I$ and its decreasing eigenvalues satisfy
+\begin{equation}\label{ky}
+                \sum_{j\le k}\lambda_j(\rho_I)\le C\sum_{j\le k}m_{Ij}
+                   \qquad(k=1,2,\ldots).
+\end{equation}
+Thus for any self-adjoint $M$ on $\mathcal M_I$,
+\begin{equation}\label{ordered}
+ \tr M\rho_I\le C\sum_j m_{Ij}\lambda_j(M_+) .
+\end{equation}
+\end{theorem}
+\begin{proof}
+In the cyclic representation the integral synthesis operator has kernel
+\[
+     k_b(x)=\sqrt{b/\pi}\,f(x)/(b-\ii x),\qquad x=\lambda-u .
+\]
+For any $a\in L^2(F_I)$ extend by zero and set $q=k_b*a$. The Fourier transform of the unfiltered kernel is a one-sided exponential of height $C\sqrt b$. Multiplication by $f$ convolves this with a kernel of uniformly bounded $L^1$ norm and first absolute moment at most $C(\tau+1/w)\le C'/b$. This follows directly from $g_\tau/m$ and the rescaled Schwartz transform of $\chi$. Consequently
+\begin{equation}\label{h1}
+      \|q\|_{L^2}^2+b^2\|q'\|_{L^2}^2\le C b\|a\|_{L^2}^2 .
+\end{equation}
+The unfiltered multiplier times its Fourier variable is bounded by $C/\sqrt b$, which gives the derivative assertion after convolution.
+
+If the measure in each spectral bin is at most $d$, then
+\[
+   \int |q|^2\dd\mu\le d\sum_{\rm bins}\sup|q|^2
+       \le C d\big(b^{-1}\|q\|_2^2+b\|q'\|_2^2\big)\le C' d\|a\|_2^2 .
+\]
+The middle estimate follows by starting at a point no larger than the bin mean square and integrating $q'$ inside the bin. For the original measure split off the $k$ heaviest bins in $I^+$. The synthesis on these bins has Hilbert--Schmidt norm squared at most $\sum_{j\le k}m_{Ij}$, since $\int |k_b|^2\le1$. On the remainder its squared operator norm is at most $C m_{I,k+1}$. Apply any rank $k$ projection to the two outputs, then use the squared triangle bound. The sum of the top $k$ eigenvalues is the maximum projected trace, and $k m_{I,k+1}\le\sum_{j\le k}m_{Ij}$. This proves \eqref{ky}. Expand $M_+$ by its nested leading projections to obtain \eqref{ordered}.
+\end{proof}
+
+\begin{corollary}[Physical records]\label{record}
+Tile the line by intervals $I$ of width $w$. For projections $D_{I,r}\le\Pi_r$ of ranks $k_{I,r}$, fixed on each interval, and arbitrary measurable subsets $F_{I,r}\subset I$,
+\begin{equation}\label{actual}
+ \sum_{I,r} w_r\int_{F_{I,r}}\|D_{I,r} B X(u)\|^2\dd u
+ \le C\sum_{I,r} w_r\sum_{j\le k_{I,r}}m_{Ij}+O_k(N^{-k})
+\end{equation}
+for every fixed $k$. This includes the leading directions of the observed covariance at each level.
+\end{corollary}
+\begin{proof}
+Use \eqref{ky} with $B^*D_{I,r}B$, a positive contraction of rank at most $k_{I,r}$. For the return from $Z$ to $X$ use disjointness in $r$, the norm of $W$, and \eqref{cost}. There is no factor for the number of intervals. For a fixed $\lambda$ the padded intervals have bounded overlap.
+\end{proof}
+
+Compared with note 70 this removes the additive constant in the retained record estimate up to a rapidly decaying error. The faster resolution by itself need not reduce the bound for a measure concentrated in a few bins.
+
+\sect{7. From the thermal embedding to two operator identities}
+There is further information after fixing the embedding in \cite[Eq.\ (34)]{N70}. That equation compares nominal and physical gaps for Hermitian inputs (undo the phase $\ii$ there). Equality forces every occupied entry to have its actual energy difference. Here this says exactly that multiplication by $\Omega$ on the other side acts by
+\begin{equation}\label{mod}
+    \mathfrak m R=\Omega R\Omega^{-1}=\e^{-\beta\mathcal L/2}R,\qquad
+    \mathfrak m V(t)=\Omega U_t Y .
+\end{equation}
+The equality is used on the physical orbit. We do not use a volume-uniform bound on $\Omega^{-1}$. On the cyclic spaces of intervals meeting the fixed annulus the restricted multiplier is uniformly bounded. Now use that $U_tY$ is a unitary matrix at \emph{each} real time. Gram equality alone does not supply this step for a general embedding.
+
+For the Fourier convention $Z(u)=(2\pi)^{-1/2}\int\e^{-\ii ut}a(t)V(t)\dd t$, the scalar $a$ is common to all gaps. It is the convolution of $\sqrt{2b}\,\e^{-bt}\one_{t\ge0}$ with $g_\tau/m$ and the time kernel of $\chi(\cdot/w)$ with the corresponding normalization. In particular
+\[
+        L_f=\int |a(t)|^2\dd t=\int|k_b(x)|^2\dd x\le1 .
+\]
+\begin{theorem}[Translated thermal marginals]\label{therm}
+For every real $\Delta$, with $l(\Delta)=\int\e^{-\ii\Delta t}|a(t)|^2\dd t$,
+\begin{align}
+ \int Z(u)^* Z(u+\Delta)\dd u&=l(\Delta)\Gamma,\label{right}\\
+ \int (\mathfrak m Z(u+\Delta))(\mathfrak m Z(u))^*\dd u&=l(\Delta)\Gamma .\label{left}
+\end{align}
+In particular with $R_D X=XD$ and $L_D X=DX$, any two positive physical matrices $D_R,D_L$ give the positive map on Hilbert--Schmidt space
+\begin{equation}\label{thermal}
+  \mathcal P(D_R,D_L)=R_{D_R}+\mathfrak m^* L_{D_L}\mathfrak m,\qquad
+  \int\langle Z,\mathcal P(D_R,D_L) Z\rangle\dd u=L_f\tr\Gamma(D_R+D_L).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Apply Plancherel to entries using $V(t)^*V(t)=\Gamma$ and
+$(\mathfrak m V(t))(\mathfrak m V(t))^*=\Gamma$. The translated factor contributes $\e^{-\ii\Delta t}$ in the indicated slot. Take $\Delta=0$ and trace against the two tests for \eqref{thermal}.
+\end{proof}
+
+For example, for arbitrary physical matrices $C_j$,
+\begin{equation}\label{alltrans}
+ \int\left\|\sum_j Z(u+s_j) C_j\right\|^2\dd u
+ =\int |a(t)|^2\left\|\Omega\sum_j\e^{-\ii s_jt}C_j\right\|^2\dd t .
+\end{equation}
+The left analogue puts the $C_j$ before $\mathfrak m Z$ and $\Omega$ after the sum on the right. Thus a positive cost integrated on a subset may be paid by the full translated identity, including cancellations. The thermal identities do not in general persist after a cut is inserted in the products.
+
+\paragraph{A check on one-sided uses.}
+On the full spectrum the raw integral of $ZZ^*$ need not equal $L_f\Gamma$. For example, with a two-level diagonal Hamiltonian and an off-diagonal unitary flip it interchanges the two thermal populations. Dropping $\mathfrak m$ from the second test would be wrong even at $\Delta=0$.
+
+\sect{8. A joint estimate on the common frequencies}
+Take any measurable subset $F'$ of the annulus, and let $F_I=F'\cap I$ in the tiling of Section 6. For a form $M$ write $[M]_I$ for its compression to $\mathcal M_I$. We give an upper bound that can charge some directions by thermal weight regardless of their rank. The rest are charged by ordered spectral masses. Both payments can be made in one inequality.
+
+\begin{theorem}[Combined bound]\label{master}
+In each $I$ choose $\theta_I\in[0,1]$ and a real receiver projection $D_I$. Put
+\[
+     M_I=\theta_I(J-J_{D_I})+(1-\theta_I)\kappa D_g .
+\]
+For any common positive $D_R,D_L$ set
+\[
+   H_I=[M_I-\mathcal P(D_R,D_L)]_I,\qquad
+   \mathfrak B=\tr\Gamma(D_R+D_L)+\sum_{I,j}m_{Ij}\lambda_j((H_I)_+).
+\]
+Then, writing $k_I=\operatorname{rank}D_I$,
+\begin{equation}\label{joint}
+ \int_{F'}\langle X,J X\rangle\dd u
+ \le C+C\mathfrak B+
+    C\left(N\sum_I\theta_I^2\sum_{j\le2k_I}a_{Ij}\right)^{1/2}.
+\end{equation}
+In particular the infimum of the two variable costs must diverge at least as $c v$ along any sequence satisfying \eqref{common}, with $F'=F$. A uniform upper bound would exclude failure for this chain.
+\end{theorem}
+\begin{proof}
+Substitute $Z$ by Theorem~\ref{loc}. By \eqref{twocomp}, replacing any chosen fraction of the \emph{whole} signed form on each interval by $\kappa D_g$ costs $O(1)$ in total. For the part $\theta_I J_{D_I}$ use Cauchy--Schwarz with weight $p$, $\int_{F'}p\le1$ and \eqref{signedbound}. For the rest, $Z(u)\in\mathcal M_I$. Integrate the positive thermal part on the whole line by \eqref{thermal}, counting it once. Use \eqref{ordered} for $H_I$. This proves \eqref{joint}. All terms are bounds for the same list of packets. The last assertion follows by taking the lower bound in \eqref{common}.
+\end{proof}
+
+Two useful variants follow by the same argument.
+\begin{enumerate}
+\item The ordered integral estimate \eqref{actual} can use the positive eigenvalues of
+\[
+ \left[B^*\left(\sum_r w_r D_{I,r}\right)B-\mathcal P(D_R,D_L)\right]_I
+\]
+in place of the rank sum, adding the single thermal cost. Enlarge the carrier subsets to the whole interval first, since the record forms are positive. Taking $D_{I,r}=\Pi_r$ tests even high-rank directions. For instance all directions dominated after pullback by a thermal test of bounded cost contribute $O(1)$, whatever their total dimension.
+\item For a finite list of fixed translations $s_j$, apply the same proof to the column $(Z(u+s_j))_j$ and forms on its direct sum, including tests from \eqref{alltrans}. For precision the rank list in \eqref{ky} now pools the masses on the intervals $I^++s_j$ with repetitions. Splitting off the largest $k$ bins across all copies costs at most their summed mass in squared Hilbert--Schmidt norm. The squared synthesis norm on the rest costs at most $C$ times the list length times the next mass, by \eqref{h1} applied to each component. This proves the variant with a constant depending on the number of translations. The original current can occupy a single slot $s_1=0$.
+\end{enumerate}
+The common tests $D_R,D_L$ act before the spatial observation, through a form inequality on the cyclic spaces. Independent positive tests in different intervals would require a separate payment or a valid simultaneous bound.
+
+\sect{8.1. How much can the two thermal tests buy?}
+For a finite family of intervals choose decreasing nonnegative lists $d_I$ long enough for $\mathcal M_I$. They may be the actual eigenvalues of $\rho_I$, or the majorants $C m_{Ij}$ from \eqref{ky}. In this paragraph $M_I$ denotes any fixed Hermitian form already compressed to $\mathcal M_I$. For positive matrices $G_I$ on these spaces let $\mathcal R(G),\mathcal S(G)$ denote the two physical matrices defined by
+\[
+ \tr(D_R\mathcal R(G)+D_L\mathcal S(G))
+        =\sum_I\tr G_I[\mathcal P(D_R,D_L)]_I .
+\]
+Write $\lambda(G_I)\prec_w d_I$ if every leading eigenvalue sum is bounded by the corresponding sum of $d_I$. The following equality computes the exact optimum of this relaxation:
+\begin{align}
+ &\max_{\substack{G_I\ge0,\ \lambda(G_I)\prec_w d_I\\
+               \mathcal R(G),\,\mathcal S(G)\le\Gamma}}
+           \sum_I\tr M_I G_I \notag\\
+ &=\min_{D_R,D_L\ge0}\left\{
+       \tr\Gamma(D_R+D_L)+
+       \sum_{I,j}d_{Ij}\lambda_j\big((M_I-[\mathcal P(D_R,D_L)]_I)_+\big)
+                                      \right\}.\tag{28a}\label{opt}
+\end{align}
+The actual covariances are feasible by \eqref{thermal}. The left side also permits matrices that cannot arise from the spin chain.
+
+\begin{proof}
+For a Hermitian test $H$ the support function of the positive weakly majorized matrices is $\sum_j d_j\lambda_j(H_+)$. The leading-projection argument of Theorem~\ref{cov} proves the upper bound. Place the $d_j$ on the ordered positive eigenspaces and zero elsewhere to achieve it. The constraint sets before the marginal conditions are compact and convex since leading sums are maxima of linear forms.
+
+For completeness consider the convex set of triples
+\[
+  \left(\mathcal R(G)+P,\ \mathcal S(G)+Q,\ \sum_I\tr M_I G_I-t\right)
+\]
+with $P,Q\ge0,t\ge0$ and $G$ in these compact sets. It is closed as a compact set plus a closed cone. At the optimum $a$, the point $(\Gamma,\Gamma,a)$ is on its boundary. A supporting functional bounded above there has the form $(-D_R,-D_L,\alpha)$ with $D_R,D_L\ge0,\alpha\ge0$. If $\alpha=0$, evaluating at zero and using $\Gamma>0$ forces both tests to vanish. Normalize $\alpha=1$. Maximizing over $G$ now gives the right side of \eqref{opt} at these tests, and the reverse bound holds for every pair by positivity.
+\end{proof}
+
+In particular the tests cannot lower the ordered bound if and only if an unconstrained maximizing family already obeys both marginal conditions. This gives a check for a stalled optimization independent of the iteration rule.
+
+\sect{8.2. An alternative that keeps the real covariance}
+The ordered estimate permits a change of eigenvectors. We now keep an entire real matrix instead. This also allows a signed thermal subtraction at zero cost. For the original $X$ let
+\[
+ \rho=\int_{\R}|X(u)\rangle\langle X(u)|\dd u,\qquad R_0=\Re\rho .
+\]
+Here the real part is entrywise in a real basis. In the real orthonormal basis $\xi_\lambda/\sqrt{\mu_\lambda}$ of the cyclic space,
+\begin{equation}\label{real}\tag{28b}
+ (R_0)_{\lambda\nu}=
+    \sqrt{\mu_\lambda\mu_\nu}
+    \frac{4b^2}{4b^2+(\lambda-\nu)^2}.
+\end{equation}
+Indeed the full covariance is the average of $|V(t)\rangle\langle V(t)|$ with probability density $2b\e^{-2bt}$ on the positive half-line. Extend $R_0$ by zero. For real skew physical matrices $C_R,C_L$ put
+\[
+   G(C_R,C_L)=R_{C_R}+\mathfrak m^* L_{C_L}\mathfrak m .
+\]
+This is real skew on matrix space. Both terms have zero mean against $\rho$ by Theorem~\ref{therm} with $f=1$, since $\Gamma$ is real symmetric.
+
+\begin{theorem}[Exact optimization with a fixed real part]\label{realprice}
+For every real skew $K$ define
+\begin{equation}\label{price}\tag{28c}
+ \mathcal D_b(K)=\min_{C_R,C_L}
+     \|R_0^{1/2}(K-G(C_R,C_L))R_0^{1/2}\|_1 .
+\end{equation}
+Here $\|\cdot\|_1$ is the sum of singular values. This equals the maximum of $|\tr(\ii K Q)|$ over $Q\ge0$ with $\Re Q=R_0$ and $\tr(\ii G Q)=0$ for every such $G$. In particular
+\begin{equation}\label{linear}\tag{28d}
+                 c v\le \int\langle X,J X\rangle\dd u
+                          \le \mathcal D_b(-\ii J)
+\end{equation}
+on a failure sequence. The lower bound uses the full line, including carriers outside $F$.
+\end{theorem}
+\begin{proof}
+A positive $Q$ as above kills every real vector in the kernel of $R_0$, since the quadratic form there vanishes. On the support of $R_0$ it has exactly the representation
+\[
+             Q=R_0^{1/2}(1+\ii L)R_0^{1/2},
+         \qquad L^\top=-L,\quad L\ \text{real},\quad \|L\|\le1 .
+\]
+Indeed the eigenvalues of $\ii L$ occur in opposite pairs. The objective becomes the absolute real trace pairing of $L$ with $R_0^{1/2} K R_0^{1/2}$. The constraints impose orthogonality to the linear subspace of the compressed $G$'s. In finite dimension the distance in trace norm to that subspace is the maximum pairing with an annihilating operator-norm contraction: separate the open ball of radius the distance from the subspace translated by the target, or use zero if the distance vanishes. Taking the real skew part preserves the pairing and does not increase operator norm. This proves equality and attainment. The actual $\rho$ is feasible. Finally \eqref{fail} and Plancherel give $\int\langle X,A X\rangle\dd u\ge c'n$, so \eqref{input} proves \eqref{linear} for large $v$ without discarding negative carriers.
+\end{proof}
+
+\paragraph{Combining this with the short windows.}
+Take $Z$ from \eqref{Y} and partition the whole carrier line into the sets $F_I$ and their complements inside the tiles. For each piece $E$ use $R_E=\Re\int_E|Z\rangle\langle Z|$. Apply the same argument to each piece, with one \emph{common} pair $C_R,C_L$ and the sum of the trace norms. To estimate the signed integral on $F'$ one can set the target $K_E=-\ii J$ on $F_I$ and zero on the complements. The common skew term cancels only after all pieces are added. This gives an alternative to \eqref{joint} with no positive thermal price but possibly nonzero trace norms on the complements. Theorem~\ref{loc} controls the return to $X$. Finite spectra and compact support of $f$ ensure only finitely many nonzero pieces.
+
+\paragraph{Finite check.}
+In 24 two- and three-spin tests we used $K=[A,\mathcal L]$ with the actual thermal cuts, the differential current in place of the selected width expansion. The best trial value in \eqref{price} was between $0.411$ and $0.859$ times the ordered bound using the exact eigenvalues of $\rho$ (rounded). The ratio to the actual absolute current ranged from about $1.40$ to $9.77$. Fixing the real part accounts for much of the reduction. The additional gauge optimization alone lowered the trace norm by at most $21.7\%$. These small tests do not establish an asymptotic gain. The two types of relaxation do not impose the entire inhomogeneous equation on a trial covariance.
+
+\sect{9. A necessary number of positive directions}
+The physical current average has a smaller norm bound than the full selected sender. This leads to a quantitative and one-sided condition, even after subtracting a thermal test. For a common pair with $\tr\Gamma(D_R+D_L)=o(v)$ define
+\[
+ r_I=\#\{j:\lambda_j([\kappa D_g-\mathcal P(D_R,D_L)]_I)\ge c_0 v\}
+\]
+in the intervals meeting the annulus. The threshold $c_0>0$ is sufficiently small and fixed.
+
+\begin{theorem}[Demand on the positive spectrum]\label{demand}
+Under \eqref{fail}--\eqref{common},
+\begin{equation}\label{necessary}
+       \sum_I\sum_{j\le r_I}m_{Ij}\ge c\,\tau/T .
+\end{equation}
+If the raw spectrum gives mass at most $C b$ to any bin of length $b$ in the padded annulus, then
+\begin{equation}\label{diffuse}
+        \sum_I r_I\ge c'\tau,\qquad
+        \frac{\sum_I r_I}{\#\{I\}}\ge c'' N^\delta \tau/T .
+\end{equation}
+The second conclusion is conditional on the stated spectral regularity.
+\end{theorem}
+\begin{proof}
+Use \eqref{joint} with $\theta_I=0$ and $F'=F$. The positive eigenvalues below $c_0v$ contribute at most $C c_0v$ since $\sum_{I,j}m_{Ij}\le4$. Above the threshold they are at most $Cn/\tau$, by positivity of the subtracted test and \eqref{avg}. Absorb the first term and use $v=n/T$ to get \eqref{necessary}. The bin assumption gives $Cb\sum r_I$ on the left, and there are at most $C/w$ intervals. This proves \eqref{diffuse}.
+\end{proof}
+
+Since $\epsilon=\delta/4$, the mean rank in \eqref{diffuse} is at least $c_\delta v N^{3\delta/4}$. The same proof works for any fixed $0<\epsilon<\delta$ by increasing the decay order in Theorem~\ref{loc}. For instance, an upper bound $O(N^{\delta-\eta})$ for this mean, for some fixed $0<\eta<\delta$ and all sufficiently small $\epsilon$, would rule out failure under the bin assumption. One can take the common thermal test to be zero. No such sublinear rank estimate is assumed in \eqref{joint}.
+
+\paragraph{What controls a large rank?}
+A large count in \eqref{necessary} alone says nothing about the sign of the observed trace. Conversely, a small ratio of the rank to the entire many-body dimension need not help. The comparison below gives a large signal with exact unitary dynamics, a diffuse spectrum on the indicated scale and an observation that is allowed to see the orbit rather than the physical cuts.
+
+\sect{10. An exact orbit with an alternative observation}
+We test the extent to which the frequency information could suffice alone. Take the same positive saturated bonds, now with $h=0$. Keep the genuine Gibbs state, $Y$, $\xi$ and $\mathcal L$. Set $v=\log(2+N)$ and $T=n/v$. In this section only we replace the spatial observation. No vector on the orbit is changed.
+
+\begin{proposition}[A time observation with large current]\label{example}
+There are real positive contractions $\widetilde A/n$ and real contractions $\widetilde B$ with the early bound \eqref{early} and
+\begin{equation}\label{fake}
+ T^{-1}\int_0^T\langle V(t),\widetilde A V(t)\rangle\dd t\ge c n,\qquad
+ \|\widetilde J\|\le Cv,\qquad
+ \widetilde J=\ii[\widetilde A,\mathcal L] .
+\end{equation}
+The form $\widetilde J$ has the representation \eqref{sel} with a real sender of norm at most $C v$ and a single output weight $v^2$. With these replacements the three lower bounds \eqref{common} hold on one fixed annulus on a set of probability at least $c$. In this example $\mu$ has mass at most $Cb$ in every bin of length $b$ and the demand \eqref{diffuse} applies.
+\end{proposition}
+\begin{proof}
+We use \cite[Lemma 12]{N70} in the form
+\begin{equation}\label{decay}
+ |k(t)|=|\langle \xi,V(t)\rangle|\le C\e^{-c |t|^{2/5}},\qquad |t|\le2n .
+\end{equation}
+The probe is placed with at least $n$ sites to one side. For the bin assertion majorize its indicator by a constant times $\sinc^2((\lambda-u)/(2b))$, using $\sinc x=\sin(x)/x$ and the bin center $u$. The Fourier transform of the majorant is bounded by $Cb$ and supported in $[-1/b,1/b]$, so integrate \eqref{decay}. The same decay bounds the norm of the synthesis $a\mapsto\int_{-T}^T a(s)V(s)\dd s$ by a constant, by the absolute row integral of its Gram kernel. The spectrum is in a fixed compact interval by the bounded cost of flipping the initial spin in this diagonal model.
+
+Choose a smooth even $\psi\ge0$ supported in $1/3<|s|<5/6$ and equal to one on $[0.45,0.75]$ and its reflection. Choose another smooth even $\zeta$, supported away from zero within $(-1,1)$ and equal to one on the support of $\psi$. With $P(s)=|V(s)\rangle\langle V(s)|$ and a small constant $a_0>0$, put
+\begin{align}
+ \widetilde A &=a_0 n\int\psi(s/T)P(s)\dd s,\notag\\
+ \widetilde J &=a_0 v\int\psi'(s/T)P(s)\dd s.\label{modelj}
+\end{align}
+The synthesis estimate gives the asserted norms. Since $P'=\ii[\mathcal L,P]$, integration by parts proves the commutator identity. Define the real map $\widetilde B$ on $0<s<T$ by
+\[
+ (\widetilde B x)(s)=a_1\zeta(s/T)
+   \big(\langle\Re V(s),x\rangle,\langle\Im V(s),x\rangle\big)
+\]
+with small fixed $a_1$. The same synthesis estimate for the two real components gives contractivity. For $s>0$, putting $V(s)=c_s+\ii d_s$, one has
+\[
+        P(s)-P(-s)=2\ii(d_s c_s^\top-c_s d_s^\top).
+\]
+Hence \eqref{sel} holds with sender $(2a_0 v/a_1^2)\psi'(s/T)$ times the real rotation $(x,y)\mapsto(-y,x)$, using $\zeta=1$ on the support. Its squared observation norm with weight $v^2$ gives the stated current control by contractivity.
+
+For every fixed $\epsilon>0$, $\tau/T\to0$. At early times \eqref{decay} bounds both squared observations by $C T\e^{-c T^{2/5}}$. On $[T/2,2T/3]$ the normalized displacement is bounded below by integrating near $s=t$, since $k(0)=1$ and $k'$ is uniformly bounded. This proves \eqref{fake} and gives positive mean normalized displacement under \eqref{X} by Plancherel. The form $\widetilde A$ is real by evenness.
+
+Directly from \eqref{src},
+\begin{equation}\label{exactmodel}
+ \left|\langle X,\widetilde J X\rangle-2b\langle X,\widetilde A X\rangle\right|
+      \le 2\sqrt{b/\pi}\,\|\widetilde A\xi\|\sqrt p .
+\end{equation}
+On any bounded interval the integral of the right side is negligible by the early bound at zero. The bin estimate and compact support allow a fixed annulus containing all but an arbitrarily small fixed probability for large $n$. We can thus select the common set exactly as in \eqref{common}. The output weight follows from \eqref{sel}. For \eqref{necessary} use Theorem~\ref{smooth} on this annulus and \eqref{exactmodel} there, with $2b/d_g$ as coefficient. The proof only needs the comparison on that set. This proves \eqref{diffuse} in this example.
+\end{proof}
+
+This is a test of the observation hypothesis. The new observation is built out of late times, so it can detect them. It has no representation here as the original ordered Gibbs cuts. Neither this proposition nor the earlier comparison of note 70 supplies a counterexample to the physical endpoint.
+
+\sect{11. Remaining spatial question}
+A concrete sufficient estimate is bounded cost in \eqref{joint}. The new freedom is to pay for a high-dimensional part by two physical thermal traces, then test only the remaining positive eigenvalues on cyclic subspaces in very short windows. A second target is a bounded trace norm in \eqref{price} for $K=-\ii J$, using the real covariance \eqref{real}. A third is to contradict \eqref{necessary} directly on the spatial displacement. Each approach requires an estimate tied to the actual cut transport. The comparison shows a limitation of replacing that transport by only early silence, a norm bound and reality, even with exact source and thermal constraints.
+
+In particular \eqref{actual} does not bound the entire sum when every retained mass can use a new direction. The double logarithm at $\alpha=5/2$ has not been eliminated. The registered PC-2714 problem with its broader interactions remains open. The supplement tests finite cases and formalizes auxiliary algebra only. OpenAI Codex assisted with research, drafting and computation. Independent mathematical review is requested.
+
+\begin{thebibliography}{9}
+\bibitem{N41} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/0ee596554f3a02a3fca98b5f2fb69dfcd0f08ee7/research/v41/output/pdf/receiver-v41.pdf}{\emph{A square sum for thermal cut currents}}, PC-2714, note 41 (2026).
+\bibitem{N62} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/0ee596554f3a02a3fca98b5f2fb69dfcd0f08ee7/research/v62/output/pdf/velocity-v62.pdf}{\emph{Persistent currents on a single tree of thermal cuts}}, PC-2714, note 62 (2026).
+\bibitem{N64} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/0ee596554f3a02a3fca98b5f2fb69dfcd0f08ee7/research/v64/output/pdf/velocity-v64.pdf}{\emph{Thermal light cones in long-range spin chains from local entropy transport}}, PC-2714, note 64 (2026).
+\bibitem{N65} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/0ee596554f3a02a3fca98b5f2fb69dfcd0f08ee7/research/v65/output/pdf/velocity-v65.pdf}{\emph{Predicting thermal cut positions from a growing spin record}}, PC-2714, note 65 (2026).
+\bibitem{N66} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/0ee596554f3a02a3fca98b5f2fb69dfcd0f08ee7/research/v66/output/pdf/velocity-v66.pdf}{\emph{Signed thermal currents at a common receiver}}, PC-2714, note 66 (2026).
+\bibitem{N67} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/0ee596554f3a02a3fca98b5f2fb69dfcd0f08ee7/research/v67/output/pdf/velocity-v67.pdf}{\emph{Oscillations of thermal currents under frequency shifts}}, PC-2714, note 67 (2026).
+\bibitem{N68} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/0ee596554f3a02a3fca98b5f2fb69dfcd0f08ee7/research/v68/output/pdf/velocity-v68.pdf}{\emph{Magnetization loss in thermal cut currents}}, PC-2714, note 68 (2026).
+\bibitem{N69} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/0ee596554f3a02a3fca98b5f2fb69dfcd0f08ee7/research/v69/output/pdf/velocity-v69.pdf}{\emph{Which spin records can carry a large thermal current?}}, PC-2714, note 69 (2026).
+\bibitem{N70} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/0ee596554f3a02a3fca98b5f2fb69dfcd0f08ee7/research/v70/output/pdf/velocity-v70.pdf}{\emph{Thermal histories and projected spectral correlations}}, PC-2714, note 70 (2026).
+\end{thebibliography}
+\end{document}
