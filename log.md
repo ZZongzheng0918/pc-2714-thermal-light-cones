@@ -265,3 +265,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 23 December 2026 · Score comparison and repopulation
 
 [Note 68](research/v68/output/pdf/velocity-v68.pdf) gives a size-independent comparison on the full receiver array. It restricts the signed current to decreasing score entries, reduces the problem to a one-sided moment of actual spin records and tests both the weight threshold and short-time recovery. The physical recovery example requires nonlocal data. The [audit](research/v68/Audit.md) covers 316 rows of finite checks and [33 auxiliary Lean statements](research/v68/formal/Pair68.lean). The single-site moment bound remains open.
+
+## 24 December 2026 · Recovery and finite spectral information
+
+[Note 69](research/v69/output/pdf/velocity-v69.pdf) restricts the arrival of large currents, excludes an entire prepared subspace and tests two other nonlocal constructions at high temperature. Matching finitely many thermal spectral moments does not force reachability from one spin. The [audit](research/v69/Audit.md) describes 404 numerical rows and [38 auxiliary Lean statements](research/v69/formal/Pair69.lean). The required signed current control on the genuine history is open.

@@ -280,3 +280,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Magnetization loss, 23 December 2026
 
 [Note 68](../research/v68/README.md) includes [33 auxiliary statements](../research/v68/formal/Pair68.lean) and [axiom reports from Lean 4.35.0](../research/v68/formal/Pair68.lean.log). They cover scalar and algebraic steps in the comparison, one-sided bound, example and recovery test. The analytic estimates and registered theorem remain outside the formal supplement.
+
+## Conditional derivative tests, 24 December 2026
+
+[Note 69](../research/v69/README.md) contains [38 auxiliary statements](../research/v69/formal/Pair69.lean) and [compiler results from Lean 4.35.0](../research/v69/formal/Pair69.lean.log). They check algebraic steps in the receiving test, ordered products, spectral truncation and conditional derivative argument. The analytical results including moment matching and the registered theorem remain outside this supplement.
