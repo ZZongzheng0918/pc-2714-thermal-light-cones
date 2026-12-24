@@ -269,3 +269,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 24 December 2026 · Recovery and finite spectral information
 
 [Note 69](research/v69/output/pdf/velocity-v69.pdf) restricts the arrival of large currents, excludes an entire prepared subspace and tests two other nonlocal constructions at high temperature. Matching finitely many thermal spectral moments does not force reachability from one spin. The [audit](research/v69/Audit.md) describes 404 numerical rows and [38 auxiliary Lean statements](research/v69/formal/Pair69.lean). The required signed current control on the genuine history is open.
+
+## 24 December 2026 · Thermal histories and projected spectral correlations
+
+[Note 70](research/v70/output/pdf/velocity-v70.pdf) tests the complete time Gram and signed correlations after the thermal observation. It gives a uniform estimate on the removed part of the record integral and bounds common receiver subspaces by ordered spectral bin masses. The [audit](research/v70/Audit.md) describes 403 numerical rows, [42 auxiliary Lean statements](research/v70/formal/Pair70.lean) and the limitations of the commuting comparisons. The high-rank residual remains open.

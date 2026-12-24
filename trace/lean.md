@@ -284,3 +284,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Conditional derivative tests, 24 December 2026
 
 [Note 69](../research/v69/README.md) contains [38 auxiliary statements](../research/v69/formal/Pair69.lean) and [compiler results from Lean 4.35.0](../research/v69/formal/Pair69.lean.log). They check algebraic steps in the receiving test, ordered products, spectral truncation and conditional derivative argument. The analytical results including moment matching and the registered theorem remain outside this supplement.
+
+## Projected thermal correlations, 24 December 2026
+
+[Note 70](../research/v70/README.md) includes [42 auxiliary statements](../research/v70/formal/Pair70.lean) and [compiler reports from Lean 4.35.0](../research/v70/formal/Pair70.lean.log). They cover scalar inequalities, the finite geometric identity, spectral factors, conditional variance and commutator algebra. The analytic estimates and the registered theorem remain outside the supplement.
