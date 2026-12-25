@@ -1,0 +1,1087 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=23mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Thermal records and earlier cut positions},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{16pt}\phantomsection\addcontentsline{toc}{section}{#1}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}THERMAL PROPAGATION}
+\fancyhead[R]{\small\sffamily\color{ink}PREPRINT\enspace / \enspace 25 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Thermal records and earlier cut positions}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000\raggedbottom\linespread{1.04}
+
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\J}{\mathsf J}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+
+\newcommand{\Vel}{\mathsf V}
+\newcommand{\W}{\mathsf W}
+\newcommand{\aaa}{\mathsf a}
+\newcommand{\cs}{\mathsf c}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\adH}{\mathcal H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\TI}{\mathfrak S}
+\newcommand{\Lat}{\mathbb Z}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\score}{\mathfrak C}
+\newcommand{\state}{\varrho}
+\newcommand{\osc}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\kk}{\mathsf K}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\const}{\mathsf C}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\MM}{\mathrm M}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\VV}{\mathsf V}
+\newcommand{\WW}{\mathsf W}
+\newcommand{\zz}{\mathsf z}
+\newcommand{\bb}{\mathcal B}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\bj}{\mathcal B}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\La}{\Lambda}
+\newcommand{\vel}{\mathcal V}
+\newcommand{\Var}{\mathcal W}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Ims}{\operatorname{Im}}
+\newcommand{\lp}{\log_+}
+\newcommand{\adA}{\operatorname{ad}_A}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\sg}{\sigma}
+\newcommand{\Cal}{\mathcal L}
+\newcommand{\dF}{\mathfrak d}
+\newcommand{\sh}{\mathcal Q}
+\newcommand{\corr}{\mathcal J}
+\newcommand{\hot}{\mathcal F}
+\newcommand{\cut}{\mathsf P}
+\newcommand{\sy}{\mathcal R}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\suppm}{\mathsf S}
+
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Ent}{\operatorname{D}}
+\newcommand{\calD}{\mathfrak D}
+\newcommand{\calF}{\mathfrak F}
+\newcommand{\Law}{\mathbb P}
+\newcommand{\flag}{\mathrm E}
+\newcommand{\mg}{\mathrm M}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\suf}{\mathcal N}
+\newcommand{\mathscr}{\mathcal}
+\begin{document}
+
+\color{ink}
+\begin{center}
+{\LARGE\bfseries Thermal records and earlier cut positions\par}
+\medskip
+{\large\color{teal}Spatial entropy, continuous delays and repeated observations\par}
+\medskip
+Zongzheng Zhang\\
+{\small Tsinghua University}
+\end{center}
+\noindent\textbf{Abstract.}
+We study thermal propagation in a transverse-field Ising chain with interactions proportional to distance to the power $-5/2$. Under the earlier fast-propagation reduction, every significant narrow spectral packet must support a spatially diffuse component of the magnetic record power. Even after deleting the largest $n/(\log n)^C$ position groups independently for each packet, time, grid and score level, at least order $(n/T)^2$ weighted power must remain in aggregate. On a substantial part of this remainder the conditional min-entropy is at least $\log n-O(\log\log n)$. The key step replaces position by a function flat near the selected labels while preserving the signed displacement up to bounded error. In an interior interval, all but a vanishing fraction of polylogarithmic cells must carry positive time-averaged current for each such packet. We also remove the per-vector cap in a thermal list estimate, and control arrival from all sufficiently distant earlier left cuts, with a separate continuum of possible delays for each pair. A second difference of unitary conjugations controls signed allocations at a common delay across a growing band of widths. Two comparison examples separate the need for phase information from the need for spatial initialization. The estimates leave open the exclusion of diffuse power on the actual interacting orbit.
+
+\sect{1. The two restrictions}
+In \cite[Thm.~11]{N74} a score level $r$ determines a length $D=2^{\lfloor\delta_0 r\rfloor}$. At width $D$, a common list of at most $\exp(c_2 D)$ groups was allowed, and each vector could select at most $D^{3-\sigma}$ members, $0<\sigma<3$. The proof of the single-group estimate in equation (29) there lost $O(D^{-3})$ in squared norm per use. The entropy condition in equation (30) consequently involved both the group entropy and a second entropy conditional on the vector.
+
+We first use an array estimate with the actual Gibbs projection at every cut. It charges the errors once. The new entropy inequality contains only the group entropy. The total power that could lie in the common list remains bounded even if every vector takes the entire list. A very different estimate uses an earlier position in place of a list. It applies to every output position simultaneously, but only controls the part coming from far enough to the left. We keep this qualification explicit throughout. Section 11.5 then gives an independent restriction on precisely this complementary power. Its proof uses slow motion in frequency and retains the signed current until after the spatial selection.
+
+\sect{2. Setting}
+On a finite open interval of spins take
+\[
+ H=h\sum_i X_i+J_0\sum_{i<j}(j-i)^{-5/2}Z_iZ_j,\quad
+ \Gamma=\e^{-\beta H}/\tr\e^{-\beta H},\quad \Omega=\sqrt\Gamma ,
+\]
+where the coupling, field and inverse temperature are fixed positive constants. On the Hilbert space of matrices put $\LL=[H,\cdot]$, $U_t=\e^{\ii t\LL}$, $\xi=\ii Y_x\Omega$, $V(t)=U_t\xi$. Use Hilbert--Schmidt norm for vectors and induced norm for operators on this space. For physical matrices we specify a Schatten norm where needed. Work with $n$ consecutive cuts to the right of $x$ as in \cite{N71,N74}. Indices in all spin sums are translated with these cuts.
+
+At cut $i$ let $K$ be the crossing interaction. The transport $S_i$ is the endpoint at $a=1$ of
+\[
+ S'(a)=-\tfrac{\beta}{4}\int g_\beta(t)
+   \tau_t^{H-K+aK}(K)\dd t\, S(a),\quad S(0)=1,\qquad
+ \widehat g_\beta(u)=\tfrac{\tanh(\beta u/4)}{\beta u/4},
+\]
+where $\tau_t^B$ denotes conjugation by $\e^{\ii tB}$. Let $P_i$ be the orthogonal projection onto the matrices $S_i(C\otimes\Omega_{>i})S_i^*$ with arbitrary prefix matrix $C$ and the isolated suffix Gibbs square root. Set $Q_i=1-P_i$ and $A=\sum_{i=1}^n Q_i$. Use formal edges $P_i=0$ for $i\le0$, $P_i=1$ for $i\ge n+1$.
+
+Partition labels $0,\ldots,n$ by $\lfloor(z+q)/b\rfloor$ at dyadic widths $b$, using a common offset $q$ uniform modulo a power of two above $n$. At each genuine split at $i$ send the vector to $P_i$ on the left and $Q_i$ on the right. A single child inherits the vector. Start at a common root. For each grid write $T_J$ for the path operator to node $J$ and $T_z$ for a terminal path. At a fixed depth or at the leaves the stacked map is isometric. The leaf entries are indexed by two sign strings in the $Z$ basis. The statements about a single grid are uniform in $q$.
+
+Use dyadic $1\le d\le\Lambda=1+\log(\e+n)$. For positive labels put
+\[
+ m_{zdk}(\sigma)=J_0d^{3/2}\sum_{j\le z}(z+k-j)^{-5/2}\sigma_j,\qquad
+ f_d=\frac1d\sum_{k=d}^{4d}\sum_{\ell=1}^2 |m_{zdk}(\sigma^\ell)|^2 .
+\]
+Write $B_*\ge1$ for a bound on $f_d$. As in \cite{N71,N74}, for sufficiently large dyadic $r$ use
+\[
+ D_r=2^{\lfloor\delta_0r\rfloor},\quad \delta_0=1/(8B_*),\quad
+ E_r=\{z>0,\ \sum_d f_d\ge r/2,\ \sum_{d\le D_r} f_d\le K_0\log(2+r)\}.
+\]
+Let $\Pi_{r,z}$ retain the entries at $z$ with largest successful level $r$. Write $w_r=r(1+\log r)^2$. The upper estimates only need the first score threshold. All sums over $r$ are dyadic and empty levels may be omitted.
+
+\sect{3. Estimates used from the earlier notes}
+We list the analytical inputs. None assumes a uniform speed at the endpoint. For the diagonal spin law $\mu(M)=\tr(\Gamma M)$ and a real column $b$,
+\begin{equation}\label{gauss}
+ \mu\left(\left|\sum b_j Z_j\right|\ge x\right)
+ \le 2\exp(-c x^2/\|b\|_2^2).
+\end{equation}
+This holds also on isolated intervals by \cite[Sec.~2]{N64}, since the one-point means vanish by spin flip. The same notation for events and their diagonal projections will be used.
+
+For a grid node $J=[l,a)$ of width $b$, set $D_J=P_a-P_l$ with formal edges on clipped nodes. The estimates of \cite[Sec.~2]{N65} and \cite[Thm.~1]{N72} give
+\begin{align}
+ &\sum_J\|(T_J-D_J)Y\|^2\le C b^{-3}\|Y\|^2,\qquad
+ \sum_J\|D_JY\|^2\le C\|Y\|^2,\label{array}\\
+ &\|P_i\one_{A\ge i+R}\|+\|Q_i\one_{A\le i-R}\|\le C R^{-3/2}
+ \qquad(R\ge1).\label{straight}
+\end{align}
+In particular for the terminal paths, uniformly in all labels,
+\begin{equation}\label{local}
+ \|T_z\one_{|A-z|\ge R}\|\le C R^{-3/2}.
+\end{equation}
+Indeed take the ancestor of width between $R/8$ and $R/4$ for large $R$. Apply \eqref{array} to its path and \eqref{straight} to the two edges of its difference, using the difference of complements on the left spectral tail. Later path operators are contractions. Only $R\le n$ matters.
+
+For a fixed sufficiently small $\eta>0$ let $N_i(Y)$ be the maximum, for $W=Y,Y^*$, of the Schatten $k$ norm of $\Gamma_{>i}^{-\eta}\mathcal R_i W$, where $1/k=1/2-\eta$ and the suffix row index is put on rows, all other indices on columns. Use the bounds from \cite[Secs.~3--4]{N64} and \cite[Sec.~2]{N65},
+\begin{align}
+ &\|Y\|\le N_i(Y),\quad N_i(P_iY)\le C\|Y\|,\quad
+ N_i(U_tY)\le \e^{C|t|}N_i(Y),\nonumber\\
+ &N_i(P_jY)+N_i(Q_jY)\le C N_i(Y),\qquad
+ \max(\|M Y\|,\|Y M\|)\le \mu_{>i}(M)^\eta N_i(Y).\label{row}
+\end{align}
+Here $M$ is a suffix event. For $j<i$ use $N_i(P_jY)\le C\|Y\|$ by discarding sites in the suffix norm, and then the triangle inequality. For $j\ge i$ use the weighted projection bounds. Also
+\begin{equation}\label{step}
+ \sup_{|t|\le1}\|Q_j U_tP_i\|\le C/(j-i)\qquad(j>i).
+\end{equation}
+The first three time derivatives of $P_i(s)=U_sP_iU_{-s}$ have bounded operator norm by \cite[Sec.~6]{N65}. These are cut estimates. No bound on the full generator independent of volume is used.
+
+\paragraph{Application to a putative fast sequence.}
+We use the implication proved under the earlier current estimates in \cite[Thms.~3, 8 and 10]{N74}. Write $N=1+\log\log(\e^2+n)$, $\tau=c_\epsilon n/N^\epsilon$, $T\ge4\tau$, $v=n/T\to\infty$. The selected densities have decompositions
+\begin{equation}\label{dens}
+ R_I=\sum_b|y_{Ib}\rangle\langle y_{Ib}|\le
+   \int_I |X(u)\rangle\langle X(u)|\dd u,\quad
+ X(u)=(2\pi)^{-1/2}\int g(s)\e^{-\ii us}V(s)\dd s ,
+\end{equation}
+where $I$ are disjoint frequency intervals. The pulse $g$ has norm one in $L^2$, support inside $[-\tau,\tau]$ and $\|g'\|_2\le C/\tau$. For $a=(I,b)$ let $y_a=y_{Ib}$. With uniform averages over the grid and $t\in[-T,T]$,
+\begin{equation}\label{pay}
+ \sum_a\|y_a\|^2\le1,\qquad
+ \sum_r w_r\avg_{q,t}\sum_{z,a}\|\Pi_{r,z}T_z U_t y_a\|^2\ge c v^2 .
+\end{equation}
+Use only the exact subdensities here. Equation \eqref{pay} is a necessary condition, with the hypotheses of that reduction. No existence assertion is made. Results concerning an arbitrary vector or density do not use this reduction.
+
+\sect{4. Charging the whole array}
+Let $J=[l,l+D)$ be a grid interval at $D=D_r$. For each dyadic $d>D$ use the anchored columns
+\[
+ M_{dk}=J_0 d^{3/2}\sum_{j\le l-2D}(l+k-j)^{-5/2}Z_j,\qquad
+ A_J=\sum_{d>D}\frac1d\sum_{k=d}^{4d}M_{dk}^2.
+\]
+For some fixed $b_0>0$ let $F_J=\one_{A_J\ge b_0 r}$. This is a single-slot event supported through $l-2D$. We recall why it works \cite[Sec.~10.1]{N74}. The widths through $D$ cost at most $r/8+B_*$. At each larger width the truncation of the column and the change of its anchor each cost at most $C D/d$ in supremum norm. The total error in the direct sum with weights $1/d$ is bounded, so a successful record has $F_J$ in at least one slot, for large $r$. Moreover
+\begin{equation}\label{rare}
+ \mu(F_J)\le C\e^{-cD}.
+\end{equation}
+The squared Euclidean coefficient norm of each $M_{dk}$ is at most $C/d$. If every column is below $(D/d)^{1/4}$ then $A_J$ is bounded. Otherwise sum \eqref{gauss} over $O(d)$ offsets at each width, using the exponent $c\sqrt{Dd}$.
+
+\begin{lemma}\label{fullarray}
+For any subset $\mathcal S$ of the grid intervals, and $Y$ with both $YY^*$ and $Y^*Y$ bounded by $K\Gamma$,
+\begin{equation}\label{all}
+ \sum_{J\in\mathcal S}\sum_{z\in J}\|\Pi_{r,z}T_zY\|^2
+ \le C K\sum_{J\in\mathcal S}\mu(F_J)
+      +C\frac{(1+\log D)^2}{D}\|Y\|^2 .
+\end{equation}
+Only the corresponding marginal bound is needed for each of the two terms obtained by the union over the two slots.
+\end{lemma}
+\begin{proof}
+Make the event zero on intervals outside $\mathcal S$. In one slot the return to the observation lemma of \cite[Sec.~3]{N65}, at time offset zero and group width $D$, gives a bound by
+\[
+ C\sum_J\|F_J D_JY\|^2+C(D^{-3}+D^{-1}(1+\log D)^2)\|Y\|^2.
+\]
+Indeed the descendant measurements are isometries at each level. Moving the event through a single level costs $O(D^{-1/2})$ in root norm, and \eqref{array} pays for replacing the ancestors. Use the moving prefix tests proposition of \cite[Sec.~3]{N65} with spatial separation $2D$ to bound the sum here by
+\[
+ C K\sum_J\mu(F_J)+C(D^{-1}+D^{-2})\|Y\|^2 .
+\]
+The factor $\|Y\|^2$ follows by scaling the unit-vector estimate, scaling $K$ at the same time. In that proposition the transported multiplier $B_J=S_l F_J S_l^{-1}$, equal to $F_J$ at a formal left edge, satisfies $Q_l B_J P_l=0$. For $a=l+D$ the array identity is
+\[
+ P_a B_J(P_a-P_l)=P_aQ_l B_J-P_a B_J Q_a+P_aP_l B_J Q_l.
+\]
+This identity and the far triangular estimate in that reference are what avoid paying for one copy of $Y$ per interval. The other slot follows by adjunction, since the cut projections commute with taking adjoints.
+\end{proof}
+
+\sect{5. A bound uniform in the orbital time}
+Write $\mathcal B_{\mathcal S}$ for the stack of maps $\Pi_{r,z}T_z$ for $z$ in the selected intervals, at fixed $q,r$. It is a contraction.
+\begin{lemma}\label{orbit}
+For the specified one-site orbit,
+\begin{equation}\label{fixed}
+ \sup_{t\in\R}\|\mathcal B_{\mathcal S}V(t)\|^2
+ \le C|\mathcal S|\e^{-cD}+C(1+\log D)^2/D .
+\end{equation}
+\end{lemma}
+\begin{proof}
+There is one immediate marginal, $V(t)^*V(t)=\Gamma$. In the other orientation use $\mm Y=\Omega Y\Omega^{-1}$, for which $(\mm V(t))(\mm V(t))^*=\Gamma$. Put $Y=\chi(\LL/M)V(t)$, with a smooth compactly supported cutoff equal to one on $[-1,1]$, bounded by one and supported on $[-2,2]$. The incident interaction strength is bounded. Expanding the iterated commutator of a one-site operator, each term can enlarge its support by at most one site, so $\|\LL^k V(t)\|\le C^k k!$. Spectral Markov with $k$ a small multiple of $M$ gives $\|V(t)-Y\|\le C\e^{-cM}$.
+
+The vector $Y$ is obtained from $\mm V(t)$ by the multiplier $\chi(b/M)\e^{\beta b/2}$. Its inverse Fourier transform has $L^1$ norm $\le C\e^{CM}$ by two integrations by parts. The right marginal of $Y$ is bounded similarly using just $\chi(b/M)$ on $V(t)$. For the left marginal, test the adjoint of the inverse transform on a physical vector and use the triangle inequality and the exact modular marginal at every time. Thus both marginal bounds hold with $K=C\e^{CM}$, while $\|Y\|\le1$. Use Lemma~\ref{fullarray} with $M=c_1 D$ for a sufficiently small fixed $c_1>0$, and restore the discarded tail once using contraction. The factor $K$ only multiplies the thermal probabilities.
+\end{proof}
+This argument also applies to single-site contractions with the two equalities replaced by inequalities. It does not assume an operator bound on the unrestricted modular map.
+
+\sect{6. Different clocks for different locations}
+A time supremum outside a sum cannot usually be moved into each summand. We can do so here for the exact subdensities. Let $\mathcal J$ be any time window of length $\tau$. For the position group $J$ let $\mathcal B_J$ denote its stack. Define
+\begin{equation}\label{capacity}
+ p_J^*=\sum_I\sup_{t\in\mathcal J}
+            \sum_b\|\mathcal B_J U_t y_{Ib}\|^2 .
+\end{equation}
+In particular each pair $(I,J)$ may use its own maximizing time. The columns within that pair have a common time.
+
+\begin{theorem}\label{spatial}
+For every grid, every such time window and every collection $\mathcal S$,
+\begin{align}
+ \sum_{J\in\mathcal S}p_J^*
+ &\le C|\mathcal S|\e^{-cD}+C(1+\log D)^2/D,\label{common}\\
+ \sum_J (p_J^*-C\e^{-cD})_+&\le C(1+\log D)^2/D .\label{overflow}
+\end{align}
+Consequently for any lists of at most $\exp(c' D_r)$ groups at each level, $c'$ sufficiently small, $\sum_r w_r\sum_{J\in\mathcal S_r}p_J^*\le C$. There is no further restriction on how many groups one vector may use within the list.
+\end{theorem}
+\begin{proof}
+Take the trace of \eqref{dens} against the conjugated positive group test. For each $I$, bound its supremum by moving the supremum inside the frequency integral. Up to a phase the vector to which $\mathcal B_J$ is applied is
+\[
+ Z(t,u)=(2\pi)^{-1/2}\int g(s-t)\e^{-\ii us} V(s)\dd s .
+\]
+The scalar phase must be removed before differentiating. For $f(t)=\mathcal B_J Z(t,u)$ we have
+\[
+ \sup_{\mathcal J}\|f\|^2\le (2/\tau)\int_{\mathcal J}\|f\|^2
+               +2\tau\int_{\mathcal J}\|f'\|^2 .
+\]
+Sum the integrals over disjoint $I$ and then over $\mathcal S$. Plancherel gives the bound
+\[
+ \int_\mathcal J\int_\R
+   \left(2\tau^{-1}|g(s-t)|^2+2\tau|g'(s-t)|^2\right)
+               \|\mathcal B_{\mathcal S} V(s)\|^2\dd s\dd t.
+\]
+The multiplier of the squared norm has total integral $2+2\tau^2\|g'\|_2^2=O(1)$. Use \eqref{fixed}. Take for $\mathcal S$ exactly the groups with positive excess to get \eqref{overflow}. The weighted series converges since $D_r$ grows exponentially in $r$. Bounded smaller levels use the same proof with the group stack replaced by the whole tree.
+\end{proof}
+The error term in \eqref{overflow} is paid over all locations. Even when $n$ is extremely large, the charged mass cannot concentrate on a small number of large atoms. The estimate does allow a distribution with very many tiny atoms.
+
+\sect{7. An entropy bound without conditioning on the column}
+Fix time, grid and score level. Put $p_J=\sum_a\|\mathcal B_J U_t y_a\|^2$, $m=\sum_J p_J$, and when $m>0$ let $H(J)$ denote the Shannon entropy of $p_J/m$ in natural units. The group $J$ has width $D_r$. Write $M_r=\lfloor\exp(c' D_r)\rfloor$ for the list size above.
+\begin{corollary}\label{entropy}
+For large fixed $r_0$ and all systems in \eqref{dens},
+\begin{equation}\label{newentropy}
+ \sum_{r\ge r_0}w_r\avg_{q,t}\,
+ m\left[1-\frac{H(J)}{\log M_r}\right]_+\le C .
+\end{equation}
+In fact the same estimate holds with a supremum over $q,t$ inside the sum over $r$. A zero mass term is zero.
+\end{corollary}
+\begin{proof}
+Take the $M_r$ groups with largest $p_J$, or all groups when fewer exist. Each omitted normalized mass is at most $1/M_r$. The normalized missed mass is at most $H(J)/\log M_r$ by the definition of entropy. Use Theorem~\ref{spatial} in a time window containing $t$, with a separate list at each $q,t,r$. Its constants and the summable bound at each level are uniform.
+\end{proof}
+Under \eqref{pay}, the law proportional to $w_r m$ times the time and grid probabilities gives
+\[
+ \Pr\{H(J)<(1-\epsilon)\log M_r,\ r\ge r_0\}
+           \le C/(\epsilon v^2).
+\]
+The bounded smaller levels contribute probability $O(v^{-2})$. Thus column uncertainty alone can no longer compensate for a small marginal position entropy in \cite[Eq.~(30)]{N74}. A second version is useful with side information. For any classical random variable $B$ with at most $K$ values defined jointly with the group on this same normalized law, $H(J)\le H(J\mid B)+\log K$. Hence at $K\le\exp(\delta D_r)$ the conditional position entropy still has a lower bound of order $D_r$ for sufficiently small $\delta$ on the same high-probability set. This statement does not put incompatible quantum measurements in a joint distribution.
+
+\sect{8. An unrestricted estimate for arrival from an earlier prefix}
+We next drop the restriction on the spatial list entirely for one component of the amplitude. All results through Section 10 hold for \emph{any} input. Let
+\[
+ d^{-1/4}\le u\le1,\qquad E=d u^2,\qquad
+ R=\lceil C_0 d u^{-2/3}\rceil,\qquad s_0=c_0 E .
+\]
+Take $C_0$ large and $c_0>0$ small. We may assume $d$ sufficiently large. At a positive label $z$ let $F_z$ be any diagonal subprojection of the event that $|m_{zdk}|\ge u$ in some slot for some $k\in[d,4d]$. Write $B_z=F_z T_z$ in this and the next two sections. Recall $P_i(s)=U_sP_iU_{-s}$. At an output at time $t$, this tests a prefix at time $t-s$ in the coordinates of the output.
+
+\begin{lemma}\label{onerow}
+There is $a_0>0$ such that
+\begin{equation}\label{remote}
+ \sup_{i\le z-R,\ |s|\le s_0}\|B_zP_i(s)\|\le C\e^{-a_0 E}.
+\end{equation}
+The constants are independent of chain length, label, grid and $d,u$.
+\end{lemma}
+\begin{proof}
+The formal left prefix contributes zero. For physical $i$ the part of each column through $i$ is at most $C(d/R)^{3/2}\le u/2$. The remaining column is on its suffix and has squared coefficient norm $O(1/d)$. In the isolated suffix Gibbs state, the union of the corresponding exceedances of $u/2$ has probability at most $Cd\e^{-cE}$ by \eqref{gauss}. The measured event $F_z$ is dominated by the union of the two slot projections for this suffix event.
+
+Apply \eqref{row} starting with $U_s P_i Y$. This costs $C\e^{C|s|}\|Y\|$ before the tree. Applying a full path could introduce a power of $n$. Instead take an ancestor of width $b$ comparable to $\exp(\lambda E)$ for a small fixed $\lambda>0$. If the grid has already reached the common root, use the root. Equivalently extend the dyadic partitions by a common root above the first power of two larger than the list. The number of remaining binary splits is at most $C+\log_2 b$. Replace the path to the ancestor by its difference of projections with error $Cb^{-3/2}$ in ordinary norm by \eqref{array}. At the common root there is no error. If the top dyadic partition has two clipped nodes, their paths are the exact complementary projections.
+
+By \eqref{row}, the difference and the remaining splits cost at most $C b^{C'}$ in the marked norm. The error vector is propagated only through contractions. This gives
+\[
+ \|F_z T_z U_sP_i\|
+ \le C b^{-3/2}+C b^{C'}\e^{C|s|}(Cd\e^{-cE})^\eta .
+\]
+Choose $\lambda$ and then $c_0$ small. Polynomial factors in $d$ are absorbed since $E\ge\sqrt d$. Right multiplication by $U_{-s}$ does not change the operator norm.
+\end{proof}
+
+The next issue is the number of receivers. Summing \eqref{remote} naively costs a factor $n$. We state two elementary tools to avoid it.
+\begin{lemma}\label{prop}
+For $j>i$ and real $s$,
+\[
+ \|Q_j U_sP_i\|+\|P_i U_sQ_j\|\le C(1+|s|)^2/(j-i).
+\]
+For $|s|\le s_0$ and $H_1\ge 8$ this implies
+\begin{align}
+ \|P_i(s)\one_{A\ge i+H_1}\|+
+ \|Q_i(s)\one_{A\le i-H_1}\|&\le C(1+d)^2/H_1,\label{sides}
+\end{align}
+for physical $i$, with $Q_i(s)=1-P_i(s)$.
+\end{lemma}
+\begin{proof}
+Put $m=\max(1,\lceil|s|\rceil)$. For $j-i\ge2m$ insert successively the prefixes at the $m$ equally spaced rounded cuts starting at $i$ and ending at $j$. A first failure decomposition with \eqref{step} gives $Cm^2/(j-i)$. Smaller distances are trivial. Take adjoints and reverse time for the other term. On the upper spectral tail insert $P_k+Q_k$ with $k$ halfway from $i$ to $i+H_1$, using \eqref{straight} for the $P_k$ part and propagation for the other. On the lower spectral tail take the halfway cut in the other direction and swap the roles. Empty tails cost zero.
+\end{proof}
+
+\begin{lemma}[Summation over labels]\label{shell}
+Suppose $C_z$ are operators on the matrix Hilbert space with arbitrary output spaces, $\|C_z\|\le C\e^{-aE}$. For $H_1\ge 4\e^{bE}$ suppose
+\[
+ \|C_z\one_{|A-z|\ge H_1}\|\le C(1+d)^p\e^{fE}H_1^{-\nu},
+ \qquad \nu>1/2 .
+\]
+If $b<2a$ and $f<(2\nu-1)a$ with $b,f\ge0$, then
+$\sum_z\|C_zY\|^2\le C'\e^{-cE}\|Y\|^2$.
+\end{lemma}
+\begin{proof}
+Choose $b'>b$ with $f/(\nu-1/2)<b'<2a$. Split the input at each label using the spectral resolution of $A$, first at $H_0=4\e^{b'E}$, then in dyadic annuli $H_1\le |A-z|<2H_1$. For each spectral value, the number of integer labels in the first part is $O(H_0)$ and in each annulus $O(H_1)$. Take the square root of the summed squares before adding annuli. The bound divided by $\|Y\|$ is
+\[
+ C H_0^{1/2}\e^{-aE}
+ +C(1+d)^p\e^{fE}\sum_{H_1=2^k H_0,\ k\ge0} H_1^{1/2-\nu}.
+\]
+Both terms are exponentially small. The argument is uniform over any independent choice of admissible rows.
+\end{proof}
+
+\begin{theorem}\label{migration}
+For some fixed $b_1,c>0$, with $\mathcal I_z=\{i:\,1\le i\le n,\ z-\lfloor\e^{b_1 E}\rfloor\le i\le z-R\}$,
+\begin{equation}\label{unrestricted}
+ \sum_{z=1}^n\sup_{i\in\mathcal I_z,\ |s|\le s_0}
+       \|F_zT_z U_sP_iU_{-s}Y\|^2\le C\e^{-cE}\|Y\|^2 .
+\end{equation}
+An empty supremum in this statement denotes zero. No group selection or energy cutoff on $Y$ is imposed.
+\end{theorem}
+\begin{proof}
+The row bound is Lemma~\ref{onerow}. At distances $H_1\ge4\e^{b_1 E}$ the right spectral tail costs $C(1+d)^2/H_1$ by \eqref{sides}. On the left use $P_i(s)=1-Q_i(s)$, \eqref{local} and \eqref{sides}. Apply Lemma~\ref{shell} with $\nu=1$, $f=0$ and small $b_1$, choosing the maximizing pair separately at each label.
+\end{proof}
+At fixed $u$ the time interval and the minimum separation both grow linearly in $d$. The implicit ratio depends on $u$. The upper limit on the distance of the chosen cut in \eqref{unrestricted} is distinct from any restriction on which output positions may be used.
+
+\sect{9. A common subspace over the entire observation interval}
+There is a stronger consequence of the preceding proof. Replacing the input by a weakly observed component can be done on all rows with a summable total error. No simultaneous diagonalization of different cuts is needed.
+
+Put $a=a_0/4$ and take $0<b_1<a/8$ in Theorem~\ref{migration}, reducing it if necessary. Define
+\[
+ K_z=\frac{1}{|\mathcal I_z|}\sum_{i\in\mathcal I_z}
+     \frac1{2s_0}\int_{-s_0}^{s_0}P_i(s)\dd s,\qquad
+ L_z=\one_{[0,\e^{-aE}]}(K_z).
+\]
+Set $K_z=0$ for empty $\mathcal I_z$.
+\begin{theorem}\label{weak}
+For some $c>0$,
+\begin{align}
+ &\sum_z\|B_z(1-L_z)Y\|^2\le C\e^{-cE}\|Y\|^2,\label{discard}\\
+ &\sup_{i\le z-R,\ |s|\le s_0}\|P_i U_{-s} L_z\|
+       \le C\e^{-cE} .\label{whole}
+\end{align}
+The second estimate covers all earlier physical cuts to the left of the threshold, including those outside $\mathcal I_z$.
+\end{theorem}
+\begin{proof}
+By \eqref{remote}, $\|B_z K_z B_z^*\|\le C\e^{-2a_0 E}$, since $P_i(s)$ is a projection. Thus $\|B_z(1-L_z)\|\le C\e^{-(a_0-a/2)E}$. On the right spectral tail of \eqref{sides} with $H_1\ge 4\e^{b_1 E}$, the bound for $K_z^{1/2}$ is $C(1+d)^2/H_1$ by averaging squared norms. This bounds $1-L_z$ there after multiplication by $\e^{a E/2}$. On the left tail use $B_z(1-L_z)=B_z-B_z L_z$ and $L_z\le 2(1-K_z)$ for large $d$. The tail estimate for $(1-K_z)^{1/2}$ follows from the other half of \eqref{sides}. Ignore empty sets directly. Lemma~\ref{shell} now applies with $\nu=1$, $f=a/2$ and row exponent $a_0-a/2$. This proves \eqref{discard}.
+
+On the range of $L_z$ each individual cut in the average has mean squared leakage at most $\e^{-(a-b_1)E}$. The norm of $P_i(s)y$ for a unit vector is uniformly Lipschitz by Section 3. If its maximum is $M$, it stays above $M/2$ on a one-sided interval of length at least $cM$ for $s_0\ge1$. Hence $M^3\le C s_0\e^{-(a-b_1)E}$. This gives \eqref{whole} on the averaged cuts. If a physical cut lies farther left, insert the cut $j=z-R$. The term with $P_j$ was just bounded, and $\|P_i Q_j\|\le C(j-i)^{-3/2}$ by static inclusion in \cite[Sec.~2]{N72}. The separation is at least $\e^{b_1 E}/2$ for large $d$. If there are no averaged cuts, there are no relevant physical earlier cuts. This proves the assertion.
+\end{proof}
+The space is attached to the output label and the deviation scale. The theorem does not estimate its dimension by a small absolute number. Vectors already well to the right can naturally have small prefix overlap.
+
+\sect{10. Repeated projections along the history}
+An error for one observation need not remain small after inserting many observations. We will allow even arbitrarily fine time meshes. At each label choose a finite sequence $(i_j,s_j)$ from $\mathcal I_z\times[-s_0,s_0]$, of length $m$ depending on the label. Let
+\[
+ P^{(j)}=P_{i_j}(s_j),\quad Q^{(j)}=1-P^{(j)},\quad
+ Z_z=Q^{(m)}\cdots Q^{(1)},
+\]
+\[
+ V_z=\sum_{j=2}^m |s_j-s_{j-1}|+\#\{j\ge2:i_j\ne i_{j-1}\}.
+\]
+An empty sequence gives $Z_z=1$. This is a mathematical insertion in the amplitude at the output time. The actual orbit in \eqref{pay} undergoes no such measurements.
+
+\begin{theorem}\label{multiple}
+For any fixed $p<\infty$ and $V_z\le C(1+d)^p$ one has uniformly
+\begin{equation}\label{product}
+ \sum_z\sup_{\mathrm{allowed\ sequences}}\|B_z(1-Z_z)Y\|^2
+        \le C_p\e^{-cE}\|Y\|^2 .
+\end{equation}
+In particular the estimate is independent of the number of ordered time observations at a fixed allowed cut.
+\end{theorem}
+\begin{proof}
+We give the two orders of telescoping separately. Write $Z_j=Q^{(j)}\cdots Q^{(1)}$ and $Z_0=1$. Since $P^{(j-1)} Z_{j-1}=0$,
+\begin{equation}\label{forward}
+ 1-Z_m=P^{(1)}+\sum_{j=2}^m(P^{(j)}-P^{(j-1)})Z_{j-1}.
+\end{equation}
+At the same cut the norm of $B_z P_i'(s)$ is at most $C\e^{-a_0 E/2}$. Indeed use a one-sided difference quotient with step $\e^{-a_0 E/2}$ inside the interval, \eqref{remote} and the uniform second derivative bound. At a change of cut use \eqref{remote} twice. This bounds $\|B_z(1-Z_m)\|$ by $C(1+V_z)\e^{-a_0 E/2}$.
+
+The far left spectral tail at distance $H_1\ge4\e^{b_1 E}$ costs $C(1+d)^2/H_1$ by \eqref{local} and the rightmost $Q^{(1)}$ in the product. On the far right tail use the other identity
+\begin{equation}\label{backward}
+ 1-Z_m=P^{(m)}+\sum_{j=1}^{m-1}
+        Q^{(m)}\cdots Q^{(j+1)}(P^{(j)}-P^{(j+1)}).
+\end{equation}
+To see this expand $1-Z_m$ from the left factor first, and use $Q^{(j+1)}P^{(j+1)}=0$. The difference is now immediately adjacent to the input. Put $D_+=\one_{A\ge z+H_1}$. By \eqref{sides}, $\|P_i(s)D_+\|\le C(1+d)^2/H_1$ for each allowed cut. A three-point one-sided derivative formula with step $H_1^{-1/3}$, using the uniform third derivative bound, gives
+\[
+ \|P_i'(s)D_+\|\le C(1+d)^2 H_1^{-2/3}.
+\]
+Explicitly the numerator in the forward formula is $-3P_i(s)+4P_i(s+h)-P_i(s+2h)$ and the denominator is $2h$. Reverse direction near the upper endpoint. At a cut switch the two undifferentiated bounds suffice. This proves a far right estimate $C(1+V_z)(1+d)^2 H_1^{-2/3}$. Apply Lemma~\ref{shell} with $\nu=2/3$, $f=0$ and, absorbing polynomials, row exponent $a_0/3$. Choose near maximizers independently and take the limit.
+\end{proof}
+
+Both cancellations are necessary for this proof. The first suppresses the accumulation of small deficits in the row. The second keeps the spectral tail adjacent to the varying projection. A first derivative bound obtained from just two samples and a bounded second derivative would give exponent $1/2$, for which the annular sum used here does not converge.
+
+\paragraph{A continuous observation at one cut.}
+For an increasing partition of $[s_-,s_+]\subset[-s_0,s_0]$ and a fixed cut, the ordered product converges as the mesh tends to zero. Indeed write $Q(s)=1-P_i(s)$. The differential equation $W'=[Q',Q]W$ with $W(s_-)=1$ has a unitary solution intertwining the projections, by differentiating $W^*QW$ and using $Q Q'Q=0$. On the range at $s$, the one-step projection at $s+h$ agrees with the corresponding transport to first order, with error $O(h^2)$ by bounded derivatives. Telescoping with contractions gives error $O((s_+-s_-)\max |h|)$ after the initial projection. The bound \eqref{product} passes to this limit. It is a bound on the final observed difference, not on the norm lost in the entire unobserved space.
+
+\sect{11. The component still required for fast propagation}
+For each large level $r$, assign every entry of $\Pi_{r,z}$ to a unique width $d>D=D_r$ where
+\begin{equation}\label{threshold}
+ \max_{k,\ell}|m_{zdk}(\sigma^\ell)|\ge
+          u_{rd}=(1+\log_2(d/D))^{-1}.
+\end{equation}
+Use the first success in increasing order. If none succeeds, the part of the score above $D$ is at most $8\sum_{j\ge1}(1+j)^{-2}$, whereas success requires at least $3r/8-B_*$. Thus the assignment exists for large $r$. Denote the disjoint projections by $F_{rdz}$, and put $E_{rd}=d u_{rd}^2$. For large $D$ these thresholds are at least $d^{-1/4}$ and $E_{rd}\ge c\sqrt{Dd}$ by exponential growth in $j=\log_2(d/D)$.
+
+For each triple use either the weak projection $L_{rdz}$ in Theorem~\ref{weak} or a product in Theorem~\ref{multiple}, denoting the choice by $W_{rdz}$. At bounded smaller levels retain the unmodified amplitude. For the large levels,
+\begin{equation}\label{sum}
+ \sum_r w_r\sum_{d>D_r}\sum_z
+   \|F_{rdz}T_z(1-W_{rdz})Y\|^2\le C\|Y\|^2 .
+\end{equation}
+Indeed the inner sum is at most $C\e^{-c E_{rd}}\|Y\|^2$ and the double series converges. The product choices may depend on the entire input and on the grid, even on the particular column and output time in \eqref{pay}. There is no spatial list in \eqref{sum}.
+
+\begin{corollary}\label{survive}
+On the sequence \eqref{pay}, remove any lists of at most $\exp(c'D_r)$ groups of width $D_r$ at each time, grid and level, allowing the full list for every column. Let $\mathcal R_{rqt}$ denote the remaining positive labels. For any admissible measurable choices as above,
+\begin{equation}\label{residual}
+ \left(\sum_{r\ge r_0} w_r\avg_{q,t}
+    \sum_{d>D_r}\sum_{z\in\mathcal R_{rqt}}\sum_a
+    \|F_{rdz} T_z W_{rdz} U_t y_a\|^2\right)^{1/2}\ge c v-C .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{spatial} at every time to discard the lists from the original amplitudes. The small levels cost a constant by isometry. Sum \eqref{sum} on the original vectors, using $\sum_a\|y_a\|^2\le1$, and take the triangle inequality in the weighted direct sum. This avoids multiplying an error by the number of levels or the number of columns.
+\end{proof}
+
+The same argument controls pairings with arbitrary coherent test arrays of weighted norm one. It does not assign probabilities to alternative unmeasured histories. In \eqref{residual} the large output must persist even when all approaches from sufficiently distant left prefixes in the chosen time windows are rejected. For a fixed magnetic threshold the window length is proportional to $d$ and the exclusion distance is proportional to $d$. For \eqref{threshold} the ratio of the latter to the former grows as $(1+\log_2(d/D_r))^{8/3}$. In particular this is not a volume-independent bound on propagation speed.
+
+\paragraph{A dimension test on the same vectors.}
+Suppose $Y$ ranges over a subspace on which the original integrated squared record norm is at least $c v^2\|Y\|^2$, as in \cite[Thm.~10]{N74} with the exact selected spaces and normalized time average. Use fixed history choices and keep all labels. Let $G_{\rm rem}$ be the positive Gram operator of the map in \eqref{residual} on a single input, before summing over $a$. By \eqref{sum}, for sufficiently large $v$ the subspace dimension is at most the number of eigenvalues of $G_{\rm rem}$ at least $c v^2/4$. The same holds for its compression to any space containing that subspace, by the min--max principle. A bound on the high eigenvalues of this remaining operator, or directly on its expectation in the exact subdensities, would address the missing part. The list deletion above was justified in total thermal weight. It need not hold separately for every unit vector of a subspace.
+
+\sect{11.1. Summing over every earlier cut, with no distance ceiling}
+The upper distance limit in \eqref{unrestricted} can in fact be removed for the single-prefix amplitude. More is true. We can sum over the earlier cut as well, and maximize the time separately for every pair. The distinction between this positive estimate and a signed current is important.
+
+\begin{theorem}\label{allgap}
+For $0\le\lambda<1$ and all the parameters of Section 8,
+\begin{equation}\label{double}
+ \sum_{z=1}^n\sum_{1\le i\le z-R}
+ (z-i)^\lambda\sup_{|s|\le s_0}
+ \|B_z P_i(s)Y\|^2\le C_\lambda\e^{-c_\lambda E}\|Y\|^2.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Fix an integer $k\ge3$ with $\lambda<1-1/k$. We use $\|P_i^{(k)}(s)\|\le C_k$. For clarity, the proof for three derivatives in \cite[Sec.~6]{N65} extends to each fixed order as follows. At an isolated cut the undressed projection commutes with the isolated Liouvillian. The difference from the full Liouvillian is commutation by the crossing interaction, whose iterated commutators of each fixed order have bounded norm by summing the incident interaction strengths starting with a crossing bond. The product rule gives the asserted bounds on derivatives of the undressed projection. In a rotated generator letter $\tau_t^{H-K+aK}(K)$ first iterate commutation by $H-K+aK$, which commutes through this rotation. For the remaining insertions of $(1-a)K$, expand by the derivation rule, giving a finite sum of commutators of bounded fixed-order derivatives of $K$ and the rotated letter. This bound is uniform in the kernel time $t$. Differentiate the transport equation in its outer time conjugation through order $k$ and use the bounded coefficients on the unit transport interval. Finally products and the uniformly invertible compressed metric in the formula for the orthogonal projection preserve these bounds by differentiation of the inverse. All constants may grow with $k$.
+
+Write $\mathcal T_{\ge i+H_1}$ for the stack of all leaves with $z\ge i+H_1$. For $|s|\le s_0$, $H_1\ge8$, we claim
+\begin{equation}\label{halfstack}
+ \|\mathcal T_{\ge i+H_1}P_i(s)\|\le C(1+d)^2/H_1 .
+\end{equation}
+Insert the spectral cut of $A$ at $i+H_1/2$. The higher portion uses \eqref{sides}. On the lower portion sum the squared norms from \eqref{local} over $z\ge i+H_1$. The series of inverse cubes is $O(H_1^{-2})$. No factor counting all leaves appears.
+
+Fix a dyadic distance shell $H_1\le z-i<2H_1$. For each $i$ let $C_i(s)$ stack $B_zP_i(s)$ on this shell. If $H_1$ is large, its norm is $O((1+d)^2/H_1)$ by \eqref{halfstack}. On the input spectral annulus $L\le|A-i|<2L$, $L\ge H_1$, its norm is $O((1+d)^2/L)$. To the right this follows from \eqref{sides}. To the left use $P_i(s)=1-Q_i(s)$, \eqref{sides} and the inverse cube summation starting at distance $L$ from that tail. First consider the central input $|A-i|<H_1$ and use $L=H_1$ for this piece. In either case denote the corresponding input projection by $D_i$.
+
+On $[-s_0,s_0]$ the derivative of $C_i(s)D_i$ has norm at most $C_k(1+d)^2L^{-1+1/k}$. To see this interpolate in time at the $k$ consecutive one-sided nodes of spacing $L^{-1/k}$ starting at the given point. The derivative coefficients have absolute sum at most $C_k L^{1/k}$ by rescaling. Taylor expansion through degree $k-1$ bounds the error by $C_k L^{-1+1/k}$ using the bounded $k$th derivative and the stack contraction. For large $d$ the nodes fit on one side. For $v(s)=C_i(s)D_iY$ integrate the derivative of each squared component separately from zero. Cauchy--Schwarz across the components gives
+\[
+ \sum_z\sup_{|s|\le s_0}\|v_z(s)\|^2
+ \le \|v(0)\|^2+2\int_{-s_0}^{s_0}\|v(s)\|\|v'(s)\|\dd s
+ \le C_k(1+d)^5 L^{-2+1/k}\|D_iY\|^2 .
+\]
+The overlap in $i$ of the input projections is $O(L)$. Take the square root after summation in $i$ and then add the geometric series over input annuli by the triangle inequality. The squared cost on this distance shell is at most $C_k(1+d)^5 H_1^{-1+1/k}\|Y\|^2$.
+
+Use this last bound above distance $\e^{b_2 E}$ with $0<b_2<b_1$, rounding the dividing scale dyadically. The weighted tail is exponentially small since $\lambda-1+1/k<0$. Below that distance, \eqref{unrestricted} costs at most $C\e^{(1+\lambda)b_2 E-c E}$ after summing over possible distances for each label. Choose $b_2$ small after fixing the constants in \eqref{unrestricted}. This proves \eqref{double}.
+\end{proof}
+
+In particular one can replace the left side of \eqref{sum} by
+\begin{equation}\label{fullmigration}
+ \sum_{r,d} w_r\sum_z\sum_{1\le i\le z-R_{rd}}
+  (z-i)^\lambda\sup_{|s|\le c_0 E_{rd}}
+  \|F_{rdz}T_z U_s P_i U_{-s}Y\|^2
+\end{equation}
+and still obtain $C_\lambda\|Y\|^2$. Here $R_{rd}$ is $R$ at threshold \eqref{threshold}. This concerns every location, every eligible earlier cut and a continuous interval of times. It neither bounds the original record power at every position nor removes the distance conditions on the multiple products.
+
+\sect{11.2. Why a signed term remains}
+At any fixed $d,u$, as far as distance $\exp(b E)$ for a small fixed $b>0$, even the absolute sum of the pairings
+\[
+ \left|\langle B_z Y, B_zP_i(s)Y\rangle\right|,\qquad
+                      R\le z-i\le \exp(b E)
+\]
+is exponentially small relative to $\|Y\|^2$. Apply \eqref{double} at $\lambda=0$ and Cauchy--Schwarz, using the stack contraction and at most $\exp(b E)$ copies of the first factor. This also allows the delay to depend on the pair. Extending this step to the entire chain would require more than the available squared estimate. For ordinary complementary cuts the exact identity is
+\begin{equation}\label{cross}
+ \langle Y,(P_i(s)-P_i)Y\rangle
+ =2\Real\langle Q_iY,P_i(s)Y\rangle-\|(P_i(s)-P_i)Y\|^2 .
+\end{equation}
+
+\begin{proposition}\label{jumpmodel}
+There are real symmetric generators with exactly nested coordinate cuts and local leaf observations, satisfying the single-step estimate \eqref{step} and exponentially small migration of the form \eqref{double} at every fixed $\lambda<1$, for which the unit-time signed displacement and the first distance moment of the migration squares both diverge.
+\end{proposition}
+\begin{proof}
+Take $M$ large, $m=M^2$, coordinate labels $1,\ldots,m$, $P_i$ the projection onto labels strictly below $i$, $A=\diag(1,\ldots,m)$, and $B_z$ evaluation at coordinate $z$. Put
+\[
+ H_{j,j+r}=H_{j+r,j}=\frac{\sin(\pi r/2)}{r^2}\one_{r\ge M}
+ \quad(r>0),\qquad H_{jj}=0,\qquad U_s=\e^{\ii sH}.
+\]
+Use $E=d=\lfloor\log M\rfloor$, $u=1$, with all coordinates tested. This is a comparison of the spatial and temporal operator bounds only. There is no magnetic gate or Gibbs identification in this model.
+
+The norm of $H$ is at most $C/M$. For $|s|\le1$ the matrix entries of $U_s$ are bounded by $C/(1+|j-k|)^2$ by the exponential series, since convolution of that envelope with itself is bounded by a constant times the envelope by splitting at half the distance. The row and column sum test gives \eqref{step}. All fixed cut derivatives are uniformly bounded and straightening is exact. Also $\|B_z P_i(s)\|\le 2|s|\|H\|$ whenever $i\le z$, since $B_zP_i=0$. This proves the analogue of \eqref{remote} with exponential decay in $E$ over $|s|\le c_0 E$. The proofs of \eqref{unrestricted} and \eqref{double} use only these bounds, so apply verbatim.
+
+For $y_j=m^{-1/2}\e^{\ii\pi j/2}$ one has
+\[
+ \langle y,\ii[A,H]y\rangle
+   =2\sum_{M\le r<m}(1-r/m)\frac{\sin^2(\pi r/2)}{r}
+   \ge c\log M .
+\]
+The norm of the commutator is $O(\log m)$ by row sums. Integrating its conjugates from zero to one changes this expectation by at most $C(\log m)/M$, giving the same divergence for $A-U_1 A U_{-1}$. By \eqref{cross} the signed pairings must be large. Even the terms with $0\le z-i<R$ contribute at most $C R/M$ to the sum of absolute pairings. Indeed at fixed offset $j=z-i$ the row $B_z P_i(1)$ equals $B_z(U_1-1)P_i U_{-1}$. Zeroing entries outside this one-sided mask does not increase absolute row and column sums of $U_1-1$, both $O(1/M)$ by its series. Apply Cauchy--Schwarz over $z$ and sum over the offsets.
+
+To see the failure at $\lambda=1$, take $m/2\le z\le m$, $M\le h=z-i\le M^{3/2}$. In $B_z P_i(1)y$ the first-order term is $\ii B_z H P_i y$, since $B_z P_i=0$. After factoring out $\e^{\ii\pi z/2}/\sqrt m$, its real part is
+$\sum_{h<r<z}\sin^2(\pi r/2)/r^2\ge c/h$
+by retaining $h<r\le 2h$. All higher terms have absolute row sum $O(M^{-2})$ by multiplication of the two exponential series with the contraction $P_i$ in between. The amplitude is therefore at least $c'/(h\sqrt m)$. Multiplying its square by $h$ and summing yields a lower bound $c''\log M$.
+\end{proof}
+The generator in this example is chosen to align phases across distant couplings. It is not the spin-chain Liouvillian, and the input is extended. A proof based on the squared migration estimate needs a further restriction on the signed far tail.
+
+\sect{11.3. The far signed contribution on the actual spin orbit}
+There is an extra bound in the physical problem. Here we use the global thermal weight of a one-site orbit. It gives an improvement precisely where the previous counterexample pays for its signed displacement.
+
+Write $\Lambda=1+\log(\e+n)$ as before. For $|s|\le C_0\Lambda$, a fixed grid, and $Y=V(t)$, let
+\[
+ M_H(s,Y)=\left(\sum_{i=1}^n
+       \|\mathcal T_{\ge i+H} P_i(s)Y\|^2\right)^{1/2}.
+\]
+Here $H$ in a subscript or as a distance in this section denotes a positive integer, and $\mathcal T$ is the unfiltered tree.
+\begin{lemma}\label{thermalstack}
+Uniformly in $t$ and $1\le H\le n$,
+\begin{equation}\label{physicalstack}
+ M_H(s,V(t))\le
+ \frac{C(1+|s|)^{5/2}\sqrt{\Lambda}}{H}+C n^{-4}.
+\end{equation}
+At $s=0$ the stronger bound $M_H(0,Y)\le C\|Y\|/H$ holds for every input.
+\end{lemma}
+
+\begin{proof}
+We state the additional inputs explicitly. Use the global marked norm $N_{\rm gl}$ of \cite[Secs.~3--4]{N64} at a small fixed positive power, with both orientations. It is invariant under $U_s$, bounded on $\xi$ by the local multiplier estimate, and each $P_i$ costs at most $C$ on it. The one-mark version of the weighted one-step bound in that reference gives, at $j>k$ and $|a|\le1$,
+\[
+ \|Q_j U_a P_k X\|\le C\sqrt{M}(j-k)^{-3/2}\|X\|
+           +C\e^{-cM}N_{\rm gl}(X).
+\]
+Only the global mark is used. From \cite[Sec.~2]{N65}, for integer spacing $L$, moving the endpoints by one unit across the list gives
+\begin{align}
+ \sum_b\|(P_b-P_{b-L})X\|^2&\le C L\|X\|^2,\nonumber\\
+ \sum_b\|Q_b P_{b-L}X\|^2&\le C L^{-2}\|X\|^2 .\label{stagger}
+\end{align}
+To see the spacing factors, separate the centers into $L$ residue classes. We may take $H,L$ dyadic below by decreasing $H$ by at most a factor of two. Formal ends with a nontrivial difference obey the same first bound by contraction, and the second term there vanishes.
+
+We will also use
+\begin{equation}\label{stackstatic}
+ \|\mathcal T_{\ge b+L}P_b\|\le C L^{-3/2}.
+\end{equation}
+Take ancestors of width comparable to $L/8$ covering the tail, using the whole boundary group. The path replacement has root cost $C L^{-3/2}$ by \eqref{array}. For the differences use static inclusion at both endpoints. Their squared errors sum like $\sum_{j\ge1}(jL)^{-3}$. Bounded $L$ uses contraction.
+
+For a physical $b$, if $N_{\rm gl}(X)\le C_1$, then
+\begin{equation}\label{bridge}
+ \|\mathcal T_{\ge b+L} U_s P_b X\|\le
+ C (1+|s|)^{5/2}\sqrt\Lambda\, L^{-3/2}\|X\|+C n^{-8}.
+\end{equation}
+Indeed for $m=\max(1,\lceil |s|\rceil)$ and $L\ge 8m$, advance over the first half of the gap in $m$ equal time steps through rounded prefix positions. Each step of the first failure expansion costs at most $C\sqrt{M}(m/L)^{3/2}\|X\|$ plus the marked error. There are $m$ steps and the remaining prefix uses \eqref{stackstatic}. The intermediate global norm is bounded by $C_1 C^{m+1}$, so $M=C_2\Lambda$ with sufficiently large fixed $C_2$ pays all marked errors. For $L<8m$ contraction suffices. Empty output tails are harmless.
+
+Put $X=U_{-s}V(t)$. Expand $P_i X$ as $(P_i-P_{i-H})X$ plus the differences $(P_{i-L}-P_{i-2L})X$ for $L=H,2H,\ldots$ until the left end. At one scale write $E_b=(P_b-P_{b-L})X$, where $b=i$ in the first piece with $L=H$, and $b=i-L$ otherwise. Then
+\[
+ E_b=P_b E_b-Q_b P_{b-L} X .
+\]
+The error costs $C/L$ in the root sum over $i$ by \eqref{stagger}. The other term has input $E_b$ of uniformly bounded global norm and the output starts at least $L$ sites beyond $b$. Apply \eqref{bridge} and the first part of \eqref{stagger}. The cost is at most $C(1+|s|)^{5/2}\sqrt{\Lambda}/L+C\sqrt n\,n^{-8}$. Add in root norm over the dyadic scales. At $s=0$ use \eqref{stackstatic} directly for any input. This proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{physical}
+With the gate $B_z=F_zT_z$ of Section 8 there are constants $C,c$ such that for every $t$ and common $|s|\le s_0$,
+\begin{equation}\label{signedtail}
+ \sum_z\sum_{1\le i\le z-R}
+ \left|\langle B_zV(t),B_z P_i(s)V(t)\rangle\right|
+       \le C\sqrt{\Lambda}\,\e^{-c E}.
+\end{equation}
+In particular for $E\ge C_3\log(2+\Lambda)$ with a sufficiently large fixed $C_3$, the right side can be replaced by $C\e^{-cE/2}$.
+\end{theorem}
+\begin{proof}
+Up to distance $\exp(b E)$ use the short portion of Section 11.2. On a farther dyadic shell $H\le z-i<2H$ use Cauchy--Schwarz, isometry and \eqref{physicalstack}. The cost is at most
+\[
+ C\sqrt{H}\,M_H(s,V(t))
+ \le C (1+d)^{5/2}\sqrt{\Lambda/H}+C\sqrt H\, n^{-4}.
+\]
+Sum from the first shell that meets the farther range. If this range is nonempty then $n\ge\exp(b E)$. Otherwise no large-volume error is incurred. Absorb polynomial factors into the exponential using $d\le E^2$ and decrease $c$.
+\end{proof}
+
+\paragraph{A positive upper bound for the signed allocation.}
+For any splitting of the output into mutually orthogonal diagonal events in each leaf, the component assigned to $B_z$ in the difference between the terminal position mean at $t$ and the prefix position mean at $t-s$ is
+\begin{equation}\label{allocation}
+ \mathcal C_F(t,s)=\sum_{z}\sum_{i\le z}
+   \big(\|B_zY\|^2-\|B_z Q_i(s)Y\|^2\big)
+       -\sum_z\sum_{i>z}\|B_z Q_i(s)Y\|^2,\qquad Y=V(t).
+\end{equation}
+Only physical cuts enter the sums. The formula follows by first summing over the partition of records, then using tree isometry at each $i$. It is an allocation of the finite-time difference, not the instantaneous selected current operator in \cite{N74}. For $i\le z-R$ expand the difference into twice the real pairing in \eqref{signedtail} minus a square. For the near part drop the subtracted square in \eqref{allocation} directly. Consequently at $s=c_0 E$,
+\begin{equation}\label{velocitycap}
+ \mathcal C_F(t,s)/s
+ \le C u^{-8/3}\sum_z\|B_zY\|^2
+       +C\sqrt\Lambda\,\e^{-c E}.
+\end{equation}
+In particular at fixed threshold a high-deviation part at a sufficiently large scale cannot by itself carry an unbounded positive rate on its own delay interval. Averaging over $t$ preserves this upper bound.
+
+The use of the terminal position instead of $A$ changes the full difference by $O(1)$. Here are details. At $s=0$ the same dyadic proof with \eqref{stackstatic} bounds the absolute sum of the pairings for $i\le z$ by $C\|Y\|^2$, including the diagonal by using $M_1(0,Y)$ and the adjacent boundary separately. For precision the proof of $M_H(0,Y)$ also works with output $z\ge i$ at the first scale $H=1$, by contraction on the first piece and \eqref{stackstatic} on subsequent pieces. The squared terms for $z<i$ obey the reflected bound. Reverse the cut list and use the complements as the reflected prefixes, which exchanges children and preserves static inclusion and the two array bounds (the second bound then uses $P_l Q_a$). Thus summing the counterpart of \eqref{allocation} at zero delay gives the asserted difference.
+
+The estimate on the far part also transfers to the exact densities in \eqref{dens} in an averaged form. With $Y_a=U_t y_a$, take the sum of the absolute pairings in \eqref{signedtail} over $a$ too. The square sum in \eqref{physicalstack} for this family is at most the average of the corresponding square sums on $V(t+r)$ against $|g(r)|^2\dd r$ by covariance order and Plancherel. The other factor uses $\sum_a\|Y_a\|^2\le1$. The short portion uses \eqref{double} on each vector. This proves the same upper bound with a common delay. The critical issue in using \eqref{velocitycap} is that different widths would choose different delays. Their individual allocations then need not add up to the displacement at any one time step.
+\sect{11.4. A common delay and a lower bound on the complementary mass}
+We next show that an unbounded signed rate cannot be assigned entirely to an event of arbitrarily small mass. The time dependence matters. The direct iteration in Lemma~\ref{prop} would give a factor growing like the delay in the bound on the rate. To avoid that factor we first use a second difference of unitary conjugations. All logarithms in estimates below are natural.
+
+\begin{lemma}\label{twists}
+Put $m=\max(1,\lceil |s|\rceil)$ and $\ell(H)=\log(2+H)$. For all $H\ge 8$,
+\begin{equation}\label{second}
+ \sup_{b\in\R}\|\one_{A\ge b+H}U_s\one_{A\le b}\|
+ \le C\left(\frac mH+\frac{m^2\ell(H)^2}{H^2}\right).
+\end{equation}
+The same bound holds after reversing the two sides.
+\end{lemma}
+\begin{proof}
+Let $D=\lfloor A\rfloor$ by functional calculus and $W=U_{s/m}$. Write
+$\alpha_x(W)=\e^{\ii xD}W\e^{-\ii xD}$. We give details of the operator estimates, since pointwise inequalities for entries would not suffice.
+
+First, for $|s/m|\le1$ the off-diagonal bound across a gap $H$ for $W$ is $C/H$. Use \eqref{straight} at cuts a quarter and three quarters of the way through the gap, followed by \eqref{step}, and use adjoints for the reverse direction. Empty tails can be dropped. Rounding the spectrum to $D$ changes the gap by at most one.
+
+Take a smooth dyadic partition of unity on nonzero integer differences $j-k$ of $D$, with pieces $\phi((j-k)/L)$ supported on $1/2\le |(j-k)/L|\le2$, $L\ge1$ dyadic. Such a partition follows by differencing a smooth cutoff equal to one on $[-1,1]$ and zero outside $(-2,2)$. Multiplying blocks by $\phi$ in this way has operator norm at most $C_\phi$ as a map on operators, by Fourier inversion as an integral of $\alpha_{x/L}$. The same holds for any fixed smooth compactly supported multiplier. For $L\ge32$, partition the integer spectrum into blocks of length $\lfloor L/8\rfloor$. Each retained block pair has gap at least $L/4$ and only a bounded number occur per row and column of blocks. Thus the filtered part $W_L$ has norm at most $C/L$, by the gap estimate on each pair and the row and column sum test on block norms. Small scales use unitarity.
+
+For $j=1,2$ the $j$th derivative of $\alpha_x(W_L)$ has norm at most $C L^{j-1}$, by the same argument with multiplier $(\ii y)^j\phi(y)$. For $0<|x|\le1$ split at $L=|x|^{-1}$ and use the derivative bound below it and the norm bound above. The diagonal disappears. We obtain
+\[
+ \|\alpha_x(W)-W\|\le C|x|\log(2+1/|x|),\qquad
+ \|\alpha_x(W)+\alpha_{-x}(W)-2W\|\le C|x|.
+\]
+For $W^m$ the corresponding second difference is bounded by
+\[
+ C m |x|+ C m(m-1)x^2\log^2(2+1/|x|).
+\]
+Indeed for a product $BC$ the second difference equals the two single second differences multiplied by the other undifferenced factor plus the two products of first differences of matching sign. The first difference of a power is at most its degree times the one-step bound. This calculation uses unitarity and no commuting assumption on the factors.
+
+To recover a gap bound, choose a real even Schwartz function $k$ with integral one and Fourier transform supported in $(-1/2,1/2)$. Subtract $\int k(x)\alpha_{x/H}(W^m)\dd x$ from $W^m$. The subtracted operator is zero between the indicated tails of $A$, since the integer gap is at least $H-1$. Evenness allows the difference to be bounded by half the integral of the second-difference bound against $|k|$. Use the norm bound four for $|x|>H$. This proves \eqref{second}.
+\end{proof}
+
+\begin{theorem}[Sensitivity to small record mass]\label{sensitivity}
+For any diagonal record event $F$ on the whole tree, including the zero label if desired, let $p_F(t)=\sum_z\|F_zT_zV(t)\|^2$. For $1\le s\le C_0\Lambda$ the allocation \eqref{allocation} satisfies
+\begin{equation}\label{sensitive}
+ \mathcal C_F(t,s)/s\le C N\sqrt{p_F(t)},\qquad
+ N=1+\log\log(\e^2+n).
+\end{equation}
+There is no magnetization assumption on this event. The bound is one-sided.
+\end{theorem}
+\begin{proof}
+First for arbitrary $\|Y\|\le1$, the quantity in Lemma~\ref{thermalstack} obeys
+\begin{equation}\label{medium}
+ M_H(s,Y)\le C\sqrt H
+       \left(m/H+m^2\ell(H)^2/H^2\right)\qquad(H\ge 16).
+\end{equation}
+Here $M_H(s,Y)$ uses $Y$ in place of $V(t)$. Indeed, set $G(H)=m/H+m^2\ell(H)^2/H^2$. The two bounds in \eqref{sides} improve to $C G(H)$ at separation $H$. Insert a spectral split of $A$ at half the distance in $P_iU_{-s}$ and $Q_iU_{-s}$, and apply \eqref{straight} and Lemma~\ref{twists}. The estimate \eqref{halfstack} then improves to $C G(H)$ by the same spectral split and the inverse cube sum in \eqref{local}. On the input annulus $L\le|A-i|<2L$, $L\ge H$, the corresponding bound is $C G(L)$ by the argument following \eqref{halfstack}, now for the whole stack $z\ge i+H$. Sum the squares over $i$ using overlap $O(L)$, and then add the root costs over the annuli and the central part. The series is bounded by $C\sqrt H G(H)$, proving \eqref{medium}.
+
+Let $H_0$ be the first dyadic number at least $16 m\ell(m)$. The near cuts $0\le z-i<H_0$ cost at most $H_0 p_F(t)$ by dropping the negative terms. Above this use shells $H\le z-i<2H$. Their upper costs by expansion of \eqref{allocation} and Cauchy--Schwarz are each at most
+\[
+ 2\sqrt{H p_F(t)}\,M_H(s,V(t)).
+\]
+Use \eqref{medium} up to $H_1$, the first dyadic number at least $\max(H_0,(2+\Lambda)^6)$. Summing gives, with the common factor $C\sqrt{p_F(t)}$ omitted,
+\[
+ m\log(2+H_1)+C m^2\ell(H_0)^2/H_0\le C m N .
+\]
+For larger shells use \eqref{physicalstack}, with cost at most
+$C m^{5/2}\sqrt{\Lambda/H_1}+C n^{-7/2}\le C m$ after summation. The desired one-sided estimate follows since $p_F\le1$ and $m\le2s$.
+\end{proof}
+
+\begin{corollary}[One delay for a growing range of widths]\label{bandcost}
+Take $0<u\le1$, dyadic $d_*\le\Lambda$ with
+\[
+ d_*\ge u^{-4},\qquad d_*u^2\ge C_3\log(2+\Lambda).
+\]
+At each positive label allow a record to be assigned to any one of the widths $d_*\le d\le\Lambda$ for which some $|m_{zdk}|\ge u$ in either slot. Use disjoint assignments $F_d$, with arbitrary omissions. Write $s_d=c_0 d u^2$, $s_*=s_{d_*}$. Then, uniformly in time,
+\begin{align}
+ \sum_{d\ge d_*}\big[\mathcal C_{F_d}(t,s_d)/s_d\big]_+
+       &\le C u^{-8/3},\label{own}\\
+ \sum_{d_*\le d\le Ld_*}\big[\mathcal C_{F_d}(t,s_*)/s_*\big]_+
+       &\le C L u^{-8/3},\qquad L\ge1 .\label{joint}
+\end{align}
+All width sums are dyadic and stop at $\Lambda$.
+
+Suppose now that we have the orbit hypotheses of \cite[Sec.~2]{N72}, in particular $v=n/T\to\infty$, $T\gg\Lambda$ with $\Lambda/T\to0$, and
+\[
+ f(t)=\langle V(t),A V(t)\rangle,\qquad
+ T^{-1}\int_0^T f(t)\dd t\ge c n,\qquad
+ \sup_{-c_0\Lambda\le t\le0}f(t)\le C n^{1-2\gamma}
+\]
+for fixed $\gamma>0$. Let $G$ be the event that $z>0$ and all columns in both slots at every available width in $[d_*,Ld_*]$ have magnitude below $u$. If $L u^{-8/3}=o(v)$ then for every grid,
+\begin{equation}\label{cold}
+ \frac1T\int_0^T(1-t/T)\frac{\mathcal C_G(t,s_*)}{s_*}\dd t\ge c'v,
+ \qquad \frac1T\int_0^T p_G(t)\dd t\ge c''v^2/N^2 .
+\end{equation}
+For example, $u=v^{-3/16}$ and $L=v^{1/4}$ give a cost $O(v^{3/4})$. These choices allow a nonempty range for large $n$, since the same hypotheses give $v\le C N^{1/4}$.
+\end{corollary}
+\begin{proof}
+For the two upper estimates use \eqref{signedtail} at the indicated delays and the near-cut estimate in \eqref{velocitycap}. The only change for the common delay is that $R_d/s_*\le C(d/d_*)u^{-8/3}$. Increase $C_3$ so the delays are at least one and the errors are summable from $d_*$ onward. The masses sum to at most one.
+
+Use $s=s_*$ throughout the rest of the proof. The full allocation at this delay is $f(t)-f(t-s)+O(1)$. After shifting the second integral we obtain
+\[
+ \frac{1}{Ts}\int_0^T(1-t/T)(f(t)-f(t-s))\dd t
+ \ge \frac1{T^2}\int_0^{T-s} f(t)\dd t
+       -\frac1{Ts}\int_{-s}^0 f(t)\dd t
+ \ge c v-o(v).
+\]
+Here $0\le f\le n$ and $s/T\to0$. The terminal error in the rate is $O(1/s)$. Assign all positive labels outside $G$ to a first qualifying width in the band, and apply \eqref{joint}. Label zero has nonpositive allocation directly in \eqref{allocation}. This proves the first bound in \eqref{cold}. Apply Theorem~\ref{sensitivity} and Cauchy--Schwarz in time for the second.
+\end{proof}
+The signed conclusion in \eqref{cold} holds separately for every admissible band. A record can fail the magnetic test on one band and pass it on another. Neither the signs nor the delayed tests can be intersected over the bands using this argument.
+
+\sect{11.5. Deleting sparse position sets separately on every column}
+There is a stronger restriction on signed propagation than the marginal list bound in Section 6. We will allow a different list for each column, time, grid and level, with no common list. This will be a lower bound on power \emph{outside} the lists under the fast-sequence hypotheses. It does not give an absolute upper bound on all unsigned power inside them.
+
+The argument uses the displacement of a narrow spectral packet against a modified position function. A packet can have a large amplitude at a few positions. It cannot gain much expectation in one step against any observable of sufficiently small oscillation. We use this fact before passing to unsigned records.
+
+\paragraph{Additional inputs from notes 66 and 74.}
+Write $U=U_1$, $\Delta=U^*AU-A$ and $D=\lfloor A\rfloor$ in this section. Use the following estimates from \cite[Secs.~2--3]{N66} and \cite[Sec.~10]{N74}. The large-width remainder is $R=\sum_{d>\Lambda}R_d$, with
+\[
+ C_d^\pm=d\,\avg_q\sum_{I,p} c_p D_{I'} U_{\pm 1}D_I,\qquad
+ R_d=U^*C_d^+-C_d^-U.
+\]
+Here $I=[l,a)$ is at width $d$, $I'=[b,e)$ is the target $p=2,3$ cells farther right with physical upper edge, $c_2=2,c_3=1$. In particular $b-a\ge d$. The operator norms of $R_d$ are bounded. There are bounded Hermitian forms $D_d,J_d$, uniformly in $d$, with
+\begin{align}
+ \Delta&=O_{\op}(1)+(R+R^*)/2+\sum_{d\le\Lambda}D_d,\nonumber\\
+ \left\|\int g_d(t) U_{-t}(D_d-J_d)U_t\dd t\right\|
+      &\le C d^{-\delta},\qquad \delta>0,\label{import}\\
+ \left|\sum_{d\le\Lambda}\langle X,J_dX\rangle\right|
+      &\le C\|X\|^2+C\|X\|\,\mathcal P(X)^{1/2},\qquad
+ \mathcal P(X)=\avg_q\sum_{r,z}w_r\|\Pi_{r,z}T_z X\|^2 .\nonumber
+\end{align}
+Each $g_d$ is a Gaussian probability density of standard deviation at most $C\Lambda^{C'}$. We use these estimates on the full space before any new position selection. They include the spin-specific receiver calculation. A bound on the expectation of $R$ along the original orbit would not on its own justify the localization below.
+
+Fix an integer $B>12+2C'$ (take $C'\ge1$), and write $L=\Lambda^B$. Call a unit vector $Y$ admissible here if
+\begin{equation}\label{admissible}
+ N_{\rm gl}(Y)\le C n^3,\qquad
+ \|U_sY-\e^{\ii u s}Y\|\le C(|s|\Lambda^2/n+n^{-2})
+                   \quad(s\in\R)
+\end{equation}
+for some real $u$. The bounds are invariant under translations. We first prove that for any $0\le\rho(j)\le1$ on the integer spectrum with successive differences at most $1/L$, and
+$f(j)=\sum_{i=1}^j\rho(i)^2$, we have
+\begin{align}
+ \langle \rho(D)Y,\Delta\rho(D)Y\rangle
+ &=\langle Y,(U^* f(D)U-f(D))Y\rangle+O(1),\label{localized}\\
+ |\langle \rho(D)Y,\Delta\rho(D)Y\rangle|
+ &\le C+C\mathcal P(\rho(D)Y)^{1/2}.\label{recharge}
+\end{align}
+Constants are independent of the number and locations of the changes of $\rho$.
+
+\paragraph{Two useful consequences of straightening.}
+For any finite array of scalar functions $a_b(j)$ the array $a_b(D)$ is approximated by
+\[
+ a_b^\#=a_b(0)1+\sum_{i=1}^n(a_b(i)-a_b(i-1))Q_i,
+\]
+\[
+ \left(\sum_b\|(a_b(D)-a_b^\#)Y\|^2\right)^{1/2}
+ \le C\sup_i\left(\sum_b|a_b(i)-a_b(i-1)|^2\right)^{1/2}\|Y\|.
+\]
+This is the tensor estimate of \cite[Thm.~1]{N72} with column coefficients, since $\one_{D\ge i}=\one_{A\ge i}$. All such approximants with bounded coefficients send vectors of polynomial global marked norm to vectors of polynomial global marked norm, by the individual $Q_i$ bounds. The powers of $n$ used below are fixed, regardless of $\rho$.
+
+For clarity we give the spatial decomposition used twice below. Put $\eta(x)=(1-|x|)_+$, $\eta_{a,H}(j)=\eta(j/H-a)$ on integers and
+\[
+ \Phi_H(j,k)=\sum_{|a-b|\le6}\eta_{a,H}(j)\eta_{b,H}(k).
+\]
+Decompose the constant one as $\Phi_1+\sum_{H\ge1}(\Phi_{2H}-\Phi_H)$ with dyadic $H$, stopping once $\Phi_{2H}=1$ on the whole spectrum. Each difference is a sum of products of the two tents at $H$, with coefficients of modulus at most one supported at $7\le|a-b|\le14$. Indeed expand the coarser linear interpolants by their values at the finer nodes. When $|a-b|\le6$ all contributing parents are within six of one another, and when $|a-b|>14$ none can be. The supports in each retained pair are separated by at least $5H$. For each fixed offset there is bounded overlap on both sides.
+
+Apply this decomposition to the $(j,k)$ spectral blocks of $U_s$. Across separated tents the operator bound is $C(1+|s|)^2/H$ by Lemma~\ref{prop} and \eqref{straight}, inserting two interior cuts. For a commutator with $\rho(D)$ subtract the same scalar value of $\rho$ on both sides of each pair, costing at most $C H/L$ in its multipliers. By bounded overlap, then summation over widths, we have
+\begin{equation}\label{slow}
+ \|[U_s,\rho(D)]\|\le C(1+|s|)^2\Lambda/L,\qquad
+ \|[D,U]\|\le C\Lambda .
+\end{equation}
+The initial $\Phi_1$ terms use only contraction. In the second bound the corresponding multiplier cost is $C H$.
+
+\begin{lemma}[Thermal estimate on separated tents]\label{tent}
+Consider one offset of separated tent pairs at width $H$, with input supports on the left. For $X$ of bounded norm and global marked norm at most a fixed power of $n$, suppose the input multipliers $a_b$ are supported in the respective tents' support intervals, have norm at most $C$ and successive differences at most $C/H$. Write $E'_b$ for the spectral projection of $D$ on the corresponding right interval. Then
+\[
+ \left(\sum_b\|E'_b U_{\pm1} a_b(D)X\|^2\right)^{1/2}
+ \le C\sqrt{\Lambda}\,H^{-3/2}+C n^{-6}.
+\]
+\end{lemma}
+\begin{proof}
+Choose cuts $i_b<j_b$ between each pair, with gaps from both supports and from one another comparable to $H$. We can assume $H$ larger than a constant. Inserting $Q_{j_b}$ on the output side and $P_{i_b}$ on the input side to obtain $E'_b Q_{j_b}U_{\pm1} P_{i_b}a_b(D)X$ costs $O(H^{-3/2})$ in root norm by \eqref{straight} and bounded input overlap. Inside this expression replace $a_b(D)$ by $a_b^\#$, at root cost $O(H^{-2})$ by the array approximation and \eqref{step}. The array of these new inputs has bounded root norm and each has polynomial marked norm. Apply the marked one-step bound in the proof of Lemma~\ref{thermalstack} with $M=C_2\Lambda$ large enough to absorb the polynomial in each marked error and the at most $O(n)$ rows. This proves the claim.
+\end{proof}
+
+\paragraph{Proof of \eqref{localized}.}
+Replacing $A$ by $D$ costs at most two. Write $\rho=\rho(D)$ inside operator expressions. By \eqref{slow}, replacing $U\rho Y$ by $\rho UY$ in the first slot of $\langle U\rho Y,[D,U]\rho Y\rangle$ costs $O(\Lambda^2/L)$. It suffices to bound the pairing of $UY,Y$ through the block multiplier on $U$ given by
+\[
+ \rho(j)(j-k)\rho(k)-f(j)+f(k).
+\]
+On a tent pair at $H\le L$ let $r$ be the value of $\rho$ at a common reference point in the span of the two supports. Replace both $\rho$ factors by $r$ and $f$ by its affine approximation of slope $r^2$ through that point. The resulting multiplier vanishes. Each remainder is a bounded number of products with the product of the two supremum norms at most $C H^2/L$. Indeed the error in each $\rho$ is $O(H/L)$ and the error in $f$ is $O(H^2/L)$ by summing first differences. Write $j-k$ as the difference of the two centered coordinates. Bounded overlap and the separated norm $C/H$ give $C H/L$ per scale, with the initial term costing $C/L$. This is summable.
+
+For $H>L$ treat the two commutators separately. For $[f(D),U]$ subtract a common constant from $f$ on each pair. The two resulting terms each have a scalar factor $C H$ and multipliers bounded by a constant with differences $O(1/H)$ after multiplying by the tents. Use Lemma~\ref{tent} on the lower side and Cauchy--Schwarz on the upper. For the other orientation take adjoints, so the lower input is $UY$ and the sign is reversed. The cost is $C\sqrt{\Lambda/H}+C H n^{-6}$. For $\rho[D,U]\rho$ first replace $\rho Y,\rho UY$ by $\rho^\# Y,\rho^\# UY$ at total cost $O(\Lambda/L)$ over all these scales, since the norm of each localized commutator at one scale is bounded. Both approximants have bounded norm and polynomial marked norm. Apply the same proof to the coordinate difference. Summing over $H>L$ proves \eqref{localized}.
+
+\paragraph{Proof of \eqref{recharge}.}
+For $X$ of bounded norm and polynomial marked norm we first verify
+\[
+ \sum_{d>\Lambda}\|R_d X\|\le C .
+\]
+In each matching in $C_d^\pm$ replace $D_I X$ by $P_a Q_l X$ and $D_{I'}$ by $D_{I'}^2$. The first error has root norm $O(d^{-3/2})$ before target synthesis since $D_I-P_a Q_l=-Q_aP_l$. For the second use
+$D_{I'}-D_{I'}^2=-Q_eP_b-P_b Q_e$ and the adjoint of the two array bounds of \cite[Sec.~2]{N65}. The errors after the factor $d$ are $O(d^{-1/2})$. For the main term synthesize the outer $D_{I'}$ by \eqref{array}, and use $D_{I'}=Q_b-Q_e$ inside. The marked one-step estimate at gap at least $d$ applies to $P_a Q_l X$ as input in the range of $P_a$. The sum of the squared input norms is bounded by \eqref{array} and the first replacement. The marks are polynomial. This yields a bound $C\sqrt{\Lambda/d}+Cdn^{-6}$ including the factor $d$. Use both $X$ and $UX$ to obtain the asserted dyadic sum. These estimates are uniform before the grid average.
+
+Apply this to $\rho^\# Y$, changing back to $\rho Y$ at cost $O(\Lambda/L)$ by the individual norm bounds for $R_d$. By \eqref{slow} and \eqref{admissible},
+\[
+ \|U_s\rho Y-\e^{\ii us}\rho Y\|
+ \le C\big((1+|s|)^2\Lambda/L+|s|\Lambda^2/n+n^{-2}\big).
+\]
+Removing the Gaussian averages of \eqref{import} therefore costs $o(1)$ in total by the choice of $B$. The averaged errors sum to a constant. The last bound in \eqref{import} now proves \eqref{recharge}.
+
+\begin{theorem}[Independent lists on every delayed vector]\label{independent}
+Put $K_n=\lfloor n/\Lambda^{B+10}\rfloor$. Let $Y$ satisfy \eqref{admissible}. For every grid $q$ independently choose a set $S_q$ of at most $K_n$ unit labels, after seeing $Y$. Then
+\begin{equation}\label{outside}
+ |\langle Y,\Delta Y\rangle|
+ \le C+C\left(\avg_q\sum_{z\notin S_q,r}
+                 w_r\|\Pi_{r,z} T_zY\|^2\right)^{1/2}.
+\end{equation}
+No bound on the size of the union over grids or over vectors is required.
+\end{theorem}
+\begin{proof}
+Set $h_0=\lceil\Lambda^2\rceil$, $\theta=\Lambda^{-2}$. Call an integer $k$ popular if $\Pr_q\{\dist(k,S_q)\le h_0\}\ge\theta$. There are at most $(2h_0+1)K_n/\theta$ such integers in $[0,n]$. Let $S$ be their $h_0$-neighborhood on that list. As $L\gg h_0$, the function
+$\rho(j)=\min(1,\dist(j,S)/L)$ equals one except on at most
+$C L h_0 K_n/\theta$ integers. Use distance infinity to the empty set. Thus
+\[
+ \|D-f(D)\|\le C L h_0 K_n/\theta\le C n\Lambda^{-6}.
+\]
+By \eqref{admissible} at unit time the difference of the two expectations of $D-f(D)$ at $UY,Y$ is $o(1)$. Also $\|D-A\|\le1$. This is where the slow evolution of an actual narrow packet enters. By \eqref{localized} and \eqref{recharge} it suffices to bound $\mathcal P(\rho Y)$.
+
+First,
+\[
+ \sum_z\|T_z\rho(D)Y-\rho(z)T_zY\|^2\le C/L .
+\]
+Indeed on $|A-z|\le2$ use the Lipschitz bound and bounded overlap. On each dyadic annulus of size $H\ge2$ use \eqref{local}, overlap $O(H)$ and multiplier cost $C\min(1,H/L)$. The root costs $C H^{-1}\min(1,H/L)$ sum to $C(1+\log L)/L$. This squared is at most $C/L$.
+
+It remains to handle selected labels outside $S$. For such a label split the input at $|D-z|\le h_1=\lceil\Lambda\rceil$. For a spectral integer $k$ the number of selected labels within this radius is at most $2h_1+1$, and it is zero for popular $k$ once $S$ is removed. For every other $k$ the probability of any such label is below $\theta$. Consequently the expected squared cost of the near terms is at most $(2h_1+1)\theta$, and the far terms have root cost $C/h_1$ by the same annulus proof with \eqref{local}. Thus
+\[
+ \avg_q\sum_{z\in S_q\setminus S}\|T_zY\|^2\le C/\Lambda .
+\]
+The largest record weight is $O(N(1+\log(2+N))^2)$ and the levels at a leaf are disjoint. Both errors are therefore bounded after weighting. On $S$ the multiplier vanishes, and off the selected labels it is at most one. This proves \eqref{outside}.
+\end{proof}
+
+\paragraph{Application to the exact densities.}
+Use the real orthonormal eigenbasis of each nonzero $R_I$ selected in \cite[Thm.~3]{N74}, writing $y_a=\sqrt{\lambda_a}\,x_a$ with $\|x_a\|=1$. Restrict first to $\lambda_a\ge n^{-4}$. The total retained mass is bounded below, since the total rank is $O(\tau)$ by the interval and rank bounds there. All $Y=U_t x_a$ obey \eqref{admissible}. Indeed the width is $O(\Lambda/\tau)$ and the norm outside the padded band is at most $n^{-K/4}$ for fixed $K\ge10$. For the marked estimate, $|y_a\rangle\langle y_a|\le\int |g(s)|^2|V(s)\rangle\langle V(s)|\dd s$ by \eqref{dens} and Plancherel. Consequently $y_a$ is a superposition of $V(s)$ with coefficients of total absolute integral at most one. To see this, the functional of taking the pairing with $y_a$ is bounded by one on the range of the analysis map $z\mapsto |g(s)|\langle V(s),z\rangle$ with its $L^2$ norm. Extend and represent it there, then use Cauchy--Schwarz. The global marked norm bound follows by the triangle inequality and division by $\sqrt{\lambda_a}$.
+
+For each retained real vector, the early and late inequalities of \cite[Eq.~(9), Thm.~3]{N74} give
+\[
+ \frac1T\int_0^T (1-t/T)\langle U_t x_a,\Delta U_t x_a\rangle\dd t
+ \ge c v .
+\]
+Indeed the expectation of $A/n$ is even, has average at least a positive constant on $[0,T]$ and integral $O(n^{-\gamma})$ on $[0,1]$. Shift the positive term by one, retaining the interior integral divided by $T^2$ and subtracting the early integral divided by $T$, with $A$ in place of $A/n$.
+
+At every $a,t,q,r$ choose independently at most
+$M_n=\lfloor n/\Lambda^{B+13}\rfloor$ groups of width $D_r$ and denote their unit labels by $S_{atqr}$. We have $r\le2B_*(1+\log_2\Lambda)$ and $D_r\le C\Lambda^{1/4}$ at nonempty levels. Thus the union over $r$ for fixed $a,t,q$ fits in $K_n$. Apply \eqref{outside} at every time with this union, use Cauchy--Schwarz in time, then multiply the squared bound by $\lambda_a$ and sum. This proves for large $v$
+\begin{equation}\label{leftout}
+ \sum_a\frac1T\int_0^T\avg_q\sum_r w_r
+ \sum_{z\notin S_{atqr}}\|\Pi_{r,z} T_z U_t y_a\|^2\dd t
+ \ge c'v^2 .
+\end{equation}
+Adding back the smaller eigenvalues is harmless. Choices depending on continuous parameters are understood to be measurable. By \eqref{sum} the same lower bound with a smaller constant holds after the history replacements of \eqref{residual}. This follows by the triangle inequality on the whole weighted array. The choices can be made after the histories have been specified.
+
+\paragraph{A conditional entropy consequence.}
+For each $(a,t,q,r)$ use group masses $p_J=\sum_{z\in J}\|\Pi_{r,z} T_z U_t y_a\|^2$, total $m$ and normalized entropy $H_{atqr}$ with the zero convention. Choose the $M_n$ largest groups separately on each such fiber in \eqref{leftout}. Each omitted group has mass at most $m/M_n$. It follows that
+\begin{equation}\label{condlarge}
+ \sum_a\frac1T\int_0^T\avg_q\sum_r w_r\,m H_{atqr}\dd t
+       \ge c' v^2\log M_n .
+\end{equation}
+Here $\log M_n=\log n-O(\log\log n)$. The statement also holds for the replaced amplitudes with their own group laws. Moreover, write $m'$ for mass outside the largest groups. In the original array the total weighted $m$ is at most $C N(1+\log(2+N))^2$. Fibers with $m'<m/\Lambda$ therefore carry $o(1)$ weighted remainder. On all other nonzero fibers the conditional law on the remainder has largest atom at most $\Lambda/M_n$. Hence a subcollection of total weighted mass at least $c''v^2$ has conditional min-entropy at least $\log n-O(\log\log n)$ after trimming, with the column, time, grid and level known. This is a lower bound on a required diffuse component. It does not claim that every record, or even a fixed fraction of all untrimmed power, has that entropy.
+
+\sect{11.6. Where the signed current must pass}
+The preceding theorem permits a stronger spatial statement. A large component somewhere outside the lists is insufficient. Almost every cell of a fixed polylogarithmic size in an interior interval must carry forward current. The error estimate below is in the sum of absolute values over cells. A bounded error per cell would be useless.
+
+For the same retained unit packet $x_a$ put $Y(t)=U_t x_a$. Let $J$ denote the selected Hermitian form in \cite[Sec.~10]{N74}, so $\|\sum_{d\le\Lambda}J_d-J\|\le C$ and $|\langle X,JX\rangle|\le C\|X\|\mathcal P(X)^{1/2}$. Choose a sufficiently small fixed $\alpha>0$ and tile $[\alpha n,2\alpha n]$ by $m$ consecutive complete cells $C_j$ of length $b=8\lceil L\rceil$, discarding ends, with $m\asymp n/b$. In each cell take a ramp function $\psi_j$ on integer labels, equal to one in the middle half, zero off the cell and at its endpoints, and linear in between. Thus its differences are at most $1/L$ and $\sum_i\psi_j(i)^2\asymp b$. Use either $\rho_t=1$ or the popular-position mask in the proof of Theorem~\ref{independent} for any admissible lists at that time. Let
+\[
+ X_j(t)=\psi_j(D)\rho_t(D)Y(t),\quad
+ I_j(t)=\langle X_j(t),J X_j(t)\rangle,\quad
+ \overline I_j=\frac1T\int_0^T(1-t/T)I_j(t)\dd t .
+\]
+All masks refer to the same output time in this definition. We never differentiate a mask as a function of time.
+
+\begin{theorem}[Simultaneous signed currents]\label{cells}
+Uniformly on the retained real packets and choices of the lists,
+\begin{equation}\label{cellsum}
+ \sum_{j=1}^m [c v/m-\overline I_j]_+\le C .
+\end{equation}
+In particular all but $O(m/v)$ cells have $\overline I_j\ge c v/(2m)$. For any subset $\mathcal A$ of those cells, let
+\[
+ p_j^{\rm out}=\frac1T\int_0^T\avg_q\sum_r w_r
+  \sum_{\substack{z\in C_j\\z\notin S_{atqr}}}
+         \|\Pi_{r,z} T_zY(t)\|^2\dd t .
+\]
+Here and below use empty lists if $\rho_t=1$. Then
+\begin{equation}\label{cellpower}
+ \left(\sum_{j\in\mathcal A}p_j^{\rm out}\right)^{1/2}
+      \ge c'v|\mathcal A|/m-o(1) .
+\end{equation}
+For every fixed $\epsilon>0$ and sufficiently large $v$, at least $(1-\epsilon)m$ cells have $p_j^{\rm out}\ge c''\epsilon v^2/m$.
+\end{theorem}
+\begin{proof}
+Let $f_j(k)=\sum_{i=1}^k\psi_j(i)^2$ and
+$g_j(t)=\langle Y(t),(U^*f_j(D)U-f_j(D))Y(t)\rangle$. At fixed $t$ we claim
+\begin{equation}\label{lone}
+ \sum_j |g_j(t)-I_j(t)|\le C .
+\end{equation}
+To see this, take any subset $\mathcal A$ of cells and signs $\varepsilon_j=\pm1$. Use the single multiplier
+\[
+ \sigma=\rho_t\sum_{j\in\mathcal A}\varepsilon_j\psi_j .
+\]
+It is bounded by one in absolute value and has differences at most $2/L$. All proofs of \eqref{localized} and \eqref{recharge} apply without change of order to signed real multipliers with these bounds. More precisely, before using the last inequality in \eqref{import}, the second proof gives
+\[
+ \langle \sigma(D)Y,\Delta\sigma(D)Y\rangle
+    =\langle \sigma(D)Y,J\sigma(D)Y\rangle+O(1)
+\]
+uniformly in the signs and subset. Its position primitive is the sum of the $f_j$ over the subset except for a defect due to $\rho_t^2$. The defect has norm at most $C n\Lambda^{-6}$, so its one-step gain is $o(1)$ by \eqref{admissible}. Average over independent fair signs. The primitive is unaffected, and every off-diagonal cell pairing in the signed form averages to zero. Hence $|\sum_{j\in\mathcal A}(g_j(t)-I_j(t))|\le C$ for every subset. Applying this to the positive and negative discrepancies separately proves \eqref{lone}.
+
+Uniformly over the cells, the time-averaged probability of $D\ge 2\alpha n$ is at least a positive constant by the late position mean and $A\le n$. The integral of the probability of $D\ge\alpha n$ over $[0,1]$ is $O_\alpha(n^{-\gamma})$ by the early estimate. The function $f_j$ is zero below the cell and constant of order $b$ above. The same unit shift of the triangular weight as in Section 11.5 gives
+\[
+ \frac1T\int_0^T (1-t/T)g_j(t)\dd t\ge c b/T\ge c' v/m .
+\]
+Integrating \eqref{lone} now proves \eqref{cellsum}.
+
+For the power estimate, $\sum_j\|X_j(t)\|^2\le1$. Apply the bound for $J$ to each cell, then use Cauchy--Schwarz over cells and time. For any $\mathcal A$ this gives
+\[
+ \sum_{j\in\mathcal A}\overline I_j
+ \le C\left(\frac1T\int_0^T\sum_{j\in\mathcal A}
+                      \mathcal P(X_j(t))\dd t\right)^{1/2}.
+\]
+The last root is at most $(\sum_{j\in\mathcal A} p_j^{\rm out})^{1/2}+o(1)$. Indeed, the squared array error on replacing $T_z X_j$ by $\psi_j(z)\rho_t(z)T_zY$ summed over cells is $O(1/L)$ before weighting, by applying the multiplier estimate in the proof of Theorem~\ref{independent} to the same signed $\sigma$ and averaging signs. The selected labels outside the popular set cost $O(1/\Lambda)$ before weighting by that proof and disjointness of cell interiors. Both errors still vanish after multiplication by the maximal weight. This proves \eqref{cellpower}. If at least $\epsilon m$ cells had powers below the asserted threshold, choose $\lfloor\epsilon m/2\rfloor$ of them among the good cells and apply \eqref{cellpower}, a contradiction for small enough $c''$.
+\end{proof}
+
+The proof also gives a restriction at the same time in many cells. We state it separately, since the individual averages in \eqref{cellsum} do not by themselves imply simultaneity.
+
+\begin{corollary}[Persistent positive currents on a common interval]\label{active}
+Put $K_*=\sqrt{N}(1+\log(2+N))$ and let $I^0_j(t)$ denote the above currents with $\rho_t=1$. On each retained real packet, a set of times of relative measure at least $c v/K_*$ in $[0,T]$ has the following property. For each such time $t$ there is one set of at least $c m v/\Lambda^2$ cells $\mathcal J_t$ such that
+\begin{equation}\label{persist}
+ I^0_j(s)\ge c v/m
+ \qquad (j\in\mathcal J_t,\quad
+ |s-t|\le c v n/(K_*\Lambda^2),\quad 0\le s\le T) .
+\end{equation}
+Their sum is at least $c v$ throughout this interval. The set can depend on $t$ and on the packet.
+\end{corollary}
+\begin{proof}
+Write $F(t)=\sum_j I^0_j(t)$. The charge inequality and the maximal weight give $\|J\|\le C K_*$. Thus $|F(t)|\le C K_*$ by disjoint supports. By \eqref{cellsum} its triangular average is at least $c_1 v$ for large $v$. Consequently $F(t)\ge c_1 v/2$ on a set of relative measure at least $c_2v/K_*$. In particular $v\le C K_*$.
+
+Fix such a time. Each $|g_j(t)|\le C b\Lambda^2/n\le C'\Lambda^2/m$ by \eqref{admissible} and $\|f_j\|\le b$. By \eqref{lone}, cells with $I^0_j(t)>2C'\Lambda^2/m$ contribute only $O(1)$ in total, since each such term costs at least half its value in discrepancy. Cells with $I^0_j(t)<c_1v/(8m)$ contribute at most $c_1 v/8$ to the upper sum. The intervening positive terms therefore have total at least $c_3v$.
+
+For persistence use the exact spectral concentration of the selected packet, in addition to \eqref{admissible}. Truncate $x_a$ to the padded band of width $O(\Lambda^2/n)$ and remove its carrier phase. The resulting trajectory has derivative norm at most $C\Lambda^2/n$. For its cell currents the sum of the absolute derivatives is at most $C K_*\Lambda^2/n$, by differentiating the quadratic forms and applying Cauchy--Schwarz over disjoint cells. Restoring the discarded tail changes each current by at most $C K_* n^{-2}$ uniformly in time. Hence
+\[
+ \sum_j\sup_{\substack{|s-t|\le h\\0\le s\le T}}
+ |I^0_j(s)-I^0_j(t)|\le C K_*(h\Lambda^2/n+m n^{-2}).
+\]
+Choose $h=c_4 v n/(K_*\Lambda^2)$ with $c_4$ sufficiently small. Discard from the intervening cells those with variation exceeding half their initial current. The total initial current discarded is at most twice the last displayed bound, hence at most $c_3 v/2$. Each retained current was initially at most $2C'\Lambda^2/m$, so at least $c m v/\Lambda^2$ remain. Each retains at least half its initial value on the entire interval. This proves both claims.
+\end{proof}
+This argument requires no stochastic assumption about when different cells are active. It does not synchronize all cells or different spectral packets. In particular the spatially cut vectors defining the currents need not themselves evolve as isolated one-site inputs.
+
+\sect{12. A fixed-temperature control with the full single-spin Gram matrix}
+Here we test whether the remaining positive power could be bounded using thermal order, time continuity, one-spin frequency data and the preceding history restrictions alone. We change two assumptions deliberately. The Hamiltonian has a nonzero uniform field but no bonds, and the input is a nonlocal conjugate of a spin. Keep $J_0>0$ only as the normalization of the diagnostic columns. The actual physical current comparison for the interacting chain is not asserted for these diagnostics.
+
+\begin{proposition}\label{example}
+For $H_0=h\sum_j X_j$ at any fixed $h,\beta>0$ there are Hermitian unitaries $O$ with $\xi'=\ii O\Omega$ such that
+\begin{enumerate}
+\item all pairwise inner products of the translates of $\xi'$ agree exactly with those of $\ii Y_1\Omega$, and both thermal slot identities hold at every time,
+\item the total weighted exceptional power diverges, uniformly in time, and at least a fixed positive mass lies on exponentially many possible labels with large score,
+\item all earlier-prefix insertions of Section 10 leave that observed power unchanged.
+\end{enumerate}
+In fact $O$ is obtained from $Y_1$ by a unitary commuting with $H_0$. The construction has no propagation of the label law.
+\end{proposition}
+\begin{proof}
+Let $m$ be large and even. On $m$ word sites let $\psi$ be the equal superposition in the $X$ basis of strings having $m/2$ plus signs. Set $P=|\psi\rangle\langle\psi|$. This projector commutes with the field and
+\[
+ q_0=\tr(\Gamma_{\rm word} P)=(2\cosh(\beta h))^{-m}.
+\]
+Use $N_0=\lceil 1/q_0\rceil$ disjoint blocks, each with this word, a buffer of $g=\lceil m^{1/3}\rceil$ spins and a marker. Use one extra fallback marker. Let $D_j=P_j^{\rm word}\prod_{i<j}(1-P_i^{\rm word})$ and $D_*=\prod_i(1-P_i^{\rm word})$. They are orthogonal, sum to the identity and commute with the markers and $H_0$. With $k_j$ the marker sites take
+\[
+ O=\sum_j D_jY_{k_j}+D_*Y_{k_*}.
+\]
+One may include an unused site 1 before the blocks. The direct sum of the swaps of site 1 with the indicated markers, controlled by the $D$ projections, is a unitary commuting with $H_0$ and realizing the stated conjugation. Its conjugation fixes $\Omega$ and intertwines the entire orbit, proving the Gram assertion. Both marginal identities follow from unitarity. Prefix cuts are ordinary product Gibbs projections in matrix Hilbert space. On $A\Omega$ they act by the conditional Gibbs expectation of $A$ with the suffix restored. The rotated marker always has zero Gibbs mean. Thus each summand belongs to its marker leaf alone, for every grid and time. A marker at $k$ has label $k-1$ in unshifted cut coordinates. Place the blocks in the interior of the cut list with unused sites on the ends if needed, taking $n$ comparable to $N_0(m+g+1)$. Then $\Lambda$ is comparable to $m$.
+
+The hit masses are $q_0(1-q_0)^{j-1}$ and sum to at least $1-\e^{-1}$. Conditional on a hit, one spin slot on the winning word has the $Z$-measurement law of $\psi$. It is exchangeable and invariant under sign reversal. If $\bar Z$ is its empirical mean, then
+\[
+ \avg\,\bar Z^2=\frac12+\frac1m .
+\]
+Indeed for two distinct sites $Z_i Z_j$ flips their two $X$ signs, with overlap equal to the probability that they were opposite, $m/(2(m-1))$. Thus $|\bar Z|\ge 1/2$ with probability at least $1/3$. Conditional on the mean the signs are uniformly permuted, so a real weighted sum with coefficients $a_i$ has variance at most $2\sum a_i^2$, by the covariance formula for sampling without replacement.
+
+Take dyadic widths $m^{1/2}\le d\le\min(\Lambda,m^{3/4})$. For each $d\le k\le4d$ the coefficients in the word have sum bounded below by a fixed positive constant, by using the nearest $d$ word sites. Their squared sum is $O(1/d)$. The buffer contribution in absolute value is $O(g/d)$ and all sites before the word contribute at most $C(d/m)^{3/2}$. Consequently, conditional on $|\bar Z|\ge1/2$, for each offset the probability of a column smaller in absolute value than a fixed positive threshold is $O(1/d)$. Bound the probability of losing half the offsets by Markov's inequality, then sum over the dyadic widths. With probability at least $1/3-o(1)$ the score is at least $c\log m$.
+
+Choose dyadic $r$ comparable to a sufficiently small fixed multiple of $\log m$ so that $D_r\le m^{1/6}$ and the total threshold is met on this event. At the smaller widths the unchanged buffer in either slot has centered independent signs. The expected contribution at width $d\le D_r$ is at most $C/d+C(d/g)^3$, using the deterministic tail beyond the buffer. Their total expectation is bounded. The probability of exceeding $K_0\log(2+r)$ therefore tends to zero. This proves the required positive power and divergence after weighting. If an entry succeeds at a larger level its weight only increases.
+
+Each label has mass at most $q_0$, apart from the fallback. Even after restricting to the successful hit part, covering a fixed positive mass requires exponentially many markers. Grouping the markers into intervals of polynomial length in $m$ does not change this conclusion. All successful levels satisfy $r'\le 2 B_*(1+\log_2\Lambda)$, so $D_{r'}\le C\Lambda^{1/4}$. Thus even the common lists of Section 6, summed over these levels, cover a vanishing fraction of the successful hit mass. Even the independent lists of \eqref{leftout} capture vanishing hit mass on this example. Each group intersects at most one marker for large $m$, and the number of levels times $M_n q_0$ tends to zero since $n q_0=O(m)$ and $\Lambda\asymp m$. Finally, every $P_i(s)$ in this product model equals $P_i$. The cuts are nested, and $T_z P_i=0$ for $i\le z$. Hence $T_z Z_z=T_z$ exactly for the products in Section 10, and $T_z L_z=T_z$ as well.
+\end{proof}
+
+This control tests the positive record estimate, not the premise of a fast signal. The initial state is already spread across the entire list. In particular it fails the early spatial silence of the genuine input. The example differs from the zero-field and infinite-temperature tests in \cite{N65} by keeping positive temperature and the complete two-frequency spin orbit under a nonzero field. The controlled swap is precisely an operation that must not be confused with time evolution from a single physical site.
+
+\sect{13. Reproducible finite tests}
+The supplement separates algebraic checks, physical finite examples and probability diagnostics. No numerical threshold is used in a theorem.
+
+\paragraph{Repeated and varying observations.}
+We used 100 three- and four-spin systems with $J_0=1$, $0.07\le h\le1.28$, $0.1\le\beta\le0.98$ and four time half-widths between $0.1$ and $1.9$. The actual Gibbs transport uses 48 fourth-order Runge--Kutta steps. The largest recorded transport or projection residual was below $2.6\cdot10^{-12}$. We used the last leaf, an earlier first cut, and a diagonal event selecting two equal first spins in at least one slot. At each of 100 updates per case, a search over nearby delays on a 13-point grid tries to increase the defect on three input columns with a visitation penalty. The one-site input is tested separately under this same sequence. Each step checks the projection energy identity, the accumulated receiver difference and the telescoping bound. The largest observed one-site difference was about $0.5204$. The small systems lack the macroscopic scale separation of Theorem~\ref{multiple}.
+
+\paragraph{History Gram matrices.}
+For the same cases the time-averaged projection was computed directly from the energy-difference sinc matrix and checked by independent 42-point Gauss--Legendre quadrature. We scanned 100 spectral thresholds from $10^{-7}$ to $0.98$ per case. We checked the discarded operator norm against the square root of the observed Gram norm divided by the threshold, and checked its action on the input. At these sizes the weak restriction still has operator norm one in the receiver test to the reported precision. This cautions against inferring a dimension bound on an unrestricted prior space.
+
+\paragraph{List and stopping tests.}
+A separate search on 100 synthetic arrays, with 100 updates per array, allows the time and the chosen group to change. It checks clipping of the positive excess, the entropy loss inequality and the benefit of permitting a different observation time per column and group. These arrays test only the probability algebra. For the control in Section 12 a Walsh transform of the balanced word verifies the spin second moments in 100 cases with $2\le m\le10$. The pairwise Gram comparison used the exact two-frequency expression. The remaining bounds in that section are analytical.
+
+\paragraph{Signed sums and the lag constraint.}
+At the same 100 choices of physical parameters we used the full tree and a diagnostic mask at $z\ge2$ testing equal signs on sites $z-1,z$ in either slot (sites numbered from 1). With $S$ the chosen half-width, the 100 equally spaced delays in $[S/4,S]$ test the signed allocation identity, its pairing expansion and the direct displacement. Write $a(s),b(s)$ for the two complementary rates at each delay. In 76 out of 100 cases the difference $\max a+\max b-\max(a+b)$ exceeded $10^{-8}$. For example at index 35 the first two maxima sum to about $0.48017$ while the maximum combined rate is about $-0.08097$. These are grid maxima with a diagnostic mask. They do not bound the asymptotic magnetization events.
+
+We also checked the second-difference power calculation at 100 choices per chain, using a rounded position spectrum and Frobenius norms for a separate finite test. This includes a direct vector calculation and an averaged phase test. In the comparison model of Section 11.2 we evaluated the derivative sums and error bounds at 100 cutoffs from 32 through 824. The largest length was 678,976. A separate direct diagonalization at 100 lengths from 60 through 258 checked the finite displacement, signed identity and plane wave derivative. Only the latter calculation used dense evolution matrices for this model.
+
+\paragraph{Removing positions.}
+We evaluated 100 masks per physical system. The discrepancy in the identity expressing the transfer between the two commutators of Section 11.5 was below $2.1\cdot10^{-15}$. The transfer term itself reached absolute value $0.9064$ or greater. Dropping it as an exact zero would fail this check. A separate 100 sets of 100 integer pairs tested the tent refinement, support gaps and coefficients up to a coordinate range of $2^{30}$. This last test requires no spin matrices.
+
+Finally we tested the simultaneous-cell argument on 100 dense comparison systems of dimension 12 through 42 with three through seven cells. We used 100 updates per system, alternating between the two signs of the subset discrepancy every ten updates. Exhaustive enumeration checks the optimal subset after each block of ten. Averaging over every sign vector gave the diagonal identity within $3\cdot10^{-17}$ in these runs. The calculation checks the algebra without assuming a spin realization.
+
+The numerical files contain 80,300 rows. A count of optimization steps, threshold trials or test cases is not a count of mathematical proofs. The accompanying Lean statements verify selected algebraic manipulations only.
+
+\sect{14. Remaining problem}
+The thermal array argument eliminates the per-vector list limit in the earlier estimate. The history bound separates contributions that have recently advanced from the left from those already supported far enough to the right. The additional signed estimate in Theorem~\ref{physical} controls the far part above a deviation threshold of order $\log\log n$. Corollary~\ref{bandcost} handles one growing band at a common delay. It leaves lower thresholds and the problem of matching different bands. Theorem~\ref{independent} and \eqref{leftout} show that the power supporting a fast signal must survive even after trimming nearly linearly many groups on each column. Theorem~\ref{cells} requires positive signed currents across almost all interior cells. Corollary~\ref{active} enforces persistence in a common time interval on many of those cells. The magnitude of the possible coherent current on these distributed records remains uncontrolled. In particular the positive operator in Section 11 can have large eigenvalues on directions unrelated to the initial site.
+
+A sufficient next estimate is a uniform bound on the remaining integrated power outside the largest groups in \eqref{leftout}, even with the history replacements of \eqref{residual}, on the exact pulse subdensities. It would have to use their initial spatial localization jointly with the interacting generator, or recover a cancellation in the signed current before taking positive power. Section 11.2 shows why bounding squares alone cannot be used as a universal signed estimate. The control in Section 12 shows the loss incurred by discarding that spatial initialization. The critical double logarithm and the registered light-cone problem remain open.
+
+\begin{thebibliography}{9}
+\bibitem{N64} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/6ecacd6e6f9875e0fa43834c0825840faf0c7e4d/research/v64/output/pdf/velocity-v64.pdf}{\emph{Thermal light cones in long-range spin chains from local entropy transport}}, PC-2714, note 64 (2026).
+\bibitem{N71} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/6ecacd6e6f9875e0fa43834c0825840faf0c7e4d/research/v71/output/pdf/velocity-v71.pdf}{\emph{A common spectral window for thermal cut currents}}, PC-2714, note 71 (2026).
+\bibitem{N72} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/6ecacd6e6f9875e0fa43834c0825840faf0c7e4d/research/v72/output/pdf/velocity-v72.pdf}{\emph{Simultaneous currents through thermal cuts}}, PC-2714, note 72 (2026).
+\bibitem{N65} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/d756c1a09cc0b42c4dd9a161b63780fb0371d522/research/v65/output/pdf/velocity-v65.pdf}{\emph{Predicting thermal cut positions from a growing spin record}}, PC-2714, note 65 (2026).
+\bibitem{N74} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/94d16abdb31a2eb1bc905b6c859202187b3370e7/research/v74/output/pdf/velocity-v74.pdf}{\emph{Delayed subspaces in thermal spin chains}}, PC-2714, note 74 (2026).
+\bibitem{N66} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/3d54ef926e9229de4cd761fceb38652e02fad8a6/research/v66/output/pdf/velocity-v66.pdf}{\emph{Signed thermal currents at a common receiver}}, PC-2714, note 66 (2026).
+\end{thebibliography}
+\end{document}

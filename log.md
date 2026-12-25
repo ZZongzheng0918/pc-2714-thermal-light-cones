@@ -289,3 +289,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 25 December 2026 · Delayed subspaces in thermal spin chains
 
 [Note 74](research/v74/output/pdf/velocity-v74.pdf) constructs a positive density of delayed vectors, keeps the two physical marginal bounds for moving delays and limits transmission on selected sets of neighboring records. The [audit](research/v74/Audit.md) covers three finite searches with 100 updates on each of 100 parameter sets, 400 additional checks and [46 Lean statements](research/v74/formal/Pair74.lean). The endpoint remains open.
+
+## 25 December 2026 · Thermal records and earlier cut positions
+
+[Note 75](research/v75/output/pdf/velocity-v75.pdf) gives a conditional entropy bound after independent spatial deletions and a simultaneous signed-current requirement on delayed packets. The [audit](research/v75/Audit.md) covers 80,300 numerical rows and [70 Lean statements](research/v75/formal/Pair75.lean). The [iteration summary](research/v75/iteration-summary.csv) and the [synchronization comparison](research/v75/companion/README.md) supplement the paper. Run `python -I -B research/v75/companion/synchronization.py` for the latter. The critical velocity estimate remains open.
