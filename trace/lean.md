@@ -292,3 +292,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Common spectral windows, 24 December 2026
 
 [Note 71](../research/v71/README.md) adds [38 auxiliary statements](../research/v71/formal/Pair71.lean) and [Lean 4.35.0 reports](../research/v71/formal/Pair71.lean.log). These verify algebra for the source, spectral weights, marginal identities and rank thresholds. The analysis, operator duality and the registered theorem are not formalized by this supplement.
+
+## Simultaneous thermal currents, 25 December 2026
+
+[Note 72](../research/v72/README.md) includes [48 auxiliary statements](../research/v72/formal/Pair72.lean) and [Lean 4.35.0 reports](../research/v72/formal/Pair72.lean.log). They cover algebraic steps including the three-atom identity, the receiver subtraction and the rank budget. The analytic estimates and the registered theorem are not formalized.

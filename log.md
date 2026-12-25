@@ -277,3 +277,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 24 December 2026 · A common spectral window for thermal cut currents
 
 [Note 71](research/v71/output/pdf/velocity-v71.pdf) localizes the displacement and the signed current on the same frequencies. It combines receiver rank and two thermal constraints, and separately optimizes a trace norm for a prescribed real covariance. The [audit](research/v71/Audit.md) covers the 100 seeded spectral examples, finite optimization trajectories and [38 Lean statements](research/v71/formal/Pair71.lean). Neither the zero-field comparison nor the small-chain tests settle the endpoint.
+
+## 25 December 2026 · Simultaneous currents through thermal cuts
+
+[Note 72](research/v72/output/pdf/velocity-v72.pdf) requires a common positive subspace for a family of signed currents. A three-point average yields a shared residual and separates the tests for dimensions and weights. The [audit](research/v72/Audit.md) describes 100 paired three-site comparisons, 24 optimization trajectories of 100 steps and [48 Lean statements](research/v72/formal/Pair72.lean). The critical endpoint remains open.

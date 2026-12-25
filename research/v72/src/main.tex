@@ -1,0 +1,656 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=23mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Simultaneous currents through thermal cuts},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{16pt}\phantomsection\addcontentsline{toc}{section}{#1}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}THERMAL CUT CURRENTS}
+\fancyhead[R]{\small\sffamily\color{ink}PREPRINT\enspace / \enspace 25 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Simultaneous thermal currents}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000\raggedbottom\linespread{1.04}
+
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\J}{\mathsf J}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+
+\newcommand{\Vel}{\mathsf V}
+\newcommand{\W}{\mathsf W}
+\newcommand{\aaa}{\mathsf a}
+\newcommand{\cs}{\mathsf c}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\adH}{\mathcal H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\TI}{\mathfrak S}
+\newcommand{\Lat}{\mathbb Z}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\score}{\mathfrak C}
+\newcommand{\state}{\varrho}
+\newcommand{\osc}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\kk}{\mathsf K}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\const}{\mathsf C}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\MM}{\mathrm M}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\VV}{\mathsf V}
+\newcommand{\WW}{\mathsf W}
+\newcommand{\zz}{\mathsf z}
+\newcommand{\bb}{\mathcal B}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\bj}{\mathcal B}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\La}{\Lambda}
+\newcommand{\vel}{\mathcal V}
+\newcommand{\Var}{\mathcal W}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Ims}{\operatorname{Im}}
+\newcommand{\lp}{\log_+}
+\newcommand{\adA}{\operatorname{ad}_A}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\sg}{\sigma}
+\newcommand{\Cal}{\mathcal L}
+\newcommand{\dF}{\mathfrak d}
+\newcommand{\sh}{\mathcal Q}
+\newcommand{\corr}{\mathcal J}
+\newcommand{\hot}{\mathcal F}
+\newcommand{\cut}{\mathsf P}
+\newcommand{\sy}{\mathcal R}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\suppm}{\mathsf S}
+
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Ent}{\operatorname{D}}
+\newcommand{\calD}{\mathfrak D}
+\newcommand{\calF}{\mathfrak F}
+\newcommand{\Law}{\mathbb P}
+\newcommand{\flag}{\mathrm E}
+\newcommand{\mg}{\mathrm M}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\suf}{\mathcal N}
+\newcommand{\mathscr}{\mathcal}
+\begin{document}
+
+\color{ink}
+\begin{center}
+{\LARGE\bfseries Simultaneous currents through thermal cuts\par}
+\medskip
+{\large\color{teal}A common positive subspace and a test of spatial locality\par}
+\medskip
+Zongzheng Zhang\\
+{\small Tsinghua University}
+\end{center}
+\noindent\textbf{Abstract.}
+At the interaction exponent $5/2$, the necessary spectral count for a fast thermal signal can be imposed on the \emph{same linear subspace} for a macroscopic interval of cuts. We prove this by straightening the Gibbs projections without losing their separation exponent and by cancelling distinct carriers on a translated frequency lattice. The result also holds after a common positive thermal subtraction. One signed time average supported on three points removes a common part of both upper bounds. An explicit inverse leaves a two-cut residual. We give a complementary construction on a genuine single-spin orbit of a commuting chain. Changing only the observed projections allows the simultaneous test to pass at unbounded apparent speed even with nested projections of the prescribed ranks. The spatial form of the observation matters. The uniform bound for the actual noncommuting chain remains open.
+
+\sect{1. Problem and main distinction}
+On a finite open chain put
+\begin{equation}\label{ham}
+ H=h\sum_j X_j+J_0\sum_{i<j}(j-i)^{-5/2}Z_i Z_j,\qquad
+ \Gamma=\e^{-\beta H}/\tr\e^{-\beta H},\quad\Omega=\sqrt\Gamma .
+\end{equation}
+Here $X_j,Y_j,Z_j$ denote Pauli matrices, and $\beta,J_0,h>0$ are fixed until the comparison with $h=0$. On the Hilbert space of matrices, with the Hilbert--Schmidt inner product linear in its second slot, write
+\[
+ \LL=[H,\cdot],\quad U_t=\e^{\ii t\LL},\quad
+ \xi=(\ii Y_x)\Omega,\quad V(t)=U_t\xi .
+\]
+Both $\xi$ and $\LL$ are real in the spin basis, and $\|V(t)\|=1$. Operator norms are induced by this Hilbert norm. All estimates concern finite systems, with constants uniform in their size unless specified.
+
+The unresolved step is a volume-independent speed bound in the critical case of PC-2714. We use the reduction in notes 64, 70 and 71 \cite{N64,N70,N71}. The parameter $N\asymp 1+\log\log(\e^2+n)$ counts short scales for travel over distance comparable to $n$. The target is to exclude \emph{every} sequence of fast signals described below, even if its speed diverges more slowly than every positive power of $N$.
+
+Two relaxations in \cite[Eqs.~(28c), (29)]{N71} are relevant. A trace norm can select a different sign at different times. Counting positive eigenvalues one observation at a time can select different subspaces at different cuts. We retain a common optimizer in the first problem and a common subspace in the second. Sections 10--12 examine how far both improvements can go without further information about spatial localization.
+
+\sect{2. Inputs and conventions}
+Number $n$ consecutive cuts to the right of $x$, at distances comparable to $n$, by $1,\ldots,n$. At each cut write $H=F+K$ by removing the crossing bonds. Use the straight transport
+\[
+ S'(z)=-\frac{\beta}4\int g(u)\e^{\ii u(F+zK)}K\e^{-\ii u(F+zK)}\dd u\,S(z),
+ \quad S(0)=1,\qquad \widehat g(y)=\frac{\tanh(\beta y/4)}{\beta y/4}.
+\]
+The ratio at zero is one. Let $P_j$ be the orthogonal projection onto
+$\{S(1)(C\otimes\Omega_{\rm right})S(1)^*:C\text{ arbitrary}\}$, with the isolated right Gibbs square root. These are real projections. Put
+\begin{equation}\label{order}
+ Q_j=1-P_j,\quad A=\sum_{j=1}^n Q_j,\qquad
+ \|Q_jP_i\|\le C(j-i)^{-p_0}\quad (i<j),\quad p_0=3/2 .
+\end{equation}
+The last estimate is the static input of \cite[Sec.~2]{N41}. No exact nesting is assumed.
+
+Fix $0<\epsilon<\delta<1$. On the conditional failure sequence of \cite[Sec.~2]{N71}, reducing the early constant by a factor of four, we have
+\begin{align}
+ & v=n/T\longrightarrow\infty,\quad v\le C N^{1/4},\quad
+ T^{-1}\int_0^T\langle V(t),A V(t)\rangle\dd t\ge c n,\label{move}\\
+ & \|(A/n)^{1/2} V(t)\|\le C n^{-\gamma}
+ \quad (|t|\le4\tau),\qquad \tau=c_\epsilon n/N^\epsilon\le T .\label{short}
+\end{align}
+We can decrease $\gamma$ to lie in $(0,1)$. The early input is available for each fixed $\epsilon$, with its own constants. Write $b=2/T$ and
+\begin{align}
+ X(u)&=\sqrt{b/\pi}\int_0^\infty \e^{-(b+\ii u)t} V(t)\dd t,\qquad
+ p(u)=\|X(u)\|^2=\int\frac{b\,\dd\mu(\lambda)}{\pi(b^2+(\lambda-u)^2)},\label{res}\\
+ \rho&=\int_{\R}|X(u)\rangle\langle X(u)|\dd u
+ =2b\int_0^\infty\e^{-2bt}|V(t)\rangle\langle V(t)|\dd t,\qquad R=\Rea\rho .\label{rho}
+\end{align}
+Here $\mu$ is the spectral probability of $\LL$ at $\xi$, and $\Rea$ is entrywise. Plancherel gives \eqref{rho} and $\int p=1$. We use one more input from \cite[Eq.~(7)]{N71}. On a measurable subset $F_0$ of a fixed annulus $0<c_1\le |u|\le C_1$,
+\begin{equation}\label{large}
+ \int_{F_0}p\dd u\ge c,\qquad \langle X(u),A X(u)\rangle\ge c n p(u).
+\end{equation}
+Sections 3--9 are implications under these estimates. They also apply to other real projections satisfying the same estimates. The optional selected sender $J$ in Section 5 uses the additional input of \cite[Eq.~(6)]{N71}.
+
+\sect{3. Straightening the cut projections}
+Let $\widehat Q_j=\one_{[j,\infty)}(A)$. We improve the exponent $4/3$ of \cite[Sec.~3]{N47} to the full exponent in \eqref{order}.
+
+\begin{theorem}\label{straight}
+For any $p_0>1$ in \eqref{order} and all $r\ge1$,
+\begin{equation}\label{sep}
+ \|P_j\one_{A\ge j+r}\|+\|Q_j\one_{A\le j-r}\|\le C r^{-p_0}.
+\end{equation}
+For arbitrary matrices $C_j$ acting on an auxiliary Hilbert space,
+\begin{equation}\label{tensor}
+ \left\|\sum_j C_j\otimes(Q_j-\widehat Q_j)\right\|
+ \le C\max_j\|C_j\|.
+\end{equation}
+The constant is independent of the number of cuts and auxiliary dimension.
+\end{theorem}
+\begin{proof}
+Let $f(r)$ be the maximum of the individual norms in \eqref{sep}. By summation, on the two ranges $P_j A P_j\le j+C$ and $Q_j A Q_j\ge j-C$. With $E=\one_{A\ge j+r}$, the map $X=P_j E$ from $\operatorname{ran}E$ into $\operatorname{ran}P_j$ satisfies
+\[
+ X A|_E-(P_j A P_j)X=P_j[P_j,A] E .
+\]
+Integrating the right hand side between $\exp(tP_j A P_j)$ on the left and $\exp(-t A|_E)$ on the right gives $\|X\|\le2\|[P_j,A]E\|/r$ for $r>2C$. For $E=\one_{A\le j-r}$ reverse the order and use $Q_j$.
+
+For $|i-j|\le\theta r$, $0<\theta<1/2$, expand $[P_j,P_i]E$ into two terms. Each costs at most $f(r/2)$ on the upper tail. On the lower tail expand $[Q_j,Q_i]E$ instead. Farther away the sum of the commutator norms is at most $C(\theta r)^{1-p_0}$ by \eqref{order}. Thus for $r\ge\max(2C+1,1/\theta)$,
+\[
+ f(r)\le C_0\theta f(r/2)+C_\theta r^{-p_0}.
+\]
+Choose $\theta$ so $2^{p_0}C_0\theta<1/2$ and iterate down to bounded radii. This proves \eqref{sep}.
+
+For $B_j=Q_j-\widehat Q_j$ put $E_j(r)=\one_{|A-j|\le r}$. Then
+$\|B_j-E_j(r)B_j E_j(r)\|\le C r^{-p_0}$ by \eqref{sep} and adjunction. Telescope the compressions at dyadic radii starting at one. Each difference at radius $2r$ has norm $O(r^{-p_0})$ and support on both sides in $E_j(2r)$. Since $\sum_j E_j(2r)\le(4r+2)1$, Cauchy--Schwarz on the two test vectors bounds the sum at this radius by $C r^{1-p_0}\max_j\|C_j\|$. This also bounds the dyadic remainder from radius $r$ onwards, proving \eqref{tensor}.
+\end{proof}
+
+There is an extra cancellation for a slowly varying phase. For $1<p_0<2$ and $|q|\le1$,
+\begin{equation}\label{fourier}
+ \left\|1+(1-\e^{-\ii q})\sum_j \e^{\ii qj}Q_j-\e^{\ii q A}\right\|
+ \le C|q|^{p_0}.
+\end{equation}
+Indeed replace $\widehat Q_j$ in the proof by $L_j=\min(1,(A-j+1)_+)$, which changes only the first shell. Since $\sum L_j=A$, subtract $\e^{\ii q A}$ from each phase multiplying $Q_j-L_j$ on the left. On each shell the overlap bound gains a factor $C\min(1,|q|r)$. Sum below and above $|q|^{-1}$ and multiply by $|1-\e^{-\ii q}|$. For the $L_j$ expression the remaining error is bounded by $Cq^2$ by linear interpolation on each unit interval.
+
+\sect{4. Many cuts with one source estimate}
+Let $\mathscr F$ consist of $Q_j$ and $\widehat Q_j$ for
+$\alpha n\le j\le 2\alpha n$, where $\alpha>0$ is sufficiently small and fixed. For every vector $y$,
+\begin{equation}\label{dom}
+ \sup_{F\in\mathscr F}\|Fy\|
+ \le C_\alpha\|(A/n)^{1/2}y\|+C_\alpha n^{-p_0}\|y\| .
+\end{equation}
+For the original projections average $\|Q_j y\|\le\|Q_i y\|+C n^{-p_0}\|y\|$ over $i\le j/2$. For the rounded projections use spectral calculus. Conversely if $\langle y,A y\rangle\ge c n\|y\|^2$, then
+\[
+ \inf_{F\in\mathscr F}\|Fy\|^2\ge c'\|y\|^2 .
+\]
+Indeed the squared norm above $3\alpha n$ is at least $(c-3\alpha)\|y\|^2$ and the contribution there from $P_j y$ is $O_\alpha(n^{-p_0})\|y\|$ in norm by \eqref{sep}. In particular, applying this argument to $X(u)$ and integrating over $F_0$ gives
+\begin{equation}\label{both}
+ \inf_{F\in\mathscr F}\tr F\rho\ge c',\qquad
+ \sup_{F\in\mathscr F,\,|s|\le4\tau}\|FV(s)\|\le C n^{-\gamma}.
+\end{equation}
+For the first assertion one can instead apply the spectral split directly to $\rho$ using \eqref{move}, since $\tr A\rho\ge c'n$. These uniform statements avoid any union bound over the physical cuts.
+
+Write $F_s=U_{-s}F U_s$ and
+\begin{equation}\label{simple}
+ H_{F,s}=n(F_s-F_{-s})/(2s),\qquad H_{F,0}=\ii n[F,\LL].
+\end{equation}
+The currents are purely imaginary Hermitian. A change of variable gives, for $|s|\le \tau$,
+\begin{equation}\label{shift}
+ \tr F_s\rho=\e^{2bs}\left(\tr F\rho-2b\int_0^s\e^{-2bt}\|FV(t)\|^2\dd t\right).
+\end{equation}
+The integral is oriented. Consequently $\tr H_{F,s}\rho\ge c v$ uniformly. For $s=0$ the exact value is $2bn(\tr F\rho-\|F\xi\|^2)$. The factor $n$ converts a single cut crossing to the scale of the displacement.
+
+\sect{5. The trace norm with a shared choice of sign}
+Let $L_C,R_C$ be multiplication on the left and right. For real skew matrices $C_R,C_L$ and real skew maps $K$ on the Hilbert space put
+\begin{align}
+ \mm Y&=\Omega Y\Omega^{-1},\quad G=R_{C_R}+\mm^*L_{C_L}\mm,\nonumber\\
+ \mathcal D_b(K)&=\min_G\|R^{1/2}(K-G)R^{1/2}\|_1,\label{cost}\\
+ \mathscr S&=\{S\ge0:\Rea S=R,\ \tr(\ii G S)=0\text{ for all }G\}.\nonumber
+\end{align}
+The norm sums singular values. By \cite[Thm.~9]{N71}, $\mathcal D_b(K)=\max_{S\in\mathscr S}\tr(\ii K S)$. Indeed on the support of $R$ write $S=R^{1/2}(1+\ii D)R^{1/2}$ with $D$ a real skew contraction. Duality of the trace and operator norms with annihilation of the compressed gauge space gives the formula. The set contains $\rho$ since $V(t)^*V(t)=(\mm V(t))(\mm V(t))^*=\Gamma$ at every time.
+
+\begin{proposition}\label{price}
+For each $K$ one has
+\begin{equation}\label{abs}
+ \mathcal D_b(K)\ \ge\
+ 2b\int_0^\infty\e^{-2bt}|\langle V(t),\ii K V(t)\rangle|\dd t .
+\end{equation}
+For a compact convex family $\mathscr H$ of imaginary Hermitian currents,
+\begin{equation}\label{minimax}
+ \min_{H'\in\mathscr H}\mathcal D_b(-\ii H')
+ =\max_{S\in\mathscr S}\min_{H'\in\mathscr H}\tr H'S .
+\end{equation}
+If the family consists of convex combinations of \eqref{simple} for $|s|\le\tau$, the left side is at least $cv$ under \eqref{both}. One may include the selected sender $J$ of \cite[Eq.~(2)]{N71} in the convex hull under the additional input $\int|\langle X,(J-(\e^{2b}-1)A)X\rangle|\dd u\le C$.
+\end{proposition}
+\begin{proof}
+Use $V(-t)=\overline{V(t)}$. At each positive time we may use either orbit direction in \eqref{rho}, preserving the real part and both thermal equations. Choose the larger of the two opposite values to obtain \eqref{abs}. For \eqref{minimax} take first a finite list and its convex hull. If the simultaneous values on $\mathscr S$ miss the closed orthant above a threshold, strict separation provides a nonnegative linear combination, normalized to sum one, bounded strictly below the threshold on $\mathscr S$. Compactness gives the arbitrary-family version by the finite intersection property. Use $S=\rho$ and \eqref{shift} for the lower bound. For $J$ use $\tr J\rho\ge(\e^{2b}-1)\tr A\rho-C$.
+\end{proof}
+
+The loss in \eqref{abs} occurs even for a single flip between levels $0,1$. The two entries of $V(t)$ are opposite-signed square roots of Gibbs probabilities times $\e^{\pm\ii t}$. The elementary skew rotation gives a current $\pm2\sqrt{\Gamma_{00}\Gamma_{11}}\sin(2t)$. The signed average is $O(b)$ as $b\downarrow0$, whereas the absolute average has a strictly positive limit. This example tests the relaxation alone. It makes no assertion about a spatial velocity.
+
+\sect{6. A family of signed time averages}
+Let $a=\tau/8$, $\sigma=\pi/a$, and form the probability densities
+\[
+ d_\pm(s)=\frac{\e^{\pm2bs}\one_{[-a,a]}(s)}
+                  {\int_{-a}^a \e^{\pm2bt}\dd t},\qquad
+ g=d_+*d_-*\nu ,
+\]
+where $\nu$ is any even probability measure on $[-\tau/4,\tau/4]$. The density $g$ is even and supported on $[-\tau/2,\tau/2]$. It is absolutely continuous with $\|g'\|_\infty\le C/\tau^2$ by the bounded variation of either box. Define
+\begin{equation}\label{normkernel}
+ h_g=-g'/\int g(s)\e^{2bs}\dd s,\qquad
+ H(F,h_g)=n\int h_g(s) F_s\dd s .
+\end{equation}
+The odd kernel has norm $\|h_g\|_1\le C/\tau$ and satisfies
+\begin{equation}\label{zeros}
+ \int h_g(s)\e^{(2b+\ii l\sigma)s}\dd s=2b\,\one_{l=0}
+ \qquad (l\in\Lat).
+\end{equation}
+Integration by parts gives the multiplier $2b+\ii l\sigma$. For $l\ne0$ exponential tilting flattens the negative box and its integral is zero. One can also use $g(s-1/2)-g(s+1/2)$ normalized to the same diagonal response, since its multiplier is $2\sinh((2b+\ii l\sigma)/2)$. For $\tau\ge1$ both versions have support in $[-\tau,\tau]$ and the same norm bound up to constants.
+
+For each $F$ allow finite real affine combinations $h_F=\sum_l a_l h_{g_l}$ with $\sum a_l=1$, $\sum |a_l|\le B$. Use the closed convex hull of all $H(F,h_F)$, denoted $\mathscr H_B$. Each element has norm at most $CBn/\tau$. For each individual $F$,
+\begin{equation}\label{affine}
+ \tr H(F,h_F)\rho=2bn\,\tr F\rho+O(B v n^{-2\gamma}).
+\end{equation}
+Indeed apply \eqref{shift} and integrate the error using $\int|s h_F|\le CB$. Thus the lower bound in \eqref{minimax} holds even for $B=o(n^{2\gamma})$. The larger family in the next section requires $B\le N^d$ for any fixed $d\ge0$. The order of quantifiers is important. Time coefficients can have either sign at the same cut. Convex mixing across cuts preserves the lower bound despite unequal displacements.
+
+For spatially distributed coefficients there is a further simplification. Let $H'$ be a sum $\sum_j c_j H(Q_j,h_j)$ and let $\widehat H'$ replace every $Q_j$ by $\widehat Q_j$. All the allowed kernels satisfy $\|h_j\|_\infty\le CB/\tau^2$. Applying \eqref{tensor} before integrating gives
+\begin{equation}\label{transfer}
+ \|H'-\widehat H'\|\le C n B \max_j |c_j|/\tau .
+\end{equation}
+This bounds the change in \eqref{cost} by the same quantity since $\tr R=1$. It also bounds every compressed eigenvalue shift. For $\max|c_j|=O(1/n)$ and polynomial $B$ in $N$ this is $o(1)$. Individual high-weight cuts do not follow by that argument.
+
+\sect{7. Uniform localization of the translated packets}
+Put $w=b\lceil N^\delta\rceil$. Use a smooth even probability density $g_0$ on $[-1/2,1/2]$, $g_\tau(s)=g_0(s/\tau)/\tau$, and a smooth even cutoff $0\le\chi\le1$ supported on $[-1,1]$ and equal to one on $[-1/2,1/2]$. Define
+\begin{equation}\label{packet}
+ \phi(y)=\frac{\int g_\tau(t)\e^{\ii yt}\dd t}{\int g_\tau(t)\e^{bt}\dd t},
+ \quad f(y)=\phi(y)\chi(y/w),\qquad Z(u)=f(\LL-u)X(u).
+\end{equation}
+In particular $\|Z(u)\|\le\sqrt{p(u)}$ and $w\tau\ge c N^{\delta-\epsilon}$. These packets are the ones of \cite[Sec.~3]{N71}, with harmless rounding of the width.
+
+\begin{lemma}\label{translate}
+There is $F_1\subset F_0$ with $\int_{F_0\setminus F_1}p\dd u=o(1)$ such that for every fixed $M$,
+\begin{equation}\label{sim}
+ \sup_{F\in\mathscr F,\, |s|\le\tau}
+ \|F U_s Z(u)-\e^{(b+\ii u)s}F X(u)\|
+ \le C_M N^{-M}\sqrt{p(u)}\qquad (u\in F_1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $Y_t(u)=\sqrt{b/\pi}\int_0^t\e^{-(b+\ii u)z}V(z)\dd z$. Exactly,
+\[
+ U_t X(u)=\e^{(b+\ii u)t}(X(u)-Y_t(u)).
+\]
+The source errors for the entire list are controlled by one scalar function
+\[
+ e(u)^2=\frac{1}{4\tau}\int_{-2\tau}^{2\tau}
+ \left(\|(A/n)^{1/2}Y_t(u)\|^2+n^{-2p_0}\|Y_t(u)\|^2\right)\dd t .
+\]
+Plancherel and \eqref{short} give $\int e^2\dd u\le C b\tau n^{-2\gamma}$. Retain $e\le n^{-\gamma/2}\sqrt p$. For the packet with filter $\phi$ insert the exact identity at $s+t$ under the averaging integral. The first term has coefficient $\e^{(b+\ii u)s}$ by the normalization. The other is bounded by $C e(u)$ uniformly, by \eqref{dom}, Cauchy--Schwarz and $\|g_\tau\|_\infty\le C/\tau$. Finally the discarded spectral tail costs $C_k(w\tau)^{-k}\sqrt p$ by integration by parts, with $k$ arbitrarily large. This proves the claim with the same set for every fixed $M$.
+\end{proof}
+
+Let $D_R,D_L\ge0$ be physical matrices and put
+\begin{equation}\label{penalty}
+ \cP=R_{D_R}+\mm^*L_{D_L}\mm,\qquad
+ \int\langle Z,\cP Z\rangle\dd u\le\tr\Gamma(D_R+D_L).
+\end{equation}
+For completeness, the multiplier of the spectral component $\xi_\lambda$ in $Z$ is $\sqrt{b/\pi}f(\lambda-u)/(b-\ii(\lambda-u))$. Its inverse transform in the carrier variable gives a common scalar envelope times $V(t)$, of squared scalar mass $\int p_Z\le1$ where $p_Z=\|Z\|^2$. Apply Plancherel and the two pointwise identities following \eqref{cost}. This proof needs no uniform bound on $\Omega^{-1}$.
+
+\sect{8. The same positive subspace on every middle cut}
+Partition the frequency axis into half-open intervals $I$ of width $w$ starting on the grid $w\Lat$. Enlarge each by $w$ on both sides to $I^+$, and put
+\[
+ \mathcal M_I=\operatorname{span}\{\xi_\lambda:\lambda\in I^+\},
+ \qquad m_{Ij}=\text{decreasing list of }\mu([kb,(k+1)b))\text{ in }I^+.
+\]
+Here $\xi_\lambda$ is the full spectral projection of $\xi$ at a single gap. Use zero padding for the list. All interval sums below are over intervals meeting the fixed annulus. Fix $d\ge0$, $B=N^d$, and \emph{one} pair in \eqref{penalty} with $\tr\Gamma(D_R+D_L)=o(v)$. For $c_0>0$ define $r_I$ as the maximum dimension of a complex subspace $E\subset\mathcal M_I$ such that
+\begin{equation}\label{joint}
+ \langle y,(H'-\cP)y\rangle\ge c_0 v\|y\|^2
+ \qquad (y\in E,\ H'\in\mathscr H_B).
+\end{equation}
+This asks for positivity of every linear combination of vectors in $E$. Eigenvectors of different currents need not agree.
+
+\begin{theorem}\label{simrank}
+Under \eqref{order}--\eqref{large}, with sufficiently small fixed $c_0>0$, there is a common set $F_2\subset F_1$ of $p$-mass bounded below such that
+\begin{align}
+ &|F_2\cap I|\le 2\sigma r_I,\qquad
+ \sum_I\sum_{j\le r_I}m_{Ij}\ge c\,\tau/T .\label{rank}\\
+ &\max_I m_{I1}\le C b\ \Longrightarrow\quad
+ \sum_I r_I\ge c'\tau,\qquad
+ \frac{\sum_I r_I}{\#\{I\}}\ge c'' N^\delta \tau/T .\label{diff}
+\end{align}
+The first absolute value denotes Lebesgue measure. The mass conclusion of \cite[Thm.~10]{N71} thus holds with a common-subspace count for the family constructed here.
+\end{theorem}
+\begin{proof}
+Remove carriers with $\langle Z,\cP Z\rangle>\eta_0 v p$ for a small fixed $\eta_0>0$. By \eqref{penalty} the discarded mass is $o(1)$. In $I$ take the $k$ points of $F_2$ in any translate of $\sigma\Lat$. We have $k\le1+w/\sigma\le C N^\delta$. Let $W$ have columns $Z(u)/\sqrt{p(u)}$ at these points. The columns are in $\mathcal M_I$.
+
+For $H'=H(F,h_F)$, substitute \eqref{sim} on both sides of the matrix element. The main term at $u,u'$ is
+\[
+ n\,\frac{\langle F X(u),F X(u')\rangle}{\sqrt{p(u)p(u')}}
+ \int h_F(s)\e^{(2b+\ii(u'-u))s}\dd s .
+\]
+By \eqref{zeros} it is diagonal and bounded below there by $c_* v$ using Section 4. The entry error is $O_M(B(n/\tau)N^{-M})$ uniformly. Its operator norm costs at most a further factor $k$, hence is $o(v)$ since $T/\tau\le C N^\epsilon$. Consequently
+\begin{equation}\label{lowergram}
+ W^*H' W\ge (c_*/2)v\,1\qquad\text{for every }H'\in\mathscr H_B .
+\end{equation}
+This also implies injectivity for $k>0$. The mechanism is cancellation of the off-diagonal response of the \emph{same} time kernel for every cut.
+
+Now $\tr W^*W\le k$ and $\tr W^*\cP W\le k\eta_0 v$. Intersect the spectral subspaces where $W^*W\le4$ and $W^*\cP W\le c_* v/4$. Their codimensions are at most $k/4$ each if $\eta_0\le c_*/16$. On the image of this intersection \eqref{joint} holds with $c_0=c_*/16$. This proves $k\le2r_I$, including $k=0,1$. Integrate the count over one period of lattice offsets for the length bound.
+
+For the raw mass statement let $a_{Ij}$ be the decreasing integrals of $p$ on the $b$-bins in $I$. Within a bin the ratio of any two $p$ values is bounded by three by \eqref{res}. Since $\sigma/b\asymp T/\tau$, the length bound and filling the largest bins first give
+\[
+ \int_{F_2\cap I}p\dd u\le C(T/\tau)\sum_{j\le r_I}a_{Ij}.
+\]
+Indeed each fractional bin weight is at most one and their sum is at most $C r_I T/\tau$. For the part of $p$ from $I^+$ the matrix from raw masses to bin integrals is bounded entrywise by $C/(1+|k-l|^2)$ for bin indices $k,l$. Its row and column sums are bounded. Thus any $r_I$ rows cost at most $C\sum_{j\le r_I}m_{Ij}$ by filling the largest raw masses first. The total contribution to all the $a$ lists from outside their padded intervals is at most $C b/w$, by integrating the Cauchy kernel at distance at least $w$ for each fixed $\lambda$. This is $o(\tau/T)$ since $\delta>\epsilon$. Summing gives \eqref{rank}, then \eqref{diff} since the number of intervals is $O(1/w)$.
+\end{proof}
+
+\sect{9. A smaller space for the upper bound}
+A cyclic interval can contain exponentially many distinct gaps. The following version works in a much smaller space fixed \emph{before} any good carriers are known. We use $\cP=0$ for this version. Positivity after a subtraction still implies positivity without it, but errors small in Hilbert norm need not be small in the norm of an arbitrary test.
+
+\begin{theorem}\label{small}
+Let $\mathcal B_I$ be spanned by
+\begin{equation}\label{basis}
+ \one_D(\LL)(\LL-\lambda_D)^l\xi,\qquad
+ D\subset I^+,\quad |D|=b,\quad
+ 0\le l\le L=\lceil C_d\log(2+N)\rceil ,
+\end{equation}
+where $D$ ranges over grid bins and $\lambda_D$ is the bin center. The conclusions \eqref{rank}--\eqref{diff} hold with $r_I$ replaced by the common dimension $s_I$ defined by \eqref{joint} in $\mathcal B_I$ with $\cP=0$, reducing $c_0$ by an absolute factor. In particular
+\[
+ s_I\le \tfrac12\dim\mathcal B_I\le \tfrac32 (L+1)\lceil N^\delta\rceil .
+\]
+\end{theorem}
+\begin{proof}
+First replace the multiplier $f$ of $Z$ by $\phi$ on $I^+$ and zero outside. For $u\in I$ the error is $O_M(N^{-M}\sqrt p)$ as in Lemma~\ref{translate}. This removes the nonanalytic cutoff. In a bin $D$ approximate
+\[
+ z\longmapsto \sqrt{b/\pi}\,\phi(z-u)/(b-\ii(z-u))
+\]
+by its Taylor polynomial at $\lambda_D$. On the circle of radius $3b/4$ the numerator is bounded by $C\sqrt b$ since $b\tau\le2$, and the denominator has modulus at least $\tfrac14|b-\ii(\lambda_D-u)|$. On the real bin the Taylor error is therefore at most
+\[
+ C(2/3)^{L+1}\sqrt b/|b-\ii(\lambda-u)| .
+\]
+Square and integrate against $\mu$. Choosing $C_d$ sufficiently large gives a vector in $\mathcal B_I$ within $O(N^{-d-5}\sqrt p)$ of $Z$, uniformly for $u\in I$. The matrix proof of \eqref{lowergram} now applies to these columns since $k B(T/\tau)N^{-d-5}=o(1)$. Their total squared norm after normalization is at most $2k$. Discard eigenvalues of their Gram matrix above four and repeat the length and mass arguments. The space has a real basis. Each compressed current is imaginary Hermitian, so positive and negative eigenvalues occur in opposite pairs.
+\end{proof}
+
+For either real space $\mathcal M_I$ or $\mathcal B_I$ write $[\,\cdot\,]_I$ for the compression to its complex span, and $q_I=r_I$ or $s_I$ respectively, taking $\cP=0$ in the second case. With the corresponding threshold $t_0=c_0 v$, min--max gives
+\begin{align}
+ q_I&\le\inf_{H'\in\mathscr H_B}\#\{\lambda([H'-\cP]_I)\ge t_0\}\nonumber\\
+ &\le \inf_{H'\in\mathscr H_B}\frac{\|[H']_I\|_{\rm HS}^2}{2t_0^2} .\label{upper}
+\end{align}
+The last inequality first drops the positive subtraction and then uses the paired spectrum. The infimum can be taken separately in every interval, even though \eqref{joint} used one space per interval for all tests. In a real orthonormal basis $e_\lambda=\xi_\lambda/\|\xi_\lambda\|$ of $\mathcal M_I$, the quadratic objective for a sum of tests is exactly
+\begin{equation}\label{regression}
+ n^2\sum_{\lambda,\nu\in I^+}
+ \left|\sum_j c_j\langle e_\lambda,F_j e_\nu\rangle
+ \int h_j(s)\e^{\ii(\nu-\lambda)s}\dd s\right|^2 ,
+\end{equation}
+omitting unoccupied gaps. In the smaller space one projects this matrix before squaring. Thus cancellation between spatial terms occurs inside the modulus.
+
+For example in the diffuse case, an upper bound $o(v^2\tau)$ on the sum over $I$ of the minimized squared norms in the smaller spaces would contradict \eqref{diff}. Without diffuseness the test is the sum of the top raw masses up to the integer bounds in \eqref{upper}. Dimension alone falls short. The smaller space bounds the count relevant to the proof, not the total positive spectrum of an individual full-space current.
+
+\paragraph{A separate upper test for the trace norm.}
+For a proposed current and gauge put $M=R^{1/2}(-\ii H'-G)R^{1/2}$. If $D$ is any orthogonal projection of rank $l$ then
+\begin{equation}\label{traceup}
+ \|M\|_1\le\sqrt l\,\|DMD\|_{\rm HS}
+       +2\|(1-D)R^{1/2}\|_{\rm HS}\|(-\ii H'-G)R^{1/2}\|_{\rm HS}.
+\end{equation}
+Expand the missing row and column and use the Schatten product inequality. This test and \eqref{upper} have different weights. In particular the spectral pairing in \eqref{upper} gives no bound by itself on the second term in \eqref{traceup}.
+
+\sect{9.1. A common subtraction for the two upper bounds}
+There is a larger freedom than scalar time averaging. It admits an explicit inverse on the full operator space and isolates the effect of restricting the inverse to an earlier cut. Set $g=d_+*d_-$ in Section 6, $m=\int g(s)\e^{2bs}\dd s$ and use the signed measure and map
+\begin{equation}\label{null}
+ k=\frac{\tau^2}{m}\big((2b)^2g-g''\big),\qquad
+ \Phi(D)=\int U_{-s}D U_s\dd k(s).
+\end{equation}
+Derivatives are distributional. The convolution of the derivatives of the two boxes is a finite measure. In fact, with $z=2b$ and transform $\widehat k(x)=\int\e^{\ii xs}\dd k(s)$,
+\begin{equation}\label{symbol}
+ \widehat k(x)=\frac{\tau^2(z^2+x^2)}{m}\widehat g(x)
+  =\frac{\tau^2 z^2}{m}\left(1+\frac{\sin^2(ax)}{\sinh^2(az)}\right).
+\end{equation}
+This follows by multiplying the two elementary box integrals. Hence $k$ has just three atoms at $0,\pm2a$, has bounded total variation since $a=\tau/8$, and
+\[
+ \int \e^{(2b+\ii l\sigma)s}\dd k(s)=0\qquad(l\in\Lat).
+\]
+For $l=0$ the factor $z^2-(2b)^2$ vanishes. For $l\ne0$ use the tilted box. In contrast, on the real frequency axis $\widehat k\ge c(b\tau)^2$, so $\Phi$ is coercive in the Hilbert--Schmidt inner product.
+
+For the remainder of this section enlarge $\mathscr H_B$ by adding the closed convex hull of the perturbations
+\begin{equation}\label{add}
+ (n/\tau)\Phi(D),\qquad D=F D F,\quad
+ D^*=D,\quad \overline D=-D,\quad \|D\|\le B,\qquad F\in\mathscr F.
+\end{equation}
+Use $B=N^d$ with fixed $d>1$. Denote the common counts for this enlarged family by $r_I^+,s_I^+$.
+
+\begin{theorem}\label{inverse}
+The lower bounds in \eqref{minimax} under \eqref{both}, and \eqref{rank}--\eqref{diff} under the hypotheses of Theorem~\ref{simrank}, hold for the enlarged family and its common counts. For $F_j,F_i\in\mathscr F$, define
+\begin{equation}\label{inverseform}
+ T_j=\frac1{2\tau}\int_{\R}\operatorname{sgn}(t)\e^{-2b|t|}
+                      U_{-t} F_j U_t\dd t,\qquad
+ L_{ij}=T_j-F_i T_j F_i .
+\end{equation}
+Then $H(F_j,h_g)=(n/\tau)\Phi(T_j)$ and the enlarged family contains $(n/\tau)\Phi(L_{ij})$. In particular on a failure sequence
+\begin{align}
+ cv &\le \frac n\tau\min_{i,j}\min_G
+ \|R^{1/2}(-\ii\Phi(L_{ij})-G)R^{1/2}\|_1,\label{sharedprice}\\
+ s_I^+ &\le \frac{(T/\tau)^2}{2c_0^2}
+       \min_{i,j}\|[\Phi(L_{ij})]_I\|_{\rm HS}^2 .\label{sharedrank}
+\end{align}
+Here the second compression is to $\mathcal B_I$ with its reduced threshold. One may also take convex combinations before measuring either residual.
+\end{theorem}
+\begin{proof}
+The shift formula \eqref{shift} holds with $D$ in place of $F$ and the quadratic form of $D$ in the source integral. Its absolute value there is at most $B\|FV(t)\|^2$. The zero tilted integral leaves an error $O(B v n^{-2\gamma})$ after the factor $n/\tau$. For packet pairs in \eqref{lowergram} use \eqref{sim} on the two $F$ slots. The leading matrix is identically zero even on the diagonal, and the error per entry is $O_M((n/\tau) B N^{-M})$. The polynomial approximation of Theorem~\ref{small} still suffices because total variation is bounded. Thus the same dimension arguments go through simultaneously for every allowed $D$.
+
+In the real eigenbasis of $\LL$, for a column minus row frequency $x$, the scalar multiplier taking $F_j$ to $T_j$ is $\ii x/(\tau(z^2+x^2))$. Multiply by \eqref{symbol} and $n/\tau$ to obtain $n\ii x\widehat g(x)/m$, exactly the multiplier of $H(F_j,h_g)$. The odd integral makes $T_j$ imaginary Hermitian, and $\|T_j\|\le1/(2b\tau)=O(N^\epsilon)$. Hence $D=-F_i T_j F_i$ is allowed. Positive homogeneity in \eqref{cost} and the paired spectrum estimate prove \eqref{sharedprice} and \eqref{sharedrank}.
+\end{proof}
+
+For nested rounded cuts with $i<j$, $F_i F_j=F_j$. The residual in \eqref{inverseform} consists exclusively of terms having at least one slot outside the earlier receiver. Its integrand vanishes at time zero even before antisymmetrization. For actual cuts the zero-time defect is $O((j-i)^{-3/2})$ by \eqref{order}. The signed integral still samples times of order $T$. Bounding its two time directions separately need not give the required smallness.
+
+\paragraph{Eliminating well-conditioned directions.}
+There is also an optimized version of \eqref{sharedrank}. In real Hilbert spaces of imaginary Hermitian matrices with the Hilbert--Schmidt norm, let
+\[
+ \mathcal A_{iI}:D=F_i D F_i\longmapsto[\Phi(D)]_I,\qquad
+ M_{jI}=[\Phi(T_j)]_I .
+\]
+For any fixed $r>0$ let $\Pi_{iI}$ project onto left singular directions of $\mathcal A_{iI}$ of singular value below $N^{-r}$, including its left nullspace. If $d>r+1$ then
+\begin{equation}\label{bad}
+ s_I^+\le\frac{(T/\tau)^2}{2c_0^2}
+              \min_{i,j}\|\Pi_{iI}M_{jI}\|_{\rm HS}^2 .
+\end{equation}
+Indeed invert on the complementary singular directions to cancel $(1-\Pi_{iI})M_{jI}$. The required operator norm is at most its Hilbert--Schmidt cost $N^r\|M_{jI}\|_{\rm HS}\le C N^r\sqrt{\dim\mathcal B_I}$ by \eqref{normkernel}, within the budget. Thus only the overlap with poorly controlled directions remains. The three-atom map itself has no real-frequency zeros. The obstruction comes from restriction to the receiver and subsequent compression. This argument bounds the revised count. It would be incorrect to replace a trace norm by the same Hilbert--Schmidt residual without an additional rank or tail estimate.
+
+\sect{9.2. Counting directions missed by a receiver}
+The three-point support in \eqref{null} has a further consequence. Define
+\[
+ \mathcal C_I=\mathcal B_I+U_{2a}\mathcal B_I+U_{-2a}\mathcal B_I .
+\]
+This complex span is invariant under conjugation, even though its individual translates may not be. For $s>0$ let $d_{iI}(s)$ count singular values below $s$ of $F_i|_{\mathcal C_I}$, including zeros in the domain.
+
+\begin{corollary}\label{unseen}
+For $s=N^{-r}$ and budget exponent $d>2r+\epsilon$,
+\begin{equation}\label{dimtest}
+ s_I^+\le 3\min_i d_{iI}(s).
+\end{equation}
+There is a trace analogue on the full cyclic space $\mathcal C=\operatorname{span}\{\xi_\lambda\}$. Let $E$ be the right singular projection of $F_i|_{\mathcal C}$ for singular values at least $s$, and $D_0=1_{\mathcal C}-E$. On a failure sequence, for every such $i$,
+\begin{equation}\label{weightedtest}
+ c(\tau/T)^2\le
+ \sum_{t=0,\pm 2a}\tr(D_0 U_t R U_{-t}) .
+\end{equation}
+\end{corollary}
+\begin{proof}
+First work on $\mathcal C_I$ with its corresponding $E$. Write $W$ for the inverse of $F_i|_{\operatorname{ran}E}$ on its image, extended by zero on the orthogonal complement. Then $W$ is real, $W F_i=W$, $\|W\|\le1/s$, and $W F_i|_{\mathcal C_I}=E|_{\mathcal C_I}$ by singular orthogonality. Take
+$D=-W^* T_j W$ in \eqref{add}. Its norm is $O(N^{2r+\epsilon})$. Restricted as a form to $\mathcal C_I$, the sum $T_j+D$ is $T_j-E T_j E$. On vectors $y\in\mathcal B_I$ with $(1-E)U_t y=0$ for all three times, $\Phi(T_j+D)$ therefore vanishes as a quadratic form. The codimension of those vectors in $\mathcal B_I$ is at most $3d_{iI}(s)$, proving \eqref{dimtest} by \eqref{joint}.
+
+Repeat on $\mathcal C$, which contains the ranges of $U_t R^{1/2}$. In the same compression write the residual as $D_0 T_j+E T_j D_0$. Its trace norm after multiplying on the two sides by $(U_t R^{1/2})^*$ and $U_t R^{1/2}$ is at most
+$2\|T_j\|\sqrt{\tr(D_0 U_t R U_{-t})}$ by the Schatten product bound. Sum over the three atoms, use $\|T_j\|\le C T/\tau$, and apply the lower bound $cv$ to $(n/\tau)\Phi(T_j+D)$ with zero gauge. Rearranging gives \eqref{weightedtest}.
+\end{proof}
+
+There is an exact check on the singular count. For an invariant real spectral subspace of dimension $m_0$, if the receiver restricted to it has rank $l_0$, the map in \eqref{bad} with this subspace as output space has rank $\binom{l_0}{2}$. Indeed compression of $D=F_i D F_i$ gives all imaginary skew forms on the right singular support and zero on the other rows and columns. The invertible multiplier \eqref{symbol} acts after this compression because the subspace reduces $\LL$. For a finite nonzero cutoff, conditioning still matters. In particular an apparently perfect fit in a small space need not survive enlargement. The deficiency count \eqref{dimtest} and the covariance weight \eqref{weightedtest} concern different spaces and cannot be interchanged.
+
+\sect{10. Testing the observation on a genuine orbit}
+We now keep the exact spin evolution, including its complete spectral measure, and change only the projections. This strengthens the positive contraction example in \cite[Sec.~10]{N71}. The changed projections are highly nonlocal.
+
+\begin{theorem}\label{fake}
+Consider $5n$ spins with $x=1$, $h=0$, $\beta,J_0>0$ fixed and all bonds in \eqref{ham}. There exist nested real orthogonal projections $\widetilde P_j$ fixing $\Omega$, with the ranks and transpose symmetry dimensions of the true cuts after sites $3n+j$, $1\le j\le n$. Put $\widetilde Q_j=1-\widetilde P_j$, $\widetilde A=\sum_j\widetilde Q_j$. For $|t|\le1$ and $i<j$,
+\begin{equation}\label{onestep}
+ \|\widetilde Q_j U_t\widetilde P_i\|\le C/(j-i).
+\end{equation}
+For some $u_n\to\infty$ slower than every positive power of $N$, one has $\|[\widetilde A,\LL]\|\le C u_n$ and, with $T=n/u_n$,
+\begin{align}
+ \sup_{j,\,|t|\le4\tau}\|\widetilde Q_j V(t)\|&\le C n^{-\gamma},&
+ \inf_{j,\,4T/5\le t\le T}\|\widetilde Q_j V(t)\|&\ge c .\label{fakeearly}
+\end{align}
+Consequently the lower bounds in Sections 5--9 apply to these cuts at divergent apparent speed, excluding the optional selected sender statement.
+\end{theorem}
+
+\paragraph{Construction of the propagation on a cycle.}
+We give the proof in two steps. First use a truncated variant of the dispersion of \cite[Sec.~14]{N50}. On a cycle of length $P=16n^3$, with frequencies $k=2\pi m/P$, use the real symmetric generator of symbol
+\begin{equation}\label{cycle}
+ E(k)=a_0\sum_{r=1}^{R_n}
+ \frac{\sin(\pi r/2)\cos(kr)}{r^2\log(\e+r)},\qquad R_n=\lfloor\log n\rfloor .
+\end{equation}
+Here $a_0>0$ is a sufficiently small fixed number. At $k_0=\pi/2$ the speed $u=-E'(k_0)\asymp\log\log R_n$ tends to infinity, $\sup|E''|\le C R_n$, and $\sup|E|\le C a_0$. A constant shift of $E$ has no effect on propagation. The artificial observation is the projection onto $|z|_P\ge n+j$, using cyclic distance of the position $z$ from zero. The sum of the observations is multiplication by a 1-Lipschitz function of $z$. Its commutator with the generator has norm $O(u)$ by the absolute first moment of the hopping coefficients. For $|t|\le1$ the propagator has kernel bounded by $C(1+|z|_P)^{-2}$. Indeed convolution of this majorant with itself costs a constant multiple, by splitting at half the distance, and the exponential series converges. Both row and column tails give \eqref{onestep} on this cycle. Between individual interior shells at separation $d$ the bound is $C/(1+d)^2$.
+
+Take real even Fourier coefficients given by two equal smooth bumps of width $\eta=n^{-1/3}$ around $\pm k_0$. More precisely sample a nonzero real smooth even function supported in $(-1,1)$ at $(k\mp k_0)/\eta$, add the two copies and normalize in $\ell^2$ on the frequency grid. The coefficients are $O((P\eta)^{-1/2})$. For the packet near $k_0$ evolved by $\e^{\ii t E}$, the position is concentrated near $ut$. On the infinite line its squared norm weighted by $(z-ut)^2$ is bounded by
+\begin{equation}\label{spread}
+ C(\eta^{-1}+|t|R_n\eta)^2 .
+\end{equation}
+Indeed use the continuous periodic bump with amplitude of order $\eta^{-1/2}$, normalized so its samples divided by $\sqrt P$ give the stated coefficients. Differentiate the Fourier function by $\ii\partial_k-ut$ and apply Parseval. The packet near $-k_0$ travels the other way. The same bound holds with a smooth multiplier of bounded size and derivative.
+
+Sampling gives the sum of the line amplitudes over each residue class. At cyclic distance at least $c n$ from the center, the sum over copies of reciprocal squared distances is $O_c(n^{-2})$. Cauchy--Schwarz and \eqref{spread} give leakage in norm $O(n^{-1}(\eta^{-1}+|t|R_n\eta))$ outside this neighborhood. Up to $T=3n/u$ this is polynomially small. Both packets start inside every observed radius, are still inside for $|t|\le4\tau$ since $u=o(N^\epsilon)$, and are outside for $4T/5\le t\le T$. We will take $u_n=u/3$.
+
+\sect{11. Embedding the cycle in the spin spectrum}
+In the sector of the matrix units $|\sigma^x\rangle\langle\sigma|$, the gaps are
+$\Delta(\sigma)=-2J_0\sigma_x\sum_{r=1}^{5n-1}r^{-5/2}\sigma_{1+r}$.
+The entries of $\xi$ are signed square roots of the Gibbs probabilities $p_\sigma$. Gaps are bounded and bounded away from zero since $\sum_{r\ge2}r^{-5/2}<1$. Transposition pairs opposite gaps and the negative-gap input is the transpose of the positive-gap input multiplied by $-\e^{-\beta\Delta/2}$ for positive $\Delta$. Thus a fixed fraction of the spectral probability lies in a fixed compact positive interval.
+
+\paragraph{Availability of fine bins.}
+For constants independent of $n$,
+\begin{equation}\label{decay}
+ |\langle\xi,V(t)\rangle|\le C\e^{-c |t|^{2/5}}\qquad (|t|\le n^{9/4}).
+\end{equation}
+Here is the extension of \cite[Lemma~12]{N70} to the time range used here. For $|t|$ large there are order $|t|^{2/5}$ sites with $2J_0 |t|r^{-5/2}\in[\pi/4,\pi/3]$. They fit since $|t|^{2/5}\le n^{9/10}$. Choose every $l$-th site among them, and condition on all other spins. With mutual interactions of the chosen $m$ spins deleted, each characteristic factor has modulus at most a fixed $\theta<1$ by bounded conditional fields. Expand their mutual Boltzmann factors into a constant times $1-\sigma_i\sigma_j\tanh(\beta J_{ij})$. Each selected edge loses at most two factors of $\theta$. Bounding the normalizing denominator from below by $\exp(-\beta\sum J_{ij})$ before removing constants, the resulting bound is $\theta^m\exp(C_\theta m l^{-5/2})$. Fix $l$ large and average the conditioning.
+
+Convolve $\mu$ with a nonnegative Schwartz probability kernel of width $n^{-9/4}$ whose Fourier transform vanishes outside $[-n^{9/4},n^{9/4}]$ and which is positive near zero. A normalized square of a rescaled inverse transform of a smooth even bump suffices. By \eqref{decay}, the resulting density and its first derivative are uniformly bounded. It has mass bounded below in a compact positive interval enlarged a fixed amount away from zero. Hence on a subinterval of fixed positive length, possibly moving with $n$, its density is bounded below by a fixed positive constant. Every bin of width $d=n^{-2}$ in this subinterval has raw mass at least $c d$. To see this integrate on its middle half, where the contribution from outside the bin is $o(d)$ by rapid decay. Conversely any bin of length $b=2/T$ has raw mass at most $Cb$ by integrating the bounded density over the doubled bin. Every configuration has probability at most $(1-c)^{5n}$ by the uniform conditional sign bounds and the chain rule. Each of the stated $d$-bins therefore contains exponentially many coordinates, counting multiplicities.
+
+\paragraph{Assigning real coordinates.}
+Take $a_0$ small enough that shifted copies $a_l+E(k)$ fit strictly inside the positive interval, including bin rounding, for centers in its middle half. Choose $\asymp1/(u\eta)$ centers spaced $10u\eta$ apart. Attach one cycle to each and prescribe its positive input as the normalized packet of Section 10 times $\sqrt{\kappa u\eta}$, with fixed small $\kappa>0$. The total prescribed squared norm is bounded below. Use a real orthonormal cosine and sine basis for each cycle, with the two singleton frequencies treated separately. The packet has zero sine coefficients. All its active frequencies lie within $2u\eta$ of the center, since $E(k_0)=0$ and the slope on either bump has magnitude between $u/2$ and $2u$ for large $n$.
+
+Assign each basis vector, including inactive ones, to the $d$-bin of its desired shifted eigenvalue. Any such bin meets active frequencies of at most one cycle, and at most $C(1+Pd/u)$ of them by the slope bound. Each requested squared coefficient is $O(\kappa u/P)$. The total requested squared norm per bin is thus at most $C\kappa d$ since $u/P=o(d)$. Choose $\kappa$ small. Inside each bin a real orthogonal rotation realizes all these coordinates of the positive input simultaneously. Indeed their squared sum is at most the available mass, and one unused coordinate can carry the residual. The number of vectors requested is polynomial, so there is room. Use transposes on the negative side.
+
+For the comparison only, define a real symmetric generator $\LL_0$ on each used positive bin by giving the assigned vectors their desired eigenvalues and the unused space the bin center. Use the negative transpose copy on opposite bins and leave all other coordinates unchanged. Then $\|\LL-\LL_0\|\le d$ by the common bin bounds. In particular $\|U_t-\exp(\ii t\LL_0)\|\le |t|d$. The negative input on the assigned vectors differs in total norm by $O(d)$ from the transposed packet with multiplier $-\e^{-\beta(a_l+E(k))/2}$. This follows by comparison with the binwise constant multiplier on the entire positive input. Its derivative on a bump is $O(u)$, which is absorbed by $\eta^{-1}$ in \eqref{spread}. The opposite generator reverses travel, preserving the two-sided distance estimates.
+
+\paragraph{Completing the projections.}
+On the assigned cycles use the inside projections for $\widetilde P_j$ and the identical transpose copies. Put the unused part of the single-flip sector in every $\widetilde P_j$. All this contributes equal symmetric and antisymmetric dimensions. On diagonal matrix units choose increasing real subspaces of dimensions $D_j=2^{3n+j}$ containing $\Omega$. Fill the remaining dimensions with unused off-diagonal matrix units in transpose pairs to reach rank $D_j^2$. This is possible since the single-flip sector has dimension $2^{5n}$, smaller than $D_1^2-D_1$, and its successive included increments are polynomial, smaller than the increments of $D_j^2-D_j$. The filler subspaces commute with $\LL_0$. Symmetric and antisymmetric dimensions are exactly $D_j(D_j\pm1)/2$, as for a real invertible congruence of the prefix matrix space.
+
+The evolution error $|t|d$ preserves \eqref{onestep} and \eqref{fakeearly}, including the interior shell bound since $d=n^{-2}$. The commutator error is at most $2nd$. This proves the asserted operator estimates with the original generator. Finally $\tr\widetilde A\rho\ge c n$ by \eqref{fakeearly}. Since $\mu$ is supported in a fixed annulus, \eqref{res} gives $o(1)$ mass outside a slightly larger annulus. The ratio $\langle X,\widetilde A X\rangle/(np)$ is in $[0,1]$ with integral against $p$ bounded below. This supplies \eqref{large} and completes the proof of Theorem~\ref{fake}. \hfill\qedsymbol
+
+\sect{12. Restoring the true spatial observation}
+For the same diagonal model with the original thermal cuts there is a direct upper bound on \eqref{cost}, even without gauges. Let $1\le T\le n$.
+
+\begin{proposition}\label{realcut}
+Uniformly in the middle cuts,
+\begin{equation}\label{constant}
+ \mathcal D_b(n[Q_j,\LL])\le
+ \|R^{1/2}n[Q_j,\LL]R^{1/2}\|_1\le C n^{-2}(1+T^2).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write a single-flip vector as $F(\sigma)(p_\sigma p_{\sigma^x})^{1/4}$. All such vectors with $F$ depending only on the prefix are in $\operatorname{ran}P_j$. Indeed $S(1)=\exp(-\beta K/4)$ for the crossing interaction $K$. Its two factors account exactly for the crossing energies in the fourth root, the isolated suffix square root accounts for the suffix, and the prefix factor is arbitrary. For $V(t)$ the coefficient function is the local flip sign times
+$\exp((\beta/4+\ii t)\Delta(\sigma))$. For $\LL V(t)$ it has the additional factor $\Delta(\sigma)$. Truncating the gap to the prefix costs $O(n^{-3/2})$ uniformly, by the absolute tail of the incident interactions. Both functions have gap derivatives bounded by $C(1+|t|)$ on the bounded gap interval. The fourth-root weight has squared mass at most one by Cauchy--Schwarz. Thus
+\[
+ \|Q_j V(t)\|+\|Q_j\LL V(t)\|\le C(1+|t|)n^{-3/2}.
+\]
+Since $Q_j,\LL$ are real, \eqref{rho} gives
+$\|Q_j R^{1/2}\|_{\rm HS}^2+\|Q_j\LL R^{1/2}\|_{\rm HS}^2\le C(1+T^2)n^{-3}$.
+Factor each term of the commutator through $Q_j^2=Q_j$ and use the product of the two Hilbert--Schmidt norms. This proves \eqref{constant}.
+\end{proof}
+
+The same product argument works for the nearby-time difference quotients in \eqref{simple} with $|s|\le T$, by integrating the derivative and using the real covariance, which averages both signs of time. The construction in Theorem~\ref{fake} preserves the input orbit, every thermal marginal and its real covariance. The obstruction survives even the zero-gauge-cost tests of Section 5 and the restricted count of Section 9. It does not preserve the conditional prefix representation used in this proof.
+
+\sect{13. What remains to be estimated}
+For nonzero transverse field the flip sector in Proposition~\ref{realcut} is not invariant. A direct use of the two Hilbert--Schmidt factors then loses the relative sign of emission and return. The surviving targets are a bounded minimum in \eqref{minimax}, or sufficiently small upper counts from \eqref{bad} compared with \eqref{rank}. Neither has been proved for the physical projections of \eqref{ham}.
+
+In particular, summing the squared residuals in \eqref{bad} to $o(\tau(\tau/T)^2)$ would suffice in the diffuse case. Independently, \eqref{dimtest} would give a contradiction there if the sum of the minimum deficiency counts were $o(\tau)$. One specific test is to use the vectors in \eqref{basis} and compute the joint matrix of their conditional prefix projections at adjacent cuts, keeping the two factors of the straight transport. The component common to two adjacent matrices drops out of their difference. An estimate must also control the spatial average, since an almost constant response passes the difference test. The artificial cuts show why bounding only the projected ranks, the time spectrum and unit-time propagation cannot justify this last step. No improvement to the unconditional endpoint exponent is claimed here.
+
+\medskip
+\noindent\textbf{Verification scope.} The accompanying programs test finite examples and auxiliary algebra. The theorems in this note are mathematical arguments, not machine-checked proofs of the registered problem.
+
+\clearpage
+\sect{14. A finite test of changing the subspace}
+To check the sensitivity of \eqref{bad}, take three sites, $x=1$, $J_0=1$, the two original Gibbs cuts in spatial order, and $\tau=1.3/b$. Use the Cartesian product
+\[
+ h\in\{.08,.19,.42,.79,1.23\},\qquad \beta\in\{.21,.43,.68,.92\},
+ \qquad b\in\{.22,.35,.5,.72,1\}.
+\]
+The earlier cut supplies $F_i$, the later cut supplies $T_j$. Use a singular threshold of $0.2$ for $\mathcal A_{iI}$. The small output space uses bin polynomials of degrees zero and one in three consecutive $b$-bins centered on the bin containing the absolute gap of the largest input coefficient. Compare this with all numerically occupied gaps. The reported residual is $\|\Pi_{iI}M_{jI}\|_{\rm HS}/\|M_{jI}\|_{\rm HS}$.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+Space & Dimension & Weak pairs & Residual\\
+\hline
+Three bins & $2$--$6$ & 0 & $\le 6.5\,10^{-15}$\\
+All gaps & 30 & 57 & $0.1000$--$0.5987$\\
+\hline
+\end{tabular}
+\end{center}
+The full-space computation uses a separate formula. In an orthonormal basis of occupied real gap vectors write $P$ for the compressed earlier receiver. In the normalized skew basis indexed by pairs, the Gram entry for $(i,j),(k,l)$ is
+\[
+ \widehat k(\lambda_j-\lambda_i)\widehat k(\lambda_l-\lambda_k)
+             (P_{ik}P_{jl}-P_{il}P_{jk}).
+\]
+This follows by taking the inner product of the two lifted skew forms. The receiver has 28 singular values above $0.01$ in every case, and $435-\binom{28}{2}=57$ agrees with the measured deficiency. This agreement at two finite thresholds is empirical. The exact rank formula in Section 9.2 concerns zero singular values.
+
+These small chains have substantial early receiver amplitudes. They do not meet the fast-sequence hypotheses. The comparison is a check on subspace dependence, and gives no extrapolation in chain length. Both calculations and their tolerances are recorded in the supplement.
+
+\begin{thebibliography}{9}
+\bibitem{N41} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/412ebd4754a907af72a124b7bb27fe983c8ae9fa/research/v41/output/pdf/receiver-v41.pdf}{\emph{A square sum for thermal cut currents}}, PC-2714, note 41 (2026).
+\bibitem{N64} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/412ebd4754a907af72a124b7bb27fe983c8ae9fa/research/v64/output/pdf/velocity-v64.pdf}{\emph{Thermal light cones in long-range spin chains from local entropy transport}}, PC-2714, note 64 (2026).
+\bibitem{N70} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/412ebd4754a907af72a124b7bb27fe983c8ae9fa/research/v70/output/pdf/velocity-v70.pdf}{\emph{Thermal histories and projected spectral correlations}}, PC-2714, note 70 (2026).
+\bibitem{N47} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/412ebd4754a907af72a124b7bb27fe983c8ae9fa/research/v47/output/pdf/propagation-v47.pdf}{\emph{Propagation beyond the short-time window}}, PC-2714, note 47 (2026).
+\bibitem{N50} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/412ebd4754a907af72a124b7bb27fe983c8ae9fa/research/v50/output/pdf/velocity-v50.pdf}{\emph{Velocity selection and coherent transmission on a thermal orbit}}, PC-2714, note 50 (2026).
+\bibitem{N71} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/412ebd4754a907af72a124b7bb27fe983c8ae9fa/research/v71/output/pdf/velocity-v71.pdf}{\emph{A common spectral window for thermal cut currents}}, PC-2714, note 71 (2026).
+\end{thebibliography}
+\end{document}
