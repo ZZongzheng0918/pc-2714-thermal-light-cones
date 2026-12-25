@@ -285,3 +285,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 25 December 2026 · Signed returns and weak receiver directions
 
 [Note 73](research/v73/output/pdf/velocity-v73.pdf) bounds signed variation across pairs of cuts and the weight in moving singular bands. It derives a conditional dimension lower bound for the delayed subspace. The [audit](research/v73/Audit.md) discusses the counterexamples, 100 parameter sets with 100 steps each, 700 further checks and [36 Lean statements](research/v73/formal/Pair73.lean). The endpoint remains open.
+
+## 25 December 2026 · Delayed subspaces in thermal spin chains
+
+[Note 74](research/v74/output/pdf/velocity-v74.pdf) constructs a positive density of delayed vectors, keeps the two physical marginal bounds for moving delays and limits transmission on selected sets of neighboring records. The [audit](research/v74/Audit.md) covers three finite searches with 100 updates on each of 100 parameter sets, 400 additional checks and [46 Lean statements](research/v74/formal/Pair74.lean). The endpoint remains open.

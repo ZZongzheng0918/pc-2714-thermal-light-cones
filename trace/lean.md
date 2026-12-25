@@ -300,3 +300,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Signed returns, 25 December 2026
 
 [Note 73](../research/v73/README.md) includes [36 auxiliary statements](../research/v73/formal/Pair73.lean) and [Lean 4.35.0 reports](../research/v73/formal/Pair73.lean.log). They cover individual algebraic steps. The analytic estimates and the registered theorem remain outside this formalization.
+
+## Delayed subspaces, 25 December 2026
+
+[Note 74](../research/v74/README.md) includes [46 auxiliary statements](../research/v74/formal/Pair74.lean) and [Lean 4.35.0 reports](../research/v74/formal/Pair74.lean.log). They include the asymmetric pullback and a check of the additional factor in a symmetric inverse substitution. The operator estimates and the registered endpoint remain outside this formalization.
