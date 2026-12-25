@@ -293,3 +293,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 25 December 2026 · Thermal records and earlier cut positions
 
 [Note 75](research/v75/output/pdf/velocity-v75.pdf) gives a conditional entropy bound after independent spatial deletions and a simultaneous signed-current requirement on delayed packets. The [audit](research/v75/Audit.md) covers 80,300 numerical rows and [70 Lean statements](research/v75/formal/Pair75.lean). The [iteration summary](research/v75/iteration-summary.csv) and the [synchronization comparison](research/v75/companion/README.md) supplement the paper. Run `python -I -B research/v75/companion/synchronization.py` for the latter. The critical velocity estimate remains open.
+
+## 25 December 2026 · Ordered currents in thermal spin chains
+
+[Note 76](research/v76/output/pdf/velocity-v76.pdf) studies common frequencies, time choices at individual groups of cuts, and the residual in the interacting spin orbit. The [audit](research/v76/Audit.md) describes eight numerical tables with 80,000 rows and 41 auxiliary Lean results. The comparison model has many-site couplings. The endpoint is open.

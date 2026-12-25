@@ -308,3 +308,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Thermal records and earlier cut positions, 25 December 2026
 
 [Note 75](../research/v75/README.md) includes [70 auxiliary statements](../research/v75/formal/Pair75.lean) and the [Lean 4.35.0 transcript](../research/v75/formal/Pair75.lean.log). These check algebra for projected histories, spatial localization and sign averages. The analytic estimates and the registered theorem are outside this formalization.
+
+## Ordered currents in thermal spin chains, 25 December 2026
+
+[Note 76](../research/v76/README.md) contains [41 auxiliary statements](../research/v76/formal/Pair76.lean) with the [Lean 4.35.0 transcript](../research/v76/formal/Pair76.lean.log). These cover algebra used in the pulse, thermal and string arguments. The operator estimates and registered problem remain outside the formalization.
