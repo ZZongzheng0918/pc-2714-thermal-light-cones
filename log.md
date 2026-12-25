@@ -281,3 +281,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 25 December 2026 · Simultaneous currents through thermal cuts
 
 [Note 72](research/v72/output/pdf/velocity-v72.pdf) requires a common positive subspace for a family of signed currents. A three-point average yields a shared residual and separates the tests for dimensions and weights. The [audit](research/v72/Audit.md) describes 100 paired three-site comparisons, 24 optimization trajectories of 100 steps and [48 Lean statements](research/v72/formal/Pair72.lean). The critical endpoint remains open.
+
+## 25 December 2026 · Signed returns and weak receiver directions
+
+[Note 73](research/v73/output/pdf/velocity-v73.pdf) bounds signed variation across pairs of cuts and the weight in moving singular bands. It derives a conditional dimension lower bound for the delayed subspace. The [audit](research/v73/Audit.md) discusses the counterexamples, 100 parameter sets with 100 steps each, 700 further checks and [36 Lean statements](research/v73/formal/Pair73.lean). The endpoint remains open.

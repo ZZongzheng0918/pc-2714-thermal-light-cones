@@ -296,3 +296,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Simultaneous thermal currents, 25 December 2026
 
 [Note 72](../research/v72/README.md) includes [48 auxiliary statements](../research/v72/formal/Pair72.lean) and [Lean 4.35.0 reports](../research/v72/formal/Pair72.lean.log). They cover algebraic steps including the three-atom identity, the receiver subtraction and the rank budget. The analytic estimates and the registered theorem are not formalized.
+
+## Signed returns, 25 December 2026
+
+[Note 73](../research/v73/README.md) includes [36 auxiliary statements](../research/v73/formal/Pair73.lean) and [Lean 4.35.0 reports](../research/v73/formal/Pair73.lean.log). They cover individual algebraic steps. The analytic estimates and the registered theorem remain outside this formalization.
