@@ -1,0 +1,1375 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=23mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{RGB}{22,43,66}
+\definecolor{teal}{RGB}{0,103,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Signed currents from a single spin},pdfauthor={Zongzheng Zhang}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\par\addvspace{16pt}\phantomsection\addcontentsline{toc}{section}{#1}\noindent{\large\bfseries\color{teal}#1}\par\nobreak\vspace{5pt}\noindent\ignorespaces}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}THERMAL PROPAGATION}
+\fancyhead[R]{\small\sffamily\color{ink}PREPRINT\enspace / \enspace 26 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang\enspace / \enspace Signed currents from a single spin}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000\raggedbottom\linespread{1.04}
+
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\HS}[1]{\lVert #1\rVert_2}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\J}{\mathbf J}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+
+\newcommand{\Vel}{\mathbf V}
+\newcommand{\W}{\mathbf W}
+\newcommand{\aaa}{\mathbf a}
+\newcommand{\cs}{\mathbf c}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\adH}{\mathcal H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\TI}{\mathfrak S}
+\newcommand{\Lat}{\mathbb Z}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\score}{\mathfrak C}
+\newcommand{\state}{\varrho}
+\newcommand{\osc}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\kk}{\mathbf K}
+\newcommand{\xx}{\mathbf X}
+\newcommand{\const}{\mathbf C}
+\newcommand{\FF}{\mathbf F}
+\newcommand{\MM}{\mathrm M}
+\newcommand{\DD}{\mathbf D}
+\newcommand{\VV}{\mathbf V}
+\newcommand{\WW}{\mathbf W}
+\newcommand{\zz}{\mathbf z}
+\newcommand{\bb}{\mathcal B}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\bj}{\mathcal B}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\La}{\Lambda}
+\newcommand{\vel}{\mathcal V}
+\newcommand{\Var}{\mathcal W}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Ims}{\operatorname{Im}}
+\newcommand{\lp}{\log_+}
+\newcommand{\adA}{\operatorname{ad}_A}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\sg}{\sigma}
+\newcommand{\Cal}{\mathcal L}
+\newcommand{\dF}{\mathfrak d}
+\newcommand{\sh}{\mathcal Q}
+\newcommand{\corr}{\mathcal J}
+\newcommand{\hot}{\mathcal F}
+\newcommand{\cut}{\mathbf P}
+\newcommand{\sy}{\mathcal R}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\suppm}{\mathbf S}
+
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Ent}{\operatorname{D}}
+\newcommand{\calD}{\mathfrak D}
+\newcommand{\calF}{\mathfrak F}
+\newcommand{\Law}{\mathbb P}
+\newcommand{\flag}{\mathrm E}
+\newcommand{\mg}{\mathrm M}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\suf}{\mathcal N}
+\newcommand{\mathscr}{\mathcal}
+\begin{document}
+
+\color{ink}
+\begin{center}
+{\small\sffamily\bfseries\color{teal} PC-2714\quad / \quad RESEARCH NOTE 81}\\[10pt]
+{\LARGE\bfseries Signed currents from a single spin\par}
+\medskip
+{\large\color{teal}A fixed interval of energy differences at the critical power\par}
+\medskip
+Zongzheng Zhang\\
+{\small Tsinghua University}
+\end{center}
+
+\noindent\textbf{Abstract.}
+In a one-dimensional Ising chain with positive couplings proportional to distance to the power $-5/2$, consider the current of the damped response to a single spin. We use its two real components and their common source to study the positive square divided by receiver power. For receivers of sufficient strength we bound the integrated squared error of keeping a range of frequency differences at each magnetic level. We bound the discarded weak receivers in signed current. When the levels are combined before taking absolute values, even a fixed range of scaled frequency differences would have to sustain an unbounded velocity. A second argument isolates two separated windows of a filtered packet. Finally, for a nonlocal preparation in the same interacting model we construct a divergent positive cost with a real derivative source. The uniform upper estimate for the prescribed spin remains open.
+
+\paragraph{Reading guide.}
+Under the fast propagation hypothesis the original lower bound \eqref{necessary81} has order $W^2/p$ after integration, where $W\to\infty$. The target upper bound is $C/p$. Theorem~\ref{outer81} treats the two ends of the frequency range. Theorem~\ref{fixedinterval81} gives a sufficient test at differences of order $1/S$ in physical units. It uses the unmodified resolvent, and is the primary reduction of this note. Sections 5 and 6 explore spectral exclusion and a separate construction with compact support. Theorem~\ref{realctl} tests which assumptions are indispensable. The results use earlier analytic estimates as cited throughout.
+
+\sect{1. The spin chain and the required bound}
+Use finite open chains, with fixed $J_0,h,\beta>0$, and Pauli matrices $X,Y,Z$. Put
+\[
+ H=h\sum_i X_i+J_0\sum_{i<j}(j-i)^{-5/2}Z_iZ_j,\quad
+ \Gamma=\e^{-\beta H}/\tr\e^{-\beta H},\quad \Omega=\Gamma^{1/2}.
+\]
+In the Hilbert space of matrices with Hilbert--Schmidt norm, use the inner product linear in its second variable. Write
+\[
+ \LL=[H,\cdot],\quad U_t=\e^{\ii t\LL},\quad
+ \xi=\ii Y_x\Omega,\qquad V(t)=U_t\xi .
+\]
+The same conjugation on physical operators is denoted by $\tau_t$.
+
+Translate $n$ consecutive middle cuts to the labels $1,\dots,n$, at distance comparable to $n$ to the right of $x$. At cut $i$ let $K_i$ be the crossing bonds. With the isolated suffix Gibbs square root $\Omega_{>i}$ use the orthogonal projection
+\[
+ P_i=\operatorname{proj}\{S_i(C\otimes\Omega_{>i})S_i^*:C\text{ arbitrary}\}.
+\]
+Here $S_i$ is the value at one of $S(0)=1$,
+\[
+ S'(w)=-\tfrac\beta4\int g_\beta(t)\tau_t^{H-K_i+wK_i}(K_i)\dd t\,S(w),
+\quad\widehat g_\beta(a)=\tanh(\beta a/4)/(\beta a/4).
+\]
+Set $P_0=0,P_{n+1}=1$, $Q_i=1-P_i$ and $D=\lfloor\sum_{i=1}^n Q_i\rfloor$. For dyadic width $M$ group labels $z=0,\ldots,n$ by $\lfloor(z+q)/M\rfloor$, with $q$ uniform modulo a dyadic number greater than $n$. At a split send $P_i$ to the left and $Q_i$ to the right. A sole child inherits the input. Write $T_J$ for the path to $J=[l,a)$, $D_J=P_a-P_l$, and $\mathcal T_{\mid J}$ for its descendant isometry to the leaves. At clipped ends use formal edges. Write $T_z$ for a leaf and $\mathcal T_q$ for their isometric stack.
+
+\paragraph{Fast-sequence premise.}
+Use $N=1+\log\log(\e^2+n)$, $\Lambda=1+\log(\e+n)$ and $\tau=c_\epsilon n/N^\epsilon$ for fixed small $\epsilon>0$. Let $E_i=\one_{D\ge i}$. As in \cite[Eq.~(5)]{N79}, consider the conditional premise
+\begin{equation}\label{fast}
+ \sup_{|t|\le4\tau}\langle V(t),D V(t)\rangle\le C n^{1-2\gamma},\qquad
+ \frac1T\int_0^T\langle V(t),D V(t)\rangle\dd t\ge cn,\quad
+ n/T\to\infty
+\end{equation}
+for some fixed $0<\gamma<1/2$, $T\ge4\tau$. We seek a contradiction. This is the saturated Ising application of the program in \cite{N64,N76,N79}. A contradiction for this model would still leave the other interactions in PC-2714 to consider.
+
+\paragraph{The signed channels.}
+Here are the conventions from \cite[Secs.~2--3]{N69}. A record $\alpha=(z,\sigma^L,\sigma^R)$ contains the terminal label and the row and column configurations in the $Z$ basis. All physical labels are translated together. For dyadic widths $d\le\Lambda$, write
+\begin{align}
+ u_{d,k,\ell}(z;a)&=J_0d^{3/2}\sum_{i\le a}(z+k-i)^{-5/2}\sigma_i^\ell,
+ \qquad d\le k\le4d,\quad a\le z,\nonumber\\
+ f_d(z)&=d^{-1}\sum_{k=d}^{4d}\sum_{\ell=L,R}u_{d,k,\ell}(z;z)^2,\quad
+ R_d=\sum_{i\le d}f_i(z),\quad F=\sum_i f_i(z).\label{mag}
+\end{align}
+Only physical spins enter. The width sums are dyadic and the scores are zero at label zero. Write $B_*\ge1$ for a uniform upper bound on $f_d$. For a sender $z>0$ take the two target cells at offsets $o=2,3$ to its right on the width-$d$ grid. A target $[l,a)$ with physical upper edge gives the sites $l<y\le a$, hence $d\le y-z\le4d$. The sender copies a record to channels indexed by $(d,y,\ell,\alpha)$ with real coefficients
+\begin{equation}\label{send}
+ (\mathcal M Z)_{d,y,\ell,\alpha}=
+ \frac{2c_o\varepsilon_\ell}{\sqrt d}\,
+ u_{d,y-z,\ell}(z;z-r_d) Z_\alpha,\qquad
+ r_d=2^{\lceil\log_2(4\sqrt d)\rceil}.
+\end{equation}
+Here $c_2=2,c_3=1$ and $\varepsilon_L=1,\varepsilon_R=-1$. In particular there are no arbitrary extra masks at individual sites.
+
+For sufficiently large dyadic $r$ use the channel mask $H_r$ and output event $\mathcal E_r$,
+\[
+ H_r=\one_{\{r\le\min(R_d,F-R_d)<2r\}},\qquad
+ \mathcal E_r=\{z>0,\ F\ge r/2,\ R_{2^{\lfloor r/(8B_*)\rfloor}}\le C_0\log(2+r)\}.
+\]
+Let $\mathcal V$ be the real synthesis operator in \cite[Sec.~2]{N69}. It sums the channel arrays using $T_z^*$ at fixed $y,\ell$, applies the common cut operators $B_{y,\ell}$ with the indicated left or right $Z_y$ insertion from \cite[Sec.~4]{N41}, sums in $y,\ell$ and measures by $\mathcal T_q$ with label zero deleted. We use its two joint estimates
+\begin{equation}\label{synth}
+ \left\|\sum_r\one_{\mathcal E_r}\mathcal V H_r\right\|\le C_1,\qquad
+ \|H_r\mathcal M\|\le C_2\sqrt r
+\end{equation}
+from \cite[Sec.~3]{N69}. The current $J$ of \cite[Sec.~2]{N77} is the following form up to a bounded Hermitian form:
+\[
+ \avg_q\sum_r\Real\langle\mathcal T_q X,
+       \ii\one_{\mathcal E_r}\mathcal V H_r\mathcal M\mathcal T_q X\rangle .
+\]
+In this paper $J_0$ is the bond coefficient and $J$ is this current. For the disjoint ramps $\psi_j$ below put
+\begin{equation}\label{arms}
+ \ell_{r,j}=H_r\mathcal V^*\one_{\mathcal E_r}\psi_j/C_1,\quad
+ m_{r,j}=H_r\mathcal M\psi_j/(C_2\sqrt r),\qquad b_r=C_1C_2\sqrt r .
+\end{equation}
+Then $\sum_r\|\ell_{r,j}Z\|^2\le\|\psi_jZ\|^2$ by disjointness in channel space, and $\|m_{r,j}Z\|\le\|\psi_j Z\|$. The signed response on a ramp is $b_r\Real\langle\ell_{r,j} Z,\ii m_{r,j}Z\rangle$.
+
+\sect{2. The real pair from the unmodified source}
+
+Let $R,S$ maximize $k p(k,s)/s$ over $1\le k\le n$, $s\ge\tau$, where $p(k,s)=s^{-1}\int_0^s\|E_k V(t)\|^2\dd t$. Put $p=p(R,S)$, $w=R/S$, $W=pw$, $P=E_{\lfloor R/4\rfloor}$, $\delta_0=\tau/S$. By \cite[Eq.~(7)]{N80}, $W\to\infty$, $4\tau<S\le CT$ and $p,\delta_0\ge cN^{-\epsilon}$. The letter $T$ in \eqref{fast} is the original time allowance. Throughout Sections 2--5 use
+\begin{equation}\label{res81}
+ A=S\LL-\nu,\quad Z=(1-\ii A)^{-1}\xi=X+\ii Y,
+ \qquad X=(1+A^2)^{-1}\xi,\qquad Y=AX,\quad X+AY=\xi .
+\end{equation}
+Both $X,Y$ are real in the matrix-entry basis. For the disjoint ramps of \cite[Sec.~5A]{N80} on $[R/2,R]$ use cells of length $8\lceil\Lambda^{B_{\rm ramp}}\rceil$ with $B_{\rm ramp}\ge 12$ sufficiently large. A ramp is one on the central half and linear down to zero at either edge. Let $m$ count the complete cells. Define maps with the probability of the grid included in the output inner product,
+\[
+ B_j=\psi_j\mathcal T_q,\qquad L_{rj}=\ell_{r,j}\mathcal T_q,\qquad
+ M_{rj}=m_{r,j}\mathcal T_q .
+\]
+Here and below restrict $r$ to the dyadic levels of Section 1 with $r\le B_*(1+\lfloor\log_2\Lambda\rfloor)$, which include every possible active level. Use the notation
+\begin{align}
+ D_{rj}&=\|L_{rj}Z\|^2,\qquad t_j=\|B_j Z\|^2,\qquad
+ a=\|PZ\|^2,\nonumber\\
+ g_{rj}&=\Real\langle L_{rj} Z,\ii M_{rj} Z\rangle
+       =\langle L_{rj}Y,M_{rj}X\rangle-\langle L_{rj}X,M_{rj}Y\rangle .
+ \label{wedge81}
+\end{align}
+Then $\sum_j\|B_j v\|^2\le\|v\|^2$, and for any $v$,
+\begin{equation}\label{bb81}
+ \sum_r\|L_{rj}v\|^2\le\|B_jv\|^2,\qquad
+ \|M_{rj}v\|^2\le\|B_jv\|^2 .
+\end{equation}
+
+\paragraph{The test to be bounded.}
+We use the set $\mathcal F$ after all selections in the proof of \cite[Theorem~9]{N80}, including $a\ge n^{-4}$, $\|E_R Z\|^2\ge ca$, and the uniform remainder in equation (37) there. In particular
+\[
+ \int_{\mathcal F}a\dd\nu\asymp p,\quad \|Z\|^2\le Ca/p,\quad
+ \sum_j t_j\le Ca,\quad c\sqrt p\le|\nu/S|\le C\log(2/p).
+\]
+For each retained frequency, outside an arbitrarily small fixed fraction of cells,
+\begin{equation}\label{necessary81}
+ t_j\le C_\eta a/m,\quad
+ \sum_{r\ge c_\eta w^2}\sqrt r\,g_{rj}\ge c_\eta w a/m,\quad
+ \sum_{r\ge c_\eta w^2}\frac{r(g_{rj})_+^2}{D_{rj}}\ge c'_\eta w^2 a/m.
+\end{equation}
+The last test is equation (39) of that paper. The summed integral has lower bound $cW^2/p$. The desired upper bound is $C/p$. All ratios with vanishing receiver power are assigned zero. The sum of $t_j$ follows by transferring the ramps to $D$, at joint squared error $C\Lambda^{-B_{\rm ramp}}\|Z\|^2$, and using $P$ there.
+
+\paragraph{Early evolution.}
+Put $X_s=\e^{\ii s A}X$, $Y_s=\e^{\ii s A}Y$ for dimensionless $s$ and write
+\[
+ X_s^0=\cosh(s)X+\ii\sinh(s)Y,\qquad
+ Y_s^0=\cosh(s)Y-\ii\sinh(s)X .
+\]
+We record the precision that will be used on the \emph{entire} ramp stack. For any fixed $b>0$, after removing $o(p)$ in integrated $a$ mass,
+\begin{equation}\label{clock81}
+ \sup_{|s|\le\delta_0}\sum_j
+ \big(\|B_j(X_s-X_s^0)\|^2+\|B_j(Y_s-Y_s^0)\|^2\big)\le N^{-b}a .
+\end{equation}
+Indeed
+\[
+ (\e^{-s}\e^{\ii sA}-1)Z
+          =-\int_0^s\e^{-(1+\ii\nu)v}V(Sv)\dd v .
+\]
+After applying $P$, the integrated squared supremum is at most $C\Lambda^2\delta_0 n^{1-2\gamma}/R+Cn^{-5}$ by the dyadic maximal estimate \cite[Eq.~(41)]{N80} on the retained band for both signs. Transfer the ramps using the preceding squared error, bounding the full vector before transfer by $C\|Z\|$. This gives an extra $C\Lambda^{-B_{\rm ramp}}$ after integration since $\int\|Z\|^2\dd\nu=\pi$. The errors are smaller than $p$ times any fixed inverse power of $N$. Use the same assertion for $\overline Z$ by conjugation at $-s$, then add and subtract and apply Markov's inequality. This proves \eqref{clock81}, a version of \cite[Eq.~(44)]{N80}.
+
+\sect{3. A bound at the two ends of the frequency difference range}
+
+Fix $\nu\in\mathcal F$. For each $r,j$ abbreviate $L=L_{rj}, M=M_{rj}$. Define a real function
+\begin{equation}\label{primitive81}
+ F(s)=\Real\langle LX_s,\ii M X_s\rangle,\qquad
+ F'(s)=\Real\big(\langle LY_s,MX_s\rangle-\langle LX_s,MY_s\rangle\big).
+\end{equation}
+This identity uses $Y=AX$. In particular $F'(0)=g_{rj}$. With the two approximate solutions from \eqref{clock81}, the same expression on the right gives exactly $\cosh(2s)g_{rj}$. The real and imaginary parts of each cross product must be kept in this computation.
+
+\paragraph{Two time scales.}
+Write $k_r=1+\log_2 r$, $T_r=r k_r^3$. Choose a real even Schwartz function $k$ whose Fourier transform is one on $[-1,1]$ and vanishes outside $[-2,2]$. Put $k_T(s)=k(s/T)/T$. With $\sinc u=\sin(u)/u$, let
+\[
+ h_m(s)=\frac{\sinc^{2m}(s/\delta_0)}
+                   {\int_\R\sinc^{2m}(v/\delta_0)\dd v},\qquad
+ c_m=\int_{|s|\le\delta_0}h_m(s)\cosh(2s)\dd s .
+\]
+Here the integer subscript on $h_m$ is a filter order, unrelated to the number of cells. Use $h=h_{m_r}$ and $c_h=c_{m_r}$ with $m_r=\lceil C_*(1+\log r)\rceil$ for a sufficiently large fixed $C_*$. The following estimates are uniform:
+\[
+ c\le c_h\le C,\qquad
+ \operatorname{supp}\widehat h\subset[-2m_r/\delta_0,2m_r/\delta_0],\qquad
+ \int_{|s|>\delta_0}h(s)\dd s\le T_r^{-4}.
+\]
+Indeed the integral before normalization is at least $c\delta_0/\sqrt{m_r}$ by restricting to $|s|\le\delta_0/\sqrt{m_r}$. Outside the main interval two sinc factors give an integrable bound and all others are at most a fixed constant less than one in absolute value. Fourier support follows by convolution of the transforms of the individual sinc factors.
+
+Use the same cutoff on all cells of one level and put
+\begin{equation}\label{central81}
+ G_{rj}=c_h^{-1}\int_{\R}(h-h*k_{T_r})(s) F'(s)\dd s .
+\end{equation}
+In a real eigenbasis of $\LL$, every term in $G_{rj}$ has a pair of energy differences $\lambda,\mu$ satisfying
+\begin{equation}\label{annulus81}
+ \frac1{T_r}\le S|\lambda-\mu|\le\frac{2m_r}{\delta_0}.
+\end{equation}
+Indeed the multiplier on $F'$ is $\widehat h(v)(1-\widehat k(T_r v))/c_h$ at $v=S(\lambda-\mu)$. The restriction concerns a difference of two gaps. Neither gap is measured relative to zero here.
+
+\paragraph{Local error budget.}
+The following nonnegative quantity does not involve the sign of the current. Set $T=T_r$ locally, write $U_j(s)=\|B_j X_s\|^2+\|B_j Y_s\|^2$, and let $E_j(s)$ denote the individual summand of \eqref{clock81}. Put
+\begin{align}
+ H_{rj}={}&t_j+T^2\int_{|s|\le\delta_0}h(s)E_j(s)\dd s
+             + T\int_{|s|>\delta_0}h(s)U_j(s)\dd s\nonumber\\
+ &\hspace{8mm}+\int_{\R}(h*T|k_T'|)(s)\|B_j X_s\|^2\dd s .\label{budget81}
+\end{align}
+The last kernel is the convolution of $h$ with $T|k_T'|$.
+\begin{lemma}\label{err81}
+Uniformly on the retained set,
+\begin{equation}\label{budgetbound81}
+ \sum_j H_{rj}\le C a/p,\qquad
+ |g_{rj}-G_{rj}|\le C H_{rj}/T_r .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use \eqref{clock81} with $b=16$ and $r\le C N$ by the definition of the scores. For all times $\sum_j U_j(s)\le\|Z\|^2$, and $T\|k_T'\|_1=\|k'\|_1$. These prove the first estimate.
+On $|s|\le\delta_0$, the error from substituting the hyperbolic pair in \eqref{primitive81} is bounded by $C(\sqrt{t_j E_j(s)}+E_j(s))$ by \eqref{bb81}. Its $h$ integral is at most $C H_{rj}/T$. The remaining tail is bounded by the third term of \eqref{budget81} divided by $T$. Finally integrate by parts against $h*k_T$. The derivative falls on $k_T$, and $|F(s)|\le\|B_j X_s\|^2$. Boundary terms vanish by integrability and decay of the kernels and boundedness of $F$. This proves the assertion.
+\end{proof}
+
+\begin{theorem}[Cost and receiver power]\label{outer81}
+Call a row $(r,j)$ retained if $D_{rj}\ge H_{rj}/(r k_r^4)$, and denote the set of such rows by $\mathcal B_\nu$. For every selected frequency,
+\begin{align}
+ \sum_{\mathcal B_\nu} r\,\frac{|g_{rj}-G_{rj}|^2}{D_{rj}}
+                 &\le C a/p,\label{strongerror81}\\
+ \sum_{(r,j)\notin\mathcal B_\nu}\sqrt r\,|g_{rj}|
+                 &\le C a/\sqrt p .\label{weak81}
+\end{align}
+The first estimate also holds on all rows if the denominator is increased to $D_{rj}+H_{rj}/(r k_r^4)$. For every set of rows satisfying the original retention condition the corresponding weighted sums of positive costs for $g$ and $G$ differ in square root by at most $C\sqrt{a/p}$. On the retained rows the integrated squared error over $\mathcal F$ is bounded by an absolute constant.
+\end{theorem}
+\begin{proof}
+If $H_{rj}=0$ then $g_{rj}=G_{rj}=0$, and $D_{rj}=0<H_{rj}$ gives a discarded row. For the first estimate the contribution of a row with $H_{rj}>0$ is bounded by
+\[
+ C r^2 k_r^4 H_{rj}/T_r^2=C H_{rj}/k_r^2 .
+\]
+Use \eqref{budgetbound81} and sum over dyadic levels. For the second use $|g_{rj}|\le\sqrt{D_{rj}t_j}$, so the absolute sum at a fixed level on discarded rows is bounded by
+$k_r^{-2}\sqrt{\sum_j H_{rj}\sum_j t_j}$. The norm comparison follows from the Lipschitz bound for the positive part and the reverse triangle inequality. Finally $\int_{\mathcal F}a\dd\nu\le Cp$.
+\end{proof}
+
+\begin{corollary}[Common cutoffs at each level]\label{fixed81}
+For every sufficiently long chain on the fast sequence,
+\begin{equation}\label{remaining81}
+ \int_{\mathcal F}\sum_{\substack{(r,j)\in\mathcal B_\nu\\ r\ge c_\eta w^2}}
+ r\,\frac{(G_{rj})_+^2}{D_{rj}}\dd\nu\ \ge\ c W^2/p .
+\end{equation}
+In particular a $C/p$ upper estimate just for this expression would suffice. The denominator is the true receiver power.
+\end{corollary}
+\begin{proof}
+On the good cells of \eqref{necessary81} the signed sum has total at least $c w a$. Dropping the weaker receivers costs $C a/\sqrt p=o(w a)$ since $pw\to\infty$. The errors of replacement on the remaining rows cost at most $C a/\sqrt p$ by Cauchy--Schwarz with \eqref{strongerror81} and $\sum_{r,j}D_{rj}\le C a$. Thus the positive terms of $G$ retain a total with weights $\sqrt r$ at least $c w a$. Use the same receiver budget once more to give $c w^2 a$ before integration.
+\end{proof}
+
+A small signed sum on discarded rows does not bound their normalized square sum. This distinction cannot be omitted: a real rescaling $L\mapsto\epsilon L$ with $\epsilon>0$ leaves the latter unchanged. We next give a separate statement for the full denominator, paying with a larger range of frequency differences.
+
+\paragraph{The original quotient on every row.}
+On the weaker rows with $D=D_{rj}>0$ take
+\[
+ e=\sqrt{a D/(m r k_r^2)},\quad
+ H'=4+4\|Z\|/e,\qquad T'=4+4\|Z\|^2/e .
+\]
+Set $u_H(s)=H k(Hs)$ and replace $G_{rj}$ on just those rows by
+\[
+ \widetilde G_{rj}=\int_{\R}(u_{H'}-u_{H'}*k_{T'})(s)F'(s)\dd s .
+\]
+Use zero on zero-power rows, and the old $G_{rj}$ on the other retained rows. The new support on weaker rows is $1/T'\le S|\lambda-\mu|\le 2H'$. Then
+\begin{equation}\label{all81}
+ \int_{\mathcal F}\sum_{r,j}r\,
+           |g_{rj}-\widetilde G_{rj}|^2/D_{rj}\dd\nu\le C .
+\end{equation}
+Indeed $X_s'=\ii Y_s$ and $Y_s'=\ii\e^{\ii s A}(\xi-X)$. Consequently $|F''|\le C\|Z\|$ since $\|\xi\|=1$, $\|Z\|\le1$ and both maps have norm at most one. This use of the exact source avoids a factor depending on the spectral radius of $A$. Approximation by $u_{H'}$ costs at most $C\|Z\|/H'$ by its finite absolute first moment and integral one. The low-frequency subtraction costs $C\|Z\|^2/T'$ by integration by parts. The resulting error on that row is $O(e)$, so the weighted square is at most $C a/(m k_r^2)$. Sum and use Theorem~\ref{outer81}. The square root of the original integrated cost in \cite[Eq.~(39)]{N80} thus changes by $O(1)$ when using these row-dependent differences. If $D$ is very small the expanded band may cover almost all differences. Corollary~\ref{fixed81} avoids this expansion for the purpose of excluding fast propagation.
+
+\sect{4. A fixed range of differences for the signed current}
+
+We now keep \eqref{res81} unchanged. The filters in this section act on the \emph{difference} of the two frequencies in a quadratic expression. They are the same for all levels, cells and carriers. First sum the levels with their signs. This order will allow a fixed lower and upper cutoff in scaled frequency. The price is that the approximation below is in the absolute sum over cells of the combined current.
+
+Use a real even nonnegative Schwartz probability density $\phi$ with compactly supported Fourier transform. Put $\phi_d(s)=\phi(s/d)/d$. For a fixed integer $J_*\ge1$ and $T_0\ge2$, define
+\[
+ K_0=J_*^{-1}\sum_{k=1}^{J_*}\phi_{2^{-k}},\qquad
+ K=K_0-K_0*k_{T_0},\qquad
+ G^*_{rj}=\int K(s) F'_{rj}(s)\dd s .
+\]
+Here $F_{rj}$ denotes the function in \eqref{primitive81}, and $k_T$ uses Section 3. Thus $G^*$ only involves
+\begin{equation}\label{fixedrange81}
+       1/T_0\le S|\lambda-\mu|\le C_\phi 2^{J_*} .
+\end{equation}
+
+\begin{theorem}[Fixed difference interval]\label{fixedinterval81}
+For every fixed $\varepsilon>0$ the two filter parameters can be fixed independently of $n$ so that for sufficiently long chains
+\begin{equation}\label{combinederror81}
+ \int_{\mathcal F}\sum_j\left|\sum_r b_r(g_{rj}-G^*_{rj})\right|\dd\nu
+                   \le \varepsilon W .
+\end{equation}
+Consequently, for sufficiently small fixed $\varepsilon$ and some fixed $\delta_*>0$,
+\begin{equation}\label{fixedlast81}
+ \int_{\mathcal F}\sum_{j}\sum_{r\ge\delta_* w^2}
+       \frac{r\,((G^*_{rj})_+)^2}{D_{rj}+a/(m k_r^2)+D^*_{rj}}\dd\nu
+                \ge c W^2/p,
+\end{equation}
+where
+\[
+ D^*_{rj}=\int |K(s)|(\|L_{rj}X_s\|^2+\|L_{rj}Y_s\|^2)\dd s .
+\]
+\end{theorem}
+
+\paragraph{Reduction to a scalar second derivative.}
+For $i$ between $R/2$ and $R$ let $f_i(s)=\|E_i X_s\|^2$, $a_i=\|E_i Z\|^2$. In integrated absolute error summed over $j$ we have
+\begin{align}
+ \sum_r b_r g_{rj}
+   &\simeq \frac{2}{S}\sum_i\psi_j(i)^2 a_i,\label{exactgain81}\\
+ \sum_r b_r G^*_{rj}
+   &\simeq \frac1S\sum_i\psi_j(i)^2\int K''(s)f_i(s)\dd s .\label{filtergain81}
+\end{align}
+Here each $\simeq$ costs $O_K(1)+o_K(W)$. For \eqref{exactgain81} use the proof of \cite[Theorem~9, Eqs.~(36)--(37)]{N80}: smoothing the early part of the resolvent gives the actual leading term $2a_i$, with error $o(a)$ uniformly in the displayed cut interval. The spatial replacement cost is $O(a/p)$ over ramps and the return to the original resolvent costs $o(a)$. Integrate using $\int_{\mathcal F}a\dd\nu\le Cp$ and $R/S=w$.
+
+For \eqref{filtergain81} move the derivative from $F$ to $-K'$. At each $s$ use the spatial replacement \cite[Eq.~(18)]{N80} on $X_s/\sqrt{a/p}$. Its norm is bounded and the unnormalized phase error at physical time $t$ is at most $|t|\|Y\|/S$. The global marked norm before normalization is bounded since $X$ uses time kernel $\e^{-|v|}/2$ and real time translation preserves the marks. Thus $a\ge n^{-4}$ suffices. Move the ramps as in the proof of that equation and \cite[Sec.~3]{N80}. At cost $O(a/p)$ over $j$ this replaces $\sum b_r F_{rj}(s)$ by $\sum_i\psi_j(i)^2(f_i(s+1/S)-f_i(s))$. Integrating against $-K'$ and shifting the difference to the kernel gives the stated second derivative. The kernel remainder has $L^1$ norm at most $C_K/S^2$ and $\int_{\mathcal F}\|X\|^2\dd\nu\le\pi$, so the total integrated remainder is $O_K(R/S^2)=o(1)$.
+
+\paragraph{The low differences.}
+Write $v(t)=\|PV(St)\|^2$. By \cite[Eq.~(8)]{N80}, $\int_{-b}^b v\le Cpb^2+o(p)$ uniformly in $b>0$. Plancherel gives
+\begin{equation}\label{timegrowth81}
+ \int_\R\|P X_s\|^2\dd\nu=\frac\pi2\int_\R\e^{-2|t|}v(s+t)\dd t\le Cp(1+|s|)^2 .
+\end{equation}
+The integral of this expression over $[-b,b]$ is $O(pb^2)$ for $b\ge1$, by integrating $v$ over the translated interval first. The same bounds hold for $P Y_s$ since its signed exponential kernel has the same absolute value. By uniform moments of $K_0$ we have $|(K_0*k_{T_0})''(s)|\le C T_0^{-3}(1+|s|/T_0)^{-5}$. Summing in dyadic annuli gives
+\begin{equation}\label{low81}
+ \int_{\mathcal F}\left|\int (K_0*k_{T_0})'' f_i\right|\dd\nu\le Cp/T_0 .
+\end{equation}
+
+\paragraph{The high differences and the exact source.}
+Uniformly in the cut we claim
+\begin{equation}\label{high81}
+ \int_{\mathcal F}\left|\int K_0'' f_i-2a_i\right|\dd\nu
+           \le C p/\sqrt{J_*}+o_{J_*}(p).
+\end{equation}
+A norm bound at each width separately would only give $O(p)$. Put $\xi_t=\e^{-\ii\nu t}V(St)$. By $X_s''=X_s-\xi_s$,
+\[
+ X_s=X_s^0-\int_0^s\sinh(s-t)\xi_t\dd t,\qquad
+ J_s^0=\int_0^s(s-t)\xi_t\dd t .
+\]
+For $|s|\le1$, $\|P J_s^0\|_{L^2(\dd\nu)}\le C\sqrt p\,|s|^2+o(\sqrt p)|s|$ by Plancherel and the bound for $v$. Replacing $s-t$ by $\sinh(s-t)-(s-t)$ gives an extra factor $C|s|^2$. Since $\|E_i X_s^0\|^2=\|E_i X\|^2+\sinh^2(s)a_i$ by reality, expansion and Cauchy--Schwarz give
+\begin{align}
+ f_i(s)&=\|E_i X\|^2+s^2 a_i
+          -2\Real\langle E_i X,E_i J_s^0\rangle+\mathcal R_i(s),\label{exp81}\\
+ \int_{\mathcal F}|\mathcal R_i(s)|\dd\nu
+           &\le Cp |s|^3+o(p),\qquad |s|\le1 .\nonumber
+\end{align}
+Indeed $P(X_s^0-X)$ costs $C\sqrt p\,|s|$ in root mean square. For $|s|>1$, define the remainder by the same equality. Its integral is at most $Cp(1+|s|)^2$ by \eqref{timegrowth81} and the linear kernel estimate on $J_s^0$. Integrating the remainder against $|\phi_d''|$ therefore costs $Cpd+o_d(p)$ for $0<d\le1/2$.
+
+The first two terms of \eqref{exp81} give $2a_i$ after integration against $K_0''$. For the third term use $(J_s^0)''=\xi_s$, with no jump at zero. The projected vector paired with $E_i X$ is then $E_i\int K_0(s)\xi_s\dd s$, of squared norm integrated in $\nu$ bounded by
+\[
+ 2\pi\int K_0^2 v\le Cp/J_*+o_{J_*}(p).
+\]
+Indeed for $d\le D'\le1$ integrating $\phi_d\phi_{D'}\le C(dD')^{-1}(1+|s|/d)^{-5}$ against $v$ costs $Cp\,d/D'+o_{d,D'}(p)$. Sum the geometric ratios. This proves \eqref{high81} by Cauchy--Schwarz and averaging the remainder estimates.
+
+\begin{proof}[Conclusion of Theorem~\ref{fixedinterval81}]
+By \eqref{exactgain81}--\eqref{high81} and disjoint ramps the error is at most
+\[
+ C W(T_0^{-1}+J_*^{-1/2})+O_K(1)+o_K(W).
+\]
+Choose $T_0,J_*$ first. For the second assertion sum the full signed lower bound from \eqref{exactgain81}, using $a_i\ge ca$ on the retained set. This gives at least $cW$. The same holds for $G^*$ with a smaller constant. At every $s$,
+\[
+ \sum_{j,r<\delta_* w^2} b_r |F_{rj}'(s)|
+       \le C\sqrt{\delta_*}\,w\sum_j U_j(s)
+\]
+by \eqref{bb81} and dyadic summation. By ramp transfer and \eqref{timegrowth81}, integration against $|K|$ and in $\nu$ costs at most $C_K\sqrt{\delta_*} W$. Choose $\delta_*$ small. By the same estimates the integrated sum of $D^*_{rj}$ is at most $C_K p$. The other two denominator terms cost $Cp$ by \eqref{bb81} and summability of $1/k_r^2$. Apply Cauchy--Schwarz to the surviving positive terms to prove \eqref{fixedlast81}.
+\end{proof}
+
+The denominator in \eqref{fixedlast81} can be enlarged by any nonnegative array of total integrated mass $O(p)$ with a change of constant. A $C/p$ upper bound with even one such enlargement would suffice. This conclusion uses the signed sum in \eqref{combinederror81}. It does not estimate the positive square error of each individual level with fixed cutoffs.
+
+\sect{5. Which detunings are visible at a distant receiver?}
+
+We use the damped packet of \cite[Sec.~5A]{N80}. There are two different questions. Can a short list of spectral windows supply the observed signal to high accuracy throughout the early history? How large is the power outside that list in the unmodified packet? The distinction matters when the early history is short.
+
+\paragraph{The input from the single site.}
+Use $A=S\LL-\nu$, $Z=(1-\ii A)^{-1}\xi=X+\ii Y$ and dimensionless time $t$. Write $\delta_0=\tau/S$, $P=E_{\lfloor R/4\rfloor}$ and $a=\|PZ\|^2$. In particular $P$ is formed from the genuine dressed Gibbs cuts. On the retained frequencies of \cite[Eqs.~(34), (40)--(41)]{N80}, after dropping $o(p)$ of the integrated $a$ mass,
+\begin{align}
+ &\|Z\|\le C\sqrt{a/p},\qquad
+ cN^{-\epsilon}\le p,\delta_0,\qquad \delta_0<1/4,\nonumber\\
+ &\sup_{|t|\le\delta_0}\|P(\e^{\ii t A}Z-\e^t Z)\|
+                       \le C n^{-\gamma/2}\sqrt a .\label{visearly}
+\end{align}
+Indeed $\partial_t(\e^{-t}\e^{\ii t A} Z)=-\e^{-t}\e^{\ii t A}\xi$. The integral on the negative half interval has the same maximal estimate as on the positive half, using the early bound for both signs of time. Complex conjugation at $-t$ gives the corresponding estimate for $\overline Z$ with $\e^{-t}$ in place of $\e^t$. This uses reality of $A,P$ in the matrix-entry basis.
+
+Let $B$ be any contraction with finitely many scalar outputs $B_e$, with weights included by square roots. A separate choice is allowed at each frequency. Before applying $B$ we use $P$. This order will keep small errors from transferring a ramp through the Gibbs measurements out of an amplification factor.
+
+\begin{theorem}[Separate spectral exclusions at the receivers]\label{visdelete}
+Write $\Lambda=1+\log(\e+n)$, $N=1+\log\log(\e^2+n)$. Choose an integer $1\le k\le N$ and a detuning radius $D_0$ with
+\begin{equation}\label{visrange}
+  1\le D_0\le
+  \frac{c\Lambda}{9^k\log N\,(k+\log N)}
+\end{equation}
+for a sufficiently small fixed $c>0$. For each output $e$ prescribe $k$ arbitrary real centers. There are symmetric sets $J_e$ containing the intervals of radius $D_0$ about the centers and their negatives, contained in the same unions with radius $3D_0$. There are real even trigonometric polynomials
+\[
+ f_e(z)=\sum_{|l|\le L}d_{el}\e^{\ii l\sigma z},\qquad
+ L\sigma=\delta_0/2,\qquad f_e(\pm\ii)=1,
+\]
+with
+\begin{equation}\label{visprice}
+ L\le C9^k D_0\log N,\qquad
+ \sum_l\sup_e|d_{el}|\le K,\qquad
+ K=\exp\!\left(C9^k D_0\log N\,(k+\log N)\right).
+\end{equation}
+For $W'=Z$ put $\lambda'=1$, and for $W'=\overline Z$ put $\lambda'=-1$. With the same polynomials for both,
+\begin{equation}\label{visrec}
+ \sup_{|t|\le\delta_0/2}
+ \left\|\left(B_eP\e^{\ii t A}f_e(A)\one_{J_e^c}(A)W'\right)_e
+                 -\e^{\lambda' t} BPW'\right\|\le N^{-10}\sqrt a .
+\end{equation}
+The supremum here is outside the output norm. All choices of windows can depend on the packet and the receiving directions. The constants are uniform in the number of outputs.
+\end{theorem}
+
+For example, one may take $k=\lfloor N/(4\log 9)\rfloor$ and $D_0=\sqrt\Lambda$. Then $K=n^{o(1)}$. The physical half-width is $D_0/S$. With a fixed number of windows one can take $D_0$ of order $\Lambda/(\log N)^2$ with a smaller fixed constant. Equation \eqref{visrec} also gives both real quadratures of \cite[Eq.~(44)]{N80} by addition and subtraction. In general the reconstructed rows come from different filters.
+
+\begin{proof}
+We give details of the simultaneous estimate, since a separate scalar approximation at each receiver followed by an unrestricted sum of errors would not suffice. Take $M$ even, the least even integer at least $C_* D_0\log N$, with $C_*$ large. Put
+\[
+ L=9^k M,\qquad \sigma=\delta_0/(2L),\qquad
+ u(z)=\frac{\sin(\sigma z)}{\sigma D_0},\qquad
+ \rho=\frac{\sinh\sigma}{\sigma D_0},\qquad x(z)=u(z)^2+\rho^2 .
+\]
+Then $1/D_0\le\rho\le 2/D_0$, $x(\pm\ii)=0$, and $u$ is $1/D_0$-Lipschitz on the real axis. Partition the real axis into the open bins $((l-1/2)D_0,(l+1/2)D_0)$ and the singleton boundary points. Round the prescribed centers to the nearest multiples $c_j$ of $D_0$. For each rounded center and its negative include the closed interval of radius $5D_0/2$ around it in $J_e$. Thus each row uses at most $22k$ pieces, and all the desired inclusions hold even at the endpoints.
+
+\paragraph{A polynomial for the chosen row.}
+Let $b_j=|u(c_j)|$. For the moment omit indices with $b_j\le256$ and order the others in nondecreasing $b_j$, starting at $j=1$. Write $T_M$ for the Chebyshev polynomial with $T_M(\cos v)=\cos(Mv)$. Put
+\begin{align}
+ F(z)&=\frac{T_M(u(z)/512)}{T_M(\ii\rho/512)},\qquad
+ g_j(x)=1-\frac{x}{b_j^2+\rho^2},\nonumber\\
+ t_j&=4\left(M+2\sum_{i<j}t_i\right),\qquad
+ f_e(z)=F(z)\prod_j g_j(x(z))^{t_j}.\label{vispoly}
+\end{align}
+The product is one for an empty list. Each factor is one at $\pm\ii$. The total degree in $\sin(\sigma z)$ is at most $L$. For even $M$ the denominator has magnitude $\cosh(M\operatorname{arsinh}(\rho/512))$, so its reciprocal is at most
+$\varepsilon_0=2\exp(-M/(1024D_0))$.
+The coefficient sum of $f_e$ in the exponential basis is at most $(C/(\sigma D_0))^L$. Indeed the coefficient sum norm is submultiplicative, $\sin(\sigma z)$ has norm one, and the Chebyshev recursion bounds the coefficient sum of $T_M$ by $3^M$. The additional factor $2L+1$ for the sum of the coefficient suprema over rows is absorbed in \eqref{visprice}, using $\delta_0\ge cN^{-\epsilon}$.
+
+\paragraph{A uniform bound after the exclusions.}
+For any vector $V'$ we claim
+\begin{equation}\label{visband}
+ \left\|\left(B_eP f_e(A)\one_{J_e}(A)V'\right)_e\right\|
+       \le C\sqrt{k\log(2D_0)}\,\varepsilon_0\|V'\|.
+\end{equation}
+For a single bin, work only on the rows that include it. Subdivide these rows according to whether a covering center with $b_j\le256$ exists. If there is one, $|u|\le259$ throughout that piece, so $|F|\le\varepsilon_0$. For every factor still in the product,
+$x\le259^2+\rho^2\le1.1(b_j^2+\rho^2)$.
+Divide the range of $x$ from $\rho^2$ to $259^2+\rho^2$ into disjoint intervals of upper to lower ratio at most $9/8$, using $O(\log(2D_0))$ intervals. On each interval write $x=x_0+r v$ with $x_0$ its midpoint, $r$ its half-length, $|v|\le1$. The polynomial coefficient norm
+$\|\sum_s a_s v^s\|_{(2)}=\sum_s2^s|a_s|$ is submultiplicative. For each remaining factor,
+\[
+ \|g_j\|_{(2)}
+   =\left|1-\frac{x_0}{b_j^2+\rho^2}\right|+\frac{2r}{b_j^2+\rho^2}\le1 ,
+\]
+since $2r\le x_0/5$ and $x_0\le1.1(b_j^2+\rho^2)$. Thus the product coefficients are at most $2^{-s}$ in absolute value.
+
+On the other rows choose any covering center $j$ and put $b=b_j>256$. For a bin with midpoint $l D_0$ put $b'=|u(lD_0)|$. For a singleton take its own location as midpoint. We have $|b'-b|\le 5/2$, $||u|-b'|\le1/2$. Use the common coordinate $x=x_0+r v$, $x_0=(b')^2+\rho^2$, $r=2b'$, so $|v|\le1$. Then
+\[
+ \|g_j\|_{(2)}\le 10/b,\quad
+ \|g_i\|_{(2)}\le1\ (i>j),\quad
+ \|g_i\|_{(2)}\le 2b^2\ (i<j).
+\]
+Indeed the numerator for $j$ is at most $|(b')^2-b^2|+4b'\le10b$. For a later index use the same bound when its denominator is below $x_0$, and $2r\le x_0$ otherwise. The last inequality follows directly from $b_i>256$. Throughout the bin $|F|\le \varepsilon_0(2b)^M$ by the elementary Chebyshev bound outside $[-1,1]$. Consequently
+\[
+ \sup_{\rm bin}|F|\left\|\prod_i g_i^{t_i}\right\|_{(2)}
+ \le \varepsilon_0 (2b)^{M+2\sum_{i<j}t_i}(10/b)^{t_j}
+ \le \varepsilon_0 ,
+\]
+using $2\cdot10^4/b^3\le1$.
+
+In both cases on a common spectral piece $I$ the coefficient at degree $s$ of the product, multiplied by $\sup_I|F|$, is at most $\varepsilon_0 2^{-s}$ for all selected rows. Apply $BP$ to the common vector
+$v(A)^s F(A)\one_I(A)V'$ and multiply its rows by their respective coefficients. Summing in $s$ costs at most $2\varepsilon_0\|\one_I(A)V'\|$. Sum the subdivisions of each bin by Cauchy--Schwarz and spectral orthogonality. Finally each row uses at most $Ck$ bins including singleton pieces. Apply Cauchy--Schwarz within each row and sum the squared bin norms using disjointness on the input. This proves \eqref{visband}. The common factor $F$ was kept inside the contraction throughout.
+
+\paragraph{Using the early history.}
+Without $\one_{J_e^c}(A)$ in \eqref{visrec}, expand $f_e$ and use \eqref{visearly} at $t+l\sigma$, which stays inside $[-\delta_0,\delta_0]$. The main term has multiplier $\e^{\lambda' t}f_e(-\ii\lambda')=\e^{\lambda' t}$. The error in norm is at most $CK n^{-\gamma/2}\sqrt a$. The omitted part costs at most $C\sqrt{k\log(2D_0)}\,\varepsilon_0\sqrt{a/p}$ by \eqref{visband} applied to $\e^{\ii t A}W'$. Choose $C_*$ large first and then $c$ in \eqref{visrange} small so $K\le n^{\gamma/4}$. This proves \eqref{visrec}.
+\end{proof}
+
+\paragraph{The actual signed test.}
+Stack the following two arrays as $B$, dividing by $\sqrt2$ to make it a contraction, and suppress this common normalization in what follows:
+\[
+ \zeta_j(V')=\psi_j\mathcal T_q V',\qquad
+ l_{rj}(V')=\ell_{r,j}\mathcal T_q V' .
+\]
+Include the grid law in their norms. Use all ramps of \cite[Sec.~5A]{N80} on $[R/2,R]$. The ramp transfer of \cite[Sec.~1]{N77} and the receiver bound from \cite[Eqs.~(4)--(5)]{N80} give
+\[
+ \|B(1-P)\|\le C\Lambda^{-B_{\rm ramp}/2} .
+\]
+Indeed $\psi_j(D)(1-P)=0$ and the receiver stack acts contractively on the ramped inputs. Here $B_{\rm ramp}\ge12$ is the fixed exponent in the ramp length. Thus the error in \eqref{visrec} is still at most $C N^{-10}\sqrt a$ if $BPW'$ in the comparison term is replaced by $BW'$. The $P$ inside the reconstruction must be kept in this argument.
+
+Write $\widetilde\zeta_j,\widetilde l_{rj}$ for the rows reconstructed on the left of \eqref{visrec} at $t=0$ with $W'=Z$. The sender uses the reconstructed ramp entries before copying, with the original signs and masks,
+\[
+ \widetilde m_{rj}=H_r\mathcal M\widetilde\zeta_j/(C_2\sqrt r),\qquad
+ \widetilde g_{rj}=\Real\langle\widetilde l_{rj},\ii\widetilde m_{rj}\rangle .
+\]
+For any fixed small $\eta>0$, on at least $(1-\eta)m$ cells,
+\begin{align}
+ \sum_{r\ge c_\eta w^2}b_r\widetilde g_{rj}
+       &\ge c'_\eta w a/m,\nonumber\\
+ \sum_{r\ge c_\eta w^2}r\,
+      \frac{(\widetilde g_{rj})_+^2}{\|\widetilde l_{rj}\|^2}
+       &\ge c''_\eta w^2a/m .\label{viscurrent}
+\end{align}
+Use the coefficients $b_r=C_1C_2\sqrt r$ for levels and zero contributions at zero denominators. Start from \cite[Eq.~(35)]{N80} with allowance $\eta/2$. The total squared reconstruction error is $O(N^{-20}a)$. Except on at most another $\eta m/2$ cells the error norm per cell is at most $C_\eta N^{-10}\sqrt{a/m}$. The original ramp and receiver norms on each retained cell are bounded by $C_\eta\sqrt{a/m}$. The sender after copying at a fixed level is contractive. Thus the signed sum changes by at most $C_\eta\sqrt N\,N^{-10}a/m$ since $\sum_r b_r\le C\sqrt N$ over active levels. Apply Cauchy--Schwarz with $\sum_r\|\widetilde l_{rj}\|^2\le C_\eta a/m$ for the second inequality. This proves the analogue of \cite[Eq.~(39)]{N80} on the reconstructed arrays. The good cells can depend on the window choices.
+
+\paragraph{Removing the auxiliary projection.}
+The same conclusions \eqref{visrec} and \eqref{viscurrent} hold for this ramp and receiver stack with $P$ omitted on \emph{both} sides, at error $C N^{-10}\sqrt a$, provided
+\begin{equation}\label{visdirect}
+ 1\le D_0\le\frac{cN}{9^k\log N\,(k+\log N)} .
+\end{equation}
+Indeed \eqref{visband} itself holds with $P$ replaced by the identity. For the full polynomial before the exclusions, the extra error in the expansion on the time grid is bounded by
+$C K\Lambda^{-B_{\rm ramp}/2}\|Z\|$,
+since the norm of $B(1-P)$ is small on every input. In \eqref{visdirect} we can take $K\le\Lambda$ by decreasing $c$, which suffices. In particular for a common list on all rows, both arms then act on a single vector $f(A)\one_{J^c}(A)Z$ from the original cyclic space, without any intervening projection.
+
+\paragraph{What is forced without amplification?}
+For the unmodified rows put
+\[
+ U_{\rm raw}(v)=\big(B_eP\e^{\ii v A}\one_{J_e^c}(A)Z\big)_e .
+\]
+At one common delay $v=l\sigma$ with $|v|\le\delta_0/2$ one has
+\begin{equation}\label{visraw}
+ \|U_{\rm raw}(v)\|\ge K^{-1}\big(\|BPZ\|-N^{-10}\sqrt a\big)_+ .
+\end{equation}
+This follows by expanding the reconstruction at zero and using the sum of coefficient suprema. For the genuine receiver stack alone one has $\|BPZ\|\ge c_\eta w\sqrt{a/N}$. Indeed \cite[Eq.~(35)]{N80} and Cauchy--Schwarz give a squared receiver norm at least $c_\eta w^2 a/(Nm)$ on each good cell, using $\sum_r b_r^2\le CN$ on active levels and the sender bound there. The ramp transfer error is negligible after summing. Equation \eqref{visraw} is a power constraint and makes no sign assertion for a single unmodified delay.
+
+For a common list at all outputs there is a simpler statement directly about the spectral measure of $Z$. Under \eqref{visrange}, let $J$ be the original union of the prescribed intervals and their reflections, without enlarging them. Then
+\begin{equation}\label{vistail}
+ \|\one_{J^c}(A)Z\|^2\ge
+ c a\exp\!\left[-C9^kD_0\log(2/p)
+       \log\!\left(\frac{C9^k\log(2/p)}{\delta_0}\right)\right].
+\end{equation}
+In fact the polynomial construction gives $\sup_J|f|\le\varepsilon_0$ directly by the two bin estimates. With a common polynomial there is no row summation loss. Choose $M$ of order $D_0\log(2/p)$, large enough that $\varepsilon_0\|Z\|\le\sqrt a/4$. Apply \eqref{visearly} and the coefficient bound $(C/(\sigma D_0))^L$ to get $\|Pf(A)Z-PZ\|\le\sqrt a/4$, decreasing $c$ in \eqref{visrange} if needed. Thus $\|Pf(A)\one_{J^c}(A)Z\|\ge\sqrt a/2$. The same coefficient bound on the real axis proves \eqref{vistail}.
+
+\paragraph{A control with two central lines.}
+The dependence on short observation time cannot in general be removed by using the source equation and the two real quadratures alone. Here is a finite real diagonal model. Choose a smooth real even $2\pi$-periodic function vanishing on $[-1,1]$ with mean one. Truncate its absolutely convergent Fourier series and subtract the value at zero. The resulting trigonometric polynomial $g(t)=\sum_l c_l\e^{\ii lt}$ has $g(0)=0$, real coefficients, $c_0\to1$, $C_g=\sum_l|c_l|=O(1)$, and arbitrarily small supremum on $[-1,1]$.
+
+Take two orthogonal copies of the list with diagonal generators $A_{jl}=j+l/\delta_0$, $j=0,1$. In each copy let $v_l=\sqrt{|c_l|/C_g}$ and $d_l=\operatorname{sgn}(c_l)v_l$. Use $\xi=(v,v)/\sqrt2$ and project onto $d$ in each copy. The two output coordinates of $P\e^{\ii t A}\xi$ are
+$\e^{\ii jt}g(t/\delta_0)/(\sqrt2 C_g)$.
+Thus $P\xi=0$, and the source on $|t|\le\delta_0$ can be made arbitrarily small. With the exact resolvent $Z$ the two coordinates of $PZ$ are
+\[
+ \frac{c_0}{\sqrt2 C_g}\left(1,\frac{1+\ii}{2}\right)+O(\delta_0),
+ \qquad \|\one_{\{|A|>1\}} Z\|\le C\delta_0 .
+\]
+Indeed every term with $l\ne0$ has $|A_{jl}|\ge1/\delta_0-1$. Taking the second output as receiver and the first as sender gives a positive signed pairing bounded below as $\delta_0\to0$. Both early quadrature relations follow by integrating the exact source as in \eqref{visearly}. This example uses arbitrary diagonal dynamics and an arbitrary projection. It does not realize the Gibbs spin chain. It explains why a lower bound on the amplified response in \eqref{viscurrent} cannot by itself rule out strong concentration of the original power on nearly degenerate lines.
+
+\sect{6. Positive acceleration on every middle cut}
+
+This section gives a second choice of test vectors for the fast sequence of
+\cite[Secs.~1--2]{N80}. We retain $R,S,p,w,W,P,E_i$ from that choice of
+scale. The source is still the physical $\xi=\ii Y_x\Omega$. We insert a
+fixed spectral multiplier on this source. Its construction makes the
+filtered source arbitrarily small relative to the response on the middle
+cuts, while keeping an exact finite frequency band. All parameters of the
+multiplier are fixed before the large-chain limit.
+
+\paragraph{A family of source windows.}
+Take an even nonnegative Schwartz probability density $\phi$ with compact
+Fourier support, obtained by squaring a real even band-limited Schwartz
+function and normalizing. For an integer $J_*\ge1$ let
+\[
+ \delta_k=2^{-k},\qquad
+ \phi_d(t)=d^{-1}\phi(t/d),\qquad
+ \Phi=J_*^{-1}\sum_{k=1}^{J_*}\phi_{\delta_k},\qquad
+ x(t)=(\e^{-|\cdot|}*\Phi)(t).
+\]
+Thus $x''=x-2\Phi$ and both windows are Schwartz with Fourier support in
+some $[-K,K]$ depending on $J_*$. For a window $f$ write
+\[
+ \mathcal I_\nu(f)=(2\pi)^{-1/2}
+     \int_{\R} f(t)\e^{-\ii\nu t}V(St)\dd t,\qquad A_\nu=S\LL-\nu .
+\]
+In this section set
+\begin{equation}\label{ph81source}
+ X_\nu=\mathcal I_\nu(x),\quad Y_\nu=A_\nu X_\nu,\quad
+ B_\nu=\mathcal I_\nu(\Phi),\quad Z_\nu=X_\nu+\ii Y_\nu .
+\end{equation}
+All of $X_\nu,Y_\nu,B_\nu$ are real. Integration by parts gives
+$A_\nu\mathcal I_\nu(f)=\ii\mathcal I_\nu(f')$, hence
+\begin{equation}\label{ph81id}
+ X_\nu+A_\nu Y_\nu=2B_\nu,\qquad
+ Z_\nu=2(1-\ii A_\nu)^{-1}B_\nu,\qquad
+ \one_{\{|A_\nu|> K\}}(X_\nu,Y_\nu,B_\nu)=0 .
+\end{equation}
+The last identity acts componentwise. The right side of the first identity
+is a filtered source. The statements below about compact support and
+acceleration apply to \eqref{ph81source}, with no assertion of compact
+support for the full resolvent of $\xi$ in \cite[Sec.~5A]{N80}.
+
+\begin{lemma}[Suppression at the cuts]\label{ph81suppress}
+For $a_\nu=\|P X_\nu\|^2+\|P Y_\nu\|^2$,
+\begin{align}
+ cp &\le\int\|E_R X_\nu\|^2\dd\nu\le\int a_\nu\dd\nu\le Cp,
+ &\sup_\nu a_\nu&\le Cp,\label{ph81budget}\\
+ \int\|P B_\nu\|^2\dd\nu&\le Cp/J_*+o_{J_*}(p).
+ \label{ph81early}
+\end{align}
+The constants in these bounds are independent of $J_*$.
+\end{lemma}
+\begin{proof}
+Write $v(t)=\|P V(St)\|^2$. The all-time estimate of \cite[Sec.~2]{N80}
+gives $\int_{-d}^d v(t)\dd t\le Cp d^2+o(p)$ uniformly in $d>0$.
+For $0<d\le D\le1$, use
+$\phi_d\phi_D\le C(dD)^{-1}(1+|t|/d)^{-4}$ and sum first on $|t|\le d$,
+then on dyadic annuli. This gives
+\[
+ \int\phi_d(t)\phi_D(t)v(t)\dd t
+ \le Cp\, d/D+o(p)/(dD).
+\]
+Plancherel and $\sum_{k,l\le J_*}2^{-|k-l|}\le C J_*$ give
+\eqref{ph81early}. The finite sum of remainders is taken with $J_*$ fixed.
+
+We have $|x'|\le x$, $x\ge c$ on $[0,1]$ and
+$x(t)\le C_m(1+|t|)^{-m}$ for every fixed $m$, uniformly in $J_*$.
+Indeed the dilated densities have uniformly bounded moments and a fixed
+positive mass in a common bounded interval. Apply Plancherel to $x,x'$
+and use $\int_0^1\|E_R V(St)\|^2\dd t=p$ for the lower bound. The
+pointwise estimate follows by Cauchy--Schwarz with weight $x$ in the time
+integrals, using $\int xv\le Cp$.
+\end{proof}
+
+\begin{theorem}[Common acceleration interval]\label{ph81all}
+Fix any sufficiently small $\epsilon_*>0$. One can fix $J_*$ and a
+measurable set of carriers with $\int_{\rm set} a_\nu\dd\nu\ge cp$ such
+that
+\begin{align}
+ n^{-4}\le a_\nu,\qquad
+ \|X_\nu\|^2+\|Y_\nu\|^2&\le C a_\nu/p,\qquad
+ c\sqrt p\le|\nu/S|\le C\log(2/p),\label{ph81sel}\\
+ \|E_R X_\nu\|^2&\ge c_0a_\nu,\qquad
+ \|P B_\nu\|^2\le\epsilon_*^2 a_\nu.\label{ph81margin}
+\end{align}
+Here $c_0>0$ is independent of $\epsilon_*$. For some fixed $s_0>0$,
+every retained carrier and every cut $R/2\le i\le R$ satisfy
+\begin{equation}\label{ph81acc}
+ h_{i\nu}(s):=\tfrac12\partial_s^2\|E_i U_{Ss}X_\nu\|^2
+           \ge c a_\nu\qquad (|s|\le 2s_0).
+\end{equation}
+Moreover there is an even band-limited Schwartz probability density $\chi$
+and a finite subset $\mathcal F$ on one translated lattice, with
+$\sum_{\mathcal F}a_\nu\asymp p$ and pairwise disjoint spectral bands,
+such that for arbitrary complex coefficients $d_\nu$ and each such $i$,
+\begin{equation}\label{ph81mix}
+ \tfrac12\int\chi(s)\partial_s^2
+       \Big\|E_i U_{Ss}\sum_{\nu\in\mathcal F}d_\nu X_\nu\Big\|^2\dd s
+       \ge c\sum_{\nu\in\mathcal F}|d_\nu|^2a_\nu .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Require in addition
+\[
+ b_\nu=\int(1+|s|)^{-8}\|P U_{Ss}X_\nu\|^2\dd s\le C_* a_\nu .
+\]
+Its integral in $\nu$ is at most $Cp$ by Plancherel and the pool estimate
+on $v$, since the translated convolution of $x^2$ with the weight decays
+as $O((1+|t|)^{-8})$. Also
+$\int(\|X_\nu\|^2+\|Y_\nu\|^2)\dd\nu\le C$. Measure the costs of exclusions
+in $\|E_R X_\nu\|^2\dd\nu$. By \eqref{ph81budget}, failure of the first
+bound in \eqref{ph81margin} costs at most $C c_0 p$. Fix $c_0$ small,
+then $\epsilon_*<c_0/4$. Failure of the second costs at most
+$\epsilon_*^{-2}(Cp/J_*+o_{J_*}(p))$. Choose $J_*$ large. Losses from
+$b_\nu$ and the norm constraint are at most $Cp/C_*$ with a sufficiently
+large common constant $C_*$.
+
+As in \cite[Sec.~2]{N80}, the low and high carrier exclusions at physical
+frequencies $b$ and $D$ cost at most $C(b+K/S)^2+C\e^{-cD}$ for
+$D\ge1+K/S$. This follows from $\xi=-\LL(Z_x\Omega)/(2h)$ and the local
+factorial commutator estimate, applying Plancherel to the corresponding
+gap projections. Choose $b$ a small multiple of $\sqrt p$ and $D$ a
+large multiple of $\log(2/p)$. Removing $a_\nu<n^{-4}$ in the remaining
+band costs $O(n^{-4}S\log(2/p))=o(p)$. These exclusions together leave
+at least $cp$.
+
+Write $V_k(s)=\e^{\ii s A_\nu} A_\nu^k X_\nu$. For every fixed $k$,
+\begin{equation}\label{ph81smooth}
+ \|P V_k(s)\|^2\le C_k(1+|s|)^8 a_\nu .
+\end{equation}
+Indeed reproduce $P V_0$ by convolution with a Schwartz kernel whose
+Fourier transform equals one on $[-K,K]$, and differentiate the kernel.
+Cauchy--Schwarz with the weight defining $b_\nu$ gives the claim.
+Since the carrier phase drops out,
+\[
+ h_{i\nu}(s)=\|E_i V_1(s)\|^2-
+        \Real\langle E_i V_0(s),E_i V_2(s)\rangle .
+\]
+At zero, \eqref{ph81id} gives
+$h_{i\nu}(0)\ge(c_0-2\epsilon_*)a_\nu$ simultaneously on all these cuts.
+Equation \eqref{ph81smooth} bounds $|h_{i\nu}|+|h'_{i\nu}|$ by
+$C(1+|s|)^8 a_\nu$, proving \eqref{ph81acc}. In particular the first
+derivative of the projected power vanishes at zero by reality and grows
+at least linearly on the positive half of this interval.
+
+Take $\chi$ a sufficiently narrow fixed dilation of $\phi$.
+The weighted tail outside $[-2s_0,2s_0]$ is small enough that
+$\int\chi h_{i\nu}\ge c a_\nu$. Take lattice spacing larger than $2K$
+plus the Fourier support radius of $\chi$. Averaging the sampled mass
+over lattice offsets gives a choice with mass at least $cp$. Stop adding
+terms at this amount, using $\sup a_\nu\le Cp$ for the last term.
+Every cross term in the integral in \eqref{ph81mix} vanishes by the
+frequency separation, which survives differentiation. This proves the
+claim. The same lattice also gives the two common thermal budgets of
+\cite[Sec.~2]{N80} for each $V_k$ at any common time, by the periodwise
+Parseval argument there with window $\ii^k x^{(k)}$ and a scalar phase.
+\end{proof}
+
+\paragraph{A derivative with a fixed sign.}
+Use the ramps of \cite[Secs.~3 and 5A]{N80} on all complete cells of
+$[R/2,R]$, with $m$ cells of length $b_0=8\lceil\Lambda^{B_{\rm ramp}}\rceil$.
+For each selected $\nu$ keep the preceding $V_k$. Let
+$L=\ell_{r,j}\mathcal T_q$ and $M=m_{r,j}\mathcal T_q$ with the grid law
+included in their ranges. Define
+\begin{align}
+ j_{rj}(s)&=\Real\langle L V_0(s),\ii M V_0(s)\rangle,\nonumber\\
+ g_{rj}(s)=j'_{rj}(s)&=\Real\big(
+ \langle L V_1(s),M V_0(s)\rangle-
+ \langle L V_0(s),M V_1(s)\rangle\big),\label{ph81wedge}\\
+ D_{rj}(s)&=\sum_{k=0}^1\|L V_k(s)\|^2,\qquad
+ t_j(s)=\avg_q\sum_{k=0}^1\|\psi_j\mathcal T_q V_k(s)\|^2.\nonumber
+\end{align}
+In particular $g_{rj}(0)$ is the signed current of $Z_\nu$ in this
+channel. The functions $j_{rj}$ are odd by reality.
+
+\begin{theorem}[Positive derivative on the same cells]\label{ph81forced}
+Fix $0<\eta<1/4$. For some $\delta>0$, every retained carrier has at least
+$(1-\eta)m$ cells on which, simultaneously for $|s|\le s_0$,
+\begin{align}
+ t_j(s)&\le C_\eta a_\nu/m,\qquad
+ \sum_{r\ge\delta w^2}b_r g_{rj}(s)\ge c w a_\nu/m,\label{ph81gain}\\
+ \sum_{r\ge\delta w^2}r\,\frac{(g_{rj}(s))_+^2}{D_{rj}(s)}
+       &\ge c_\eta w^2 a_\nu/m.\label{ph81cost}
+\end{align}
+A zero denominator gives a zero summand. In particular the high-level
+signed response on $X_\nu$ at time $Ss$ has the sign of $s$ and magnitude
+at least $c|s|w a_\nu/m$ for $0<|s|\le s_0$.
+\end{theorem}
+\begin{proof}
+With $f_j=\sum_i\psi_j(i)^2 E_i$, define the Hermitian quadratic error
+\[
+ e_j(B)=\sum_r b_r\Real\langle L B,\ii M B\rangle
+         -\langle B,(U_1^* f_j U_1-f_j)B\rangle .
+\]
+For $B=V_k(s)$, $0\le k\le2$, and sums of two such vectors with factors
+of modulus at most one, the spatial transfer of \cite[Sec.~3]{N80}
+gives $\sum_j|e_j(B)|\le C a_\nu/p$. Indeed after division by
+$\sqrt{a_\nu/p}$ the norm is bounded by \eqref{ph81sel} and spectral
+support, and the phase error is at most $C K |t|/S\le C|t|\Lambda^2/n$.
+Global marked norms are at most $C n^2$ from the integrable differentiated
+windows, the uniform marks of the translated orbit and $a_\nu\ge n^{-4}$.
+These are precisely the inputs to the uniform error estimate of
+\cite[Sec.~6]{N76} and the ramp transfer of \cite[Sec.~1]{N77}.
+Polarizing with $V'_k=\ii V_{k+1}$ gives
+\[
+ \sum_j\big(|\partial_s e_j(V_0(s))|+
+            |\partial_s^2 e_j(V_0(s))|\big)\le C a_\nu/p .
+\]
+Also $\sum_j(t_j+|t'_j|)\le C a_\nu$ on this interval by
+\eqref{ph81smooth}, Cauchy--Schwarz and the squared ramp transfer error
+$C\Lambda^{-B_{\rm ramp}}\|V_k\|^2=o(a_\nu)$ for $k\le2$.
+Anchoring at zero and integrating bounds the sums of individual suprema
+of $|\partial_s e_j|$ and $t_j$ by $C a_\nu/p$ and $C a_\nu$, respectively.
+
+The derivative of the exact one-step gain is
+\[
+ 2\sum_i\psi_j(i)^2\int_s^{s+1/S} h_{i\nu}(u)\dd u
+ \ \ge\ c b_0 a_\nu/S\ \ge\ c' w a_\nu/m
+\]
+by \eqref{ph81acc}. The error therefore costs at most $Cm/W$ cells at
+half the margin. Discard at most $\eta m/2$ further cells for excessive
+$t_j$. The receiver and sender bounds of \cite[Sec.~1]{N80} give
+$\sum_r D_{rj}\le t_j$ and $|g_{rj}|\le\sqrt{D_{rj}t_j}$.
+The sum at $r<\delta w^2$ costs at most $C\sqrt\delta\, w t_j$ in
+absolute value by dyadic summation. Taking $\delta$ sufficiently small
+proves \eqref{ph81gain}. Cauchy--Schwarz gives \eqref{ph81cost}.
+Integrating the derivative from zero proves the last assertion.
+\end{proof}
+
+\paragraph{A test with two records on the same grid.}
+The following necessary condition eliminates the receiver directions at
+the price of an upper estimate. Fix a good cell and time as in
+Theorem~\ref{ph81forced}. At fixed $q$ form real rows $u_\alpha\in\R^2$
+from the entries of $\psi_j\mathcal T_q(V_0,V_1)$, taking real and
+imaginary parts as separate rows with the same spin label. At zero the
+imaginary rows vanish. Write
+\[
+ t_q=\sum_\alpha |u_\alpha|^2,\qquad
+ \sigma_\alpha=C_2^{-2}\sum_{r\ge\delta w^2}
+                   \|H_r\mathcal M e_\alpha\|^2 ,
+\]
+where $e_\alpha$ is the unit record before realification. Thus
+$\sigma_\alpha\le C(1+F_\alpha)\one_{\{F_\alpha\ge2\delta w^2\}}$
+in the notation of \cite[Sec.~1]{N80}. Indeed each channel is used at
+most once and $H_r$ requires $F_\alpha\ge2r$. Removing the last $r_d$
+spins changes each $u_{d,k,\ell}$ there by at most $C d^{-1/2}$,
+whose squared contribution is summable in dyadic $d$.
+
+\begin{corollary}[Necessary angular separation]\label{ph81angle}
+With zero contribution when $t_q=0$,
+\begin{equation}\label{ph81det}
+ \avg_q\frac{\displaystyle\sum_{\alpha,\beta}
+  \sigma_\alpha\det(u_\alpha,u_\beta)^2}{t_q}
+  \ \ge\ c_\eta w^2 a_\nu/m .
+\end{equation}
+Equivalently sample the grid with density $t_q/t_j(s)$ relative to its
+original law, then sample two independent rows with probabilities
+$|u_\alpha|^2/t_q$ on that grid. The expectation of $\sigma_\alpha$
+times the squared sine of their angle is at least $c_\eta w^2$.
+\end{corollary}
+\begin{proof}
+At fixed $q$ let $G=\sum u_\alpha u_\alpha^{\mathrm T}$ and
+$H'=\sum \sigma_\alpha u_\alpha u_\alpha^{\mathrm T}$, treating $u_\alpha$
+as column vectors here. Rotate the two inputs by a common real rotation
+diagonalizing $G$. The alternating expression in \eqref{ph81wedge} is
+unchanged. For each rotated component $k$, the squared receiver sum is
+bounded by $G_{kk}$ and the sender sum with weights $r$ equals $H'_{kk}$
+on the retained levels, by diagonal copying. Thus the absolute signed
+sum at this grid is bounded by
+\[
+ C\big(\sqrt{G_{22}H'_{11}}+\sqrt{G_{11}H'_{22}}\big)
+ \le C'\sqrt{\tr(\operatorname{adj}(G)H')}
+ = C'\Big(\sum_{\alpha,\beta}\sigma_\alpha
+               \det(u_\alpha,u_\beta)^2\Big)^{1/2}.
+\]
+Average and apply Cauchy--Schwarz with weight $t_q$, using
+$\avg_q t_q=t_j(s)$. Equation \eqref{ph81gain} gives \eqref{ph81det}
+and the sampling statement.
+\end{proof}
+
+For example, an upper bound $C/p^2$ on that conditional expectation at
+one time on more than $\eta m$ cells of a retained carrier would contradict
+$pw\to\infty$ (take zero expectation on cells with zero power).
+The time may depend on the cell. This bound remains open. The angle
+condition concerns rows within one grid and one packet, and uses the
+signed sum before taking absolute values. It gives no converse bound
+on individual positive channel costs.
+
+\paragraph{Forcing between two separated detuning intervals.}
+We now exclude an explanation by increasingly small detuning differences
+inside the compact band of \eqref{ph81id}. Resolving intervals of width
+$d$ costs $O(p/d)$ in squared projected norm, a useful gain over an
+estimate based on the total norm.
+
+Take a smooth nonnegative partition $\sum_{k\in\mathbb Z}\psi(t-k)=1$,
+$\supp\psi\subset[-1,1]$, obtained by normalizing a bump positive on
+$(-1,1)$ by its periodization. This spectral window is independent
+of the ramps $\psi_j$. For $0<d<1$ use
+\[
+ X_k=\psi(A_\nu/d-k)X_\nu,\qquad
+ W_k(s)=\e^{\ii s A_\nu}X_k,\qquad
+ \mathcal K_d=\{k\in\mathbb Z: |k|\le K/d+1\}.
+\]
+Thus $\sum_{k\in\mathcal K_d}X_k=X_\nu$. Polarize the signed current
+over the reals,
+\begin{align*}
+ j_{rj;k l}(s)&=\tfrac12\Real\big(
+  \langle L W_k(s),\ii M W_l(s)\rangle+
+  \langle L W_l(s),\ii M W_k(s)\rangle\big),\\
+ g_{rj;k l}&=j'_{rj;k l},\qquad
+ D_{rj;k l}(s)=\sum_{a\in\{k,l\}}\sum_{b=0}^1
+                 \|L A_\nu^b W_a(s)\|^2 .
+\end{align*}
+
+\begin{theorem}[A fixed separated pair]\label{ph81pair}
+One can retain a carrier set of $a_\nu$ mass at least $cp$, a single
+pair $k,l\in\mathcal K_d$ with $|k-l|\ge3$, and constants
+$d,\delta',s_1,c>0$ independent of chain length with the following
+property. Each retained carrier has at least $cm$ cells on which,
+simultaneously for $|s|\le s_1$,
+\begin{align}
+ \sum_{r\ge\delta' w^2} b_r g_{rj;k l}(s)&\ge c w a_\nu/m ,
+ \nonumber\\
+ \sum_{r\ge\delta' w^2}r\,
+   \frac{(g_{rj;k l}(s))_+^2}{D_{rj;k l}(s)}
+ &\ge c w^2 a_\nu/m .\label{ph81sep}
+\end{align}
+The two supports have physical frequency distance at least $d/S$.
+The pair is common to these carriers and can be fixed along a subsequence.
+\end{theorem}
+\begin{proof}
+Write $A=A_\nu$ and
+$W_{kb}(s)=((A-kd)/d)^b W_k(s)$ for $0\le b\le4$. We first prove
+with a constant independent of $d$,
+\begin{equation}\label{ph81frame}
+ \int\sum_{k\in\mathcal K_d}\sum_{b=0}^3
+     \sup_{|s|\le1}\|P W_{kb}(s)\|^2\dd\nu\le C p/d .
+\end{equation}
+At $s=0$ the time window for $W_{kb}$ is the convolution of $x$
+with the kernel of the multiplier $(u/d-k)^b\psi(u/d-k)$.
+The latter is a modulation of a dilated fixed Schwartz function,
+bounded by $C d(1+d|t|)^{-4}$. Convolution with $x$ preserves
+this bound up to a constant. By Plancherel in $\nu$,
+\[
+ \int\|P W_{kb}(s)\|^2\dd\nu\le
+ C d^2\int(1+d|t|)^{-8}v(t+s)\dd t\le Cp
+ \qquad(|s|\le1,\ b\le4),
+\]
+where $v(t)=\|P V(St)\|^2$. The last step uses the pool estimate
+on intervals of radii $2^j/d+1$, $j\ge0$. For $b\le3$, remove the
+phase $\e^{\ii kds}$ before differentiating. The derivative then has
+projected norm $d\|P W_{k,b+1}(s)\|$. The value at zero and integration
+of the derivative give the same $Cp$ bound with the supremum inside
+the frequency integral. Summing $O_K(1/d)$ terms proves \eqref{ph81frame}.
+
+After thinning the carrier set of Theorem~\ref{ph81all} at a cost of at
+most half its lower mass bound, the sum under the integral is at most
+$C_*a_\nu/d$ for every remaining carrier, with $C_*$ independent of $d$.
+Put
+\[
+ h_{i;k l}(s)=\tfrac12\partial_s^2
+    \Real\langle E_i W_k(s),E_i W_l(s)\rangle .
+\]
+The ordered sum is $h_{i\nu}(s)$. For $|k-l|\le2$, remove the same
+phase $\e^{\ii kds}$ from both vectors. Each derivative now gives a
+factor $d$ and a bounded linear combination of the corresponding
+$W_{ab}$ with $a=k,l$ and $b\le2$. Thus for every middle cut,
+\[
+ \sum_{|k-l|\le2}|h_{i;k l}(s)|
+ \le C d^2\sum_{k\in\mathcal K_d}\sum_{b=0}^2
+             \|P W_{kb}(s)\|^2\le C C_* d\,a_\nu
+ \qquad(|s|\le1).
+\]
+Fix $d$ small enough to keep half the margin in \eqref{ph81acc}.
+For each carrier and cell some separated pair then has
+$\sum_i\psi_j(i)^2 h_{i;k l}(0)\ge c_d b_0 a_\nu$.
+The derivative of each $h_{i;k l}$ is bounded by $C_d a_\nu$ on
+$[-1,1]$ by the same selected bound through order three, now using
+$|kd|,|ld|\le K+1$. The chosen pair therefore retains half its margin
+throughout $[-2s_1,2s_1]$ for a fixed $0<s_1\le\min(s_0,1/2)$.
+
+For the spatial transfer let
+$e_{j;k l}(s)=(e_j(W_k+W_l)-e_j(W_k-W_l))/4$
+with $e_j$ from Theorem~\ref{ph81forced}. For $b\le2$ each
+$A^b W_k$ has norm at most $C_K\|X_\nu\|$, the same band bound and
+uniform unnormalized marks by the integrable differentiated windows
+above with fixed $d$. These properties hold for all the sums and
+differences used in polarizing the errors and their derivatives.
+Hence on $I=[-s_1,s_1]$,
+\[
+ \sum_{j,k,l}\sup_I |e'_{j;k l}|
+ \le\sum_{j,k,l}\Big(|e'_{j;k l}(0)|+
+                    \int_I |e''_{j;k l}(s)|\dd s\Big)
+ \le C_d a_\nu/p .
+\]
+This sums the errors for all pairs, so the choice of pair from the
+exact gains can vary with the cell. Also the sum over $j$ of the
+suprema on $I$ of
+\[
+ T_j(s)=\avg_q\sum_{k\in\mathcal K_d}\sum_{b=0}^1
+                 \|\psi_j\mathcal T_q A^b W_k(s)\|^2
+\]
+is $O_d(a_\nu)$ by the ramp transfer and the selected bound in
+\eqref{ph81frame}, using $A=kd+(A-kd)$ and the derivative through
+order two. For the pair chosen on each cell the derivative of the
+exact polarized gain is
+\[
+ 2\sum_i\psi_j(i)^2\int_s^{s+1/S}h_{i;k l}(u)\dd u
+ \ge c'_d w a_\nu/m\qquad(s\in I).
+\]
+Thus all but $O_d(m/W)$ cells retain half this margin in the full
+response. At least half of all cells also satisfy $T_j(s)\le C_d a_\nu/m$
+throughout while retaining that margin, by increasing the constant.
+Since $\sum_rD_{rj;k l}\le T_j$ and
+$|g_{rj;k l}|\le\sqrt{D_{rj;k l} T_j}$, removing $r<\delta' w^2$
+and using Cauchy--Schwarz gives \eqref{ph81sep} for sufficiently small
+fixed $\delta'$. Pigeonhole first over the cells for each carrier,
+then over carriers with weight $a_\nu\dd\nu$, using the finite number
+of pairs. This proves the theorem.
+\end{proof}
+
+This argument isolates a necessary interference between disjoint
+subintervals of the same filtered packet. The separation is on the
+inverse propagation time scale. A bound for frequencies separated by
+a fixed physical gap alone would leave this test open.
+
+\sect{7. Real derivative sources on the saturated chain}
+
+We test how much the reality of the initial matrix and its exact derivative representation can enforce by themselves. Throughout this section the bonds are exactly $J_0|i-j|^{-5/2}Z_iZ_j$. We use the dressed projections, the common shifted tree, the two signed slots, and the magnetic masks of \cite[Sec.~1]{N80}. There are no optional sender deletions. The ramps are those of \cite[Sec.~3]{N80}, of width $b_0=8\lceil\Lambda^{B_{\rm ramp}}\rceil$ with fixed $B_{\rm ramp}>2$, on all complete cells of $[n/3,2n/3]$. No displacement selection is imposed.
+
+For a real Hermitian involution $D'$ conjugate to $Z_x$ put
+\begin{equation}\label{ctlres}
+ \xi'=-\LL(D'\Omega)/(2h),\qquad A=S\LL-\nu,\qquad
+ Z=(1-\ii A)^{-1}\xi'=X+\ii Y .
+\end{equation}
+Thus $X,Y$ are real, $Y=AX$ and $X+AY=\xi'$ exactly. Put $L_{rj}=\ell_{r,j}\mathcal T_q$, $M_{rj}=m_{r,j}\mathcal T_q$ with the grid law in their ranges, and
+\[
+ g_{rj}=\langle L_{rj}Y,M_{rj}X\rangle-\langle L_{rj}X,M_{rj}Y\rangle,\qquad
+ D_{rj}=\|L_{rj}X\|^2+\|L_{rj}Y\|^2 .
+\]
+Here and below a summand with zero denominator has value zero. These are the unaltered tests of \cite[Sec.~5A]{N80} on the new source.
+
+\begin{theorem}[A real control with persistent sign]\label{realctl}
+Fix $\beta,J_0>0$ and $0<h<J_0$. There exist a fixed $S>0$, a fixed compact interval of positive frequencies $\nu$ of positive length and constants $a_*,c,t_*>0$ such that for arbitrarily large dyadic $r$ there are finite chains with $N\asymp r$ and a single $D'$ per chain satisfying
+\[
+ \|[H,D']\|_{\op}+\sup_{|a|\le a_*}\|\e^{aH}D'\e^{-aH}\|_{\op}\le C .
+\]
+Throughout that interval,
+\begin{equation}\label{ctlsign}
+ \sum_j g_{rj}\ge c,\qquad
+ \sum_j r\,(g_{rj})_+^2/D_{rj}\ge c r .
+\end{equation}
+For each frequency use the measure given by the grid law and the squared ramp entries of $Z$, summed over cells and records. On mass at least $c$, at least $cr$ distinct widths in the level $r$ have a fixed strip and fixed near prefix lengths $b,h'$ for which the signed test in \cite[Sec.~5]{N80} satisfies
+\begin{equation}\label{ctlclock}
+        A_b B_{h'}(u)\ge c\qquad(-t_*\le u\le t_*).
+\end{equation}
+Here the receiver and sender are those of the true evolution $U_uZ$. All choices in a record are fixed before $u$ varies.
+\end{theorem}
+
+The field range and the real preparation require a refinement of the ordered interval in \cite[Sec.~8]{N80}. We supply the details. The norm without a subscript on a matrix vector is Hilbert--Schmidt. Constants in the proof may depend on the three physical parameters.
+
+\paragraph{Ordered intervals from finite marginals.}
+Use a consistent family of states on finite intervals of the integer line. Write $\rho(B)$ for its expectation on local observables. For such a $B$ put $\partial B=\sum_e[H_e,B]$ with the terms of the specified chain on the full line. This is an absolutely norm-convergent sum, so its expectations are limits of finite sums. We require translation invariance and
+\begin{equation}\label{ctltop}
+              -\rho(B^*\partial B)\ge0
+                \quad\mbox{\normalfont for every local } B .
+\end{equation}
+This class is compact for convergence of all finite marginals by diagonal subsequences. It contains a state with $\rho(Z_0)\ge1-(h/J_0)^2$. Indeed in an isolated open interval of length $L$, let $\varphi_L$ be the highest eigenvector of energy $E_L$, and $M_L=L^{-1}\sum Z_i$. Take the unit vector proportional to $(1+M_L)\varphi_L$. The endpoint correlation bound and double commutator calculation of \cite[Sec.~11]{N43} give
+\[
+ \|M_L\varphi_L\|^2\ge1-(h/J_0)^2-o(1),\qquad
+ \langle M_L\varphi_L,(E_L-H_L)M_L\varphi_L\rangle\le 2h/L .
+\]
+The mean magnetization is $2\|M_L\varphi_L\|^2/(1+\|M_L\varphi_L\|^2)$ by spin flip. Moreover $\|(E_L-H_L)M_L\varphi_L\|=o(1)$, by Cauchy--Schwarz between the first and third spectral moments, since $\|\ad_{H_L}^2 M_L\|_{\op}$ is bounded and hence so is the fourth moment. Average the translated vector states over all origins in the interval, extending outside it arbitrarily, and take a diagonal limit. Translations preserve the limit. For fixed local $B$, the finite commutator test is within $o(1)$ in modulus of a nonnegative real number because $E_L-H_L\ge0$ and the vector residual tends to zero. The missed interaction terms tend to zero in the translation mean by the summable tails, first keeping the test a fixed large distance from the boundary. This proves \eqref{ctltop}.
+
+Choose a maximizing state for $m=\rho(Z_0)>0$ in this class. Average it with its complex conjugate, which preserves the conditions since $H$ is real. Polarization of \eqref{ctltop} gives a positive semidefinite form $\mathfrak e(B,C)=-\rho(B^*\partial C)$ and $\rho(\partial C)=0$ by testing against the identity. In particular, for $T=\sum a_i Z_i$ with real coefficients,
+\[
+ \mathfrak e(T,T)=-\tfrac12\rho([T,\partial T])\le 2h\sum a_i^2 .
+\]
+We claim that on any consecutive $L$ sites
+\begin{equation}\label{ctlmean}
+      \rho((M_L-m)^2)\longrightarrow0,\qquad
+      \rho\big((L^{-1}\textstyle\sum Y_i)^2\big)\longrightarrow0 .
+\end{equation}
+For the first assertion average the $L$ means on the $L$ intervals of length $L$ containing zero, calling the resulting triangular average $T_L$. Then $\rho(Z_0T_L)=\rho(M_L^2)$ by translation invariance. If the variance stayed bounded below on a subsequence, reweight by $V_L=1+tT_L$ on both sides and divide by $\rho(V_L^2)$ for small fixed $t>0$. Translation by one changes $V_L$ by $O(1/L)$ in norm. Any subsequential limit still satisfies \eqref{ctltop}. Indeed apply it to $BV_L$. The extra term has magnitude
+\[
+ |\rho(V_L B^*B\,\partial V_L)|
+ \le\mathfrak e(B^*B V_L,B^*B V_L)^{1/2}\mathfrak e(V_L,V_L)^{1/2}
+ =O_B(L^{-1/2})
+\]
+by the product rule and the coefficient bound. Yet the new mean of $Z_0$ is $m+2t(\rho(M_L^2)-m^2)+O(t^2)$, a contradiction. For the second assertion apply the form Cauchy--Schwarz inequality to $\partial M_L,M_L$ using $\|\partial^2 M_L\|_{\op}\le C$. Indeed $\partial M_L=-2\ii h L^{-1}\sum Y_i$ is local and $\mathfrak e(\partial M_L,M_L)=-\rho((\partial M_L)^*\partial M_L)$. This proves \eqref{ctlmean} without a hypothesis on an infinite-volume dynamics or a choice of ergodic decomposition.
+
+Write $\rho_l$ for the density on an interval of length $l$, and $\Pi_l=\prod_{i=1}^l X_i$. There is a uniform bound
+\begin{equation}\label{ctlroot}
+ C_l^0=\sqrt{\rho_l}\Pi_l,\qquad
+       \|[H_l,C_l^0]\|\le C .
+\end{equation}
+In fact the stationarity condition on this interval says
+$[H_l,\rho_l]=-\sum_j[Z_j,G_j]$, where $G_j$ is the partial expectation with the exterior field $\sum_{i\notin[1,l]}J_0|i-j|^{-5/2}Z_i$ inserted. If $a_j$ is its norm bound by absolute summation, then $-a_j\rho_l\le G_j\le a_j\rho_l$, $\sum a_j\le C$. These inequalities follow by testing positive interval observables against the commuting exterior field. Factor $G_j=\sqrt{\rho_l}T_j\sqrt{\rho_l}$ with $\|T_j\|_{\op}\le a_j$. In an eigenbasis of $\rho_l$, divide every entry of the stationarity equation by $\sqrt{\lambda_i}+\sqrt{\lambda_k}$, setting $0/0=0$. For $Z_jG_j$ the resulting Hilbert--Schmidt norm is at most $\|Z_j\sqrt{\rho_l}T_j\|\le a_j$, using the rightmost square root. Use the leftmost one for $G_jZ_j$. Since $\Pi_l$ commutes with $H_l$, this proves \eqref{ctlroot}, including singular marginals.
+
+Use a real even smooth compactly supported cutoff $\zeta$ between zero and one, equal to one near zero. Replace $C_l^0$ by $C_l=\zeta(\ad_{H_l}/D_0)C_l^0$ normalized to norm one. For fixed sufficiently large $D_0$ the denominator is at least $1/2$ by \eqref{ctlroot}. Thus $C_l$ is real with all fixed commutator orders bounded in Hilbert--Schmidt norm. We need the following consequence. On the row of $C_l$ the weighted spin sums
+\[
+        F=\sum_{i=1}^l t_i Z_i,\qquad
+  0\le t_1\le\cdots\le t_l\le C/d,\quad \sum t_i\le C
+\]
+converge in mean square to $m\sum t_i$ as $d\to\infty$, uniformly in $l$. On the column the sign reverses. The same assertions for the $Y_i$ have mean zero. For $C_l^0$ this follows by writing a monotone list as a positive combination of suffix means. The total weight is bounded, and the weight at lengths below $L$ is at most $CL/d$. Use \eqref{ctlmean} and spin flip.
+
+To pass through the cutoff, the same estimates hold after any bounded real-time evolution by $H_l$. Indeed for the centered sum $F_0$, the derivative of $\rho(\tau_t^{H_l}(F_0^2))$ equals minus the expectation of the exterior commutator times $\ii$, by stationarity. Its magnitude on bounded time intervals is at most $C_t/d$. Use the product rule, and for each crossing bond apply \cite[Sec.~3]{N64} to the rotated single-site letters. Their inverse $5/2$ profiles sum against the coefficient maximum $C/d$, and the total crossing strength is bounded. The same argument applies after spin flip. Integrate the real-time formula for the cutoff by dominated convergence. In particular this step uses only finite-chain evolutions.
+
+\begin{proof}[Proof of Theorem~\ref{realctl}]
+\textbf{A pair of real packets.}
+Use the preparation of \cite[Sec.~8]{N80} with the following replacements. Put
+\[
+ f_*=5m^2J_0^2/12,\qquad l=2^{\lfloor 3r/f_*\rfloor},\qquad
+ \mathcal I=\{d:\ r\le f_*\log_2 d<2r,\ d\ {\rm dyadic}\}.
+\]
+Choose a large fixed $L_0$ and $n=\lceil\exp(L_0l)\rceil$, so $\Lambda\ge l$ and $N\asymp r$. We will ensure $L_0$ is large enough for multiple placements. The estimates preceding that choice are uniform for fixed $L_0\ge2$, with the large-$r$ threshold allowed to depend on $L_0$. Use the center $b$ of the flat part of any complete ramp. On the $l$ sites ending at $b$ use $C_l$. Just to the left take an offset interval of fixed length $l_0$ and place $|u\rangle\langle v|$ there for real highest and lowest eigenvectors, of energy difference $\Delta$. This difference can be made arbitrarily large by testing opposite $X$ polarizations. Put $a=b-l-l_0$ and $T=\LL-\Delta$. With $S'=S_b S_a'$ restoring the outer two cuts as in that reference, set
+\[
+ W_0=d_*^{-1} S'\big(\Omega_{\le a}\otimes |u\rangle\langle v|
+                       \otimes C_l\otimes\Omega_{>b}\big)(S')^*,\qquad
+ W=X_xW_0,\qquad \|W\|=1 .
+\]
+In particular $d_*\asymp1$ and $P_bW_0=W_0$. Here $x$ is a distance comparable to $n$ to the left of the middle list. The scalar $m$ throughout this construction is the positive mean magnetization.
+
+For each $d\in\mathcal I$ and grid shift $q$ use the two targets of the single label $b$. For a site $y$ in the target at offset $o=2,3$ define
+\[
+ w_{d,y,q}=\frac{2 c_o m J_0}{\sqrt d}d^{3/2}
+               \sum_{j\le b,\ j\in\mathbb Z}(y-j)^{-5/2}
+\]
+and put the weight zero at all other sites. Let $\rho_y'=\avg_q\sum_{d\in\mathcal I} w_{d,y,q}$, $B=\sum_y\rho_y' Z_y$ and $B'=[H,B]=[H_{>b},B]$. The summands per width have positive mass comparable to $\sqrt d$ supported on $[b+d,b+4d]$, each at most $C/\sqrt d$. By Cauchy--Schwarz and bounded overlap,
+\begin{equation}\label{ctlweights}
+       \sum_y(\rho_y')^2\asymp r,\qquad
+       \|B\Omega_{>b}\|+\|B'\Omega_{>b}\|\le C\sqrt r .
+\end{equation}
+The upper bounds use \cite[Sec.~2]{N64} and $B'=-2\ii h\sum\rho_y'Y_y$.
+
+We also have $\|B'\Omega_{>b}\|\ge c\sqrt r$. To see this write $H_{\rm s}=H_{>b}$ and use its Gibbs expectation. For a Hermitian $F$ let $\mu_F$ be the spectral measure of $\ad_{H_{\rm s}}$ on $F\Omega_{>b}$. Pairing reversed energy indices gives
+\[
+ \langle[F,[H_{\rm s},F]]\rangle
+    =2\int_{s>0}s(1-\e^{-\beta s})\dd\mu_F(s),\qquad
+ \dd\mu_F(-s)=\e^{-\beta s}\dd\mu_F(s)\quad(s>0).
+\]
+For $F=Z_y$ the second moment is $4h^2$ and the fourth moment is bounded. The right side is bounded below uniformly, by keeping a large fixed bounded range carrying at least half the second moment. Thus $-4h\langle X_y\rangle\ge c$. Apply Cauchy--Schwarz to the expectation of the commutator of $B$ and $\sum\rho_y'Y_y$ to get the claim. For this last Hermitian sum the norm of the double commutator is $O(r)$ by bounded incident strength and $2|uv|\le u^2+v^2$ on each bond. Hence
+\[
+ B'_{\rm s}=\zeta(\ad_{H_{\rm s}}/D_1)B',\qquad
+        \|(B'-B'_{\rm s})\Omega_{>b}\|\le C\sqrt{r/D_1}
+\]
+for large fixed $D_1$, by the same integral. Both $B'$ and $B'_{\rm s}$ are real skew matrices. For any such matrix $G$, $\|\{G,\Omega_{>b}\}\|\ge\|G\Omega_{>b}\|$ by diagonalizing the positive square root. Braces denote the anticommutator.
+
+Define $V_0$ by the formula for $W_0$ with the same denominator and last factor $\{B'_{\rm s},\Omega_{>b}\}/\sqrt r$. Put $V=X_x V_0$. Then
+\begin{equation}\label{ctltest}
+ \|V\|\le C,\quad
+ \langle V,\{B',W\}\rangle\ge c\sqrt r,\quad
+ \sum_{j=0}^3(\|T^j W\|+\|T^j V\|)\le C .
+\end{equation}
+For the middle estimate commute $B'$ through the outer transport. Its commutator costs $C\sum_{d\in\mathcal I}d^{-1}=o(1)$ by the incident profile \cite[Sec.~8]{N80}, valid for all Pauli letters. The unrestricted anticommutator thus has norm at least $c\sqrt r$ by inverse transport. Choose $D_1$ large for the approximation above. The last bounds follow from the fixed gap cutoffs on the two factors and the exact offset. Indeed in the product rule for $T$ on the split vector the offset cancels. Each deleted boundary interaction and its first three commutators are bounded by the incident expansion. Expand iterates by commuting the split generator through these bounded multipliers. Transport multipliers and $X_x$ have bounded fixed commutators by \cite[Sec.~2]{N79}. All constants here are independent of $\Delta$.
+
+\paragraph{The two simultaneous sender substitutions.}
+Define
+\[
+   K_r=\avg_q\sum_j \mathcal T_q^*\psi_j\one_{\mathcal E_r}
+                 \mathcal V H_r\mathcal M\psi_j\mathcal T_q .
+\]
+Then $\|K_r\|\le C\sqrt r$ by the disjoint ramps and the synthesis bounds. For $U=W,TW$ and $F=V,TV$ we claim
+\begin{align}
+ \langle F,K_r U\rangle
+       &=\langle F,\{B,U\}\rangle+o(\sqrt r),\nonumber\\
+ \|K_r^* U\|&=o(\sqrt r) .\label{ctlsub}
+\end{align}
+All little-oh statements here are for growing $r$ at fixed offset, uniformly over placements. We verify the adjustments to the grid and mask proof of \cite[Sec.~8]{N80}. In particular $TW$ need not lie in the range of $P_b$.
+
+For any dyadic $H_0$ let the near cells be the width-$H_0$ cell containing $b$ and the two neighbors on either side. In joint leaf norm the part of $U$ outside the near cells tends to zero as first $r$ and then $H_0$ tend to infinity, uniformly in the shift. For the left test at $b-H_0$, use the row mean on the middle half of the $H_0$ sites before $b$. It is a difference of two terminal averages with bounded coefficients. On $W$ it converges in norm to multiplication by $m$ by \eqref{ctlmean} and the filtered mean estimate. Commuting the mean through the transports costs $C/H_0$ by the summable profile. The same conclusion holds on $TW$. In fact for any such centered mean $M$, including the centered weighted columns below, use
+\begin{equation}\label{ctldiff}
+ \|M TW\|\le \|[\LL,M]W\|+
+                      \|MW\|^{1/2}\|T^2 MW\|^{1/2}.
+\end{equation}
+Here $M$ is a left or right multiplier. The first term tends to zero by the $Y$ estimate, with the appropriate slot sign. The last factor is bounded by \eqref{ctltest} and the uniformly summable coefficients. On the range of $P_{b-H_0}$ the uncentered mean has norm $O(H_0^{-1/2})$ by the isolated suffix variance and transport. Split its spectrum at $m/2$.
+
+On the right we have for every $i>b$
+\begin{equation}\label{ctlright}
+  \|Q_iW\|\le C(i-b)^{-3/2},\qquad
+  \|Q_i TW\|\le C(i-b)^{-2/3}
+\end{equation}
+within the middle list. Indeed $\|Q_b W\|=O(n^{-3/2})$ by the multiplier commutator at $x$. Use ordered cuts for the first bound. For the second bound $\|Q_i\e^{\ii tT} W\|\le C/(i-b)$ for $|t|\le1$ by \cite[Eqs.~(53)--(54)]{N77} and the same replacement. Take the centered difference at $t=(i-b)^{-1/3}$, with error $O(t^2)$ by \eqref{ctltest}. Apply the width-$H_0$ path replacement of \cite[Sec.~3]{N68}. For omitted cells on the left decompose at $b-H_0$, use the bounded difference array on the small prefix and sum the squared ordered errors on the complement. On the right decompose at $b+H_0$ with the roles reversed. Descendants preserve joint norm. This proves the near-cell assertion.
+
+The four vectors $W,TW,V,TV$ all have vanishing leaf norm outside the flat part of the chosen ramp. For the last two take $H_1=l/8$ in the preceding argument. The left test applies unchanged to $V,TV$, since the extra suffix factor has bounded norm. For the right test express $V$ up to $o(1)$ as $\{B'_{\rm s},W\}/\sqrt r$. Indeed the gap filter is an integral of suffix rotations with a rapidly decreasing weight. On each rotated Pauli letter at $y$, the transport commutator costs $C(1+|t|)^k(1+y-b)^{-3/2}$ by the successive-evolutions locality bound of \cite[Sec.~3]{N64}, summed against the incident strengths as in \cite[Sec.~8]{N80}. The same argument with a twirl outside distance $H_1/4$ of the support interval of $B'$ localizes $B'_{\rm s}$ at operator cost $C H_1^{-3/2}\sum_y\rho_y'=o(1)$. For this localized operator the commutator with $P_{b+H_1}$ on either slot costs at most $C H_1^{-1/2}\sum_y\rho_y'=o(1)$ by localizing that transport within $H_1/4$ of its cut and commuting with the bare prefix projection. We used $\sum_y\rho_y'=O(l^{1/3})$. Together with \eqref{ctlright} this gives $\|Q_{b+H_1}V\|=o(1)$. For $TV$, use
+\[
+ \|Q_i T V\|\le\|[Q_i,\LL]V\|+\|Q_i V\|^{1/2}\|T^2 Q_i V\|^{1/2},\qquad i=b+H_1 .
+\]
+The last factor is bounded by \cite[Sec.~2]{N79} and \eqref{ctltest}. Repeat the preceding right test at $b+H_1/2$ and apply the commutator estimate $\|[Q_i,\LL]P_{i-H_1/2}\|\le C H_1^{-2/3}$ from \cite[Sec.~6]{N65}. This proves the right test. The five cells at this width are inside the flat half.
+
+Now take the joint entry measure of the near leaves of $U$ at fixed $H_0$, with weights $|(T_z U)_{\alpha_1\alpha_2}|^2$. For any $d\to\infty$ with $d/l\to0$, the two full columns of \cite[Eq.~(2)]{N80} differ in this $L^2$ norm from
+\[
+ \varepsilon_\ell m J_0 d^{3/2}\sum_{j\ge0}(k+j)^{-5/2},
+                              \qquad d\le k\le4d ,
+\]
+by $o(1)+O(H_0^{-3/2})$, uniformly in $k$ and the shift. Indeed first move the anchor to $b$ and retain only the $l$ ordered sites, at absolute cost $C(H_0/d+(d/l)^{3/2})$. On $W,TW$ use the filtered mean estimate and \eqref{ctldiff}, commuting the weighted sums through the two transports for $O(1/d)$. To pass to the leaves, replace paths into the five cells by differences at joint cost $C H_0^{-3/2}$. Discard the last $6H_0$ letters for cost $O(H_0/d)$. The remaining multiplier is on the prefix of each cut used in those differences and descendants, and its commutator costs $C/d$ by the summable profile. Sum the joint errors over $O(1+\log H_0)$ layers by isometry. The truncation in the sending multiplier adds $O(d^{-1/2})$.
+
+Since $\Lambda\asymp l$, only $O_{L_0}(1)$ widths exceed $l$. The column bounds just proved and the uniform pointwise bound imply
+\[
+ \int_{\rm near}\sum_d |f_d-f_*\one_{d\le l}|
+          \le o(r)+C H_0^{-3/2} r .
+\]
+Indeed the scalar score is $f_*+O(1/d)$ by the integral in \cite[Sec.~8]{N80}. The widths below $2^{\sqrt r}$ or above $l2^{-\sqrt r}$ cost $O_{L_0}(\sqrt r)$ by counting. On the remaining widths convergence is uniform. Taking the two limits and using the near-cell assertion therefore gives the same estimate $o(r)$ with the full leaf measure. All columns are real with bounded entries before insertion of the measured vector.
+
+Outside arbitrarily small mass, all cumulative scores are thus within an arbitrarily small multiple of $r$ of their ideal values simultaneously. The total ideal score is $3r+O(1)$. Consequently $H_r$ differs from $\one_{\mathcal I}$ on $o(r)$ widths in measure, since the two active endpoints have fixed nonzero slope in $\log_2 d$ and the maximum of the smaller partial score is $3r/2+O(1)$. Also the ideal initial score at $2^{\lfloor r/(8B_*)\rfloor}$ is at least $c r$, so $\|\one_{\mathcal E_r}\mathcal T_q U\|=o(1)$. The bounded sender power per width and $O(r)$ total widths give
+\[
+ \|(H_r-\one_{\mathcal I})\mathcal M\mathcal T_q U\|=o(\sqrt r).
+\]
+Inserting the disjoint ramps costs nothing extra in squares. This proves the second estimate of \eqref{ctlsub}.
+
+For the forward estimate keep only the placement ramp by the leaf localization of $U,F$. Removing the output mask before synthesis costs $O(1)$ by \cite[Sec.~3]{N69}. Remove the input mask in favor of $\mathcal I$ by the preceding estimate. On every width in $\mathcal I$ all near records share the same target cells as $b$, except on shifts of probability $O(H_0/d)$. The total squared channel error on the exceptional shifts is $O(\sum_{d\in\mathcal I}H_0/d)=o(1)$ for fixed $H_0$. In the other channels substitute the scalar columns above, using that $k=y-z$ and the denominator $y-i$ is independent of the sending label. Moving the ideal anchor by $O(H_0)$ changes the normalized column by $O(H_0/d)$. The slot signs cancel. The squared errors over $2d$ sites cost the squared column errors times a constant by the $d^{-1/2}$ normalization. After discarding the far records the total root error is $o(\sqrt r)$ in the two limits. Applying the bounded map $\mathcal C$ of \cite[Sec.~2]{N69} sums the records with $T_z^*$, recovering $U$ on each scalar copy by isometry up to the omitted leaf norm. The site lists overlap at most three times. Restore the output by the isometry and the flat-ramp property of $F$.
+
+It remains to replace the cut synthesis on one width by actual left and right spin multipliers. First restrict $U$ to $P_{b+d/4}U$ for the large dyadic widths here. The synthesis cost is $O(d^{-2/3})$ by \eqref{ctlright} and the bounded squared sum of the coefficients. Use \cite[Sec.~4]{N41} on this restricted vector with gap at least $3d/4$ to make the substitution at cost $O(d^{-\gamma'})$ for some $\gamma'>0$. Undo the restriction on the actual multipliers for cost $O(\sqrt d\,d^{-2/3})$, by the absolute coefficient sum. All errors sum to $o(1)$ on $\mathcal I$. Averaging the coefficients gives $B$ and proves \eqref{ctlsub}.
+
+\paragraph{The sign from the true generator.}
+Put $q_r(Z)=r^{-1/2}\Real\langle Z,\ii K_r Z\rangle$ on arbitrary matrix vectors. This quadratic form has uniformly bounded norm. For $\Phi=W+\lambda V$ real, define
+\[
+ J(\Phi)=r^{-1/2}
+      \big(\langle T\Phi,K_r\Phi\rangle-\langle\Phi,K_r T\Phi\rangle\big).
+\]
+The constant term is $o(1)$ by \eqref{ctlsub}. The coefficient of $\lambda$ is
+\[
+ r^{-1/2}\big(\langle TV,\{B,W\}\rangle-\langle V,\{B,TW\}\rangle\big)+o(1)
+ =r^{-1/2}\langle V,\{B',W\}\rangle+o(1)\ge c .
+\]
+Here $T$ is self-adjoint on matrix space. Both reverse terms are $o(1)$ by \eqref{ctlsub}. The quadratic coefficient is bounded by \eqref{ctltest}. Choose a small fixed positive $\lambda$. For the normalized derivative resolvent
+\[
+ \mathcal R_\nu=(1-\ii(S\LL-\nu))^{-1}\LL/\Delta
+\]
+we obtain at $\nu_0=S\Delta$
+\[
+ \|\mathcal R_{\nu_0}\Phi-\Phi-\ii S T\Phi\|
+       \le S^2\|T^2\Phi\|+\Delta^{-1}\|T\Phi\|,\qquad
+ q_r(\mathcal R_{\nu_0}\Phi)\ge c S-O(S^2+\Delta^{-1}) .
+\]
+This follows from scalar resolvent expansion, and $\Phi,T\Phi$ are real. First take $S$ small and then the fixed offset large. For large $r$ the last expression has a strictly positive lower bound. The same sign holds for all sufficiently large offsets with constants independent of their length, while the threshold on $r$ may increase. Also $\|\mathcal R_{\nu_0}\|\le1+1/(S\Delta)$.
+
+\paragraph{One real involution in a finite chain.}
+We give the volume estimates for spreading the packets, since the number of widths is used in the sign conclusion. Let $\Phi_0=W_0+\lambda V_0$. Apply a smooth real frequency cutoff in $\LL$ supported on $[\Delta-2D_2,\Delta+2D_2]$, equal to one within $D_2$ of $\Delta$, with values in $[0,1]$. The Hilbert error is $O(1/D_2)$ by \eqref{ctltest} and the bounded commutator of $X_x$. Choose $D_2$ large for the preceding positive margin and take $\Delta>4D_2$ sufficiently large as allowed above. Write the result as $A_i\Omega$ for placement $i$. The observable is real. Reversing energy indices gives
+$\|A_i^*\Omega\|\le \e^{-\beta(\Delta-2D_2)/2}\|A_i\Omega\|$.
+Consequently the real symmetric $B_i=A_i+A_i^*$ satisfies
+\begin{equation}\label{ctlsingle}
+      q_r(\mathcal R_{\nu_0}X_x B_i\Omega)\ge c,\qquad
+      \|B_i\Omega\|\le C .
+\end{equation}
+
+Here are useful explicit localization bounds. For constants $C_3,\gamma_3>0$ independent of $L_0$, $\|B_i\|_{\op}\le\e^{C_3 l}$, and at radius $D\ge 10(l+l_0)$ around the placement there is an operator approximation with error at most $\e^{C_3 l}D^{-\gamma_3}$. To verify them divide the unfiltered packet on the right by $\Omega$, as in \cite[Sec.~8]{N80}. Up to bounded scalars this is similarity by $S'$ of the quotient by the split Gibbs vector. The left factor is identity. On the two middle intervals the inverse Gibbs square root costs $\exp(O(l+l_0))$ by incident strength. On the suffix the quotient from $V_0$ uses
+\[
+       \{B'_{\rm s},\Omega_{>b}\}\Omega_{>b}^{-1}
+             =B'_{\rm s}+\exp(-\beta\ad_{H_{\rm s}}/2)B'_{\rm s} .
+\]
+Both terms are smooth compact gap filters of a linear sum of absolute weight $O(l^{1/3})$. Their localization errors cost $C l^{1/3} D^{-3/2}$ by the polynomial real-time bound in \cite[Sec.~3]{N64}. Each transport and its inverse cost $O(D^{-1/2})$ in localization error by summing the incident profile of \cite[Sec.~8]{N80} and twirling the exterior. For the final real-time filter first localize these factors to radius $D/3$. For an operator of that support the error outside radius $D$ after rotation is bounded by $C(1+|t|)^k D^{-1/2}$ times its norm. Indeed rotate each exterior probe backwards and twirl successively on the inner sites. Summing the pair profile over $O(D)$ inner sites and the exterior gives $O(D^{-1/2})$. Integrate the filter. This proves the stated bounds, with a harmless enlargement for the fixed offset.
+
+Use $k_0=\lceil\e^{5 C_3 l}\rceil$ placements on distinct flat cells and let $B_0=k_0^{-1/2}\sum_i\epsilon_i B_i$ with independent equiprobable signs. For sufficiently large fixed $L_0$,
+\[
+ \avg_\epsilon q_r(\mathcal R_{\nu_0} X_x B_0\Omega)\ge c,\qquad
+ \avg_\epsilon\|B_0\Omega\|^2\le C,\qquad
+ \avg_\epsilon\tr\Gamma B_0^4\le C .
+\]
+The first two follow by cancellation of unequal indices. In the fourth moment the all-equal contribution is at most $\e^{4 C_3 l}/k_0$. In the two-pair terms localize first at radius $\e^{C_4 l}$ and separate by $\e^{C_5 l}$, with $C_4$ sufficiently large compared with $C_3/\gamma_3$ and $C_5$ sufficiently large compared with $C_4,C_3$ and the reciprocal clustering exponent of \cite[Sec.~2]{N64}. The approximation error in each word is then at most one by the preceding bounds. The localized pairs commute across supports. Clustering their squares costs at most one and their separate expectations are bounded by \eqref{ctlsingle} up to bounded errors. The $O(k_0^2)$ words thus cost $O(1)$ after normalization. These positions exist by taking $L_0>5 C_3+C_5+2$ sufficiently large, since the cell length is polynomial in $l$.
+
+Apply a fixed real smooth function equal to the identity on $[-D_3,D_3]$, vanishing outside $[-2D_3,2D_3]$ and bounded in modulus by the absolute argument. The mean squared error of replacing $B_0$ by this function of $B_0$ on $\Omega$ is $O(D_3^{-2})$. Restore the gaps by a real even smooth compact cutoff equal to one on the two original bands and zero beyond distance $3D_2$ from $\pm\Delta$. The Hilbert error does not increase. The operator norm is now bounded by a fixed constant by Fourier integration. By Cauchy--Schwarz the expected sign remains positive for sufficiently large fixed $D_3$. Choose a realization $B_{\circ}$ of this real symmetric observable with the positive bound. Its commutators with Pauli letters at $x$ are $o(1)$ in operator norm, uniformly in the signs. Indeed localize the whole normalized sum to radius $\e^{C_4 l}$ at each placement, increasing $C_4,C_5,L_0$ in that order to absorb the factor $\sqrt{k_0}$. The smooth scalar function has an operator Lipschitz bound by integrating $|t|$ times its absolute Fourier transform and using Duhamel's formula. The final filter preserves small commutators at $x$ by rotating the probe backwards and summing its inverse $5/2$ profile at distances comparable to $n$.
+
+Finally put
+\[
+ E'=(Y_x B_{\circ}+B_{\circ}Y_x)/2,\qquad
+ D'=\e^{-\ii\theta E'}Z_x\e^{\ii\theta E'}
+     = Z_x+2\theta X_x B_{\circ}+O(\theta^2)+o(1)\theta .
+\]
+The expansion is in operator norm, since $-\ii[Y_x,Z_x]=2X_x$. The conjugating unitary is real orthogonal. The bounded strip and commutator follow as in \cite[Sec.~8]{N80} by the compact gap filter on a bounded operator, the single-site factorial estimate and the exponential series. On the ramp stack the contribution of $\mathcal R_{\nu_0}(Z_x\Omega)$ is $o(1)$ in joint norm. In fact $\LL(Z_x\Omega)=-2\ii hY_x\Omega$ is a single-site input. In the Laplace integral for the resolvent, at each fixed time, approximate the evolved letter by a prefix operator at distance comparable to $n$ from the cuts. The transport tail then costs $O(n^{-1/2})$ on each of the $O(\log n)$ projections along the path to label zero. The full stack away from zero tends to zero by isometry, and the exponential time weight permits dominated convergence. Since both arguments of the form are ramped and $\mathcal R_{\nu_0}$ is bounded, the Taylor expansion therefore gives
+\[
+ q_r\big(\mathcal R_{\nu_0}(D'\Omega)\big)\ge c\theta^2-O(\theta^3)-o(1) .
+\]
+Fix $\theta>0$ sufficiently small. The actual resolvent differs by the scalar $-\Delta/(2h)$. It and its first $\nu$ derivative are uniformly bounded by \eqref{ctlres} and the commutator bound, so the positive lower bound extends to an interval of fixed positive length about $\nu_0$. By definition $q_r(Z)=C_1 C_2\sum_j g_{rj}$. The second inequality of \eqref{ctlsign} follows by Cauchy--Schwarz and $\sum_j D_{rj}\le C$.
+
+\paragraph{Two directions of real time on the same records.}
+Stack all ramp entries and all the $r$-level receiver entries into a bounded map $\mathcal D_q$ including the grid law in its norm. Write $a$ and $l_\cdot$ for a ramp entry and the receiver list on a strip as in \cite[Sec.~5]{N80}. The exact equation gives $\|\LL Z\|\le C$ since the pulse and frequency interval are fixed. Hence
+\[
+ \avg_q\sum_e\sup_{|u|\le t_*}
+       |(\mathcal D_q(U_u Z-Z))_e|^2\le C t_*^2
+\]
+by integrating each coordinate derivative and applying Cauchy--Schwarz. This controls both directions with a common exceptional set. Delete strips whose sender entry or receiver list changes by more than a fixed fraction $\varepsilon$ of its initial norm in the interval, ignoring strips of zero initial pairing when either norm vanishes. The bad sender entries have total squared mass $O(t_*^2/\varepsilon^2)$ before copying, and the bad receiver strips have that squared mass in their joint array. The normalized sender copy map is bounded, so the loss in $\sum_j g_{rj}$ at zero is $O(t_*/\varepsilon)$. Choose $t_*$ sufficiently small after $\varepsilon$ to preserve half the lower bound in \eqref{ctlsign}.
+
+The surviving strip identity of \cite[Sec.~5]{N80} gives
+\[
+ c\sqrt r\le C\avg_q\sum_{\rm surviving}
+        |a|\,\|l_\cdot\|_2(P_d)_+
+ \le C\left(\avg_q\sum_{\rm surviving}|a|^2(P_d)_+^2\right)^{1/2}.
+\]
+Each record has $O(r)$ strips since $N\asymp r$. The $P_d$ are bounded and the total record mass is bounded. Thus on mass at least a fixed positive constant there are at least $c'r$ distinct widths with a surviving strip having $P_d\ge c'$. Indeed first discard records with summed squares below a small multiple of $r$, then terms below a sufficiently small constant within the remaining records. There are at most four strips per width. By the positive rectangle weights and their tail estimate in \cite[Sec.~5]{N80}, each of these strips has a pair of prefix lengths comparable to $d$ with $A_bB_{h'}(0)\ge c''$. Such pairs are near in the convention there since $H_r$ forces $d\ge2^{r/B_*-1}$ with $B_*$ the score bound. On each surviving strip the normalized sender phase and receiver direction change by at most $C\varepsilon$. The normalized prefix has norm at most one as a test on the receiver list. This proves \eqref{ctlclock} after fixing $\varepsilon$ sufficiently small in terms of the lower bound retained above. The threshold and the interval are independent of $r$.
+\end{proof}
+
+The input obeys exact time reversal, $\overline{U_u\xi'}=U_{-u}\xi'$, and the two real source equations of \eqref{ctlres}. It need not be a unitary times $\Omega$. The primitive $D'$ is an involution but is prepared nonlocally. In particular this construction imposes neither a negligible early source at distant cuts nor the growing pulse length or displacement selection in \cite[Sec.~5A]{N80}. The fixed interval in \eqref{ctlclock} gives no control on intervals whose lengths diverge with volume. Those differences prevent it from being a counterexample to the conjectured propagation bound.
+
+\sect{8. Finite checks and limitations}
+
+The numerical supplement contains four tests. Each has 100 settings and 100 steps. The receiver and window optimizations use previous iterates. The two scans change one parameter per step. These finite data test algebra and possible failure modes.
+
+\paragraph{Two-body contrast.}
+For open three- and four-spin chains put $D'=P_2-P_1$, $L=D'$ and $M=D'[Z_1 Z_n,\cdot]/(n-1)^{5/2}$. The cut ranges are obtained by integrating the Gibbs transport equation. These maps are auxiliary finite measurements. Compute the signed response on the resolvent of $\ii Y_1\Omega$ at 100 detunings. Check the real pairing, its time derivative, and both inhomogeneous evolution equations at positive and negative times. The largest translation error was below $3\cdot10^{-16}$. The maximum absolute derivative discrepancy was below $5\cdot10^{-14}$.
+
+In the energy basis split $F'(0)$ with the multipliers $\widehat h(1-\widehat k)$, $\widehat h\widehat k$ and $1-\widehat h$, using a normalized fourth power of sinc for $h$. These sum to one before the normalization by $c_h$ used in Section 3. The splitting agreed to $2\cdot10^{-17}$. In 583 of 10,000 trials the middle term and the full signed value had product below $-10^{-14}$. A row-by-row sign assumption would thus lack support even in this simple contrast test.
+
+\paragraph{Small receivers.}
+Vary a real diagonal weighting $c$ of the receiving coordinates. For outputs $l,m$, let $b_i=-\operatorname{Im}(\overline{l_i}m_i)$ and $Q=\diag(|l_i|^2)+\lambda\one$ with $\lambda>0$. Optimize the quadratic $2b^*x-x^*Qx$ by accelerated gradient steps. The squared residual divided by $\lambda$ bounds the gap to its maximum $b^*Q^{-1}b$. The worst running bracket width fell from $0.844$ to below $1.45\cdot10^{-5}$. Rescaling the resulting receiver by $10^{-8}$ preserved the unregularized cost and reduced the maximum cost with fixed diagonal regularization below $1.2\cdot10^{-15}$.
+
+\paragraph{Window overlap.}
+On a logarithmic quadrature grid use $v(t)=\min(1,|ct|^b)$ for $1\le b\le1.12$. Test 7 through 24 dyadic windows of normalized sinc to the fourth power. This example checks the overlap estimate, for which fourth-power decay suffices. The largest sampled integral of a pair against $v$ divided by the ratio of the smaller to larger width was below $0.421$. Minimize the squared norm of a convex combination with respect to the discretized weight by projected acceleration on the simplex. The tangent plane gives a lower bound, and the best feasible value gives an upper bound. The largest final gap was below $8.54\cdot10^{-6}$.
+
+\paragraph{Two central lines.}
+In the auxiliary model of Section 5, the early observation length decreases geometrically from $0.2$ to $0.001$. At the last step the largest exterior norm was below $0.000707$ while the smallest signed pairing exceeded $0.0159$. The code samples both time directions and checks the source at zero. These are finite Fourier polynomials and the observation is an arbitrary projection.
+
+\paragraph{Verification boundary.}
+The Lean supplement checks 23 auxiliary statements, including sign identities, scalar weight comparisons and denominator estimates. The spectral, dynamical and thermodynamic arguments are paper proofs. The tests do not constitute a formal solution of the registered problem.
+
+\paragraph{What is missing.}
+For \eqref{fixedlast81}, Cauchy--Schwarz in time with weight $|K|$ gives
+\[
+ \frac{((G^*_{rj})_+)^2}{D_{rj}+a/(m k_r^2)+D^*_{rj}}
+ \le \int |K(s)|\big(\|M_{rj} X_s\|^2+\|M_{rj}Y_s\|^2\big)\dd s .
+\]
+The right side summed over cells and integrated in frequency is $O_K(p)$ at one level. Thus the resulting upper bound after weighting and summing is $C_K Np$. It already gives the required order on levels $r\le C/p^2$. The gap on the other levels is precisely where squaring an unsigned sender estimate discards information. The fixed difference interval narrows the question to coherent responses of the two real components on times of order $S$. A uniform $C/p$ upper bound on that remaining contribution would exclude \eqref{fast} for this model. Neither the critical endpoint nor the general registered theorem is established.
+
+\begin{thebibliography}{9}
+\bibitem{N41} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/d89c2935d645c6eeefd0749712a335d458207804/research/v41/output/pdf/receiver-v41.pdf}{\emph{A square sum for thermal cut currents}}, PC-2714, note 41 (2026).
+\bibitem{N43} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/dd4c477d2970e8ecbc5cdba935c4e7bb75bac3ab/research/v43/output/pdf/overlap-v43.pdf}{\emph{A variational test for magnetic spectral overlap}}, research note 43.
+\bibitem{N64} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/6ecacd6e6f9875e0fa43834c0825840faf0c7e4d/research/v64/output/pdf/velocity-v64.pdf}{\emph{Thermal light cones in long-range spin chains from local entropy transport}}, PC-2714, note 64 (2026).
+\bibitem{N65} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/d756c1a09cc0b42c4dd9a161b63780fb0371d522/research/v65/output/pdf/velocity-v65.pdf}{\emph{Predicting thermal cut positions from a growing spin record}}, PC-2714, note 65 (2026).
+\bibitem{N66} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/d89c2935d645c6eeefd0749712a335d458207804/research/v66/output/pdf/velocity-v66.pdf}{\emph{Signed thermal currents at a common receiver}}, PC-2714, note 66 (2026).
+\bibitem{N68} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/d89c2935d645c6eeefd0749712a335d458207804/research/v68/output/pdf/velocity-v68.pdf}{\emph{Magnetization loss in thermal cut currents}}, PC-2714, note 68 (2026).
+\bibitem{N69} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/5ae3120b2e637bf0948065eabbcbe47262faefa5/research/v69/output/pdf/velocity-v69.pdf}{\emph{Which spin records can carry a large thermal current?}}, PC-2714, note 69 (2026).
+\bibitem{N75} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/911efe8754e155f81dde03efffc179c030d40aaf/research/v75/output/pdf/velocity-v75.pdf}{\emph{Thermal records and earlier cut positions}}, PC-2714, note 75 (2026).
+\bibitem{N76} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/5ae3120b2e637bf0948065eabbcbe47262faefa5/research/v76/output/pdf/velocity-v76.pdf}{\emph{Ordered currents in thermal spin chains}}, PC-2714, note 76 (2026).
+\bibitem{N77} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/413f4b42e1f4b103399e64577c076d0b61a5e5b3/research/v77/output/pdf/velocity-v77.pdf}{\emph{Thermal spin currents and local operator growth}}, PC-2714, note 77 (2026).
+\bibitem{N78} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/005f3076c8c330c9fc63215d07572e32e1e6b443/research/v78/output/pdf/velocity-v78.pdf}{\emph{Local detectors for signed thermal currents}}, PC-2714, note 78 (2026).
+\bibitem{N79} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/94866fc7d114b22051b482a977ea9c334d3fc2c8/research/v79/output/pdf/velocity-v79.pdf}{\emph{Energy differences on Gibbs cuts}}, PC-2714, note 79 (2026).
+\bibitem{N80} Z. Zhang, \href{https://github.com/ZZongzheng0918/pc-2714-thermal-light-cones/blob/6c0e2172fce12a25de8c6412b481044105e0cca7/research/v80/output/pdf/velocity-v80.pdf}{\emph{Positive interference on resolved spin packets}}, PC-2714, note 80 (2026).
+\end{thebibliography}
+\end{document}

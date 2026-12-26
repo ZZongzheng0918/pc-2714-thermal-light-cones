@@ -328,3 +328,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Positive interference on resolved spin packets, 26 December 2026
 
 [Note 80](../research/v80/README.md) includes [22 auxiliary statements](../research/v80/formal/Pair80.lean) and a [Lean 4.35.0 transcript](../research/v80/formal/Pair80.lean.log). These cover finite sums, polynomial identities and scalar comparisons. The main estimates and the registered theorem remain outside this supplement.
+
+## Signed currents from a single spin, 26 December 2026
+
+[Note 81](../research/v81/README.md) includes [23 auxiliary statements](../research/v81/formal/Pair81.lean) and a [Lean 4.35.0 transcript](../research/v81/formal/Pair81.lean.log). The main analytic estimates and registered theorem remain outside the supplement.
