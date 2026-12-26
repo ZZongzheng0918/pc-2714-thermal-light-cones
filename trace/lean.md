@@ -348,3 +348,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Thermal increments and energy transfer, 26 December 2026
 
 [Note 85](../research/v85/README.md) includes [20 auxiliary statements](../research/v85/formal/Pair85.lean) and a [Lean 4.35.0 transcript](../research/v85/formal/Pair85.lean.log). The pressure bounds, the multiscale example and the registered theorem are not certified by these statements.
+
+## Signed thermal currents, 27 December 2026
+
+[Note 86](../research/v86/README.md) has [17 auxiliary statements](../research/v86/formal/Pair86.lean) and a [Lean 4.35.0 transcript](../research/v86/formal/Pair86.lean.log). These include the source-support and late-interval identities. The analytic estimates and the registered theorem remain outside this compilation.

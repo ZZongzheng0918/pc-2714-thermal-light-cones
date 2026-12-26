@@ -333,3 +333,9 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 26 December 2026 · Thermal increments and energy transfer
 
 [Note 85](research/v85/output/pdf/velocity-v85.pdf) studies conditional pressure, frequency transfer and the role of exact spatial preparation. The [audit](research/v85/Audit.md) covers the [100-step studies](research/v85/iteration-summary.csv) and the integer certificate for the low-temperature obstruction. The endpoint remains open.
+
+## 27 December 2026 · Signed currents and spatial preparation
+
+[Summary for reviewers](research/PROGRESS-v86.md) · [Note 86](research/v86/output/pdf/velocity-v86.pdf) · [Audit](research/v86/Audit.md)
+
+The general propagation bound is in note 64. Note 86 gives a sharp example for a larger input class and restricts the physical test to matching frequencies in a compressed evolution. Six finite studies and 17 auxiliary Lean statements accompany the analytical argument. The uniform endpoint speed remains open.
