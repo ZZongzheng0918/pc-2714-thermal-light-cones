@@ -316,3 +316,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Thermal spin currents and local operator growth, 25 December 2026
 
 [Note 77](../research/v77/README.md) includes [44 auxiliary statements](../research/v77/formal/Pair77.lean) and a [Lean 4.35.0 transcript](../research/v77/formal/Pair77.lean.log). They cover the algebra of windows, controlled involutions and signed sums. The analytical bounds and registered theorem remain outside this formalization.
+
+## Local detectors for signed thermal currents, 26 December 2026
+
+[Note 78](../research/v78/README.md) includes [23 auxiliary statements](../research/v78/formal/Pair78.lean) and a [Lean 4.35.0 transcript](../research/v78/formal/Pair78.lean.log). The auxiliary algebra concerns signed differences, norm budgets and coherent samples. The analytic results and registered theorem have not been formalized here.

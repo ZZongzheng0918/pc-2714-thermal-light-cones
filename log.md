@@ -301,3 +301,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 25 December 2026 · Thermal spin currents and local operator growth
 
 [Note 77](research/v77/output/pdf/velocity-v77.pdf) studies delayed nonlinear generation, earlier conditional thermal costs and a nonlocal control. The [audit](research/v77/Audit.md) describes 120,000 dependent finite rows with [100 indexed steps](research/v77/iteration-summary.csv) and 44 auxiliary Lean results. The endpoint remains open.
+
+## 26 December 2026 · Local detectors for signed thermal currents
+
+[Note 78](research/v78/output/pdf/velocity-v78.pdf) isolates the middle-interval source, gives conditional separation estimates for stored endpoints and proves sharp observation orders. The [audit](research/v78/Audit.md) explains 100,000 finite calculations across [100 steps](research/v78/iteration-summary.csv) and 23 auxiliary Lean proofs. The registered statement remains open.
