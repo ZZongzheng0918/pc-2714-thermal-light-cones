@@ -336,3 +336,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Coherence across magnetic scales, 26 December 2026
 
 [Note 82](../research/v82/README.md) includes [23 auxiliary statements](../research/v82/formal/Pair82.lean) and a [Lean 4.35.0 transcript](../research/v82/formal/Pair82.lean.log). The main analytic estimates and registered theorem remain outside the supplement.
+
+## Delayed magnetic response, 26 December 2026
+
+[Note 83](../research/v83/README.md) includes [18 auxiliary statements](../research/v83/formal/Pair83.lean) and a [Lean 4.35.0 transcript](../research/v83/formal/Pair83.lean.log). The main analytic estimates and registered theorem remain outside the supplement.

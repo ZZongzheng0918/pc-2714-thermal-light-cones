@@ -321,3 +321,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 26 December 2026 · Coherence across magnetic scales
 
 [Note 82](research/v82/output/pdf/velocity-v82.pdf) bounds near pairs and derives a necessary signed sum across distant scales. The [audit](research/v82/Audit.md) explains the [100-step numerical studies](research/v82/iteration-summary.csv). The endpoint remains open.
+
+## 26 December 2026 · Delayed magnetic response
+
+[Note 83](research/v83/output/pdf/velocity-v83.pdf) introduces a receiver minimization problem and a restricted Gibbs pressure estimate. The [audit](research/v83/Audit.md) explains the [100-step numerical studies](research/v83/iteration-summary.csv). The endpoint remains open.

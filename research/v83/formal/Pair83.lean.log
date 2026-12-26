@@ -1,0 +1,20 @@
+6283c144993cc1b064bb399c2abb0f64eb66a3643e7cda5e61fcf8afe7537ef7  Pair83.lean
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Orbit83.pair_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit83.relation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit83.motion_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit83.motion_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit83.closing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit83.gain_commutator' depends on axioms: [propext]
+'Orbit83.translated_primitive' does not depend on any axioms
+'Orbit83.averaged_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit83.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit83.separated_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit83.two_sided_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit83.remaining_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit83.normalized_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit83.positive_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit83.early_cut' depends on axioms: [propext]
+'Orbit83.signal_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit83.signed_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit83.remote_example' depends on axioms: [propext, Classical.choice, Quot.sound]
