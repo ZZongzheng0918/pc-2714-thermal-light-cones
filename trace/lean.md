@@ -344,3 +344,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## A time interval test for thermal currents, 26 December 2026
 
 [Note 84](../research/v84/README.md) includes [19 auxiliary statements](../research/v84/formal/Pair84.lean) and a [Lean 4.35.0 transcript](../research/v84/formal/Pair84.lean.log). The main analytic estimates and registered theorem remain outside the supplement.
+
+## Thermal increments and energy transfer, 26 December 2026
+
+[Note 85](../research/v85/README.md) includes [20 auxiliary statements](../research/v85/formal/Pair85.lean) and a [Lean 4.35.0 transcript](../research/v85/formal/Pair85.lean.log). The pressure bounds, the multiscale example and the registered theorem are not certified by these statements.

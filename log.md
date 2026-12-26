@@ -329,3 +329,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 26 December 2026 · A time interval test for thermal currents
 
 [Note 84](research/v84/output/pdf/velocity-v84.pdf) compares the delay optimum with block averages and gives two Gibbs pressure tests. The [audit](research/v84/Audit.md) explains the [100-step numerical studies](research/v84/iteration-summary.csv). The endpoint remains open.
+
+## 26 December 2026 · Thermal increments and energy transfer
+
+[Note 85](research/v85/output/pdf/velocity-v85.pdf) studies conditional pressure, frequency transfer and the role of exact spatial preparation. The [audit](research/v85/Audit.md) covers the [100-step studies](research/v85/iteration-summary.csv) and the integer certificate for the low-temperature obstruction. The endpoint remains open.
