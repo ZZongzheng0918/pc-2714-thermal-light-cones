@@ -297,3 +297,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 25 December 2026 · Ordered currents in thermal spin chains
 
 [Note 76](research/v76/output/pdf/velocity-v76.pdf) studies common frequencies, time choices at individual groups of cuts, and the residual in the interacting spin orbit. The [audit](research/v76/Audit.md) describes eight numerical tables with 80,000 rows and 41 auxiliary Lean results. The comparison model has many-site couplings. The endpoint is open.
+
+## 25 December 2026 · Thermal spin currents and local operator growth
+
+[Note 77](research/v77/output/pdf/velocity-v77.pdf) studies delayed nonlinear generation, earlier conditional thermal costs and a nonlocal control. The [audit](research/v77/Audit.md) describes 120,000 dependent finite rows with [100 indexed steps](research/v77/iteration-summary.csv) and 44 auxiliary Lean results. The endpoint remains open.

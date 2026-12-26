@@ -4,6 +4,12 @@ Zongzheng Zhang · Tsinghua University · 25 December 2026
 
 **Partial analytical result.** For arbitrary interactions the unrestricted linear window at 2 < α ≤ 5/2 remains open here. There is no completed proof of the registered Lean theorem. The [local checker](check_output.txt) reports valid=false because Solution.lean is absent. It did not inspect the mathematics in the PDFs. Independent mathematical review is requested.
 
+## Thermal spin currents and local operator growth · 25 December
+
+[Research note 77, 30 pages](research/v77/output/pdf/velocity-v77.pdf) · [中文导读](research/v77/Guide-zh.md) · [Proof guide](research/v77/ProofGuide.md) · [Audit](research/v77/Audit.md) · [Reproduction](research/v77/README.md)
+
+Theorem 16 bounds the absolute integral of recent nonlinear emissions on selected magnetic records. Theorems 17 and 18 link the older remainder to conditional information, a signed current and the power surviving receiver deletions. Proposition 19 separates thermal excess from actual response for a nonlocal initialization with the same Hamiltonian. The long-time bound for a single initial spin remains open.
+
 ## Ordered currents in thermal spin chains · 25 December
 
 [Research note 76, 24 pages](research/v76/output/pdf/velocity-v76.pdf) · [中文导读](research/v76/ProofGuide.md) · [Proof audit](research/v76/Audit.md) · [Reproduction](research/v76/README.md)
@@ -496,7 +502,7 @@ The comparison uses the bound stated in that issue. Neither priority nor accepta
 
 ## Checks and development
 
-Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the diagnostics from all 73 research snapshots from v4 through v76 and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Notes 7 through 44 use the shared formal directory. Notes 45 and 46 each have a standalone supplement with 18 auxiliary statements. Notes 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75 and 76 have 34, 32, 36, 40, 44, 34, 24, 27, 37, 41, 37, 47, 40, 41, 46, 29, 32, 33, 33, 40, 29, 33, 38, 42, 38, 48, 36, 46, 70 and 41 respectively. The earlier snapshots preserve their original supplements. These modules prove individual lemmas under explicit hypotheses.
+Run `python -I -B reproduce.py` at the repository root with Python, NumPy, SciPy and mpmath. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and mpmath 1.4.1. The script checks file integrity and runs the diagnostics from all 74 research snapshots from v4 through v77 and the finite tests in the Lean supplement. The official checker is separate and requires the Physics Commons task package. Run its unmodified check.py with this repository's submission directory. Notes 7 through 44 use the shared formal directory. Notes 45 and 46 each have a standalone supplement with 18 auxiliary statements. Notes 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76 and 77 have 34, 32, 36, 40, 44, 34, 24, 27, 37, 41, 37, 47, 40, 41, 46, 29, 32, 33, 33, 40, 29, 33, 38, 42, 38, 48, 36, 46, 70, 41 and 44 respectively. The earlier snapshots preserve their original supplements. These modules prove individual lemmas under explicit hypotheses.
 
 [Work log](log.md) · [Selected redacted development record](trace/README.md) · [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2714)
 

@@ -312,3 +312,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Ordered currents in thermal spin chains, 25 December 2026
 
 [Note 76](../research/v76/README.md) contains [41 auxiliary statements](../research/v76/formal/Pair76.lean) with the [Lean 4.35.0 transcript](../research/v76/formal/Pair76.lean.log). These cover algebra used in the pulse, thermal and string arguments. The operator estimates and registered problem remain outside the formalization.
+
+## Thermal spin currents and local operator growth, 25 December 2026
+
+[Note 77](../research/v77/README.md) includes [44 auxiliary statements](../research/v77/formal/Pair77.lean) and a [Lean 4.35.0 transcript](../research/v77/formal/Pair77.lean.log). They cover the algebra of windows, controlled involutions and signed sums. The analytical bounds and registered theorem remain outside this formalization.
