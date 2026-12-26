@@ -1,0 +1,21 @@
+69cc51a276c9ccedf897b246680a89759a11821f8b4208a97fa9971f87cddad0  Pair84.lean
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Orbit84.dual_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit84.projection_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit84.trial_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit84.linear_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit84.step_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit84.discrete_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit84.dyadic_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit84.common_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit84.pressure_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit84.pressure_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit84.energy_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit84.compact_inverse' does not depend on any axioms
+'Orbit84.measure_jordan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit84.commutator_fields' depends on axioms: [propext]
+'Orbit84.move_commutator' depends on axioms: [propext]
+'Orbit84.jacobi_split' depends on axioms: [propext]
+'Orbit84.endpoint_polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit84.polar_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit84.endpoint_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]

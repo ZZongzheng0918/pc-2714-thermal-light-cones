@@ -325,3 +325,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 26 December 2026 · Delayed magnetic response
 
 [Note 83](research/v83/output/pdf/velocity-v83.pdf) introduces a receiver minimization problem and a restricted Gibbs pressure estimate. The [audit](research/v83/Audit.md) explains the [100-step numerical studies](research/v83/iteration-summary.csv). The endpoint remains open.
+
+## 26 December 2026 · A time interval test for thermal currents
+
+[Note 84](research/v84/output/pdf/velocity-v84.pdf) compares the delay optimum with block averages and gives two Gibbs pressure tests. The [audit](research/v84/Audit.md) explains the [100-step numerical studies](research/v84/iteration-summary.csv). The endpoint remains open.

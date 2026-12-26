@@ -340,3 +340,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Delayed magnetic response, 26 December 2026
 
 [Note 83](../research/v83/README.md) includes [18 auxiliary statements](../research/v83/formal/Pair83.lean) and a [Lean 4.35.0 transcript](../research/v83/formal/Pair83.lean.log). The main analytic estimates and registered theorem remain outside the supplement.
+
+## A time interval test for thermal currents, 26 December 2026
+
+[Note 84](../research/v84/README.md) includes [19 auxiliary statements](../research/v84/formal/Pair84.lean) and a [Lean 4.35.0 transcript](../research/v84/formal/Pair84.lean.log). The main analytic estimates and registered theorem remain outside the supplement.
