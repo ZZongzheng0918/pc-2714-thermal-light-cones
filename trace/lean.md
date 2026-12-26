@@ -324,3 +324,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Energy differences on Gibbs cuts, 26 December 2026
 
 [Note 79](../research/v79/README.md) includes [22 auxiliary statements](../research/v79/formal/Pair79.lean) and a [Lean 4.35.0 transcript](../research/v79/formal/Pair79.lean.log). These verify algebraic steps in the energy and square sum estimates. The main analytic results and registered theorem have not been formalized here.
+
+## Positive interference on resolved spin packets, 26 December 2026
+
+[Note 80](../research/v80/README.md) includes [22 auxiliary statements](../research/v80/formal/Pair80.lean) and a [Lean 4.35.0 transcript](../research/v80/formal/Pair80.lean.log). These cover finite sums, polynomial identities and scalar comparisons. The main estimates and the registered theorem remain outside this supplement.
