@@ -332,3 +332,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Signed currents from a single spin, 26 December 2026
 
 [Note 81](../research/v81/README.md) includes [23 auxiliary statements](../research/v81/formal/Pair81.lean) and a [Lean 4.35.0 transcript](../research/v81/formal/Pair81.lean.log). The main analytic estimates and registered theorem remain outside the supplement.
+
+## Coherence across magnetic scales, 26 December 2026
+
+[Note 82](../research/v82/README.md) includes [23 auxiliary statements](../research/v82/formal/Pair82.lean) and a [Lean 4.35.0 transcript](../research/v82/formal/Pair82.lean.log). The main analytic estimates and registered theorem remain outside the supplement.

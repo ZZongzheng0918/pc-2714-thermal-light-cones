@@ -317,3 +317,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 26 December 2026 · Signed currents from a single spin
 
 [Note 81](research/v81/output/pdf/velocity-v81.pdf) studies fixed scaled frequency differences on the original resolvent and a separate two-window test. The [audit](research/v81/Audit.md) explains the [100-step numerical studies](research/v81/iteration-summary.csv). The endpoint remains open.
+
+## 26 December 2026 · Coherence across magnetic scales
+
+[Note 82](research/v82/output/pdf/velocity-v82.pdf) bounds near pairs and derives a necessary signed sum across distant scales. The [audit](research/v82/Audit.md) explains the [100-step numerical studies](research/v82/iteration-summary.csv). The endpoint remains open.
