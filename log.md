@@ -305,3 +305,7 @@ The [second Lean supplement](formal/README.md) adds 65 named theorems. It constr
 ## 26 December 2026 · Local detectors for signed thermal currents
 
 [Note 78](research/v78/output/pdf/velocity-v78.pdf) isolates the middle-interval source, gives conditional separation estimates for stored endpoints and proves sharp observation orders. The [audit](research/v78/Audit.md) explains 100,000 finite calculations across [100 steps](research/v78/iteration-summary.csv) and 23 auxiliary Lean proofs. The registered statement remains open.
+
+## 26 December 2026 · Energy differences on Gibbs cuts
+
+[Note 79](research/v79/output/pdf/velocity-v79.pdf) treats the physical Gibbs cuts, splits the signed current into two nonnegative energies, and isolates the middle-frequency interference cost. The [audit](research/v79/Audit.md) details seven numerical tables, including three [100-step optimizations](research/v79/iteration-summary.csv). The full bound remains open.

@@ -320,3 +320,7 @@ The [additional source](../formal/src/History24.lean.inc) adds 30 auxiliary resu
 ## Local detectors for signed thermal currents, 26 December 2026
 
 [Note 78](../research/v78/README.md) includes [23 auxiliary statements](../research/v78/formal/Pair78.lean) and a [Lean 4.35.0 transcript](../research/v78/formal/Pair78.lean.log). The auxiliary algebra concerns signed differences, norm budgets and coherent samples. The analytic results and registered theorem have not been formalized here.
+
+## Energy differences on Gibbs cuts, 26 December 2026
+
+[Note 79](../research/v79/README.md) includes [22 auxiliary statements](../research/v79/formal/Pair79.lean) and a [Lean 4.35.0 transcript](../research/v79/formal/Pair79.lean.log). These verify algebraic steps in the energy and square sum estimates. The main analytic results and registered theorem have not been formalized here.
